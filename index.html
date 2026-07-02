@@ -271,9 +271,10 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
     .g-stage.idle img{transition:none;animation:gFloat 7s ease-in-out .2s infinite}
     @keyframes gFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
     /* v-cine2: bleibende Bodenrisse (Tom: "der Boden unter ihm muss aufgebrochen bleiben") */
-    .g-stage .g-crack{position:absolute;left:50%;bottom:-1%;width:124%;aspect-ratio:1500/390;z-index:-1;
-      transform:translateX(-50%) scale(.3);background:url("assets/hero/floor-crack.webp?v=s5") center/contain no-repeat;
-      mix-blend-mode:screen;opacity:0;pointer-events:none;transition:opacity .55s ease,transform .55s cubic-bezier(.2,1.4,.4,1)}
+    .g-stage .g-crack{position:absolute;left:50%;bottom:1%;width:110%;aspect-ratio:900/260;z-index:-1;
+      transform:translateX(-50%) scale(.3);mix-blend-mode:screen;opacity:0;pointer-events:none;
+      transition:opacity .55s ease,transform .55s cubic-bezier(.2,1.4,.4,1);
+      background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260"><defs><filter id="g"><feGaussianBlur stdDeviation="2.2"/></filter></defs><g fill="none" stroke-linecap="round"><g filter="url(%23g)" stroke="%233fe0d0" stroke-opacity=".55"><path stroke-width="7" d="M450 130 L340 118 L268 138 L170 122 L96 142"/><path stroke-width="6" d="M450 130 L560 112 L648 134 L760 116 L830 138"/><path stroke-width="5" d="M450 130 L400 168 L330 186 L262 214"/><path stroke-width="5" d="M450 130 L516 170 L600 190 L678 222"/><path stroke-width="4" d="M450 130 L438 84 L392 60"/><path stroke-width="4" d="M450 130 L484 88 L540 66"/></g><g stroke="%23bffff6" stroke-opacity=".9"><path stroke-width="2.4" d="M450 130 L340 118 L268 138 L170 122 L96 142"/><path stroke-width="2.2" d="M450 130 L560 112 L648 134 L760 116 L830 138"/><path stroke-width="2" d="M450 130 L400 168 L330 186 L262 214"/><path stroke-width="2" d="M450 130 L516 170 L600 190 L678 222"/><path stroke-width="1.7" d="M450 130 L438 84 L392 60"/><path stroke-width="1.7" d="M450 130 L484 88 L540 66"/><path stroke-width="1.4" d="M340 118 L318 96"/><path stroke-width="1.4" d="M560 112 L588 92"/><path stroke-width="1.4" d="M330 186 L296 196"/><path stroke-width="1.4" d="M600 190 L640 202"/></g></g></svg>') center/contain no-repeat}
     .g-stage.cracked .g-crack{opacity:.92;transform:translateX(-50%) scale(1)}
     /* v-cine2: Echtzeit-3D-Ebene (Game-Robo) — eigene Ebene über dem Auge-Video */
     .g-stage model-viewer{width:100%;height:100%;background:transparent;--poster-color:transparent;
