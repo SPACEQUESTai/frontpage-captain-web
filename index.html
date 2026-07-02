@@ -264,7 +264,7 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
                  linear-gradient(180deg,rgba(4,7,12,.35),rgba(4,7,12,.62) 88%)}
     /* Guardian-Bühne — v-cine4 (Fix 2): radikal sicher gerahmt, Kopf IMMER komplett sichtbar;
        max-height hält Header+Puffer frei, Füße bleiben am Boden */
-    .g-stage{position:absolute;right:1.5vw;bottom:0;z-index:0;height:66svh;max-height:calc(100svh - 230px);aspect-ratio:3584/4800;pointer-events:none;will-change:transform}
+    .g-stage{position:absolute;right:2vw;bottom:9svh;z-index:0;height:62svh;max-height:calc(100svh - 260px);aspect-ratio:3584/4800;pointer-events:none;will-change:transform}
     .g-stage img{width:100%;height:100%;object-fit:contain;display:block;
       filter:drop-shadow(0 40px 70px rgba(0,0,0,.65)) drop-shadow(0 0 34px rgba(63,224,208,.18));
       transform:translateY(-26%) scale(.96);opacity:0;will-change:transform,opacity}
@@ -332,9 +332,9 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
       background-image:linear-gradient(120deg,var(--gold),#ffe2a6 38%,var(--gold-deep) 55%,var(--gold) 78%)}
     @keyframes kinoShine{0%,100%{background-position:0% 0}50%{background-position:96% 0}}
     /* Responsiv + Ruhe-Modi */
-    @media(max-width:1280px){.g-stage{height:56svh;right:-4vw}}
-    @media(max-width:900px){.g-stage{height:44svh;right:-9vw;opacity:.94}}
-    @media(max-width:560px){.g-stage{height:32svh;right:-14vw}}
+    @media(max-width:1280px){.g-stage{height:52svh;right:-3vw;bottom:8svh}}
+    @media(max-width:900px){.g-stage{height:42svh;right:-8vw;bottom:6svh;opacity:.94}}
+    @media(max-width:560px){.g-stage{height:30svh;right:-12vw;bottom:5svh}}
     @media(prefers-reduced-motion:reduce){
       .hero-cine video{display:none}
       /* s6: Headline sofort final — inkl. weichem Dauer-Leuchten, ohne Animation */
@@ -363,7 +363,11 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
       -webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
     /* Maske aktiv: Nicht-Kino-Füllung raus (Film scheint durch) — "Kino." bleibt Gold:
        .kino ist eigener Span mit eigener Füllung (Zeile ~64 + kinoShine), .filmed trifft nur den Eltern-Span */
-    .hero-cine h1 .ln>span.filmed{background:none!important}
+    .hero-cine h1 .ln>span.filmed{background:none!important;
+      /* v-cine5: Umrandung für Lesbarkeit — feiner Mint-Stroke + dunkler Tiefen-Schatten um jede Letter */
+      -webkit-text-stroke:1.4px rgba(157,245,236,.95);
+      text-shadow:0 3px 22px rgba(0,0,0,.65),0 1px 4px rgba(0,0,0,.5),0 0 28px rgba(63,224,208,.30)}
+    .hero-cine h1 .ln>span.filmed .kino{-webkit-text-stroke:0;text-shadow:0 3px 20px rgba(0,0,0,.5)}
     .hero-cine h1 .ln>span.filmed .kino{-webkit-background-clip:text!important;background-clip:text!important}
     /* Film aktiv: hBreathe-Amplitude auf 0 (animation:none), sonst wandert die Maske gegen den Text */
     .hero-cine h1.h-filmed{animation:none!important}
@@ -436,7 +440,8 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
             mv.setAttribute('autoplay',''); mv.setAttribute('interaction-prompt','none');
             mv.setAttribute('disable-zoom',''); mv.setAttribute('disable-pan',''); mv.setAttribute('disable-tap','');
             /* v-cine4 (Fix 2): mehr Luft rundum — model-viewer schneidet dann nie den Kopf ab */
-            mv.setAttribute('camera-orbit','0deg 90deg 135%'); mv.setAttribute('field-of-view','37deg');
+            /* v-cine5: AUTO-Framing — model-viewer rahmt das GANZE Modell selbst, Kopf kann nie mehr abgeschnitten werden (fester fov hatte reingezoomt) */
+            mv.setAttribute('camera-orbit','0deg 90deg auto'); mv.setAttribute('bounds','tight');
             mv.setAttribute('exposure','1.08'); mv.setAttribute('shadow-intensity','0.9'); mv.setAttribute('shadow-softness','0.65');
             mv.addEventListener('transitionend',function(e){ if(e.propertyName==='transform') impact(); });
             stage.insertBefore(mv, gimg); stage.classList.add('mv');
@@ -512,6 +517,26 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
         /* Fallback: falls transitionend nie feuert (Tab im Hintergrund / 3D-Pfad) — Landung endet bei ~3,7s */
         setTimeout(function(){ if(!hero.classList.contains('cracked'))impact(); },4600);
       }
+
+      /* --- 3b) v-cine5: Krater exakt unter die Robo-Füße heiraten (per Messung, jede Fenstergröße) --- */
+      function alignCrack(){
+        try{
+          var cr=hero.querySelector('.g-crack'); if(!cr||!stage) return;
+          var hr=hero.getBoundingClientRect(), sr=stage.getBoundingClientRect();
+          var w=Math.min(sr.width*2.1, hr.width*0.62);          /* Krater ~doppelt so breit wie der Robo */
+          var cx=sr.left + sr.width*0.5 - hr.left;              /* Robo-Mitte relativ zur Hero */
+          var footY=sr.bottom - hr.top;                         /* Fußlinie (Bühnen-Unterkante) */
+          cr.style.width=w+'px';
+          cr.style.right='auto';
+          cr.style.left=(cx - w/2)+'px';
+          cr.style.bottom='auto';
+          var ch=w*(9/21);                                      /* Höhe vor dem Kippen */
+          cr.style.top=(footY - ch*0.72)+'px';                  /* visuelles Riss-Zentrum ≈ Füße (gekippt) */
+        }catch(e){}
+      }
+      alignCrack();
+      addEventListener('resize',function(){clearTimeout(alignCrack._t);alignCrack._t=setTimeout(alignCrack,180);},{passive:true});
+      setTimeout(alignCrack,1200); setTimeout(alignCrack,4200);  /* nach Layout-Settling + Landung nachjustieren */
 
       /* --- 4) Feines Parallax (nur Desktop-Pointer, nie nervig) --- */
       try{
