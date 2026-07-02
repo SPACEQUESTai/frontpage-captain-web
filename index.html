@@ -264,7 +264,11 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
                  linear-gradient(180deg,rgba(4,7,12,.35),rgba(4,7,12,.62) 88%)}
     /* Guardian-Bühne — v-cine4 (Fix 2): radikal sicher gerahmt, Kopf IMMER komplett sichtbar;
        max-height hält Header+Puffer frei, Füße bleiben am Boden */
-    .g-stage{position:absolute;right:6vw;bottom:5svh;z-index:0;height:62svh;max-height:calc(100svh - 260px);aspect-ratio:3584/4800;pointer-events:none;will-change:transform}
+    .g-stage{position:absolute;right:7.5vw;bottom:5svh;z-index:0;height:62svh;max-height:calc(100svh - 260px);aspect-ratio:3584/4800;pointer-events:none;will-change:transform}
+    /* v-cine8: Ladephase des 3D-Pfads — NICHTS sichtbar bis GLB-load (kein schwarzer Balken, kein Doppel-Drop) */
+    .g-stage.pre3d img{opacity:0!important;transition:none!important}
+    .g-stage.pre3d model-viewer{visibility:hidden}
+    .g-stage.mv model-viewer{visibility:visible}
     .g-stage img{width:100%;height:100%;object-fit:contain;display:block;
       filter:drop-shadow(0 40px 70px rgba(0,0,0,.65)) drop-shadow(0 0 34px rgba(63,224,208,.18));
       transform:translateY(-26%) scale(.96);opacity:0;will-change:transform,opacity}
@@ -445,11 +449,25 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
             mv.setAttribute('disable-zoom',''); mv.setAttribute('disable-pan',''); mv.setAttribute('disable-tap','');
             /* v-cine4 (Fix 2): mehr Luft rundum — model-viewer schneidet dann nie den Kopf ab */
             /* v-cine5: AUTO-Framing — model-viewer rahmt das GANZE Modell selbst, Kopf kann nie mehr abgeschnitten werden (fester fov hatte reingezoomt) */
-            /* v-cine6: 112% = 12% Luft ums Auto-Framing — die Idle-Animation hebt den Kopf sonst über den Rahmen */
-            mv.setAttribute('camera-orbit','0deg 88deg 112%'); mv.setAttribute('bounds','tight');
+            /* v-cine8: 120% Luft — einzelne Idle-Posen sprengten auch die 112% (Tom-Beobachtung) */
+            mv.setAttribute('camera-orbit','0deg 88deg 120%'); mv.setAttribute('bounds','tight');
             mv.setAttribute('exposure','1.08'); mv.setAttribute('shadow-intensity','0.9'); mv.setAttribute('shadow-softness','0.65');
             mv.addEventListener('transitionend',function(e){ if(e.propertyName==='transform') impact(); });
-            stage.insertBefore(mv, gimg); stage.classList.add('mv');
+            /* v-cine8: KEIN schwarzer Lade-Balken — 3D bleibt unsichtbar bis das Modell WIRKLICH geladen ist.
+               Erst mv-'load' → Klasse .mv (2D-Bild weg, 3D sichtbar, Landung startet ab diesem Moment). */
+            stage.classList.add('pre3d');
+            stage.insertBefore(mv, gimg);
+            mv.addEventListener('load',function(){
+              stage.classList.add('mv'); stage.classList.remove('pre3d');
+              try{ alignCrack(); }catch(e){}
+            },{once:true});
+            /* Not-Fallback: lädt das GLB nicht binnen 8s → 3D raus, 2D-Bild übernimmt */
+            setTimeout(function(){
+              if(!stage.classList.contains('mv')){
+                stage.classList.remove('pre3d');
+                try{ mv.remove(); }catch(e){}
+              }
+            },8000);
             if(!noMotion()){
               /* s6a: Idle-Clip auf ~45% — gemächlich, nie hektisch */
               mv.addEventListener('load',function(){ try{ mv.timeScale=0.45; }catch(e){} },{once:true});
