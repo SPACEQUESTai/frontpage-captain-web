@@ -219,6 +219,10 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
   .hero h1 .ln>span,.sub,.form,.ticks{opacity:1;transform:none}
 }
 </style>
+<link rel="icon" type="image/png" href="assets/auge-icon.png"/>
+<link rel="stylesheet" href="assets/a11y.css"/>
+<script defer src="assets/fpc-ui.js"></script>
+<script defer src="assets/a11y.js"></script>
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Zum Inhalt springen</a>
@@ -282,7 +286,7 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
       @keyframes cfPulse{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:.85;transform:scale(1.14)}}
       @media(prefers-reduced-motion:reduce){.captain-figure img{transition:none}.captain-figure .cf-glow{animation:none}}
       </style>
-      <div class="captain-figure reveal" aria-hidden="true"><div class="cf-glow"></div><img id="captainBot" src="assets/captain-robot.png" alt="Captain — dein Roboter"/></div>
+      <div class="captain-figure reveal" aria-hidden="true"><div class="cf-glow"></div><img id="captainBot" src="assets/captain-robot.webp" alt="Captain — dein Roboter"/></div>
       <script>
       (function(){var bot=document.getElementById('captainBot');if(!bot)return;
         try{if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;}catch(e){}
