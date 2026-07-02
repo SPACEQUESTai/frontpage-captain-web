@@ -263,7 +263,7 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
       background:linear-gradient(90deg,rgba(4,7,12,.78) 0%,rgba(4,7,12,.45) 44%,rgba(4,7,12,.06) 78%),
                  linear-gradient(180deg,rgba(4,7,12,.35),rgba(4,7,12,.62) 88%)}
     /* Guardian-Bühne — s6: höher, damit der Kopf nie abgeschnitten wird; Füße bleiben am Boden */
-    .g-stage{position:absolute;right:1.5vw;bottom:0;z-index:0;height:82svh;aspect-ratio:3584/4800;pointer-events:none;will-change:transform}
+    .g-stage{position:absolute;right:1.5vw;bottom:0;z-index:0;height:76svh;aspect-ratio:3584/4800;pointer-events:none;will-change:transform}
     .g-stage img{width:100%;height:100%;object-fit:contain;display:block;
       filter:drop-shadow(0 40px 70px rgba(0,0,0,.65)) drop-shadow(0 0 34px rgba(63,224,208,.18));
       transform:translateY(-26%) scale(.96);opacity:0;will-change:transform,opacity}
@@ -273,11 +273,14 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
     .g-stage.idle img{transition:none;animation:gFloat 7s ease-in-out .2s infinite}
     @keyframes gFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
     /* s6: Bodenrisse als Tech-Asset, glühen weich auf und bleiben (Tom: "aufgebrochen bleiben") */
-    .g-stage .g-crack{position:absolute;left:50%;bottom:-2%;width:130%;aspect-ratio:21/9;z-index:-1;
-      transform:translateX(-50%) scale(.9);mix-blend-mode:screen;opacity:0;pointer-events:none;
+    /* v-cine3.1: Riss-Layer als DIREKTES Hero-Kind — außerhalb der transformierten Bühne,
+       damit mix-blend-mode:screen wirklich gegen das Auge-Video mischt (Stacking-Kontext-Fix). */
+    .hero-cine .g-crack{position:absolute;right:-6vw;bottom:-6svh;width:54vw;aspect-ratio:21/9;z-index:0;
+      mix-blend-mode:screen;opacity:0;transform:scale(.9);pointer-events:none;
       transition:opacity 1.1s ease-out,transform 1.1s ease-out;
       background:url("assets/hero/floor-crack-tech.webp?v=s6") center/contain no-repeat}
-    .g-stage.cracked .g-crack{opacity:.92;transform:translateX(-50%) scale(1)}
+    .hero-cine.cracked .g-crack{opacity:.9;transform:scale(1)}
+    @media(max-width:900px){.hero-cine .g-crack{width:84vw;right:-18vw;bottom:-3svh}}
     /* v-cine2: Echtzeit-3D-Ebene (Game-Robo) — eigene Ebene über dem Auge-Video */
     .g-stage model-viewer{width:100%;height:100%;background:transparent;--poster-color:transparent;
       pointer-events:none;transform:translateY(-26%) scale(.96);opacity:0;will-change:transform,opacity}
@@ -333,21 +336,21 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
       /* s6: Robo statisch, voll sichtbar */
       .g-stage img{transform:none!important;transition:none!important;opacity:1!important}
       .g-stage model-viewer{transform:none!important;transition:none!important;animation:none!important;opacity:1!important}
-      .g-stage .g-crack{opacity:.92;transform:translateX(-50%) scale(1);transition:none}
+      .hero-cine .g-crack{opacity:.9;transform:scale(1);transition:none}
       .g-stage.idle img{animation:none}.h-sweep{display:none}.hero-cine.shake .wrap,.hero-cine.shake .g-stage{animation:none}}
     body.no-motion .hero-cine h1 .ln>span{animation:none!important;opacity:1;transform:none;
       filter:drop-shadow(0 0 14px rgba(63,224,208,.45)) drop-shadow(0 0 40px rgba(63,224,208,.22))}
     body.no-motion .h-go h1,body.no-motion .hero-cine h1 .kino,body.no-motion .g-stage.idle img{animation:none!important}
     body.no-motion .g-stage img{transform:none!important;transition:none!important;opacity:1!important}
     body.no-motion .g-stage model-viewer{transform:none!important;transition:none!important;animation:none!important;opacity:1!important}
-    body.no-motion .g-stage .g-crack{opacity:.92;transform:translateX(-50%) scale(1);transition:none}
+    body.no-motion .hero-cine .g-crack{opacity:.9;transform:scale(1);transition:none}
     body.no-motion .h-sweep{display:none}
     </style>
     <div class="hero-bgposter" aria-hidden="true"></div>
     <video id="heroEye" muted loop playsinline preload="none" poster="assets/hero/poster-mobile.webp" aria-hidden="true"></video>
     <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="g-crack" aria-hidden="true"></div>
     <div class="g-stage" id="gStage" aria-hidden="true">
-      <div class="g-crack"></div>
       <img id="gImg" src="assets/hero/guardian.webp" alt=""/>
       <div class="g-dust"></div>
       <canvas id="gFx" width="10" height="10"></canvas>
@@ -454,8 +457,8 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
 
       /* --- 3) Ankunft s6: weiches Aufsetzen (Mikro-Setzen + Riss-Aufglühen + wenige Funken) --- */
       function impact(){
-        if(!stage||stage.classList.contains('cracked')) return; /* nur einmal */
-        stage.classList.add('cracked');   /* der Boden bleibt aufgebrochen — dauerhaft */
+        if(!hero||hero.classList.contains('cracked')) return; /* nur einmal */
+        hero.classList.add('cracked');   /* der Boden bleibt aufgebrochen — dauerhaft (Layer = Hero-Kind) */
         if(noMotion()) return;
         stage.classList.add('impact'); hero.classList.add('shake'); /* Mikro-Setzen, 2px/180ms */
         setTimeout(function(){hero.classList.remove('shake');},240);
@@ -480,10 +483,10 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
         setTimeout(function(){stage.classList.add('idle');},300);
       }
       if(gimg){
-        if(noMotion()){ if(stage){stage.classList.add('idle');stage.classList.add('cracked');} }
+        if(noMotion()){ if(stage)stage.classList.add('idle'); hero.classList.add('cracked'); }
         else gimg.addEventListener('transitionend',function(e){ if(e.propertyName==='transform') impact(); });
         /* Fallback: falls transitionend nie feuert (Tab im Hintergrund / 3D-Pfad) — Landung endet bei ~3,7s */
-        setTimeout(function(){ if(stage&&!stage.classList.contains('cracked'))impact(); },4600);
+        setTimeout(function(){ if(!hero.classList.contains('cracked'))impact(); },4600);
       }
 
       /* --- 4) Feines Parallax (nur Desktop-Pointer, nie nervig) --- */
