@@ -264,7 +264,7 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
                  linear-gradient(180deg,rgba(4,7,12,.35),rgba(4,7,12,.62) 88%)}
     /* Guardian-Bühne — v-cine4 (Fix 2): radikal sicher gerahmt, Kopf IMMER komplett sichtbar;
        max-height hält Header+Puffer frei, Füße bleiben am Boden */
-    .g-stage{position:absolute;right:2vw;bottom:9svh;z-index:0;height:62svh;max-height:calc(100svh - 260px);aspect-ratio:3584/4800;pointer-events:none;will-change:transform}
+    .g-stage{position:absolute;right:6vw;bottom:9svh;z-index:0;height:62svh;max-height:calc(100svh - 260px);aspect-ratio:3584/4800;pointer-events:none;will-change:transform}
     .g-stage img{width:100%;height:100%;object-fit:contain;display:block;
       filter:drop-shadow(0 40px 70px rgba(0,0,0,.65)) drop-shadow(0 0 34px rgba(63,224,208,.18));
       transform:translateY(-26%) scale(.96);opacity:0;will-change:transform,opacity}
@@ -358,12 +358,18 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
        Filter (Mint + Leuchten) auf dem DIV — so glüht es um die Glyphen. Fallback bleibt der Cyan-Gradient. */
     #txtFilm{position:absolute;z-index:3;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .9s ease;
       filter:sepia(1) hue-rotate(115deg) saturate(2.4) brightness(1.15) drop-shadow(0 0 16px rgba(63,224,208,.35))}
-    #txtFilm.on{opacity:1}
+    /* v-cine6: Film nur noch als SCHIMMER über satter Leucht-Basis (Lesbarkeit garantiert) */
+    #txtFilm.on{opacity:.55}
+    #txtFilm{mix-blend-mode:screen}
+    /* Weiche Bühnen-Abdunklung hinter der Headline — kein scharfer Übergang */
+    .hero-cine h1{position:relative}
+    .hero-cine h1::before{content:"";position:absolute;inset:-9% -7% -12% -9%;z-index:-1;pointer-events:none;
+      background:radial-gradient(ellipse 105% 115% at 42% 50%,rgba(3,8,12,.72),rgba(3,8,12,.42) 55%,rgba(3,8,12,0) 82%)}
     #txtFilm video{width:100%;height:100%;object-fit:cover;display:block;opacity:1;transition:none;
       -webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
     /* Maske aktiv: Nicht-Kino-Füllung raus (Film scheint durch) — "Kino." bleibt Gold:
        .kino ist eigener Span mit eigener Füllung (Zeile ~64 + kinoShine), .filmed trifft nur den Eltern-Span */
-    .hero-cine h1 .ln>span.filmed{background:none!important;
+    .hero-cine h1 .ln>span.filmed{ /* v-cine6: Gradient-Basis BLEIBT unter dem Film-Schimmer */
       /* v-cine5: Umrandung für Lesbarkeit — feiner Mint-Stroke + dunkler Tiefen-Schatten um jede Letter */
       -webkit-text-stroke:1.4px rgba(157,245,236,.95);
       text-shadow:0 3px 22px rgba(0,0,0,.65),0 1px 4px rgba(0,0,0,.5),0 0 28px rgba(63,224,208,.30)}
@@ -441,7 +447,8 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
             mv.setAttribute('disable-zoom',''); mv.setAttribute('disable-pan',''); mv.setAttribute('disable-tap','');
             /* v-cine4 (Fix 2): mehr Luft rundum — model-viewer schneidet dann nie den Kopf ab */
             /* v-cine5: AUTO-Framing — model-viewer rahmt das GANZE Modell selbst, Kopf kann nie mehr abgeschnitten werden (fester fov hatte reingezoomt) */
-            mv.setAttribute('camera-orbit','0deg 90deg auto'); mv.setAttribute('bounds','tight');
+            /* v-cine6: 112% = 12% Luft ums Auto-Framing — die Idle-Animation hebt den Kopf sonst über den Rahmen */
+            mv.setAttribute('camera-orbit','0deg 88deg 112%'); mv.setAttribute('bounds','tight');
             mv.setAttribute('exposure','1.08'); mv.setAttribute('shadow-intensity','0.9'); mv.setAttribute('shadow-softness','0.65');
             mv.addEventListener('transitionend',function(e){ if(e.propertyName==='transform') impact(); });
             stage.insertBefore(mv, gimg); stage.classList.add('mv');
@@ -523,15 +530,18 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
         try{
           var cr=hero.querySelector('.g-crack'); if(!cr||!stage) return;
           var hr=hero.getBoundingClientRect(), sr=stage.getBoundingClientRect();
-          var w=Math.min(sr.width*2.1, hr.width*0.62);          /* Krater ~doppelt so breit wie der Robo */
-          var cx=sr.left + sr.width*0.5 - hr.left;              /* Robo-Mitte relativ zur Hero */
-          var footY=sr.bottom - hr.top;                         /* Fußlinie (Bühnen-Unterkante) */
+          var w=Math.min(sr.width*2.1, hr.width*0.62);
+          /* v-cine6 KALIBRIERT (aus Toms 1910er-Screenshot vermessen):
+             Ziel = VORDERKANTE FUSSBALLEN des RECHTEN Fußes (aus Betrachtersicht links der Mitte):
+             X: Bühnen-Mitte − 16% Bühnenbreite · Y: Fußlinie = Bühnen-Unterkante − 6,5% Bühnenhöhe */
+          var targetX=sr.left + sr.width*0.5 - sr.width*0.16 - hr.left;
+          var targetY=(sr.bottom - hr.top) - sr.height*0.065;
+          var ch=w*(9/21);
           cr.style.width=w+'px';
           cr.style.right='auto';
-          cr.style.left=(cx - w/2)+'px';
+          cr.style.left=(targetX - w/2)+'px';
           cr.style.bottom='auto';
-          var ch=w*(9/21);                                      /* Höhe vor dem Kippen */
-          cr.style.top=(footY - ch*0.72)+'px';                  /* visuelles Riss-Zentrum ≈ Füße (gekippt) */
+          cr.style.top=(targetY - ch*0.5)+'px';                 /* Platten-ZENTRUM exakt unter den Fußballen */
         }catch(e){}
       }
       alignCrack();
