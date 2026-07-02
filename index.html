@@ -259,6 +259,9 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
     .hero-cine video{opacity:0;transition:opacity 1.2s ease}
     .hero-cine video.on{opacity:1}
     .hero-cine .wrap{position:relative;z-index:1}
+    /* v-city1: fließender Übergang Hero -> Stadt-Sektion (läuft ins Ink über, Sektion blendet daraus auf) */
+    .hero-cine .hero-fade{position:absolute;left:0;right:0;bottom:0;height:140px;z-index:2;pointer-events:none;
+      background:linear-gradient(180deg,rgba(7,11,17,0),var(--ink,#070b11))}
     .hero-cine .hero-scrim{position:absolute;inset:0;z-index:-1;pointer-events:none;
       background:linear-gradient(90deg,rgba(4,7,12,.78) 0%,rgba(4,7,12,.45) 44%,rgba(4,7,12,.06) 78%),
                  linear-gradient(180deg,rgba(4,7,12,.35),rgba(4,7,12,.62) 88%)}
@@ -406,6 +409,7 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
         <span class="tick"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span><span data-i18n="h_t3">Kein Abo</span></span>
       </div>
     </div>
+    <div class="hero-fade" aria-hidden="true"></div>
     <div class="scrollcue"><span data-i18n="h_scroll">Scrollen</span><i></i></div>
     <script>
     /* ===== HERO-CHOREOGRAF (v-cine) — Quellen-Wahl, Landung, Impact, Parallax. Nie crashen. ===== */
@@ -666,26 +670,106 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
   </section>
 
   <!-- ============ CAPTAIN ============ -->
-  <section class="band captain">
+  <section class="band captain" id="captainCine">
+    <style>
+    /* ===== SEKTION 2 v-city1 — lebende 4K-Stadt als Welt, Hero-Leucht-Headline, 21:9-Monitor (Toms Brief) ===== */
+    .captain{position:relative;overflow:hidden;isolation:isolate}
+    .captain .city-poster{position:absolute;inset:0;z-index:-4;background:#04070c url("assets/stadt/stadt-poster.webp") center/cover no-repeat}
+    #cityVid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;opacity:0;transition:opacity 1.4s ease}
+    #cityVid.on{opacity:1}
+    .captain .city-scrim{position:absolute;inset:0;z-index:-2;pointer-events:none;
+      background:linear-gradient(180deg,var(--ink,#070b11) 0%,rgba(7,11,17,.46) 16%,rgba(7,11,17,.34) 55%,rgba(7,11,17,.86) 100%)}
+    .captain .wrap{position:relative;z-index:1}
+    /* Headline im Hero-Leucht-Stil ("Deine Website wird"-Look) — "Einer liefert." bleibt gold */
+    .captain .cap-head h2{
+      background-image:linear-gradient(135deg,#7ff0e4 0%,var(--cyan,#3fe0d0) 45%,var(--cyan-deep,#16b3a2) 100%);
+      -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+      -webkit-text-stroke:1.2px rgba(157,245,236,.9);
+      filter:drop-shadow(0 0 14px rgba(63,224,208,.40)) drop-shadow(0 0 40px rgba(63,224,208,.20))}
+    .captain .cap-head h2 .accent{
+      background-image:linear-gradient(120deg,var(--gold,#ffc861),#ffe2a6 60%,var(--gold-deep,#e7a338));
+      -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:0}
+    /* 21:9-MONITOR aus der Auge/Stadt/Robo-Welt — hier wird der Maschinen-Text "abgespielt" */
+    .monitor21{position:relative;max-width:1020px;margin:38px auto 48px;aspect-ratio:21/9;border-radius:16px;
+      background:linear-gradient(160deg,rgba(5,13,19,.94),rgba(8,19,27,.90));
+      border:1px solid rgba(63,224,208,.34);
+      box-shadow:0 0 0 6px rgba(9,18,26,.9),0 0 46px rgba(63,224,208,.16),inset 0 0 70px rgba(63,224,208,.05);
+      display:flex;align-items:center;justify-content:center;padding:4% 6%;overflow:hidden}
+    .monitor21::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+      background:repeating-linear-gradient(180deg,rgba(255,255,255,.02) 0 2px,transparent 2px 5px)}
+    .monitor21 .led{position:absolute;left:14px;top:12px;width:8px;height:8px;border-radius:50%;
+      background:var(--cyan,#3fe0d0);box-shadow:0 0 12px var(--cyan,#3fe0d0);animation:monLed 3.6s ease-in-out infinite}
+    @keyframes monLed{0%,100%{opacity:.35}50%{opacity:.95}}
+    .monitor21 .mc{position:absolute;width:20px;height:20px;border:2px solid rgba(63,224,208,.65);pointer-events:none}
+    .monitor21 .mc.tl{left:8px;top:8px;border-right:0;border-bottom:0}
+    .monitor21 .mc.tr{right:8px;top:8px;border-left:0;border-bottom:0}
+    .monitor21 .mc.bl{left:8px;bottom:8px;border-right:0;border-top:0}
+    .monitor21 .mc.br{right:8px;bottom:8px;border-left:0;border-top:0}
+    .monitor21 .lead{margin:0;max-width:none;opacity:0;transform:translateY(14px);transition:opacity 1.4s ease .3s,transform 1.4s var(--ease,ease) .3s}
+    .monitor21.inview .lead{opacity:1;transform:translateY(0)}
+    @media(max-width:900px){.monitor21{aspect-ratio:auto;padding:26px 20px}}
+    @media(prefers-reduced-motion:reduce){#cityVid{display:none}.monitor21 .led{animation:none}
+      .monitor21 .lead{opacity:1;transform:none;transition:none}}
+    body.no-motion #cityVid{display:none}
+    body.no-motion .monitor21 .lead{opacity:1;transform:none;transition:none}
+    body.no-motion .monitor21 .led{animation:none}
+    </style>
+    <div class="city-poster" aria-hidden="true"></div>
+    <video id="cityVid" muted loop playsinline preload="none" poster="assets/stadt/stadt-poster.webp" aria-hidden="true"></video>
+    <div class="city-scrim" aria-hidden="true"></div>
     <div class="wrap">
       <div class="cap-head">
         <div class="kick reveal" data-i18n="c_kick">Dein Captain ist kein Mensch</div>
         <h2 class="reveal" data-i18n="c_h2">Einer liest. Einer baut. <span class="accent">Einer liefert.</span></h2>
-        <p class="lead reveal" data-i18n="c_lead">Hinter jeder Verwandlung steht kein Baukasten und kein Template-Karussell, sondern eine Maschine, die deine Seite bis in die letzte Ecke scannt, sie premium neu baut und hinstellt, als hätte ein ganzes Studio Wochen daran gearbeitet. In einer Stunde statt in Wochen.</p>
       </div>
-      <style>
-      .captain-figure{position:relative;display:flex;justify-content:center;margin:6px auto 42px;perspective:1150px;width:100%;max-width:320px}
-      .captain-figure .cf-glow{position:absolute;top:1%;left:50%;width:150px;height:150px;margin-left:-75px;border-radius:50%;background:radial-gradient(circle,rgba(63,224,208,.55),rgba(63,224,208,0) 68%);filter:blur(13px);animation:cfPulse 3.3s ease-in-out infinite;pointer-events:none;z-index:0}
-      .captain-figure img{position:relative;z-index:1;width:80%;max-width:250px;height:auto;display:block;filter:drop-shadow(0 28px 55px rgba(0,0,0,.6));transform:rotateX(0) rotateY(0);transition:transform .3s cubic-bezier(.22,1,.36,1);will-change:transform}
-      @keyframes cfPulse{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:.85;transform:scale(1.14)}}
-      @media(prefers-reduced-motion:reduce){.captain-figure img{transition:none}.captain-figure .cf-glow{animation:none}}
-      </style>
-      <div class="captain-figure reveal" aria-hidden="true"><div class="cf-glow"></div><img id="captainBot" src="assets/captain-robot.webp" alt="Captain — dein Roboter"/></div>
+      <div class="monitor21" id="mon21">
+        <span class="mc tl"></span><span class="mc tr"></span><span class="mc bl"></span><span class="mc br"></span>
+        <span class="led" aria-hidden="true"></span>
+        <p class="lead" data-i18n="c_lead">Hinter jeder Verwandlung steht kein Baukasten und kein Template-Karussell, sondern eine Maschine, die deine Seite bis in die letzte Ecke scannt, sie premium neu baut und hinstellt, als hätte ein ganzes Studio Wochen daran gearbeitet. In einer Stunde statt in Wochen.</p>
+      </div>
       <script>
-      (function(){var bot=document.getElementById('captainBot');if(!bot)return;
-        try{if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;}catch(e){}
-        var raf=0,rx=0,ry=0;function apply(){raf=0;bot.style.transform='rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg)';}
-        window.addEventListener('pointermove',function(e){var px=e.clientX/window.innerWidth-0.5,py=e.clientY/window.innerHeight-0.5;ry=px*18;rx=-py*11;if(!raf)raf=requestAnimationFrame(apply);},{passive:true});
+      /* SEKTION-2-REGIE: 4K-Stadt lazy laden (erst bei Sichtbarkeit), Hero-Auge pausieren wenn außer Sicht
+         — zwei 4K-Decodes laufen NIE gleichzeitig = kein Ruckeln. Nie crashen. */
+      (function(){
+        "use strict";
+        try{
+          var sec=document.getElementById('captainCine'), cv=document.getElementById('cityVid'),
+              mon=document.getElementById('mon21'), heroV=document.getElementById('heroEye');
+          var reduce=false; try{reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;}catch(e){}
+          function noM(){return reduce||document.body.classList.contains('no-motion');}
+          var loaded=false;
+          function pickSrc(){
+            var big=Math.max(screen.width,screen.height)*(devicePixelRatio||1)>=2400 && innerWidth>900;
+            var res=big?'2160p':'1080p';
+            var hevc=cv.canPlayType('video/mp4; codecs="hvc1.1.6.L120.90"');
+            var av1=cv.canPlayType('video/mp4; codecs="av01.0.08M.08"');
+            var codec=hevc?'hevc':(av1&&res==='2160p'?'av1':'h264');
+            if(codec==='h264'&&res==='2160p')res='1080p'; /* kein 78MB-H264: Chrome ohne AV1 -> 1080p */
+            return 'assets/stadt/stadt-loop-'+res+'.'+codec+'.mp4';
+          }
+          if('IntersectionObserver' in window){
+            var io=new IntersectionObserver(function(es){
+              es.forEach(function(en){
+                if(en.target===sec){
+                  if(en.isIntersecting){
+                    if(mon)mon.classList.add('inview');
+                    if(cv&&!noM()){
+                      if(!loaded){loaded=true;cv.src=pickSrc();cv.preload='auto';cv.load();
+                        cv.addEventListener('canplay',function(){cv.play().then(function(){cv.classList.add('on');}).catch(function(){});},{once:true});
+                      } else { cv.play().catch(function(){}); }
+                    }
+                  } else if(cv&&loaded){ cv.pause(); }
+                }
+                if(en.target===document.getElementById('start')&&heroV){
+                  if(en.isIntersecting){ if(!noM())heroV.play().catch(function(){}); }
+                  else heroV.pause();
+                }
+              });
+            },{threshold:0.12});
+            io.observe(sec);
+            var hs=document.getElementById('start'); if(hs)io.observe(hs);
+          } else { if(mon)mon.classList.add('inview'); }
+        }catch(e){}
       })();
       </script>
       <div class="deeds3">
