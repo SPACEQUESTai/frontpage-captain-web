@@ -659,7 +659,7 @@ var FPC_TURNSTILE_SITEKEY = window.FPC_TURNSTILE_SITEKEY || "";
 <section class="checkout" id="checkout">
 <div class="sec-h" style="text-align:left"><h2 data-i18n="co_h" style="font-size:1.5rem">Fast fertig.</h2></div>
 <div class="scopebox" id="scopebox">
-<div class="scope-yes"><svg fill="none" height="17" stroke="#3fe0d0" stroke-width="2.6" viewbox="0 0 24 24" width="17"><path d="M5 13l4 4L19 7"></path></svg><span data-i18n="scope_yes">Das bekommst du: eine modernisierte Startseite als fertiges Datei-Paket.</span></div>
+<div class="scope-yes"><svg fill="none" height="17" stroke="#3fe0d0" stroke-width="2.6" viewbox="0 0 24 24" width="17"><path d="M5 13l4 4L19 7"></path></svg><span data-i18n="scope_yes">Das bekommst du: deine komplette Website — Startseite und alle gescannten Unterseiten — als fertiges Datei-Paket.</span></div>
 <div class="scope-yes"><svg fill="none" height="17" stroke="#3fe0d0" stroke-width="2.6" viewbox="0 0 24 24" width="17"><path d="M5 13l4 4L19 7"></path></svg><span data-i18n="scope_a11y">Inklusive: kostenlose Barrierefreiheits-Funktionen (Schrift größer, Kontrast, Vorlesen) — in jeder Seite enthalten.</span></div>
 <div class="scope-no"><svg fill="none" height="17" stroke="#ff7da9" stroke-width="2.6" viewbox="0 0 24 24" width="17"><path d="M6 6l12 12M18 6L6 18"></path></svg><span data-i18n="scope_no">Das nicht: Backend, Shop, Login und Zahlungssysteme bauen wir nicht.</span></div>
 <p class="scope-foot" data-i18n="scope_foot">Das Einbinden auf deine Domain machst du selbst mit unserer Anleitung — oder dein Hoster/Webmaster.</p>
@@ -670,7 +670,7 @@ var FPC_TURNSTILE_SITEKEY = window.FPC_TURNSTILE_SITEKEY || "";
 <label class="chk"><input id="c1" onchange="gate()" type="checkbox"/><span data-i18n="co_c1">Das ist meine eigene Website. Ich bin berechtigt, die Inhalte zu nutzen, und verletze keine fremden Rechte.</span></label>
 <label class="chk"><input id="c2" onchange="gate()" type="checkbox"/><span data-i18n="co_c2" data-i18n-html="">Ich habe die <a href="agb.html" target="_self">AGB</a> und die <a href="datenschutz.html" target="_self">Datenschutzerklärung</a> gelesen und akzeptiere sie.</span></label>
 <label class="chk"><input id="c3" onchange="gate()" type="checkbox"/><span data-i18n="co_c3">Ich möchte die Dateien sofort nach Zahlung herunterladen und weiß, dass mein Widerrufsrecht damit erlischt.</span></label>
-<label class="chk"><input id="c4" onchange="gate()" type="checkbox"/><span data-i18n="co_c4">Mir ist klar, dass Frontpage Captain nur die Startseite baut (kein Backend/Shop/Zahlung) und dass ich die gelieferte Seite selbst bzw. über meinen Hoster einbinde.</span></label>
+<label class="chk"><input id="c4" onchange="gate()" type="checkbox"/><span data-i18n="co_c4">Mir ist klar, dass Frontpage Captain das komplette Frontend baut — Startseite und alle gescannten Unterseiten, aber kein Backend/Shop/Zahlung — und dass ich die gelieferte Seite selbst bzw. über meinen Hoster einbinde.</span></label>
 <label class="chk opt"><input id="cref" type="checkbox"/><span data-i18n="co_cref">Freiwillig: Ihr dürft meine fertige Seite als Referenz/Beispiel zeigen und verlinken. (Keine Pflicht — keine Auswirkung auf Preis oder Leistung.)</span></label>
 </div>
 <button class="btn" disabled="" id="payBtn" onclick="pay()" style="width:100%;justify-content:center"><svg fill="none" height="20" stroke="#06131a" stroke-width="2.2" viewbox="0 0 24 24" width="20"><rect height="13" rx="2" width="18" x="3" y="6"></rect><path d="M3 10h18"></path></svg><span data-i18n="co_paybtn">Sicher bezahlen &amp; Dateien holen</span></button>
@@ -862,8 +862,8 @@ var I18N={
   co_c1:"Das ist meine eigene Website. Ich bin berechtigt, die Inhalte zu nutzen, und verletze keine fremden Rechte.",
   co_c2:'Ich habe die <a href="agb.html" target="_self">AGB</a> und die <a href="datenschutz.html" target="_self">Datenschutzerklärung</a> gelesen und akzeptiere sie.',
   co_c3:"Ich möchte die Dateien sofort nach Zahlung herunterladen und weiß, dass mein Widerrufsrecht damit erlischt.",
-  co_c4:"Mir ist klar, dass Frontpage Captain nur die Startseite baut (kein Backend/Shop/Zahlung) und dass ich die gelieferte Seite selbst bzw. über meinen Hoster einbinde.",
-  scope_yes:"Das bekommst du: eine modernisierte Startseite als fertiges Datei-Paket.",
+  co_c4:"Mir ist klar, dass Frontpage Captain das komplette Frontend baut — Startseite und alle gescannten Unterseiten, aber kein Backend/Shop/Zahlung — und dass ich die gelieferte Seite selbst bzw. über meinen Hoster einbinde.",
+  scope_yes:"Das bekommst du: deine komplette Website — Startseite und alle gescannten Unterseiten — als fertiges Datei-Paket.",
   scope_no:"Das nicht: Backend, Shop, Login und Zahlungssysteme bauen wir nicht.",
   scope_foot:"Das Einbinden auf deine Domain machst du selbst mit unserer Anleitung — oder dein Hoster/Webmaster.",
   scope_a11y:"Inklusive: kostenlose Barrierefreiheits-Funktionen (Schrift größer, Kontrast, Vorlesen) — in jeder Seite enthalten.",
@@ -958,12 +958,12 @@ var I18N={
   co_c1:"This is my own website. I am entitled to use the content and infringe no third-party rights.",
   co_c2:'I have read and accept the <a href="agb.html" target="_self">Terms</a> and the <a href="datenschutz.html" target="_self">Privacy Policy</a>.',
   co_c3:"I want to download the files immediately after payment and understand that my right of withdrawal then expires.",
-  co_c4:"I understand that Frontpage Captain only builds the homepage (no backend/shop/payment) and that I embed the delivered site myself or via my host.",
-  scope_yes:"What you get: a modernised homepage as a finished file package.",
+  co_c4:"I understand that Frontpage Captain builds the complete front end — homepage and all scanned subpages, but no backend/shop/payment — and that I embed the delivered site myself or via my host.",
+  scope_yes:"What you get: your complete website — homepage and all scanned subpages — as a finished file package.",
   scope_no:"What you don't: we don't build backend, shop, login or payment systems.",
   scope_foot:"Putting it on your domain you do yourself with our guide — or your host/webmaster.",
   scope_a11y:"Included: free accessibility features (larger text, contrast, read-aloud) — built into every page.",
-  fpc_launch:"Questions? Ask the Captain",fpc_aitag:"AI assistant",fpc_ph:"Ask me about your new homepage …",
+  fpc_launch:"Questions? Ask the Captain",fpc_aitag:"AI assistant",fpc_ph:"Ask me about your new website …",
   co_cref:"Optional: You may show and link to my finished site as a reference/example. (Not required — no effect on price or service.)",
   co_paybtn:"Pay securely & get the files",co_secure:"Payment secured by Stripe",
   co_paynote:"You only pay now, after seeing your finished result. If the build ever fails, you pay nothing.",
@@ -1054,12 +1054,12 @@ var I18N={
   co_c1:"C'est mon propre site web. Je suis autorisé à en utiliser le contenu et ne viole aucun droit de tiers.",
   co_c2:'J\'ai lu et j\'accepte les <a href="agb.html" target="_self">CGV</a> et la <a href="datenschutz.html" target="_self">politique de confidentialité</a>.',
   co_c3:"Je souhaite télécharger les fichiers immédiatement après le paiement et je sais que mon droit de rétractation s'éteint alors.",
-  co_c4:"Je comprends que Frontpage Captain ne crée que la page d'accueil (pas de backend/boutique/paiement) et que j'intègre moi-même le site livré ou via mon hébergeur.",
-  scope_yes:"Ce que vous obtenez : une page d'accueil modernisée sous forme de paquet de fichiers prêt à l'emploi.",
+  co_c4:"Je comprends que Frontpage Captain crée l'intégralité du front-end — page d'accueil et toutes les sous-pages analysées, mais pas de backend/boutique/paiement — et que j'intègre moi-même le site livré ou via mon hébergeur.",
+  scope_yes:"Ce que vous obtenez : votre site complet — page d'accueil et toutes les sous-pages analysées — sous forme de paquet de fichiers prêt à l'emploi.",
   scope_no:"Ce que vous n'obtenez pas : nous ne créons ni backend, ni boutique, ni connexion, ni systèmes de paiement.",
   scope_foot:"L'intégration sur votre domaine, vous la faites vous-même avec notre guide — ou votre hébergeur/webmaster.",
   scope_a11y:"Inclus : fonctions d'accessibilité gratuites (texte agrandi, contraste, lecture à voix haute) — intégrées à chaque page.",
-  fpc_launch:"Des questions ? Demandez au Captain",fpc_aitag:"Assistant IA",fpc_ph:"Posez-moi vos questions sur votre nouvelle page d'accueil …",
+  fpc_launch:"Des questions ? Demandez au Captain",fpc_aitag:"Assistant IA",fpc_ph:"Posez-moi vos questions sur votre nouveau site …",
   co_cref:"Facultatif : vous pouvez présenter et mettre en lien mon site terminé comme référence/exemple. (Sans obligation — aucun effet sur le prix ou la prestation.)",
   co_paybtn:"Payer en sécurité & récupérer les fichiers",co_secure:"Paiement sécurisé via Stripe",
   co_paynote:"Vous ne payez que maintenant, après avoir vu votre résultat fini. Si la création échoue, vous ne payez rien.",
@@ -1150,12 +1150,12 @@ var I18N={
   co_c1:"Dit is mijn eigen website. Ik mag de inhoud gebruiken en schend geen rechten van derden.",
   co_c2:'Ik heb de <a href="agb.html" target="_self">voorwaarden</a> en de <a href="datenschutz.html" target="_self">privacyverklaring</a> gelezen en ga ermee akkoord.',
   co_c3:"Ik wil de bestanden direct na betaling downloaden en weet dat mijn herroepingsrecht daarmee vervalt.",
-  co_c4:"Mij is duidelijk dat Frontpage Captain alleen de startpagina bouwt (geen backend/shop/betaling) en dat ik de geleverde site zelf of via mijn hoster inbind.",
-  scope_yes:"Dit krijg je: een gemoderniseerde startpagina als kant-en-klaar bestandspakket.",
+  co_c4:"Mij is duidelijk dat Frontpage Captain de complete front-end bouwt — startpagina en alle gescande subpagina's, maar geen backend/shop/betaling — en dat ik de geleverde site zelf of via mijn hoster inbind.",
+  scope_yes:"Dit krijg je: je complete website — startpagina en alle gescande subpagina's — als kant-en-klaar bestandspakket.",
   scope_no:"Dit niet: backend, shop, login en betaalsystemen bouwen we niet.",
   scope_foot:"Het plaatsen op je domein doe je zelf met onze handleiding — of je hoster/webmaster.",
   scope_a11y:"Inclusief: gratis toegankelijkheidsfuncties (grotere tekst, contrast, voorlezen) — ingebouwd in elke pagina.",
-  fpc_launch:"Vragen? Vraag het de Captain",fpc_aitag:"AI-assistent",fpc_ph:"Vraag me alles over je nieuwe startpagina …",
+  fpc_launch:"Vragen? Vraag het de Captain",fpc_aitag:"AI-assistent",fpc_ph:"Vraag me alles over je nieuwe website …",
   co_cref:"Vrijwillig: jullie mogen mijn afgewerkte site als referentie/voorbeeld tonen en eraan linken. (Geen verplichting — geen invloed op prijs of dienst.)",
   co_paybtn:"Veilig betalen & bestanden ophalen",co_secure:"Betaling veilig via Stripe",
   co_paynote:"Je betaalt pas nu, nadat je je afgewerkte resultaat hebt gezien. Lukt de bouw een keer niet, dan betaal je niets.",
@@ -1246,12 +1246,12 @@ var I18N={
   co_c1:"هذا موقعي الخاص. ولي الحق في استخدام محتواه ولا أنتهك أي حقوق للغير.",
   co_c2:'لقد قرأتُ <a href="agb.html" target="_self">الشروط</a> و<a href="datenschutz.html" target="_self">سياسة الخصوصية</a> وأوافق عليهما.',
   co_c3:"أرغب في تنزيل الملفات فور الدفع، وأعلم أن حقي في الانسحاب يسقط بذلك.",
-  co_c4:"أدرك أن Frontpage Captain يبني الصفحة الرئيسية فقط (بلا واجهة خلفية/متجر/دفع)، وأنني أتولّى بنفسي دمج الموقع المُسلَّم أو عبر مزوّد الاستضافة الخاص بي.",
-  scope_yes:"ما تحصل عليه: صفحة رئيسية مُحدَّثة كحزمة ملفات جاهزة.",
+  co_c4:"أدرك أن Frontpage Captain يبني الواجهة الأمامية كاملة — الصفحة الرئيسية وكل الصفحات الفرعية الممسوحة، دون واجهة خلفية/متجر/دفع — وأنني أتولّى بنفسي دمج الموقع المُسلَّم أو عبر مزوّد الاستضافة الخاص بي.",
+  scope_yes:"ما تحصل عليه: موقعك الكامل — الصفحة الرئيسية وكل الصفحات الفرعية الممسوحة — كحزمة ملفات جاهزة.",
   scope_no:"وما لا تحصل عليه: لا نبني واجهة خلفية ولا متجرًا ولا تسجيل دخول ولا أنظمة دفع.",
   scope_foot:"أمّا ربطها بنطاقك فتتولّاه بنفسك عبر دليلنا — أو مزوّد الاستضافة/مسؤول الموقع لديك.",
   scope_a11y:"يشمل: ميزات إتاحة الوصول مجانًا (تكبير الخط، التباين، القراءة الصوتية) — مُضمّنة في كل صفحة.",
-  fpc_launch:"أسئلة؟ اسأل الكابتن",fpc_aitag:"مساعد ذكاء اصطناعي",fpc_ph:"اسألني عن صفحتك الرئيسية الجديدة …",
+  fpc_launch:"أسئلة؟ اسأل الكابتن",fpc_aitag:"مساعد ذكاء اصطناعي",fpc_ph:"اسألني عن موقعك الجديد …",
   co_cref:"اختياري: يجوز لكم عرض موقعي المُنجَز كمرجع/مثال والربط إليه. (غير إلزامي — لا يؤثر في السعر أو الخدمة.)",
   co_paybtn:"ادفع بأمان واحصل على الملفات",co_secure:"الدفع آمن عبر Stripe",
   co_paynote:"تدفع الآن فقط، بعد أن ترى نتيجتك المُنجَزة. وإن تعذّر البناء، فلن تدفع شيئًا.",
@@ -1835,32 +1835,32 @@ probeMotor().then(function(){try{restoreOrder();}catch(e){}
 var FPC = (function(){
   /* Mehrsprachige Oberfläche; FAQ-Inhalte DE verbindlich (andere Sprachen Fallback DE). */
   var UI={
-    de:{greet:"Moin! Ich bin der Frontpage Captain — dein KI-Assistent (eine KI, kein Mensch). Frag mich alles rund um deine neue Startseite.",
-        offtopic:"Das liegt außerhalb meines Reviers, Käpten — ich helfe nur rund um deine neue Startseite von Frontpage Captain. Für alles andere schreib uns gern übers Kontaktfeld.",
+    de:{greet:"Moin! Ich bin der Frontpage Captain — dein KI-Assistent (eine KI, kein Mensch). Frag mich alles rund um deine neue Website.",
+        offtopic:"Das liegt außerhalb meines Reviers, Käpten — ich helfe nur rund um deine neue Website von Frontpage Captain. Für alles andere schreib uns gern übers Kontaktfeld.",
         price:"Die aktuellen Preise stehen direkt hier auf der Seite im Angebotsbereich.",
         legal:"Verbindliche rechtliche Auskünfte gebe ich als KI nicht — die Details stehen in unseren AGB und der Datenschutzerklärung, und ein Mensch aus dem Team hilft dir über das Kontaktfeld gern weiter.",
         fallback:"Dazu habe ich gerade keine passende Antwort parat. Schau in die Fragen weiter oben auf der Seite oder schreib uns übers Kontaktfeld — ein Mensch meldet sich.",
         chips:["Was bekomme ich genau?","Was ist nicht dabei?","Wie binde ich die Seite ein?","Classic oder Cinematic?","Wie läuft es ab?"]},
-    en:{greet:"Hi! I'm the Frontpage Captain — your AI assistant (an AI, not a human). Ask me anything about your new homepage.",
-        offtopic:"That's outside my waters, captain — I only help with your new homepage from Frontpage Captain. For anything else, drop us a line via the contact field.",
+    en:{greet:"Hi! I'm the Frontpage Captain — your AI assistant (an AI, not a human). Ask me anything about your new website.",
+        offtopic:"That's outside my waters, captain — I only help with your new website from Frontpage Captain. For anything else, drop us a line via the contact field.",
         price:"The current prices are right here on this page in the offer section.",
         legal:"As an AI I don't give binding legal advice — the details are in our Terms and Privacy Policy, and a human from the team is happy to help via the contact field.",
         fallback:"I don't have a fitting answer to that right now. Check the questions further up the page, or write us via the contact field — a human will get back to you.",
         chips:["What exactly do I get?","What's not included?","How do I put the site online?","Classic or Cinematic?","How does it work?"]},
-    fr:{greet:"Bonjour ! Je suis le Frontpage Captain — votre assistant IA (une IA, pas un humain). Posez-moi toutes vos questions sur votre nouvelle page d'accueil.",
-        offtopic:"C'est hors de mes eaux, capitaine — je n'aide que pour votre nouvelle page d'accueil de Frontpage Captain. Pour le reste, écrivez-nous via le champ de contact.",
+    fr:{greet:"Bonjour ! Je suis le Frontpage Captain — votre assistant IA (une IA, pas un humain). Posez-moi toutes vos questions sur votre nouveau site.",
+        offtopic:"C'est hors de mes eaux, capitaine — je n'aide que pour votre nouveau site de Frontpage Captain. Pour le reste, écrivez-nous via le champ de contact.",
         price:"Les tarifs actuels figurent directement sur cette page, dans la section des offres.",
         legal:"En tant qu'IA, je ne donne pas de conseils juridiques contraignants — les détails sont dans nos CGV et notre politique de confidentialité, et un membre humain de l'équipe vous aide volontiers via le champ de contact.",
         fallback:"Je n'ai pas de réponse adaptée pour le moment. Consultez les questions plus haut sur la page, ou écrivez-nous via le champ de contact — un humain vous répondra.",
         chips:["Qu'est-ce que j'obtiens ?","Qu'est-ce qui n'est pas inclus ?","Comment mettre le site en ligne ?","Classic ou Cinématique ?","Comment ça marche ?"]},
-    nl:{greet:"Hoi! Ik ben de Frontpage Captain — je AI-assistent (een AI, geen mens). Vraag me alles over je nieuwe startpagina.",
-        offtopic:"Dat valt buiten mijn vaarwater, kapitein — ik help alleen met je nieuwe startpagina van Frontpage Captain. Voor al het andere kun je ons bereiken via het contactveld.",
+    nl:{greet:"Hoi! Ik ben de Frontpage Captain — je AI-assistent (een AI, geen mens). Vraag me alles over je nieuwe website.",
+        offtopic:"Dat valt buiten mijn vaarwater, kapitein — ik help alleen met je nieuwe website van Frontpage Captain. Voor al het andere kun je ons bereiken via het contactveld.",
         price:"De actuele prijzen staan direct op deze pagina in het aanbodgedeelte.",
         legal:"Als AI geef ik geen bindend juridisch advies — de details staan in onze voorwaarden en privacyverklaring, en een mens uit het team helpt je graag via het contactveld.",
         fallback:"Daar heb ik nu geen passend antwoord op. Bekijk de vragen hoger op de pagina, of schrijf ons via het contactveld — een mens neemt contact op.",
         chips:["Wat krijg ik precies?","Wat is niet inbegrepen?","Hoe zet ik de site online?","Classic of Cinematisch?","Hoe werkt het?"]},
-    ar:{greet:"مرحبًا! أنا فرونت بيج كابتن — مساعدك بالذكاء الاصطناعي (ذكاء اصطناعي، لا إنسان). اسألني أي شيء عن صفحتك الرئيسية الجديدة.",
-        offtopic:"هذا خارج نطاقي يا كابتن — أساعد فقط في صفحتك الرئيسية الجديدة من فرونت بيج كابتن. لأي شيء آخر، راسِلنا عبر حقل التواصل.",
+    ar:{greet:"مرحبًا! أنا فرونت بيج كابتن — مساعدك بالذكاء الاصطناعي (ذكاء اصطناعي، لا إنسان). اسألني أي شيء عن موقعك الجديد.",
+        offtopic:"هذا خارج نطاقي يا كابتن — أساعد فقط في موقعك الجديد من فرونت بيج كابتن. لأي شيء آخر، راسِلنا عبر حقل التواصل.",
         price:"الأسعار الحالية موجودة هنا مباشرةً على الصفحة في قسم العروض.",
         legal:"بصفتي ذكاءً اصطناعيًا لا أقدّم استشارات قانونية مُلزِمة — التفاصيل في الشروط وسياسة الخصوصية، ويسعد أحد أفراد الفريق بمساعدتك عبر حقل التواصل.",
         fallback:"ليس لديّ إجابة مناسبة الآن. اطّلِع على الأسئلة أعلى الصفحة، أو راسِلنا عبر حقل التواصل — وسيردّ عليك إنسان.",
@@ -1870,17 +1870,17 @@ var FPC = (function(){
   /* Eingebautes FAQ (DE-Inhalte verbindlich) — Keyword-Matching. */
   var FAQ=[
     {keys:["was bekomme","bekomme ich","what do i get","what get","do i get","exactly do i","leistung","umfang","genau","inklusive","inhalt","scope","obtiens","obtenir","inclus","krijg","wat krijg","أحصل","ما الذي"],
-     a:{de:"Eine rundum modernisierte Startseite als fertiges Datei-Paket — schnell, mobilfreundlich, barrierefrei. Mit deinen echten Texten, deinem Logo, deinen Farben.",
-        en:"A thoroughly modernised homepage as a finished file package — fast, mobile-friendly, accessible. With your real text, your logo, your colours.",
-        fr:"Une page d'accueil entièrement modernisée sous forme de paquet de fichiers prêt — rapide, adapté au mobile, accessible. Avec vos vrais textes, votre logo, vos couleurs.",
-        nl:"Een volledig gemoderniseerde startpagina als kant-en-klaar bestandspakket — snel, mobielvriendelijk, toegankelijk. Met je echte teksten, je logo, je kleuren.",
-        ar:"صفحة رئيسية مُحدَّثة بالكامل كحزمة ملفات جاهزة — سريعة ومتوافقة مع الجوّال وميسَّرة. بنصوصك الحقيقية وشعارك وألوانك."}},
+     a:{de:"Deine komplette Website — Startseite und alle gescannten Unterseiten — als fertiges Datei-Paket: schnell, mobilfreundlich, barrierefrei. Mit deinen echten Texten, deinem Logo, deinen Farben.",
+        en:"Your complete website — homepage and all scanned subpages — as a finished file package: fast, mobile-friendly, accessible. With your real text, your logo, your colours.",
+        fr:"Votre site complet — page d'accueil et toutes les sous-pages analysées — sous forme de paquet de fichiers prêt : rapide, adapté au mobile, accessible. Avec vos vrais textes, votre logo, vos couleurs.",
+        nl:"Je complete website — startpagina en alle gescande subpagina's — als kant-en-klaar bestandspakket: snel, mobielvriendelijk, toegankelijk. Met je echte teksten, je logo, je kleuren.",
+        ar:"موقعك الكامل — الصفحة الرئيسية وكل الصفحات الفرعية الممسوحة — كحزمة ملفات جاهزة: سريع ومتوافق مع الجوّال وميسَّر. بنصوصك الحقيقية وشعارك وألوانك."}},
     {keys:["nicht dabei","nicht inklusive","not included","backend","shop","login","zahlung","payment","datenbank","unterbau","pas inclus","boutique","niet inbegrepen","betaling","غير المشمول","متجر"],
-     a:{de:"Wir bauen die Startseite, nicht den technischen Unterbau: kein Backend, kein Online-Shop, kein Login, keine Zahlungssysteme.",
-        en:"We build the homepage, not the technical backend: no backend, no online shop, no login, no payment systems.",
-        fr:"Nous créons la page d'accueil, pas l'infrastructure technique : pas de backend, pas de boutique en ligne, pas de connexion, pas de systèmes de paiement.",
-        nl:"We bouwen de startpagina, niet de technische onderbouw: geen backend, geen webshop, geen login, geen betaalsystemen.",
-        ar:"نبني الصفحة الرئيسية لا البنية التقنية: لا واجهة خلفية ولا متجرًا إلكترونيًا ولا تسجيل دخول ولا أنظمة دفع."}},
+     a:{de:"Wir bauen deine komplette Website (Frontend) — Startseite und Unterseiten —, nicht den technischen Unterbau: kein Backend, kein Online-Shop, kein Login, keine Zahlungssysteme.",
+        en:"We build your complete website (front end) — homepage and subpages — not the technical backend: no backend, no online shop, no login, no payment systems.",
+        fr:"Nous créons votre site complet (front-end) — page d'accueil et sous-pages —, pas l'infrastructure technique : pas de backend, pas de boutique en ligne, pas de connexion, pas de systèmes de paiement.",
+        nl:"We bouwen je complete website (front-end) — startpagina en subpagina's — niet de technische onderbouw: geen backend, geen webshop, geen login, geen betaalsystemen.",
+        ar:"نبني موقعك الكامل (الواجهة الأمامية) — الصفحة الرئيسية والصفحات الفرعية — لا البنية التقنية: لا واجهة خلفية ولا متجرًا إلكترونيًا ولا تسجيل دخول ولا أنظمة دفع."}},
     {keys:["online","einbinden","hochladen","hosten","host","webmaster","domain","upload","put online","veröffentlichen","live stellen","en ligne","héberger","téléverser","hosten","publiceren","نشر","رفع","استضافة"],
      a:{de:"Du bekommst eine einfache Anleitung. Drei Wege: selbst hochladen, an deinen Hoster/Webmaster weiterleiten (fertige Mail liegt bei), oder wir binden sie gegen Aufpreis für dich ein.",
         en:"You get a simple guide. Three ways: upload it yourself, forward it to your host/webmaster (a ready-made email is included), or we put it online for you for an extra fee.",
@@ -1906,11 +1906,11 @@ var FPC = (function(){
         nl:"Nee. We nemen je originele teksten letterlijk over en moderniseren alleen de presentatie. We verzinnen niets.",
         ar:"لا. ننقل نصوصك الأصلية حرفيًا ونُحدِّث العرض فقط. لا نختلق شيئًا."}},
     {keys:["wie läuft","ablauf","prozess","how does it work","schritte","vorgehen","wie funktioniert","erst sehen","dann zahlen","process","comment ça marche","déroulement","hoe werkt","verloop","كيف تسير","العملية"],
-     a:{de:"Du gibst den Link deiner jetzigen Seite ein, wir bauen die neue Startseite, du siehst sie zuerst — und zahlst erst dann. Danach lädst du die Dateien herunter.",
-        en:"You enter the link to your current site, we build the new homepage, you see it first — and only pay then. After that you download the files.",
-        fr:"Vous saisissez le lien de votre site actuel, nous créons la nouvelle page d'accueil, vous la voyez d'abord — et ne payez qu'ensuite. Puis vous téléchargez les fichiers.",
-        nl:"Je voert de link van je huidige site in, wij bouwen de nieuwe startpagina, je ziet hem eerst — en betaalt pas daarna. Daarna download je de bestanden.",
-        ar:"تُدخِل رابط موقعك الحالي، نبني الصفحة الرئيسية الجديدة، تراها أولاً — ثم تدفع بعد ذلك. وبعدها تُنزِّل الملفات."}}
+     a:{de:"Du gibst den Link deiner jetzigen Seite ein, wir bauen deine neue Website, du siehst sie zuerst — und zahlst erst dann. Danach lädst du die Dateien herunter.",
+        en:"You enter the link to your current site, we build your new website, you see it first — and only pay then. After that you download the files.",
+        fr:"Vous saisissez le lien de votre site actuel, nous créons votre nouveau site, vous le voyez d'abord — et ne payez qu'ensuite. Puis vous téléchargez les fichiers.",
+        nl:"Je voert de link van je huidige site in, wij bouwen je nieuwe website, je ziet die eerst — en betaalt pas daarna. Daarna download je de bestanden.",
+        ar:"تُدخِل رابط موقعك الحالي، نبني موقعك الجديد، تراه أولاً — ثم تدفع بعد ذلك. وبعدها تُنزِّل الملفات."}}
   ];
   var PRICE_KEYS=["preis","kosten","euro","€","teuer","zahle ich","price","cost","how much","pay","budget","günstig","prix","coût","combien","payer","prijs","kosten","hoeveel","betalen","سعر","تكلفة","كم","أدفع"];
   var LEGAL_KEYS=["recht","vertrag","garantie","haftung","widerruf","gewähr","klage","legal","contract","warranty","liability","law","anwalt","droit","contrat","garantie","rétractation","recht","contract","garantie","herroeping","حق","عقد","ضمان","مسؤولية","قانون","محام"];
