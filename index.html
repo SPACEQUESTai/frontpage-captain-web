@@ -349,7 +349,10 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
         var big=Math.max(screen.width,screen.height)*(devicePixelRatio||1)>=2400 && innerWidth>900;
         var res=big?'2160p':'1080p';
         var hevc=v.canPlayType('video/mp4; codecs="hvc1.1.6.L120.90"');
-        var file='assets/hero/auge-loop-'+res+'.'+(hevc?'hevc':'h264')+'.mp4';
+        var av1=v.canPlayType('video/mp4; codecs="av01.0.08M.08"');
+        /* Codec-Prio: Safari->HEVC · Chrome/FF 4K->AV1 (26 statt 78 MB) · sonst H264 */
+        var codec=hevc?'hevc':(av1&&res==='2160p'?'av1':'h264');
+        var file='assets/hero/auge-loop-'+res+'.'+codec+'.mp4';
         if(innerWidth>900){var p=new Image();p.src='assets/hero/poster-2160.webp';
           p.onload=function(){v.poster='assets/hero/poster-2160.webp';};}
         if(innerWidth<=700&&gimg) gimg.src='assets/hero/guardian-mobile.webp';
