@@ -272,7 +272,7 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
     @keyframes gFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
     /* v-cine2: bleibende Bodenrisse (Tom: "der Boden unter ihm muss aufgebrochen bleiben") */
     .g-stage .g-crack{position:absolute;left:50%;bottom:-1%;width:124%;aspect-ratio:1500/390;z-index:-1;
-      transform:translateX(-50%) scale(.3);background:url("assets/hero/floor-crack.webp") center/contain no-repeat;
+      transform:translateX(-50%) scale(.3);background:url("assets/hero/floor-crack.webp?v=s5") center/contain no-repeat;
       mix-blend-mode:screen;opacity:0;pointer-events:none;transition:opacity .55s ease,transform .55s cubic-bezier(.2,1.4,.4,1)}
     .g-stage.cracked .g-crack{opacity:.92;transform:translateX(-50%) scale(1)}
     /* v-cine2: Echtzeit-3D-Ebene (Game-Robo) — eigene Ebene über dem Auge-Video */
@@ -392,7 +392,7 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
           var ms=document.createElement('script'); ms.type='module'; ms.src='assets/hero/model-viewer.min.js?v=20260702s4';
           ms.onload=function(){ try{
             mv=document.createElement('model-viewer');
-            mv.id='gModel'; mv.src='assets/hero/guardian-web.glb?v=20260702s4';
+            mv.id='gModel'; mv.src='assets/hero/guardian-web.glb?v=20260702s5';
             mv.setAttribute('autoplay',''); mv.setAttribute('interaction-prompt','none');
             mv.setAttribute('disable-zoom',''); mv.setAttribute('disable-pan',''); mv.setAttribute('disable-tap','');
             mv.setAttribute('camera-orbit','0deg 88deg 108%'); mv.setAttribute('field-of-view','28deg');
