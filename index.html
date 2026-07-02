@@ -264,7 +264,7 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
                  linear-gradient(180deg,rgba(4,7,12,.35),rgba(4,7,12,.62) 88%)}
     /* Guardian-Bühne — v-cine4 (Fix 2): radikal sicher gerahmt, Kopf IMMER komplett sichtbar;
        max-height hält Header+Puffer frei, Füße bleiben am Boden */
-    .g-stage{position:absolute;right:6vw;bottom:9svh;z-index:0;height:62svh;max-height:calc(100svh - 260px);aspect-ratio:3584/4800;pointer-events:none;will-change:transform}
+    .g-stage{position:absolute;right:6vw;bottom:5svh;z-index:0;height:62svh;max-height:calc(100svh - 260px);aspect-ratio:3584/4800;pointer-events:none;will-change:transform}
     .g-stage img{width:100%;height:100%;object-fit:contain;display:block;
       filter:drop-shadow(0 40px 70px rgba(0,0,0,.65)) drop-shadow(0 0 34px rgba(63,224,208,.18));
       transform:translateY(-26%) scale(.96);opacity:0;will-change:transform,opacity}
@@ -281,7 +281,7 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
        (nur transformierte VORFAHREN würden ihn brechen — deshalb KEIN Wrapper!). */
     .hero-cine .g-crack{position:absolute;right:-8vw;bottom:0;width:68vw;aspect-ratio:21/9;z-index:0;
       mix-blend-mode:screen;opacity:0;pointer-events:none;
-      transform-origin:50% 100%;
+      transform-origin:50% 50%; /* v-cine7: Kippachse MITTE — sonst wandert das sichtbare Riss-Zentrum ~20% unter die Rechnung (Schwebe-Bug) */
       transform:perspective(1100px) rotateX(58deg) scale(.88);
       transition:opacity 1.1s ease-out,transform 1.1s ease-out;
       background:url("assets/hero/floor-crack-tech.webp?v=s6") center/contain no-repeat;
@@ -361,10 +361,8 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
     /* v-cine6: Film nur noch als SCHIMMER über satter Leucht-Basis (Lesbarkeit garantiert) */
     #txtFilm.on{opacity:.55}
     #txtFilm{mix-blend-mode:screen}
-    /* Weiche Bühnen-Abdunklung hinter der Headline — kein scharfer Übergang */
+    /* v-cine7: Abdunklungs-Panel ENTFERNT (wirkte als grauer Kasten — Tom-Veto). Lesbarkeit kommt aus Basis+Stroke. */
     .hero-cine h1{position:relative}
-    .hero-cine h1::before{content:"";position:absolute;inset:-9% -7% -12% -9%;z-index:-1;pointer-events:none;
-      background:radial-gradient(ellipse 105% 115% at 42% 50%,rgba(3,8,12,.72),rgba(3,8,12,.42) 55%,rgba(3,8,12,0) 82%)}
     #txtFilm video{width:100%;height:100%;object-fit:cover;display:block;opacity:1;transition:none;
       -webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
     /* Maske aktiv: Nicht-Kino-Füllung raus (Film scheint durch) — "Kino." bleibt Gold:
