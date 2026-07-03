@@ -182,7 +182,8 @@ section.band{position:relative;padding:120px 0}
 
 /* End CTA */
 .endcta{position:relative;text-align:center;padding:130px 0;overflow:hidden;
-  background:radial-gradient(70% 120% at 50% 0%,rgba(63,224,208,.16),transparent 60%),var(--ink)}
+  background:linear-gradient(180deg,var(--ink) 0%,rgba(7,11,17,0) 150px),
+             radial-gradient(70% 120% at 50% 0%,rgba(63,224,208,.16),transparent 60%),var(--ink)}
 .endcta h2{font-size:clamp(2.2rem,5vw,3.6rem);max-width:20ch;margin:0 auto}
 .endcta p{color:var(--muted);max-width:50ch;margin:20px auto 32px;font-size:1.12rem}
 
@@ -260,8 +261,8 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
     .hero-cine video.on{opacity:1}
     .hero-cine .wrap{position:relative;z-index:1}
     /* v-city1: fließender Übergang Hero -> Stadt-Sektion (läuft ins Ink über, Sektion blendet daraus auf) */
-    .hero-cine .hero-fade{position:absolute;left:0;right:0;bottom:0;height:140px;z-index:2;pointer-events:none;
-      background:linear-gradient(180deg,rgba(7,11,17,0),var(--ink,#070b11))}
+    .hero-cine .hero-fade{position:absolute;left:0;right:0;bottom:0;height:220px;z-index:2;pointer-events:none;
+      background:linear-gradient(180deg,rgba(7,11,17,0) 0%,rgba(7,11,17,.55) 55%,var(--ink,#070b11) 92%)}
     .hero-cine .hero-scrim{position:absolute;inset:0;z-index:-1;pointer-events:none;
       background:linear-gradient(90deg,rgba(4,7,12,.78) 0%,rgba(4,7,12,.45) 44%,rgba(4,7,12,.06) 78%),
                  linear-gradient(180deg,rgba(4,7,12,.35),rgba(4,7,12,.62) 88%)}
@@ -703,11 +704,11 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
     <style>
     /* ===== SEKTION 2 v-mon2 — Film-Intro-BG (spielt 1x, friert als Standbild), Monitor statisch, TORNADO-Infofelder ===== */
     .captain{position:relative;overflow:hidden;isolation:isolate;background:var(--ink,#070b11)}
-    .captain .sek-poster{position:absolute;inset:0;z-index:-4;background:#04070c url("assets/monitor/sektion-standbild.webp") center/cover no-repeat}
+    .captain .sek-poster{position:absolute;inset:0;z-index:-4;background:#04070c url("assets/monitor/sektion-standbild.webp?v=s7") center/cover no-repeat}
     #sekBg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;opacity:0;transition:opacity 1.2s ease}
     #sekBg.on{opacity:1}
     .captain .sek-scrim{position:absolute;inset:0;z-index:-2;pointer-events:none;
-      background:linear-gradient(180deg,var(--ink,#070b11) 0%,rgba(7,11,17,.55) 18%,rgba(7,11,17,.45) 60%,var(--ink,#070b11) 100%)}
+      background:linear-gradient(180deg,var(--ink,#070b11) 0%,var(--ink,#070b11) 7%,rgba(7,11,17,.55) 26%,rgba(7,11,17,.45) 60%,var(--ink,#070b11) 100%)}
     .captain .wrap{position:relative;z-index:1}
     .captain .cap-head h2{
       background-image:linear-gradient(135deg,#7ff0e4 0%,var(--cyan,#3fe0d0) 45%,var(--cyan-deep,#16b3a2) 100%);
@@ -770,7 +771,7 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
     body.no-motion .tcard::after{animation:none}
     </style>
     <div class="sek-poster" aria-hidden="true"></div>
-    <video id="sekBg" muted playsinline preload="none" poster="assets/monitor/sektion-standbild.webp" aria-hidden="true"></video>
+    <video id="sekBg" muted playsinline preload="none" poster="assets/monitor/sektion-standbild.webp?v=s7" aria-hidden="true"></video>
     <div class="sek-scrim" aria-hidden="true"></div>
     <div class="wrap" id="capWrap">
       <div class="cap-head">
@@ -813,7 +814,7 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
           var started=false;
           function startFilm(){
             if(started||noM()||!bg)return; started=true;
-            bg.src='assets/monitor/sektion-intro-20s.mp4'; bg.preload='auto'; bg.load();
+            bg.src='assets/monitor/sektion1.mp4'; bg.preload='auto'; bg.load();
             bg.addEventListener('canplay',function(){ bg.play().then(function(){bg.classList.add('on');}).catch(function(){}); },{once:true});
           }
           if('IntersectionObserver' in window){
@@ -841,7 +842,7 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
     /* v-steps1: STADT lebt vollflaechig hinter den vier Schritten (Toms Brief) */
     .steps-band .bgv{opacity:1}
     .steps-band .bgv::after{content:"";position:absolute;inset:0;
-      background:linear-gradient(180deg,var(--ink,#070b11) 0%,rgba(7,11,17,.52) 18%,rgba(7,11,17,.46) 62%,var(--ink,#070b11) 100%)}
+      background:linear-gradient(180deg,var(--ink,#070b11) 0%,var(--ink,#070b11) 6%,rgba(7,11,17,.52) 24%,rgba(7,11,17,.46) 62%,var(--ink,#070b11) 100%)}
     #stepsVid{opacity:0;transition:opacity 1.4s ease}
     #stepsVid.on{opacity:1}
     .steps-band .bgv{background:#04070c url("assets/stadt/stadt-poster.webp") center/cover no-repeat}
@@ -900,15 +901,34 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
   <!-- ============ BEWEIS ============ -->
   <section class="band proof" id="beweis">
     <style>
-    /* ===== BEWEIS v-proof2 — Welt-Ambiente ueber die GANZE Sektion, Screen = echter Drag-Slider ===== */
-    .proof{position:relative;overflow:hidden;background:#04070c url("assets/monitor/sektion-standbild.webp") center/cover no-repeat}
-    .proof::before{content:"";position:absolute;inset:0;pointer-events:none;
-      background:linear-gradient(180deg,var(--ink,#070b11) 0%,rgba(7,11,17,.42) 16%,rgba(7,11,17,.38) 60%,var(--ink,#070b11) 100%)}
-    .proof .wrap{position:relative;z-index:1}
-    .monitor-wide{position:relative;z-index:1;width:min(96vw,1720px);margin:36px auto 8px}
-    .monitor-wide>img{display:block;width:100%;height:auto;filter:drop-shadow(0 30px 90px rgba(0,0,0,.6))}
+    /* ===== BEWEIS v-proof3 — CLEAN: das Monitor-Bild IST die Sektion (randlos), Kopf schwebt darueber ===== */
+    .proof{position:relative;overflow:hidden;background:var(--ink,#070b11);padding:0}
+    .proof .pm-stage{position:relative;width:100%}
+    .proof .pm-stage>img{display:block;width:100%;height:auto}
+    /* weiche Kanten oben/unten in die Nachbar-Sektionen (kein Bild-im-Bild-Gefuehl) */
+    .proof .pm-stage::before{content:"";position:absolute;left:0;right:0;top:0;height:14%;pointer-events:none;z-index:2;
+      background:linear-gradient(180deg,var(--ink,#070b11),transparent)}
+    .proof .pm-stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26%;pointer-events:none;z-index:2;
+      background:linear-gradient(0deg,var(--ink,#070b11) 12%,transparent)}
+    /* Kopf: eigener Block ueber dem Monitor, Stadt-Film laeuft dahinter (Wiedererkennung zur Hero) */
+    .proof .p-headzone{position:relative;overflow:hidden;padding:96px 0 64px}
+    .proof .p-headzone .pz-poster{position:absolute;inset:0;z-index:-3;background:#04070c url("assets/stadt/stadt-poster.webp") center/cover no-repeat}
+    #proofCity{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:0;transition:opacity 1.4s ease}
+    #proofCity.on{opacity:1}
+    .proof .p-headzone .pz-scrim{position:absolute;inset:0;z-index:-1;pointer-events:none;
+      background:linear-gradient(180deg,var(--ink,#070b11) 0%,rgba(7,11,17,.48) 30%,rgba(7,11,17,.55) 78%,var(--ink,#070b11) 100%)}
+    .proof .p-head{position:relative;z-index:1;text-align:center;width:min(92vw,1100px);margin:0 auto}
+    .proof .p-head .kick{justify-content:center;display:flex}
+    .proof .p-head h2{margin:.35em 0 .25em;font-size:clamp(1.7rem,3.4vw,3rem);
+      background-image:linear-gradient(135deg,#7ff0e4 0%,var(--cyan,#3fe0d0) 45%,var(--cyan-deep,#16b3a2) 100%);
+      -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+      -webkit-text-stroke:1px rgba(157,245,236,.9);
+      filter:drop-shadow(0 0 12px rgba(63,224,208,.42)) drop-shadow(0 0 34px rgba(63,224,208,.20))}
+    .proof .p-head .lead{margin:0 auto;max-width:64ch;font-size:clamp(.8rem,1.15vw,1.02rem);color:#cfe6ef;
+      text-shadow:0 2px 12px rgba(0,0,0,.6)}
+    /* Screen = Slideshow (Gruen-bbox) */
     .p-screen{position:absolute;left:28.0%;top:22.3%;width:44.0%;height:53.9%;overflow:hidden;background:#050d13;
-      cursor:grab;touch-action:pan-y}
+      cursor:grab;touch-action:pan-y;z-index:3}
     .p-screen.dragging{cursor:grabbing}
     .p-screen::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.4;z-index:4;
       background:repeating-linear-gradient(180deg,rgba(255,255,255,.02) 0 1px,transparent 1px 4px)}
@@ -925,20 +945,35 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
       text-shadow:0 2px 10px rgba(0,0,0,.6)}
     .p-cap .tag{font-size:clamp(.55rem,.9vw,.78rem);letter-spacing:.08em;text-transform:uppercase;color:var(--cyan,#3fe0d0);
       border:1px solid rgba(63,224,208,.45);border-radius:999px;padding:3px 10px}
-    .p-dots{position:absolute;left:0;right:0;bottom:2.2%;display:flex;gap:8px;justify-content:center;z-index:5;pointer-events:none}
-    .p-dots i{width:7px;height:7px;border-radius:50%;background:rgba(63,224,208,.25);transition:background .5s,box-shadow .5s}
+    /* Klick-Pfeile vor/zurueck — Tech-Look */
+    .p-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:6;width:2.6vw;min-width:34px;max-width:52px;aspect-ratio:1;
+      display:flex;align-items:center;justify-content:center;border-radius:50%;cursor:pointer;
+      background:rgba(6,16,22,.72);border:1px solid rgba(63,224,208,.5);color:var(--cyan,#3fe0d0);
+      box-shadow:0 0 18px rgba(63,224,208,.22);transition:background .2s,box-shadow .2s,transform .2s}
+    .p-nav:hover{background:rgba(10,26,34,.9);box-shadow:0 0 26px rgba(63,224,208,.45)}
+    .p-nav.prev{left:2.2%}.p-nav.next{right:2.2%}
+    .p-nav svg{width:44%;height:44%}
+    .p-nav:active{transform:translateY(-50%) scale(.92)}
+    .p-dots{position:absolute;left:0;right:0;bottom:2.2%;display:flex;gap:10px;justify-content:center;z-index:6}
+    .p-dots i{width:9px;height:9px;border-radius:50%;background:rgba(63,224,208,.25);cursor:pointer;
+      transition:background .5s,box-shadow .5s}
     .p-dots i.on{background:var(--cyan,#3fe0d0);box-shadow:0 0 10px rgba(63,224,208,.8)}
     @media(prefers-reduced-motion:reduce){.p-slide.on img{animation:none}.p-track{transition:none}}
     body.no-motion .p-slide.on img{animation:none}
     </style>
-    <div class="wrap">
-      <div class="kick reveal" data-i18n="p_kick">Schon gebaut</div>
-      <h2 class="reveal" data-i18n="p_h2">Keine Mockups. Echte Seiten, echte Verwandlungen.</h2>
-      <p class="lead reveal" data-i18n="p_lead">Vom Dorf-Schulhof bis zur Hochzeits-Plattform — der Captain hat geliefert. Das hier ist nicht „was wäre wenn". Das ist gebaut.</p>
+    <div class="p-headzone">
+      <div class="pz-poster" aria-hidden="true"></div>
+      <video id="proofCity" muted loop playsinline preload="none" poster="assets/stadt/stadt-poster.webp" aria-hidden="true"></video>
+      <div class="pz-scrim" aria-hidden="true"></div>
+      <div class="p-head">
+        <div class="kick" data-i18n="p_kick">Schon gebaut</div>
+        <h2 data-i18n="p_h2">Keine Mockups. Echte Seiten, echte Verwandlungen.</h2>
+        <p class="lead" data-i18n="p_lead">Vom Dorf-Schulhof bis zur Hochzeits-Plattform — der Captain hat geliefert. Das hier ist nicht „was wäre wenn". Das ist gebaut.</p>
+      </div>
     </div>
-    <div class="monitor-wide reveal" id="proofMon">
+    <div class="pm-stage" id="proofMon">
       <img src="assets/monitor/monitor-tech.webp" alt="" aria-hidden="true"/>
-      <div class="p-screen" id="pScreen" aria-roledescription="Slideshow" aria-label="Referenzen — ziehen zum Wechseln">
+      <div class="p-screen" id="pScreen" aria-roledescription="Slideshow" aria-label="Referenzen — klicken oder ziehen zum Wechseln">
         <div class="p-track" id="pTrack">
           <div class="p-slide on">
             <img src="studio-assets/ref-blanke.jpg" alt="Grundschule Blanke" draggable="false"/>
@@ -953,55 +988,89 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
             <div class="p-cap"><span class="t">Wedding Captain</span><span class="tag" data-i18n="pr3tag">Hochzeit · Live</span></div>
           </div>
         </div>
-        <div class="p-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+        <button class="p-nav prev" id="pPrev" type="button" aria-label="Vorherige Referenz">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button class="p-nav next" id="pNext" type="button" aria-label="Nächste Referenz">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+        <div class="p-dots" id="pDots"><i class="on"></i><i></i><i></i></div>
       </div>
     </div>
     <script>
-    /* v-proof2: ECHTER Slider — mit der Maus ziehen (Pointer-Drag + Snap), Auto-Play bis zur ersten Interaktion. */
+    /* v-proof3: Klick-Pfeile vor/zurueck + Drag + klickbare Dots; Auto-Play bis zur ersten Interaktion. */
     (function(){
       "use strict";
       try{
         var mon=document.getElementById('proofMon'), scr=document.getElementById('pScreen'), trk=document.getElementById('pTrack');
-        var slides=[].slice.call(trk.children), dots=[].slice.call(scr.querySelectorAll('.p-dots i'));
+        var slides=[].slice.call(trk.children), dots=[].slice.call(document.getElementById('pDots').children);
         var reduce=false; try{reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;}catch(e){}
         function noM(){return reduce||document.body.classList.contains('no-motion');}
         var idx=0, timer=null, userTouched=false;
         function apply(px){ trk.style.transform='translateX('+px+'px)'; }
         function goTo(n){
-          idx=Math.max(0,Math.min(slides.length-1,n));
+          idx=(n+slides.length)%slides.length;
           trk.classList.remove('notrans');
           apply(-idx*scr.clientWidth);
           slides.forEach(function(sl,i){sl.classList.toggle('on',i===idx);});
           dots.forEach(function(d,i){d.classList.toggle('on',i===idx);});
         }
+        function touch(){ userTouched=true; if(timer){clearInterval(timer);timer=null;} }
         function auto(){ if(timer||noM()||userTouched)return;
-          timer=setInterval(function(){ goTo(idx+1>=slides.length?0:idx+1); },6800); }
-        function stopAuto(){ if(timer){clearInterval(timer);timer=null;} }
-        /* Drag */
-        var down=false,sx=0,base=0;
+          timer=setInterval(function(){ goTo(idx+1); },6800); }
+        document.getElementById('pPrev').addEventListener('click',function(){touch();goTo(idx-1);});
+        document.getElementById('pNext').addEventListener('click',function(){touch();goTo(idx+1);});
+        dots.forEach(function(d,i){ d.addEventListener('click',function(){touch();goTo(i);}); });
+        var down=false,sx=0,base=0,moved=false;
         scr.addEventListener('pointerdown',function(e){
-          down=true; userTouched=true; stopAuto(); sx=e.clientX; base=-idx*scr.clientWidth;
+          if(e.target.closest('.p-nav')||e.target.closest('.p-dots'))return;
+          down=true; moved=false; touch(); sx=e.clientX; base=-idx*scr.clientWidth;
           scr.classList.add('dragging'); trk.classList.add('notrans');
           try{scr.setPointerCapture(e.pointerId);}catch(err){}
         });
         scr.addEventListener('pointermove',function(e){
-          if(!down)return;
+          if(!down)return; moved=true;
           var d=e.clientX-sx, min=-(slides.length-1)*scr.clientWidth, v=base+d;
           if(v>40)v=40; if(v<min-40)v=min-40;
           apply(v);
         },{passive:true});
         function up(e){
           if(!down)return; down=false; scr.classList.remove('dragging');
+          if(!moved){goTo(idx);return;}
           var d=e.clientX-sx, th=scr.clientWidth*0.18;
           if(d<-th) goTo(idx+1); else if(d>th) goTo(idx-1); else goTo(idx);
         }
         scr.addEventListener('pointerup',up); scr.addEventListener('pointercancel',up);
         addEventListener('resize',function(){ trk.classList.add('notrans'); apply(-idx*scr.clientWidth); },{passive:true});
+        /* Stadt-Film hinter dem Kopf (Wiedererkennung zur Hero) — lazy, pausiert offscreen */
+        var pc=document.getElementById('proofCity'), pcLoaded=false;
+        function pcPick(){
+          var big=Math.max(screen.width,screen.height)*(devicePixelRatio||1)>=2400 && innerWidth>900;
+          var res=big?'2160p':'1080p';
+          var hevc=pc.canPlayType('video/mp4; codecs="hvc1.1.6.L120.90"');
+          var av1=pc.canPlayType('video/mp4; codecs="av01.0.08M.08"');
+          var codec=hevc?'hevc':(av1&&res==='2160p'?'av1':'h264');
+          if(codec==='h264'&&res==='2160p')res='1080p';
+          return 'assets/stadt/stadt-loop-'+res+'.'+codec+'.mp4';
+        }
         if('IntersectionObserver' in window){
           var io=new IntersectionObserver(function(es){
-            es.forEach(function(en){ en.isIntersecting?auto():stopAuto(); });
+            es.forEach(function(en){ en.isIntersecting?auto():(timer&&clearInterval(timer),timer=null); });
           },{threshold:0.2});
           io.observe(mon);
+          if(pc){
+            var io2=new IntersectionObserver(function(es){
+              es.forEach(function(en){
+                if(en.isIntersecting){
+                  if(noM())return;
+                  if(!pcLoaded){pcLoaded=true;pc.src=pcPick();pc.preload='auto';pc.load();
+                    pc.addEventListener('canplay',function(){pc.play().then(function(){pc.classList.add('on');}).catch(function(){});},{once:true});
+                  } else pc.play().catch(function(){});
+                } else if(pcLoaded) pc.pause();
+              });
+            },{threshold:0.12});
+            io2.observe(pc.parentNode);
+          }
         } else { auto(); }
       }catch(e){}
     })();
@@ -1010,6 +1079,27 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
 
   <!-- ============ PREISE ============ -->
   <section class="band price-band" id="preise-anriss">
+    <style>
+    /* v-price1: fliessender Uebergang aus der Monitor-Welt + Welt-Hauch statt totem Schwarz */
+    .price-band{position:relative;background:var(--ink,#070b11);padding-top:64px;overflow:visible}
+    .price-band::before{content:"";position:absolute;inset:0;pointer-events:none;
+      background:linear-gradient(180deg,var(--ink,#070b11) 0%,rgba(7,11,17,0) 170px),
+                 radial-gradient(ellipse 120% 60% at 50% -8%,rgba(63,224,208,.10),rgba(63,224,208,.035) 42%,transparent 70%)}
+    .price-band .wrap{position:relative;z-index:1}
+    /* Robo sitzt auf dem Vor-Ort-Kasten (Desktop, Seitenansicht, lebt) */
+    .price.vor{position:relative;overflow:visible}
+    /* v-price4: Kamera auf UNION-BBox der GESAMTEN Wave-Animation verdrahtet (2.69m breit, 3.01m hoch,
+       alle Frames in Node/three.js vermessen) -> nichts kann mehr abgeschnitten werden.
+       Fusslinie aus derselben Messung: 9% über Slot-Unterkante -> translateY(-91%). */
+    .pv-bot{position:absolute;top:0;right:2%;width:230px;height:290px;transform:translateY(-87%);
+      pointer-events:none;z-index:2;display:none;opacity:0;transition:opacity .6s ease}
+    .pv-bot model-viewer{width:100%;height:100%;background:transparent;--poster-color:transparent;pointer-events:none}
+    /* WICHTIG: display:block schon VOR ready — model-viewer laedt nur sichtbare Elemente (IntersectionObserver).
+       display:none haette ein Henne-Ei: nie sichtbar -> laedt nie -> nie ready. Unsichtbar via opacity. */
+    @media(min-width:901px){.pv-bot{display:block}.pv-bot.ready{opacity:1}}
+    @media(prefers-reduced-motion:reduce){.pv-bot{display:none!important}}
+    body.no-motion .pv-bot{display:none!important}
+    </style>
     <div class="wrap">
       <div class="kick reveal" data-i18n="pz_kick">Preise</div>
       <h2 class="reveal" data-i18n="pz_h2">Ein Produkt. Zwei Wege. Ehrlich bepreist.</h2>
@@ -1027,6 +1117,7 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
           <a class="pcta" href="vorschau.html" data-i18n="pz1cta">Verwandlung starten</a>
         </div>
         <div class="price vor reveal">
+          <div class="pv-bot" id="pvBot" aria-hidden="true"></div>
           <div class="ptag" data-i18n="pz2tag">Captain vor Ort</div>
           <div class="amt">1.976&nbsp;€</div>
           <small data-i18n="pz2sub">einmalig · alles aus Cinematic + Live-Schaltung</small>
@@ -1039,6 +1130,51 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
         </div>
       </div>
       <p class="note reveal" data-i18n="pz_note">Endpreise · keine Umsatzsteuer (Kleinunternehmer §19). Erst sehen, dann zahlen.</p>
+      <script>
+      /* v-price3 (Tom 03.07.): STEHENDER, WINKENDER Guardian (Wave-GLB) steht frontal direkt AUF der
+         Oberkante des Vor-Ort-Kastens, neben Headline+Lead. Kein Blickwinkel-Gewechsel mehr (wirkte wie
+         zwei Versionen). Komplett sichtbar, nichts abgeschnitten: Kamera-Radius 125% Puffer.
+         Fusslinie: Framing-Rand ~8% -> translateY(-92%) = Füße auf Kastenkante (L-026/L-027). */
+      (function(){
+        "use strict";
+        try{
+          var slot=document.getElementById('pvBot'); if(!slot)return;
+          var reduce=false; try{reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;}catch(e){}
+          if(reduce||innerWidth<=900||!matchMedia('(pointer:fine)').matches)return;
+          function build(){
+            if(document.body.classList.contains('no-motion'))return;
+            var mv=document.createElement('model-viewer');
+            mv.src='assets/hero/guardian-wave.glb?v=s8';
+            mv.setAttribute('autoplay',''); mv.setAttribute('interaction-prompt','none');
+            mv.setAttribute('loading','eager');
+            mv.setAttribute('disable-zoom',''); mv.setAttribute('disable-pan',''); mv.setAttribute('disable-tap','');
+            /* exakt vermessene Kamera (Union-BBox aller Animations-Frames) — statt Auto-Framing */
+            mv.setAttribute('field-of-view','30deg');
+            mv.setAttribute('camera-target','0.292m 1.618m -0.326m');
+            mv.setAttribute('camera-orbit','0deg 88deg 6.844m');
+            mv.setAttribute('exposure','1.05'); mv.setAttribute('shadow-intensity','0.7');
+            /* frontal, ruhig — KEIN Blickwinkel-Gewechsel (Tom 03.07.) */
+            mv.addEventListener('load',function(){
+              slot.classList.add('ready');
+              try{ mv.timeScale=0.55; }catch(e){}
+            },{once:true});
+            mv.addEventListener('error',function(){
+              /* Wave-GLB (noch) nicht da -> Idle-GLB als Fallback */
+              if(mv.src.indexOf('guardian-wave')>-1){ mv.src='assets/hero/guardian-web.glb?v=20260702s5'; }
+            });
+            slot.appendChild(mv);
+          }
+          /* model-viewer-Script laedt die Hero bereits auf Desktop; falls noch nicht registriert, kurz warten */
+          if(window.customElements&&customElements.get('model-viewer')) build();
+          else {
+            var tries=0, iv=setInterval(function(){
+              if(customElements.get('model-viewer')){clearInterval(iv);build();}
+              else if(++tries>40)clearInterval(iv);
+            },250);
+          }
+        }catch(e){}
+      })();
+      </script>
     </div>
   </section>
 
