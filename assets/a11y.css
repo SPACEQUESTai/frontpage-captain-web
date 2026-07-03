@@ -3,6 +3,13 @@
 .a11y-launch:hover{transform:translateY(-2px);border-color:var(--teal);box-shadow:0 16px 38px rgba(0,0,0,.5),0 0 30px rgba(54,224,207,.4)}
 .a11y-launch svg{width:27px;height:27px;display:block}
 @media(max-width:520px){.a11y-launch{width:46px;height:46px}.a11y-launch svg{width:24px;height:24px}}
+/* Fix-Welle H (H-M2): FAB verdeckte mobil linksbuendige Inhalte inkl. Impressum-Link.
+   Mobil: kleiner + dezenter, und JEDER Seiten-Footer bekommt unten FAB-Freiraum (inkl. iOS-Safe-Area). */
+@media(max-width:900px){
+  .a11y-launch{width:42px;height:42px;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));opacity:.92}
+  .a11y-launch svg{width:22px;height:22px}
+  footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+}
 
 .a11y-panel{position:fixed;left:18px;bottom:82px;z-index:141;width:min(330px,92vw);display:none;flex-direction:column;gap:14px;background:rgba(8,16,38,.97);border:1px solid var(--line2);border-radius:20px;padding:20px;box-shadow:0 28px 70px rgba(0,0,0,.6);backdrop-filter:blur(14px) saturate(150%)}
 .a11y-panel.on{display:flex}

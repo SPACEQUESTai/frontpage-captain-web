@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title data-i18n="title">Frontpage Captain — Deine Website, moderner. Erst sehen, dann zahlen.</title>
+<title data-i18n="title">Frontpage Captain — Deine Website wird Kino. Erst sehen, dann zahlen.</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <style>
@@ -835,7 +835,7 @@ initTurnstile();
 /* ===================== I18N ===================== */
 var I18N={
  de:{
-  title:"Frontpage Captain — Deine Website, moderner. Erst sehen, dann zahlen.",
+  title:"Frontpage Captain — Deine Website wird Kino. Erst sehen, dann zahlen.",
   nav1:"So geht's",nav2:"Beispiele",nav3:"Preis",nav4:"Fragen",navcta:"Verwandlung starten",
   kick:"Deine Website · neu · selbst gebaut",
   h1:'Gleich wird deine Seite <span class="g">Kino</span>.',
@@ -931,7 +931,7 @@ var I18N={
   a11y_read:"Seite vorlesen",a11y_stop:"Vorlesen stoppen"
  },
  en:{
-  title:"Frontpage Captain — Your website, reimagined. See it first, then pay.",
+  title:"Frontpage Captain — Your website becomes cinema. See it first, then pay.",
   nav1:"How it works",nav2:"Examples",nav3:"Pricing",nav4:"FAQ",navcta:"See it now",
   kick:"Your website · rebuilt · by you",
   h1:'Your old website becomes a <span class="g">cinematic experience</span>.',
@@ -1027,7 +1027,7 @@ var I18N={
   a11y_read:"Read page aloud",a11y_stop:"Stop reading"
  },
  fr:{
-  title:"Frontpage Captain — Votre site, réinventé. Voir d'abord, payer ensuite.",
+  title:"Frontpage Captain — Votre site devient cinéma. Voir d'abord, payer ensuite.",
   nav1:"Comment ça marche",nav2:"Exemples",nav3:"Tarif",nav4:"FAQ",navcta:"Voir maintenant",
   kick:"Votre site · refait · par vous",
   h1:'Votre ancien site devient une <span class="g">expérience cinématographique</span>.',
@@ -1123,7 +1123,7 @@ var I18N={
   a11y_read:"Lire la page à voix haute",a11y_stop:"Arrêter la lecture"
  },
  nl:{
-  title:"Frontpage Captain — Jouw website, vernieuwd. Eerst zien, dan betalen.",
+  title:"Frontpage Captain — Jouw website wordt cinema. Eerst zien, dan betalen.",
   nav1:"Zo werkt het",nav2:"Voorbeelden",nav3:"Prijs",nav4:"FAQ",navcta:"Nu bekijken",
   kick:"Jouw website · opnieuw · zelf gemaakt",
   h1:'Je oude website wordt een <span class="g">filmische beleving</span>.',
@@ -1362,9 +1362,9 @@ director('.film .shot',9000);
 /* ===== ÖFFENTLICHE REFERENZ-SLIDESHOW („Das haben wir schon gebaut") ===== */
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 var PUBREFS=[
-  {name:"Wedding Captain",sub:"Hochzeits-Marktplatz · Cinematic",shot:"studio-assets/ref-wc.jpg",i18nsub:"pubref_wc"},
-  {name:"GiGa Captain",sub:"Event-Marktplatz · Cinematic",shot:"studio-assets/ref-gc.jpg",i18nsub:"pubref_gc"},
-  {name:"Grundschule Blanke",sub:"Schule · modern & barrierefrei",shot:"studio-assets/ref-blanke.jpg",i18nsub:"pubref_blanke"},
+  {name:"Wedding Captain",sub:"Hochzeits-Marktplatz · Cinematic",shot:"assets/monitor/proof-weddingcaptain.webp?v=h1",i18nsub:"pubref_wc"},
+  {name:"GiGa Captain",sub:"Event-Marktplatz · Cinematic",shot:"assets/monitor/proof-gigacaptain.webp?v=h1",i18nsub:"pubref_gc"},
+  {name:"Grundschule Blanke",sub:"Schule · modern & barrierefrei",shot:"assets/monitor/proof-blanke.webp?v=h1",i18nsub:"pubref_blanke"},
   {name:"Frontpage Captain",sub:"Unser eigener Auftritt",shot:"studio-assets/ref-fpc.jpg",i18nsub:"pubref_fpc"}
 ];
 var pIdx=0,pTimer=null;
@@ -1406,7 +1406,7 @@ function resetPub(){if(pTimer){clearInterval(pTimer);pTimer=null;}if(reduce)retu
 renderPubrefs();resetPub();
 /* Flow */
 function STEPS(){return I18N[cur].steps;}
-var chosen=null,chosenImg='studio-assets/ref-gc.jpg';
+var chosen=null,chosenImg='assets/monitor/proof-gigacaptain.webp?v=h1';
 /* ===== STIL-VORGABEN (prefs) ===== */
 var prefs={ground:'auto',logoMotion:'dezent',bgFilm:'auto',wish:''};
 var REC={ground:'auto',logoMotion:'dezent',bgFilm:'auto'};   /* Empfehlungs-Defaults (Express) */
@@ -1584,7 +1584,7 @@ function resetBuild(){
   document.getElementById('goBtn').disabled=false;
   var u=document.getElementById('url');if(u)u.focus();
 }
-function pick(which){chosen=which;chosenImg=which==='A'?'studio-assets/ref-blanke.jpg':'studio-assets/ref-gc.jpg';
+function pick(which){chosen=which;chosenImg=which==='A'?'assets/monitor/proof-blanke.webp?v=h1':'assets/monitor/proof-gigacaptain.webp?v=h1';
   var sa=document.getElementById('styA');if(sa)sa.classList.toggle('sel',which==='A');
   var sb=document.getElementById('styB');if(sb)sb.classList.toggle('sel',which==='B');
   var d=I18N[cur];
