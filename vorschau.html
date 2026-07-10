@@ -1509,7 +1509,7 @@ function theaterTick(progress){
   }
 }
 function pollStatus(id){
-  var start=Date.now(),TIMEOUT=300000; /* 5 Min — Motor darf bis 400s bauen; Frontend nicht vorher aufgeben (Multi-Page-Seiten brauchen länger) */
+  var start=Date.now(),TIMEOUT=780000; /* 13 Min (WELLE #166: Kunden-Builds fahren jetzt den Final-Pfad, Motor darf 400s+300s Final-Aufschlag bauen) — Motor darf bis 400s bauen; Frontend nicht vorher aufgeben (Multi-Page-Seiten brauchen länger) */
   (function loop(){
     if(jobId!==id)return;                         /* neuer Job hat übernommen */
     if(Date.now()-start>TIMEOUT){theaterStop(_theaterFx);showBuildError('timeout');return;}
