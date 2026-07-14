@@ -766,8 +766,53 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 
 /* ===================== MOTOR-ANBINDUNG (mit Demo-Fallback) ===================== */
 var MOTOR_BASE=(window.FPC_MOTOR_BASE||"").replace(/\/$/,"");
-/* Uebergabe von der cinematic Landingpage: ?url= uebernehmen + Vorschau automatisch starten */
-window.addEventListener('DOMContentLoaded',function(){try{var u=new URLSearchParams(location.search).get('url');if(u){var f=document.getElementById('url');if(f)f.value=u;}}catch(e){}});
+/* ══════════════════════════════════════════════════════════════════════════════════════════════
+   🔴 WELLE #225 — DER KUNDE SAH DIE SEITE EINES ANDEREN KUNDEN
+   ══════════════════════════════════════════════════════════════════════════════════════════════
+   Toms Fund (15.07., Screenshot): In der Adresszeile steht rae-kopp.de — auf dem Monitor laeuft
+   SV Meppen. Der SCHWERSTE Fehler des Tages. Kein Schoenheitsfehler: ein Kunde sieht die Seite
+   eines anderen Kunden. Das ist ein Vertrauensbruch, und im Zweifel ein Datenschutz-Vorfall.
+
+   URSACHE — und der Motor war UNSCHULDIG:
+   Der Beweis steckt im Screenshot selbst: der Monitor beschriftet sich mit "www.svmeppen.de".
+   Diese Beschriftung kommt aus dem EINGABEFELD, nicht vom Server. Das Frontend hat also
+   tatsaechlich svmeppen gebaut — obwohl in der URL rae-kopp stand.
+
+   Chrome stellt beim Neuladen/Zurueck die alten Formularwerte wieder her — und zwar NACH
+   DOMContentLoaded. Wir setzen den Wert aus ?url= hier. Chrome ueberschreibt ihn danach mit dem
+   vorherigen Eintrag (svmeppen, den Tom kurz davor getestet hatte). `autocomplete="off"` hilft
+   NICHT: das steuert die Autovervollstaendigung, nicht die Sitzungs-Wiederherstellung.
+
+     > Wer zuletzt schreibt, gewinnt. Und das war nicht wir.
+
+   FIX, dreifach — weil bei DIESEM Fehler eine Schicht zu wenig ist:
+     (1) Den Wert erneut setzen bei 'load' UND bei 'pageshow' (auch aus dem bfcache).
+     (2) Ein hartes Veto beim Start: was gebaut wird, ist IMMER das ?url= aus der Adresszeile —
+         nie ein Feld-Wert, der von irgendwoher kam.
+     (3) Das Sicherheitsnetz: kommt vom Server ein Artefakt einer ANDEREN Domain zurueck, wird es
+         NICHT angezeigt. Lieber gar keine Vorschau als die Vorschau eines Fremden.
+   ══════════════════════════════════════════════════════════════════════════════════════════════ */
+function _fpcWunschUrl(){
+  try{return new URLSearchParams(location.search).get('url')||'';}catch(e){return '';}
+}
+function _fpcDomain(u){
+  try{
+    var s=String(u||'').trim();
+    if(!s)return '';
+    if(s.indexOf('://')<0)s='https://'+s;
+    var h=new URL(s).hostname.toLowerCase();
+    return h.indexOf('www.')===0?h.slice(4):h;
+  }catch(e){return '';}
+}
+function _fpcUrlFeldSetzen(){
+  var u=_fpcWunschUrl();
+  if(!u)return;
+  var f=document.getElementById('url');
+  if(f&&f.value!==u)f.value=u;      /* Chrome darf NICHT das letzte Wort haben */
+}
+window.addEventListener('DOMContentLoaded',_fpcUrlFeldSetzen);
+window.addEventListener('load',_fpcUrlFeldSetzen);                 /* nach Chromes Form-Restore */
+window.addEventListener('pageshow',_fpcUrlFeldSetzen);             /* auch aus dem bfcache */
 /* Mixed-Content-Schutz: niemals http-Motor von https-Seite laden */
 if(MOTOR_BASE&&location.protocol==='https:'&&/^http:\/\//i.test(MOTOR_BASE)){
   console.warn('[FPC] MOTOR_BASE ist http:// auf einer https-Seite — Mixed Content blockiert. Falle in Demo-Modus zurück.');
@@ -1468,7 +1513,13 @@ function showPreviewPanel(){
   document.getElementById('preview').scrollIntoView({behavior:'smooth',block:'start'});
   document.getElementById('goBtn').disabled=false;_running=false;
 }
-function startPreview(){if(_running)return;var url=(document.getElementById('url').value||'').trim();if(!url){document.getElementById('url').focus();return;}
+function startPreview(){if(_running)return;
+  /* #225 (2) HARTES VETO: steht eine ?url= in der Adresszeile, ist SIE die Wahrheit — nie das Feld.
+     Chrome kann das Feld beim Neuladen mit dem letzten Eintrag ueberschreiben. Dann baut der Motor
+     die Seite eines FREMDEN Kunden. Die Adresszeile luegt nicht; ein wiederhergestelltes Feld schon. */
+  var _wunsch=_fpcWunschUrl();
+  if(_wunsch){var _f=document.getElementById('url');if(_f)_f.value=_wunsch;}
+  var url=(document.getElementById('url').value||'').trim();if(!url){document.getElementById('url').focus();return;}
   var host=url.replace(/^https?:\/\//,'').replace(/\/.*$/,'').replace(/[^a-z0-9.\-]/gi,'').slice(0,40);
   _running=true;document.getElementById('goBtn').disabled=true;document.getElementById('theater').classList.add('on');
   var oldErr=document.getElementById('builderr');if(oldErr)oldErr.remove();
@@ -1535,6 +1586,23 @@ function pollStatus(id){
 }
 function renderVariants(result){
   result=result||{};var v=result.variants||{};
+  /* ── #225 (3) DAS SICHERHEITSNETZ ────────────────────────────────────────────────────────────
+     Liefert der Server ein Artefakt einer ANDEREN Domain als der angefragten, wird es NICHT
+     angezeigt. Lieber gar keine Vorschau als die Vorschau eines Fremden.
+     Das ist kein Misstrauen gegen den Motor — das ist die Regel, die Toms Fall unmoeglich macht,
+     egal WO der Fehler das naechste Mal entsteht (Feld, Cache, Registry, Frontend, Server). */
+  try{
+    var _soll=_fpcDomain(_fpcWunschUrl()||(document.getElementById('url')||{}).value);
+    var _ist =_fpcDomain(result.url||result.sourceUrl||'');
+    if(_soll&&_ist&&_soll!==_ist){
+      if(typeof theaterStop==='function')theaterStop(_theaterFx);
+      var th0=document.getElementById('theater');if(th0)th0.classList.remove('on');
+      var gb0=document.getElementById('goBtn');if(gb0)gb0.disabled=false;_running=false;
+      showBuildError('fremde_seite');
+      try{console.error('[FPC #225] Vorschau verworfen: angefragt '+_soll+', geliefert '+_ist);}catch(e){}
+      return;                                   /* NIE die Seite eines anderen Kunden zeigen */
+    }
+  }catch(e){/* Netz darf nie den Bau kippen */}
   var aPath=v.zeitgenoessisch||'',bPath=v.cinematic||'';
   styURLs.A=aPath?(MOTOR_BASE+aPath):'';
   styURLs.B=bPath?(MOTOR_BASE+bPath):'';
