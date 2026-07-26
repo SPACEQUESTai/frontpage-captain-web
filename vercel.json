@@ -28,5 +28,18 @@
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
       ]
     }
+  ],
+  "rewrites": [
+    { "source": "/agb", "destination": "/agb.html" },
+    { "source": "/datenschutz", "destination": "/datenschutz.html" },
+    { "source": "/impressum", "destination": "/impressum.html" },
+    { "source": "/kontakt", "destination": "/kontakt.html" },
+    { "source": "/live-gehen", "destination": "/live-gehen.html" },
+    { "source": "/preise", "destination": "/preise.html" },
+    { "source": "/so-laeufts", "destination": "/so-laeufts.html" },
+    { "source": "/so-online", "destination": "/so-online.html" },
+    { "source": "/vor-ort", "destination": "/vor-ort.html" },
+    { "source": "/vorschau", "destination": "/vorschau.html" },
+    { "source": "/warum-cinematic", "destination": "/warum-cinematic.html" }
   ]
 }
