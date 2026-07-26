@@ -486,6 +486,7 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
       var mv=null, use3d=innerWidth>900 && !reduce;
       if(use3d && stage){
         try{
+          window.ModelViewerElement=window.ModelViewerElement||{}; window.ModelViewerElement.dracoDecoderLocation='assets/draco/';
           var ms=document.createElement('script'); ms.type='module'; ms.src='assets/hero/model-viewer.min.js?v=20260702s4';
           ms.onload=function(){ try{
             mv=document.createElement('model-viewer');

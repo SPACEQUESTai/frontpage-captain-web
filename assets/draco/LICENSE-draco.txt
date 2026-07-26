@@ -1,0 +1,13 @@
+Draco 3D Data Compression — decoder files (draco_decoder.js, draco_decoder.wasm,
+draco_wasm_wrapper.js) obtained from the "three" npm package
+(three@0.185.1, examples/jsm/libs/draco/gltf/ variant, targeted at the
+glTF KHR_draco_mesh_compression extension), which redistributes Google's official
+Draco decoder builds unmodified.
+
+Source: https://github.com/google/draco (javascript/example, gltf_2.0_draco_extension branch)
+License: Apache License, Version 2.0 — https://github.com/google/draco/blob/master/LICENSE
+
+Copyright (c) Google Inc.
+
+Self-hosted here to avoid a third-party request to www.gstatic.com from
+frontpagecaptain.com (Web-Haertung 2 / Auftrag 1, v196).

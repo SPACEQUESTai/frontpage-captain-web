@@ -41,5 +41,8 @@
     { "source": "/vor-ort", "destination": "/vor-ort.html" },
     { "source": "/vorschau", "destination": "/vorschau.html" },
     { "source": "/warum-cinematic", "destination": "/warum-cinematic.html" }
+  ],
+  "redirects": [
+    { "source": "/kundenseite", "destination": "/vorschau", "permanent": true }
   ]
 }
