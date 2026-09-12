@@ -60,6 +60,10 @@
       "destination": "/agb.html"
     },
     {
+      "source": "/barrierefreiheit",
+      "destination": "/barrierefreiheit.html"
+    },
+    {
       "source": "/datenschutz",
       "destination": "/datenschutz.html"
     },

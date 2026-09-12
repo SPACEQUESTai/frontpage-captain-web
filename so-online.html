@@ -137,9 +137,9 @@ html[dir="rtl"] .steps li::before{left:auto;right:0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.js .reveal{opacity:1;transform:none}}
 </style>
 <link rel="icon" type="image/png" href="assets/auge-icon.png"/>
-<link rel="stylesheet" href="assets/a11y.css?v=20260703h1"/>
-<script defer src="assets/fpc-ui.js?v=20260702s3"></script>
-<script defer src="assets/a11y.js?v=20260702s3"></script>
+<link rel="stylesheet" href="assets/cf-layer.css?v=20260912cf1"/>
+<script defer src="assets/cf-layer.js?v=20260912cf1"></script>
+<script defer src="assets/fpc-ui.js?v=20260912cf1"></script>
 <!-- SC-SHARE: Social-Preview + Canonical. Nur Kopfbereich. Kein sichtbarer Text geaendert. -->
 <link rel="canonical" href="https://frontpagecaptain.com/so-online"/>
 <meta property="og:type" content="website"/>
@@ -161,11 +161,11 @@ html[dir="rtl"] .steps li::before{left:auto;right:0}
 <meta name="twitter:image:alt" content="Frontpage Captain — Unser eigener Auftritt"/>
 </head>
 <body>
-<a class="skip" href="#wiz">Zum Inhalt springen</a>
+<a class="skip" data-i18n="skip" href="#main">Zum Inhalt springen</a>
 
 <header>
   <div class="wrap bar">
-    <a class="brand" href="index.html"><img src="assets/auge-icon.png" alt="Frontpage Captain"/>FRONTPAGE&nbsp;<span>CAPTAIN</span></a>
+    <a class="brand" href="index.html"><img src="assets/auge-icon.png" alt=""/>FRONTPAGE&nbsp;<span>CAPTAIN</span></a>
     <nav class="main">
       <a class="lnk" href="index.html" data-i18n="nv_start">Start</a>
       <a class="lnk" href="index.html#beweis" data-i18n="nv_beweis">Beweis</a>
@@ -183,7 +183,7 @@ html[dir="rtl"] .steps li::before{left:auto;right:0}
   </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
   <section class="top">
     <div class="wrap">
       <span class="eyebrow" data-i18n="t_eyebrow">So bringst du deine Seite online</span>
@@ -207,7 +207,7 @@ html[dir="rtl"] .steps li::before{left:auto;right:0}
     <div class="wrap">
       <h2 data-i18n="wz_h2">Wähle deinen Anbieter</h2>
       <p class="lead" data-i18n="wz_lead">Nicht sicher, was du hast? Schau in die Willkommens-Mail deines Anbieters — oder nimm „Weiß ich nicht“.</p>
-      <div class="chips" role="tablist">
+      <div class="chips">
         <button class="wchip on" onclick="pick('p-ftp',this)" data-i18n="ch_ftp">Klassisches Hosting / FTP</button>
         <button class="wchip" onclick="pick('p-netlify',this)" data-i18n="ch_netlify">Netlify — am einfachsten</button>
         <button class="wchip" onclick="pick('p-wp',this)" data-i18n="ch_wp">WordPress</button>
@@ -267,7 +267,7 @@ html[dir="rtl"] .steps li::before{left:auto;right:0}
       <!-- Baukasten (closed) -->
       <div class="wpanel closed" id="p-builder" hidden>
         <div class="ph"><span class="badge" data-i18n="bd_badge">Ehrlich: hier geht „selbst hochladen“ nicht</span></div>
-        <h3 data-i18n="bd_h3">Wix, Jimdo, Squarespace & Co.</h3>
+        <h3 data-i18n="bd_h3">Wix, Jimdo, Squarespace &amp; Co.</h3>
         <p class="intro" data-i18n="bd_intro">Diese Baukästen sperren dich in ihren eigenen Editor. Eine fertige Seite kann man dort nicht als Datei hochladen — egal wie gut die Anleitung wäre. Das gilt weltweit und ist keine Schwäche von uns, sondern vom Anbieter.</p>
         <ol class="steps">
           <li><h4 data-i18n="bd_s1h">Weg A — Captain vor Ort (empfohlen)</h4><p data-i18n="bd_s1p">Wir schalten deine neue Seite auf einem passenden Hosting live und ziehen deine Domain sauber um.</p></li>
@@ -302,7 +302,9 @@ html[dir="rtl"] .steps li::before{left:auto;right:0}
       <a href="datenschutz.html">Datenschutz</a>
       <a href="agb.html">AGB</a>
       <a href="kontakt.html">Kontakt</a>
+      <a data-i18n="foot_barrierefrei" href="barrierefreiheit.html">Barrierefreiheit</a>
     </div>
+    <p class="cf-ki-hinweis" data-i18n="foot_ki_hinweis">Transparenz: Diese Website wurde von CaptainForge mit KI-Unterstützung gestaltet und gebaut. Die Filmszenen, der Wächter, das Auge, die Stadt-Loops und weitere Illustrationen sind KI-generiert und als solche gekennzeichnet (EU AI Act, Art. 50). Die Vorlesefunktion nutzt eine synthetische KI-Stimme (Text-zu-Sprache) und liest ausschließlich den Text dieser Seite. Kein KI-Inhalt zeigt eine reale Person.</p>
   </div>
 </footer>
 

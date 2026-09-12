@@ -79,6 +79,8 @@ window.WIZ=window.WIZ||{};window.WIZ.fr={
 "un_s3h":"Ou demandez-nous",
 "un_s3p":"Envoyez-nous votre adresse web — le Captain reconnaît votre hébergeur et vous indique la voie à suivre.",
 "un_esc_p":"Laissez-nous nous en charger. Le Captain vérifie votre hébergeur et met le site en ligne.",
-"disc":"Ce guide est fourni sans garantie. Les modifications apportées à votre hébergement en production se font sous votre propre responsabilité — merci de toujours effectuer une sauvegarde au préalable. Notre support gratuit concerne votre pack Frontpage Captain, et non votre compte d'hébergement. Les noms d'hébergeurs ne sont donnés qu'à titre indicatif ; aucun partenariat n'est sous-entendu."
+"disc":"Ce guide est fourni sans garantie. Les modifications apportées à votre hébergement en production se font sous votre propre responsabilité — merci de toujours effectuer une sauvegarde au préalable. Notre support gratuit concerne votre pack Frontpage Captain, et non votre compte d'hébergement. Les noms d'hébergeurs ne sont donnés qu'à titre indicatif ; aucun partenariat n'est sous-entendu.",
+"foot_barrierefrei":"Accessibilité",
+"foot_ki_hinweis":"Transparence : ce site a été conçu et réalisé par CaptainForge avec l'aide de l'IA. Les scènes filmiques, le gardien, l'œil, les boucles de ville et d'autres illustrations sont générées par IA et signalées comme telles (EU AI Act, Art. 50). La fonction de lecture à voix haute utilise une voix IA synthétique (synthèse vocale) et ne lit que le texte de cette page. Aucun contenu IA ne montre une personne réelle."
 }
 ;

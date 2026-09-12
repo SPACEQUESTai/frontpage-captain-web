@@ -79,6 +79,8 @@ window.WIZ=window.WIZ||{};window.WIZ.en={
 "un_s3h":"Or just ask us",
 "un_s3p":"Send us your web address — the Captain will recognize your provider and tell you the route.",
 "un_esc_p":"Let us take it off your hands. The Captain checks your provider and takes it live.",
-"disc":"This guide is provided without warranty. Changes to your live hosting are at your own risk — please always make a backup first. Our free support covers your Frontpage Captain package, not your hosting account. Provider names are for orientation only; no partnership is implied."
+"disc":"This guide is provided without warranty. Changes to your live hosting are at your own risk — please always make a backup first. Our free support covers your Frontpage Captain package, not your hosting account. Provider names are for orientation only; no partnership is implied.",
+"foot_barrierefrei":"Accessibility",
+"foot_ki_hinweis":"Transparency: This website was designed and built by CaptainForge with AI support. The film scenes, the guardian, the eye, the city loops and other illustrations are AI-generated and labelled as such (EU AI Act, Art. 50). The read-aloud feature uses a synthetic AI voice (text-to-speech) and reads only the text of this page. No AI content shows a real person."
 }
 ;

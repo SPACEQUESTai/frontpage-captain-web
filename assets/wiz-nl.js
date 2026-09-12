@@ -79,6 +79,8 @@ window.WIZ=window.WIZ||{};window.WIZ.nl={
   "un_s3h": "Of vraag het ons",
   "un_s3p": "Stuur ons je webadres — de Captain herkent je provider en zegt je de weg.",
   "un_esc_p": "Laat het ons uit handen nemen. De Captain controleert je provider en zet alles live.",
-  "disc": "Deze handleiding zonder garantie. Wijzigingen aan je live-hosting op eigen verantwoordelijkheid — maak altijd eerst een back-up. Onze gratis support heeft betrekking op je Frontpage-Captain-pakket, niet op je hostingaccount. Providernamen dienen alleen ter oriëntatie; er bestaat geen partnerschap."
+  "disc": "Deze handleiding zonder garantie. Wijzigingen aan je live-hosting op eigen verantwoordelijkheid — maak altijd eerst een back-up. Onze gratis support heeft betrekking op je Frontpage-Captain-pakket, niet op je hostingaccount. Providernamen dienen alleen ter oriëntatie; er bestaat geen partnerschap.",
+  "foot_barrierefrei": "Toegankelijkheid",
+  "foot_ki_hinweis": "Transparantie: deze website is door CaptainForge met AI-ondersteuning ontworpen en gebouwd. De filmscènes, de Wachter, het oog, de stad-loops en andere illustraties zijn AI-gegenereerd en als zodanig gekenmerkt (EU AI Act, Art. 50). De voorleesfunctie gebruikt een synthetische AI-stem (tekst-naar-spraak) en leest uitsluitend de tekst van deze pagina voor. Geen enkele AI-inhoud toont een echte persoon."
 }
 ;

@@ -129,7 +129,7 @@ section.band{position:relative;padding:120px 0}
 .step:hover{transform:translateY(-6px);border-color:rgba(63,224,208,.4)}
 .step .n{font-family:var(--fd);font-weight:800;font-size:2.2rem;
   background:linear-gradient(135deg,var(--cyan),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
-.step h4{font-size:1.18rem;margin:12px 0 8px}
+.step h3{font-size:1.18rem;margin:12px 0 8px}
 .step p{color:var(--muted);font-size:.96rem}
 @media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
 @media(max-width:540px){.steps{grid-template-columns:1fr}}
@@ -225,9 +225,9 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
 <link rel="icon" type="image/png" href="assets/auge-icon.png"/>
 <link rel="preload" as="image" href="assets/hero/poster-mobile.webp" media="(max-width:900px)" fetchpriority="high"/>
 <link rel="preload" as="image" href="assets/hero/poster-2160.webp" media="(min-width:901px)" fetchpriority="high"/>
-<link rel="stylesheet" href="assets/a11y.css?v=20260703h1"/>
-<script defer src="assets/fpc-ui.js?v=20260702s3"></script>
-<script defer src="assets/a11y.js?v=20260702s3"></script>
+<link rel="stylesheet" href="assets/cf-layer.css?v=20260912cf1"/>
+<script defer src="assets/cf-layer.js?v=20260912cf1"></script>
+<script defer src="assets/fpc-ui.js?v=20260912cf1"></script>
 <!-- SC-SHARE: Social-Preview + Canonical. Nur Kopfbereich. Kein sichtbarer Text geaendert. -->
 <link rel="canonical" href="https://frontpagecaptain.com/"/>
 <meta property="og:type" content="website"/>
@@ -253,7 +253,7 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
 
 <header>
   <div class="wrap bar">
-    <a class="brand" href="index.html"><img src="assets/auge-icon.png" alt="Frontpage Captain"/>FRONTPAGE&nbsp;<span>CAPTAIN</span></a>
+    <a class="brand" href="index.html"><img src="assets/auge-icon.png" alt=""/>FRONTPAGE&nbsp;<span>CAPTAIN</span></a>
     <nav class="main">
       <a class="lnk" href="warum-cinematic.html" data-i18n="nv_warum">Warum cinematic</a>
       <a class="lnk" href="so-laeufts.html" data-i18n="nv_lauft">So läuft's</a>
@@ -272,7 +272,7 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
   </div>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
   <!-- ============ HERO ============ -->
   <section class="hero hero-cine" id="start">
     <style>
@@ -788,7 +788,7 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
       background:rgba(63,224,208,.12);border:1px solid rgba(63,224,208,.4);color:var(--cyan,#3fe0d0);
       box-shadow:0 0 18px rgba(63,224,208,.22)}
     .tcard .ti svg{width:22px;height:22px}
-    .tcard h4{margin:0 0 8px;font-family:var(--fd);font-weight:800;font-size:1.12rem;color:var(--paper,#eef5fa)}
+    .tcard h3{margin:0 0 8px;font-family:var(--fd);font-weight:800;font-size:1.12rem;color:var(--paper,#eef5fa)}
     .tcard p{margin:0;color:var(--muted,#9db0c2);font-size:.95rem;line-height:1.55}
     .tcard::after{content:"";position:absolute;inset:0;border-radius:14px;pointer-events:none;
       box-shadow:0 0 26px rgba(63,224,208,.14);opacity:.5;animation:tGlow 5.5s ease-in-out infinite}
@@ -828,19 +828,19 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
         <div class="tcard">
           <span class="tc tl"></span><span class="tc tr"></span><span class="tc bl"></span><span class="tc br"></span>
           <span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
-          <h4 data-i18n="c_d1h">Liest alles</h4>
+          <h3 data-i18n="c_d1h">Liest alles</h3>
           <p data-i18n="c_d1p">Jeden Text, jedes Logo, jede Farbe, jede Unterseite — inklusive Impressum, Datenschutz und AGB.</p>
         </div>
         <div class="tcard">
           <span class="tc tl"></span><span class="tc tr"></span><span class="tc bl"></span><span class="tc br"></span>
           <span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6 4.5 2.3 7.1L12 16.6 5.7 21l2.3-7.1-6-4.5h7.6z"/></svg></span>
-          <h4 data-i18n="c_d2h">Baut Gold</h4>
+          <h3 data-i18n="c_d2h">Baut Gold</h3>
           <p data-i18n="c_d2p">Dein Inhalt Wort für Wort, dein Design auf Premium-Niveau. Cinematic, barrierefrei, schnell.</p>
         </div>
         <div class="tcard">
           <span class="tc tl"></span><span class="tc tr"></span><span class="tc bl"></span><span class="tc br"></span>
           <span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 6"/></svg></span>
-          <h4 data-i18n="c_d3h">Liefert sauber</h4>
+          <h3 data-i18n="c_d3h">Liefert sauber</h3>
           <p data-i18n="c_d3p">Als Datei-Paket zum Selber-Hochladen — oder der Captain kommt vorbei und schaltet live.</p>
         </div>
       </div>
@@ -933,10 +933,10 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
       <h2 class="reveal" data-i18n="s_h2">Vier Schritte. Mehr brauchst du nicht.</h2>
       <p class="lead reveal" data-i18n="s_lead">Kein Briefing-Marathon, keine Fragebögen. Du gibst eine Adresse — der Captain übernimmt.</p>
       <div class="steps">
-        <div class="step reveal"><div class="n">1</div><h4 data-i18n="s_1h">Adresse rein</h4><p data-i18n="s_1p">Der Captain liest deine komplette Website — jede Unterseite, Text, Logo, Farben, Bilder.</p></div>
-        <div class="step reveal"><div class="n">2</div><h4 data-i18n="s_2h">Verwandlung sehen</h4><p data-i18n="s_2p">Er baut daraus dein Kino-Erlebnis. Du schaust es fertig an — nicht als Skizze.</p></div>
-        <div class="step reveal"><div class="n">3</div><h4 data-i18n="s_3h">Erst dann zahlen</h4><p data-i18n="s_3p">Gefällt sie dir, zahlst du. Gefällt sie nicht, kostet sie nichts.</p></div>
-        <div class="step reveal"><div class="n">4</div><h4 data-i18n="s_4h">Live gehen</h4><p data-i18n="s_4p">Datei-Paket laden — oder der Captain kommt vorbei und bindet dein Backend an.</p></div>
+        <div class="step reveal"><div class="n">1</div><h3 data-i18n="s_1h">Adresse rein</h3><p data-i18n="s_1p">Der Captain liest deine komplette Website — jede Unterseite, Text, Logo, Farben, Bilder.</p></div>
+        <div class="step reveal"><div class="n">2</div><h3 data-i18n="s_2h">Verwandlung sehen</h3><p data-i18n="s_2p">Er baut daraus dein Kino-Erlebnis. Du schaust es fertig an — nicht als Skizze.</p></div>
+        <div class="step reveal"><div class="n">3</div><h3 data-i18n="s_3h">Erst dann zahlen</h3><p data-i18n="s_3p">Gefällt sie dir, zahlst du. Gefällt sie nicht, kostet sie nichts.</p></div>
+        <div class="step reveal"><div class="n">4</div><h3 data-i18n="s_4h">Live gehen</h3><p data-i18n="s_4p">Datei-Paket laden — oder der Captain kommt vorbei und bindet dein Backend an.</p></div>
       </div>
       <p class="reveal" style="text-align:center;margin-top:34px"><a href="so-online.html" style="color:var(--cyan);font-family:var(--fd);font-weight:700" data-i18n="s_teaser">In wenigen Minuten online — wir zeigen dir jeden Klick →</a></p>
     </div>
@@ -1272,7 +1272,9 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
       <a href="datenschutz.html" data-i18n="f_daten">Datenschutz</a>
       <a href="agb.html" data-i18n="f_agb">AGB</a>
       <a href="kontakt.html" data-i18n="f_kontakt">Kontakt</a>
+      <a href="barrierefreiheit.html" data-i18n="foot_barrierefrei">Barrierefreiheit</a>
     </div>
+    <p class="cf-ki-hinweis" data-i18n="foot_ki_hinweis">Transparenz: Diese Website wurde von CaptainForge mit KI-Unterstützung gestaltet und gebaut. Die Filmszenen, der Wächter, das Auge, die Stadt-Loops und weitere Illustrationen sind KI-generiert und als solche gekennzeichnet (EU AI Act, Art. 50). Die Vorlesefunktion nutzt eine synthetische KI-Stimme (Text-zu-Sprache) und liest ausschließlich den Text dieser Seite. Kein KI-Inhalt zeigt eine reale Person.</p>
   </div>
 </footer>
 
@@ -1286,7 +1288,7 @@ s_kick:'So läuft’s',s_h2:'Vier Schritte. Mehr brauchst du nicht.',s_lead:'Kei
 p_kick:'Schon gebaut',p_h2:'Keine Mockups. Echte Seiten, echte Verwandlungen.',p_lead:'Vom Dorf-Schulhof bis zur Hochzeits-Plattform — der Captain hat geliefert. Das hier ist nicht „was wäre wenn". Das ist gebaut.',pr1d:'Aus einer Baukasten-Seite von 2017 wurde ein warmer, barrierefreier Auftritt — echtes Logo, echte Fotos.',pr1tag:'Schule · Pilot-Projekt',pr2d:'Event-Marktplatz mit 19 Gewerken und 7 Sprachen — cinematic Front, Stripe-Anbindung, live.',pr2tag:'Marktplatz · Live',pr3d:'Hochzeits-Plattform mit Gefühl: ruhige Eleganz, klare Buchung, jedes Detail durchdacht.',pr3tag:'Hochzeit · Live',
 pz_kick:'Preise',pz_h2:'Ein Produkt. Zwei Wege. Ehrlich bepreist.',pz_lead:'Kein Abo, keine versteckten Kosten. Du zahlst erst, wenn deine Seite steht — und dann gehört sie dir.',pz1tag:'Cinematic Frontend',pz1sub:'einmalig · komplette Website als Datei-Paket',pz1l1:'Deine komplette Website — Start- und alle Unterseiten — cinematic neu gebaut',pz1l2:'Download & selbst hochladen',pz1l3:'Barrierefreiheit in jeder Seite',pz1cta:'Verwandlung starten',pz2tag:'Captain vor Ort',pz2amt:'Preis auf Anfrage',pz2sub:'einmalig · alles aus Cinematic + Live-Schaltung',pz2l1:'Alles aus Cinematic Frontend',pz2l2:'Live-Schaltung + Backend-Anbindung',pz2l3:'Persönliche Vor-Ort-Betreuung',pz2cta:'Vor-Ort-Termin buchen',pz_note:'Endpreise · keine Umsatzsteuer (Kleinunternehmer §19). Erst sehen, dann zahlen.',
 t_kick:'Dein Vertrauen',t_h2:'Du gehst null Risiko. Das ist der ganze Trick.',t_p1:'„Erst sehen, dann zahlen" ist keine Floskel — es ist die Grundregel. Der Captain baut deine Seite fertig, du schaust sie dir an, und erst wenn sie dich überzeugt, fließt Geld. Gefällt sie dir nicht, gehst du ohne Kosten und ohne Verpflichtung.',t_p2:'Und wir geben dir ein Versprechen, das sonst keiner gibt: <strong>kein erfundenes Wort — maschinell geprüft.</strong> Jede Seite durchläuft unsere Wortgleichheits-Prüfung, bevor du sie siehst. Deine Inhalte bleiben deine Inhalte — Wort für Wort. Wir ändern, wie deine Seite wirkt, nie was auf ihr steht.',
-e_h2:'Bereit, deine Website zum Kino zu machen?',e_p:'Wir machen es kleinen Unternehmen leicht, in die neue digitale Welt einzutauchen: Du gibst eine Adresse — der Captain macht Kino daraus. Und du zahlst erst, wenn du es gesehen hast.',e_cta:'Verwandlung starten ▸',f_tag:'Deine Website wird Kino.',f_impress:'Impressum',f_daten:'Datenschutz',f_agb:'AGB',f_kontakt:'Kontakt'},
+e_h2:'Bereit, deine Website zum Kino zu machen?',e_p:'Wir machen es kleinen Unternehmen leicht, in die neue digitale Welt einzutauchen: Du gibst eine Adresse — der Captain macht Kino daraus. Und du zahlst erst, wenn du es gesehen hast.',e_cta:'Verwandlung starten ▸',f_tag:'Deine Website wird Kino.',f_impress:'Impressum',f_daten:'Datenschutz',f_agb:'AGB',f_kontakt:'Kontakt',foot_barrierefrei:'Barrierefreiheit',foot_ki_hinweis:'Transparenz: Diese Website wurde von CaptainForge mit KI-Unterstützung gestaltet und gebaut. Die Filmszenen, der Wächter, das Auge, die Stadt-Loops und weitere Illustrationen sind KI-generiert und als solche gekennzeichnet (EU AI Act, Art. 50). Die Vorlesefunktion nutzt eine synthetische KI-Stimme (Text-zu-Sprache) und liest ausschließlich den Text dieser Seite. Kein KI-Inhalt zeigt eine reale Person.'},
 
 en:{skip:'Skip to content',nv_warum:'Why cinematic',nv_lauft:'How it works',nv_beweis:'Proof',nv_online:'Go live',nv_preise:'Pricing',nv_cta:'Start the transformation',
 h_eyebrow:'We’re flipping the market',h_h1:'<span class="ln"><span>Your website</span></span><span class="ln"><span>becomes <span class="kino">cinema.</span></span></span>',h_sub:'Give me your address — my eye reads your existing site: every word, your logo, your colours. And rebuilds your complete website — home page and every subpage — as a presence that owns the first moment. <b>See it first, pay later.</b>',h_ph:'your-company.com',h_btn:'Start the transformation ▸',h_t1:'See it first, pay later',h_t2:'Accessibility built in (BFSG)',h_t3:'No subscription',h_scroll:'Scroll',
@@ -1295,7 +1297,7 @@ s_kick:'How it works',s_h2:'Four steps. That’s all it takes.',s_lead:'No brief
 p_kick:'Already built',p_h2:'No mockups. Real sites, real transformations.',p_lead:'From a village schoolyard to a wedding platform — the Captain has delivered. This isn’t “what if”. This is built.',pr1d:'A 2017 page-builder site became a warm, accessible presence — real logo, real photos.',pr1tag:'School · Pilot project',pr2d:'Event marketplace with 19 trades and 7 languages — cinematic front, Stripe integration, live.',pr2tag:'Marketplace · Live',pr3d:'A wedding platform with feeling: calm elegance, clear booking, every detail considered.',pr3tag:'Wedding · Live',
 pz_kick:'Pricing',pz_h2:'One product. Two ways. Honestly priced.',pz_lead:'No subscription, no hidden costs. You pay only once your site is done — and then it’s yours.',pz1tag:'Cinematic Frontend',pz1sub:'one-off · complete website as a file package',pz1l1:'Your complete website — home page and every subpage — rebuilt cinematic',pz1l2:'Download & upload it yourself',pz1l3:'Accessibility on every page',pz1cta:'Start the transformation',pz2tag:'Captain on site',pz2amt:'Price on request',pz2sub:'one-off · everything in Cinematic + going live',pz2l1:'Everything in Cinematic Frontend',pz2l2:'Going live + backend connection',pz2l3:'Personal on-site support',pz2cta:'Book an on-site visit',pz_note:'Final prices · no VAT (small-business rule §19). See it first, then pay.',
 t_kick:'Your trust',t_h2:'You take zero risk. That’s the whole trick.',t_p1:'“See it first, pay later” isn’t a slogan — it’s the ground rule. The Captain finishes your site, you look at it, and only when it convinces you does money change hands. If you don’t like it, you walk away at no cost and no obligation.',t_p2:'And we make you a promise no one else makes: <strong>not one invented word — machine-verified.</strong> Every page passes our word-match check before you ever see it. Your content stays your content — word for word. We change how your site feels, never what it says.',
-e_h2:'Ready to turn your website into cinema?',e_p:'We make it easy for small businesses to step into the new digital world: you give us an address — the Captain turns it into cinema. And you pay only once you’ve seen it.',e_cta:'Start the transformation ▸',f_tag:'Your website becomes cinema.',f_impress:'Imprint',f_daten:'Privacy',f_agb:'Terms',f_kontakt:'Contact'},
+e_h2:'Ready to turn your website into cinema?',e_p:'We make it easy for small businesses to step into the new digital world: you give us an address — the Captain turns it into cinema. And you pay only once you’ve seen it.',e_cta:'Start the transformation ▸',f_tag:'Your website becomes cinema.',f_impress:'Imprint',f_daten:'Privacy',f_agb:'Terms',f_kontakt:'Contact',foot_barrierefrei:'Accessibility',foot_ki_hinweis:'Transparency: This website was designed and built by CaptainForge with AI support. The film scenes, the guardian, the eye, the city loops and other illustrations are AI-generated and labelled as such (EU AI Act, Art. 50). The read-aloud feature uses a synthetic AI voice (text-to-speech) and reads only the text of this page. No AI content shows a real person.'},
 
 fr:{skip:'Aller au contenu',nv_warum:'Pourquoi cinématique',nv_lauft:'Comment ça marche',nv_beweis:'Preuves',nv_online:'Mise en ligne',nv_preise:'Tarifs',nv_cta:'Lancer la transformation',
 h_eyebrow:'Nous changeons le marché',h_h1:'<span class="ln"><span>Votre site</span></span><span class="ln"><span>devient <span class="kino">du cinéma.</span></span></span>',h_sub:'Donnez-moi votre adresse — mon œil lit votre site existant : chaque texte, votre logo, vos couleurs. Et reconstruit votre site complet — page d’accueil et toutes les sous-pages — en une présence qui s’empare du premier instant. <b>Voir d’abord, payer ensuite.</b>',h_ph:'votre-entreprise.fr',h_btn:'Lancer la transformation ▸',h_t1:'Voir d’abord, payer ensuite',h_t2:'Accessibilité intégrée (BFSG)',h_t3:'Sans abonnement',h_scroll:'Défiler',
@@ -1304,7 +1306,7 @@ s_kick:'Comment ça marche',s_h2:'Quatre étapes. Rien de plus.',s_lead:'Pas de 
 p_kick:'Déjà réalisé',p_h2:'Pas de maquettes. De vrais sites, de vraies transformations.',p_lead:'De la cour d’école de village à la plateforme de mariage — le Captain a livré. Ce n’est pas « et si ». C’est construit.',pr1d:'Un site « constructeur » de 2017 est devenu une présence chaleureuse et accessible — vrai logo, vraies photos.',pr1tag:'École · Projet pilote',pr2d:'Place de marché événementielle, 19 métiers et 7 langues — front cinématique, intégration Stripe, en ligne.',pr2tag:'Place de marché · En ligne',pr3d:'Une plateforme de mariage avec de l’émotion : élégance sereine, réservation claire, chaque détail pensé.',pr3tag:'Mariage · En ligne',
 pz_kick:'Tarifs',pz_h2:'Un produit. Deux voies. Un prix honnête.',pz_lead:'Sans abonnement, sans coûts cachés. Vous ne payez qu’une fois votre site prêt — et il est alors à vous.',pz1tag:'Cinematic Frontend',pz1sub:'paiement unique · site complet en paquet de fichiers',pz1l1:'Votre site complet — page d’accueil et toutes les sous-pages — reconstruit en cinématique',pz1l2:'Téléchargez & téléversez vous-même',pz1l3:'Accessibilité sur chaque page',pz1cta:'Lancer la transformation',pz2tag:'Captain sur place',pz2amt:'Prix sur demande',pz2sub:'paiement unique · tout Cinematic + mise en ligne',pz2l1:'Tout du Cinematic Frontend',pz2l2:'Mise en ligne + connexion backend',pz2l3:'Accompagnement personnel sur place',pz2cta:'Réserver une visite sur place',pz_note:'Prix fermes · TVA non applicable (§19). Voir avant de payer.',
 t_kick:'Votre confiance',t_h2:'Vous ne prenez aucun risque. C’est toute l’astuce.',t_p1:'« Voir d’abord, payer ensuite » n’est pas un slogan — c’est la règle de base. Le Captain finit votre site, vous le regardez, et l’argent ne circule que lorsqu’il vous convainc. S’il ne vous plaît pas, vous partez sans frais et sans engagement.',t_p2:'Et nous vous faisons une promesse que personne d’autre ne fait : <strong>pas un mot inventé — vérifié par machine.</strong> Chaque page passe notre contrôle de correspondance mot à mot avant que vous ne la voyiez. Vos contenus restent vos contenus — mot pour mot. Nous changeons l’effet de votre site, jamais ce qui y est écrit.',
-e_h2:'Prêt à transformer votre site en cinéma ?',e_p:'Nous permettons aux petites entreprises d’entrer facilement dans le nouveau monde numérique : vous donnez une adresse — le Captain en fait du cinéma. Et vous ne payez qu’après l’avoir vu.',e_cta:'Lancer la transformation ▸',f_tag:'Votre site devient du cinéma.',f_impress:'Mentions légales',f_daten:'Confidentialité',f_agb:'CGV',f_kontakt:'Contact'},
+e_h2:'Prêt à transformer votre site en cinéma ?',e_p:'Nous permettons aux petites entreprises d’entrer facilement dans le nouveau monde numérique : vous donnez une adresse — le Captain en fait du cinéma. Et vous ne payez qu’après l’avoir vu.',e_cta:'Lancer la transformation ▸',f_tag:'Votre site devient du cinéma.',f_impress:'Mentions légales',f_daten:'Confidentialité',f_agb:'CGV',f_kontakt:'Contact',foot_barrierefrei:'Accessibilité',foot_ki_hinweis:'Transparence : ce site a été conçu et réalisé par CaptainForge avec l’aide de l’IA. Les scènes filmiques, le gardien, l’œil, les boucles de ville et d’autres illustrations sont générées par IA et signalées comme telles (EU AI Act, Art. 50). La fonction de lecture à voix haute utilise une voix IA synthétique (synthèse vocale) et ne lit que le texte de cette page. Aucun contenu IA ne montre une personne réelle.'},
 
 nl:{skip:'Naar inhoud',nv_warum:'Waarom cinematic',nv_lauft:'Zo werkt het',nv_beweis:'Bewijs',nv_online:'Online gaan',nv_preise:'Prijzen',nv_cta:'Start de transformatie',
 h_eyebrow:'Wij draaien de markt om',h_h1:'<span class="ln"><span>Jouw website</span></span><span class="ln"><span>wordt <span class="kino">cinema.</span></span></span>',h_sub:'Geef me je adres — mijn oog leest je bestaande site: elke tekst, je logo, je kleuren. En bouwt je complete website opnieuw — homepage en alle subpagina’s — als een presentatie die het eerste moment pakt. <b>Eerst zien, dan betalen.</b>',h_ph:'jouw-bedrijf.nl',h_btn:'Start de transformatie ▸',h_t1:'Eerst zien, dan betalen',h_t2:'Toegankelijkheid ingebouwd (BFSG)',h_t3:'Geen abonnement',h_scroll:'Scrollen',
@@ -1313,7 +1315,7 @@ s_kick:'Zo werkt het',s_h2:'Vier stappen. Meer heb je niet nodig.',s_lead:'Geen 
 p_kick:'Al gebouwd',p_h2:'Geen mockups. Echte sites, echte transformaties.',p_lead:'Van een dorpsschoolplein tot een trouwplatform — de Captain heeft geleverd. Dit is geen “stel dat”. Dit is gebouwd.',pr1d:'Een websitebouwer-site uit 2017 werd een warme, toegankelijke presentatie — echt logo, echte foto’s.',pr1tag:'School · Pilotproject',pr2d:'Evenementenmarktplaats met 19 vakgebieden en 7 talen — cinematic front, Stripe-koppeling, live.',pr2tag:'Marktplaats · Live',pr3d:'Een trouwplatform met gevoel: serene elegantie, heldere boeking, elk detail doordacht.',pr3tag:'Bruiloft · Live',
 pz_kick:'Prijzen',pz_h2:'Eén product. Twee wegen. Eerlijk geprijsd.',pz_lead:'Geen abonnement, geen verborgen kosten. Je betaalt pas als je site klaar is — en dan is hij van jou.',pz1tag:'Cinematic Frontend',pz1sub:'eenmalig · complete website als bestandspakket',pz1l1:'Je complete website — homepage en alle subpagina’s — cinematic opnieuw gebouwd',pz1l2:'Downloaden & zelf uploaden',pz1l3:'Toegankelijkheid op elke pagina',pz1cta:'Start de transformatie',pz2tag:'Captain op locatie',pz2amt:'Prijs op aanvraag',pz2sub:'eenmalig · alles uit Cinematic + livegang',pz2l1:'Alles uit Cinematic Frontend',pz2l2:'Livegang + backend-koppeling',pz2l3:'Persoonlijke begeleiding op locatie',pz2cta:'Bezoek op locatie boeken',pz_note:'Vaste prijzen · geen btw (§19). Eerst zien, dan betalen.',
 t_kick:'Jouw vertrouwen',t_h2:'Je loopt nul risico. Dat is de hele truc.',t_p1:'“Eerst zien, dan betalen” is geen kreet — het is de basisregel. De Captain maakt je site af, jij bekijkt hem, en pas als hij je overtuigt, gaat er geld over. Bevalt hij niet, dan vertrek je zonder kosten en zonder verplichting.',t_p2:'En we doen je een belofte die verder niemand doet: <strong>geen verzonnen woord — machinaal gecontroleerd.</strong> Elke pagina passeert onze woordgelijkheids-check voordat jij hem ziet. Jouw inhoud blijft jouw inhoud — woord voor woord. We veranderen hoe je site overkomt, nooit wat erop staat.',
-e_h2:'Klaar om je website cinema te maken?',e_p:'Wij maken het kleine bedrijven makkelijk om de nieuwe digitale wereld in te stappen: jij geeft een adres — de Captain maakt er cinema van. En je betaalt pas als je het hebt gezien.',e_cta:'Start de transformatie ▸',f_tag:'Jouw website wordt cinema.',f_impress:'Colofon',f_daten:'Privacy',f_agb:'Voorwaarden',f_kontakt:'Contact'},
+e_h2:'Klaar om je website cinema te maken?',e_p:'Wij maken het kleine bedrijven makkelijk om de nieuwe digitale wereld in te stappen: jij geeft een adres — de Captain maakt er cinema van. En je betaalt pas als je het hebt gezien.',e_cta:'Start de transformatie ▸',f_tag:'Jouw website wordt cinema.',f_impress:'Colofon',f_daten:'Privacy',f_agb:'Voorwaarden',f_kontakt:'Contact',foot_barrierefrei:'Toegankelijkheid',foot_ki_hinweis:'Transparantie: deze website is door CaptainForge met AI-ondersteuning ontworpen en gebouwd. De filmscènes, de Wachter, het oog, de stad-loops en andere illustraties zijn AI-gegenereerd en als zodanig gekenmerkt (EU AI Act, Art. 50). De voorleesfunctie gebruikt een synthetische AI-stem (tekst-naar-spraak) en leest uitsluitend de tekst van deze pagina voor. Geen enkele AI-inhoud toont een echte persoon.'},
 
 ar:{skip:'تخطَّ إلى المحتوى',nv_warum:'لماذا سينمائي',nv_lauft:'كيف يعمل',nv_beweis:'الدليل',nv_online:'النشر المباشر',nv_preise:'الأسعار',nv_cta:'ابدأ التحويل',
 h_eyebrow:'نحن نقلب السوق',h_h1:'<span class="ln"><span>موقعك</span></span><span class="ln"><span>يصبح <span class="kino">سينما.</span></span></span>',h_sub:'أعطِني عنوانك — عيني تقرأ موقعك الحالي: كل نص، شعارك، ألوانك. وتعيد بناء موقعك الكامل — الصفحة الرئيسية وكل الصفحات الفرعية — كحضور يمتلك اللحظة الأولى. <b>شاهد أولًا، وادفع لاحقًا.</b>',h_ph:'your-company.com',h_btn:'ابدأ التحويل ◂',h_t1:'شاهد أولًا، وادفع لاحقًا',h_t2:'إمكانية الوصول مدمجة (BFSG)',h_t3:'بدون اشتراك',h_scroll:'مرِّر',
@@ -1322,7 +1324,7 @@ s_kick:'كيف يعمل',s_h2:'أربع خطوات. لا تحتاج أكثر.',s
 p_kick:'أُنجِز فعلًا',p_h2:'لا نماذج وهمية. مواقع حقيقية وتحويلات حقيقية.',p_lead:'من ساحة مدرسة قروية إلى منصة زفاف — الكابتن سلّم. هذا ليس «ماذا لو». هذا مبنيّ.',pr1d:'موقع من منشئ مواقع لعام 2017 صار حضورًا دافئًا متاحًا للجميع — شعار حقيقي وصور حقيقية.',pr1tag:'مدرسة · مشروع تجريبي',pr2d:'سوق فعاليات بـ19 حرفة و7 لغات — واجهة سينمائية، ربط Stripe، مباشر.',pr2tag:'سوق · مباشر',pr3d:'منصة زفاف بإحساس: أناقة هادئة، حجز واضح، كل تفصيلة مدروسة.',pr3tag:'زفاف · مباشر',
 pz_kick:'الأسعار',pz_h2:'منتج واحد. طريقان. سعر صادق.',pz_lead:'بدون اشتراك وبدون تكاليف خفية. لا تدفع إلا حين يكون موقعك جاهزًا — وعندها يصبح مِلكك.',pz1tag:'Cinematic Frontend',pz1sub:'دفعة واحدة · موقع كامل كحزمة ملفات',pz1l1:'موقعك الكامل — الصفحة الرئيسية وكل الصفحات الفرعية — مُعاد بناؤه سينمائيًا',pz1l2:'نزّله وارفعه بنفسك',pz1l3:'إمكانية وصول في كل صفحة',pz1cta:'ابدأ التحويل',pz2tag:'الكابتن في الموقع',pz2amt:'السعر عند الطلب',pz2sub:'دفعة واحدة · كل ما في Cinematic + النشر المباشر',pz2l1:'كل ما في Cinematic Frontend',pz2l2:'نشر مباشر + ربط الواجهة الخلفية',pz2l3:'دعم شخصي في الموقع',pz2cta:'احجز زيارة ميدانية',pz_note:'أسعار نهائية · بدون ضريبة (§19). شاهد أولاً، ثم ادفع.',
 t_kick:'ثقتك',t_h2:'لا تتحمّل أي مخاطرة. هذه هي الحيلة كلها.',t_p1:'«شاهد أولًا وادفع لاحقًا» ليست شعارًا — بل القاعدة الأساسية. يُنهي الكابتن موقعك، تنظر إليه، ولا ينتقل المال إلا حين يقنعك. وإن لم يعجبك، تنصرف بلا تكلفة وبلا التزام.',t_p2:'ونقطع لك وعدًا لا يقدّمه أحد سوانا: <strong>لا كلمة مختلَقة واحدة — بفحص آلي.</strong> كل صفحة تمر عبر فحص مطابقة النصوص قبل أن تراها. محتواك يبقى محتواك — كلمة بكلمة. نغيّر كيف يبدو موقعك، لا ما هو مكتوب فيه.',
-e_h2:'جاهز لتحويل موقعك إلى سينما؟',e_p:'نُسهّل على الشركات الصغيرة الدخول إلى العالم الرقمي الجديد: أنت تعطي عنوانًا — والكابتن يحوّله إلى سينما. ولا تدفع إلا بعد أن تراه.',e_cta:'ابدأ التحويل ◂',f_tag:'موقعك يصبح سينما.',f_impress:'بيانات النشر',f_daten:'الخصوصية',f_agb:'الشروط',f_kontakt:'اتصل'}
+e_h2:'جاهز لتحويل موقعك إلى سينما؟',e_p:'نُسهّل على الشركات الصغيرة الدخول إلى العالم الرقمي الجديد: أنت تعطي عنوانًا — والكابتن يحوّله إلى سينما. ولا تدفع إلا بعد أن تراه.',e_cta:'ابدأ التحويل ◂',f_tag:'موقعك يصبح سينما.',f_impress:'بيانات النشر',f_daten:'الخصوصية',f_agb:'الشروط',f_kontakt:'اتصل',foot_barrierefrei:'إمكانية الوصول',foot_ki_hinweis:'الشفافية: تم تصميم وبناء هذا الموقع بواسطة CaptainForge بدعم من الذكاء الاصطناعي. مشاهد الفيلم، الحارس، العين، حلقات المدينة والرسوم التوضيحية الأخرى تم إنشاؤها بالذكاء الاصطناعي وهي موسومة على هذا النحو (EU AI Act, Art. 50). تستخدم ميزة القراءة الصوتية صوتًا اصطناعيًا بالذكاء الاصطناعي (تحويل النص إلى كلام) وتقرأ فقط نص هذه الصفحة. لا يُظهر أي محتوى بالذكاء الاصطناعي شخصًا حقيقيًا.'}
 };
 function setLang(l){
   var d=TX[l]||TX.de;

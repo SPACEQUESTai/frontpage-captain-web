@@ -4,8 +4,11 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta name="description" content="Gib deine Web-Adresse ein — das Auge liest deine bestehende Seite und baut dir in wenigen Minuten deine cinematic Vorschau. Kostenlos und unverbindlich. Bezahlt wird erst, wenn du dein Ergebnis vor Augen hast."/>
 <title data-i18n="title">Frontpage Captain — Deine Website wird Kino. Erst sehen, dann zahlen.</title>
 <link href="assets/fonts/fonts.css" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/cf-layer.css?v=20260912cf1"/>
+<script defer src="assets/cf-layer.js?v=20260912cf1"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -431,6 +434,13 @@ footer{background:#05090e;border-top:1px solid var(--line);margin-top:60px;paddi
 .a11y-speak:hover{filter:brightness(1.08)}
 .a11y-speak.speaking{background:var(--magenta);color:#fff}
 .a11y-speak svg{flex:0 0 auto}
+.a11y-speak[disabled]{opacity:.5;cursor:not-allowed;filter:none}
+.a11y-ki-zeile{margin:6px 2px 0;font-size:.74rem;line-height:1.45;color:var(--muted)}
+.a11y-bf{margin-top:2px}
+.a11y-bf a{color:var(--teal);font-size:.82rem}
+.a11y-bf a:hover,.a11y-bf a:focus-visible{text-decoration:underline}
+.cf-ki-hinweis{margin-top:14px;font-size:.78rem;line-height:1.55;color:var(--muted);max-width:820px}
+.flinks a.a11y-foot-link{color:var(--muted)}
 /* Schriftgrößen-Skalierung über <html> (rem-basiert greift breit; px-Werte bleiben, Layout getestet) */
 html.fs-1{font-size:100%}
 html.fs-2{font-size:112.5%}
@@ -454,6 +464,8 @@ html.no-motion #stars,html.no-motion .grain{display:none}
 html.no-motion .ufo,html.no-motion .cursorcap,html.no-motion .skyfx{display:none}
 html.no-motion .holocap-wrap,html.no-motion .holocap,html.no-motion .holodisc,html.no-motion .globe-tex,html.no-motion .holomon,html.no-motion .holomon-strip,html.no-motion .scan,html.no-motion .fpc-launch .av::after{animation:none!important}
 html.no-motion *,html.no-motion *::before,html.no-motion *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+/* Alle 5 Autoplay-Videos abdecken (Heilung B-13/P3-6: vorher liefen .augevid/.prevbg/.pakete-bg weiter) — zusätzlich per JS pausiert, siehe applyMotion() */
+html.no-motion .film .augevid,html.no-motion .preview .prevbg,html.no-motion .fpc-pakete .pakete-bg{display:none}
 [dir=rtl] .a11y-speak{flex-direction:row-reverse}
 /* ===================== FLIEGENDER CAPTAIN (capFly — künftiger Game-Trigger) ===================== */
 .capfly-wrap{position:fixed;inset:0;z-index:90;overflow:hidden;pointer-events:none}
@@ -643,7 +655,7 @@ var FPC_TURNSTILE_SITEKEY = window.FPC_TURNSTILE_SITEKEY || "";
 </div>
 <a class="btn ghost" data-i18n="navcta" href="#start">Verwandlung starten</a>
 </div></header>
-<main>
+<main id="main" tabindex="-1">
 <div class="wrap">
 <!-- HERO -->
 <section class="hero" id="start" tabindex="-1">
@@ -738,16 +750,19 @@ var FPC_TURNSTILE_SITEKEY = window.FPC_TURNSTILE_SITEKEY || "";
 <!-- PREIS -->
 <!-- FAQ -->
 </main>
-<footer><div class="wrap frow">
+<footer><div class="wrap">
+<div class="frow">
 <div>© <span id="yr"></span> Frontpage Captain · <span data-i18n="footer_owner">Thomas Knörnschild</span></div>
-<div class="flinks"><a data-i18n="footer_recover" href="#" onclick="openRecover();return false">Download nicht erhalten?</a><a data-i18n="footer_imprint" href="impressum.html" target="_self">Impressum</a><a data-i18n="footer_privacy" href="datenschutz.html" target="_self">Datenschutz</a><a data-i18n="footer_terms" href="agb.html" target="_self">AGB</a><a data-i18n="footer_contact" href="kontakt.html" target="_self">Kontakt</a></div>
+<div class="flinks"><a data-i18n="footer_recover" href="#" onclick="openRecover();return false">Download nicht erhalten?</a><a data-i18n="footer_imprint" href="impressum.html" target="_self">Impressum</a><a data-i18n="footer_privacy" href="datenschutz.html" target="_self">Datenschutz</a><a data-i18n="footer_terms" href="agb.html" target="_self">AGB</a><a data-i18n="footer_contact" href="kontakt.html" target="_self">Kontakt</a><a class="a11y-foot-link" data-i18n="foot_barrierefrei" href="barrierefreiheit.html" target="_self">Barrierefreiheit</a></div>
+</div>
+<p class="cf-ki-hinweis" data-i18n="foot_ki_hinweis">Transparenz: Diese Website wurde von CaptainForge mit KI-Unterstützung gestaltet und gebaut. Die Filmszenen, der Wächter, das Auge, die Stadt-Loops und weitere Illustrationen sind KI-generiert und als solche gekennzeichnet (EU AI Act, Art. 50). Die Vorlesefunktion nutzt eine synthetische KI-Stimme (Text-zu-Sprache) und liest ausschließlich den Text dieser Seite. Kein KI-Inhalt zeigt eine reale Person.</p>
 </div></footer>
 <div aria-label="Vorschau in voller Größe" aria-modal="true" class="lightbox" data-i18n-aria="lb_dialog" id="lb" onclick="if(event.target===this)closeLB()" role="dialog"><button aria-label="Schließen" class="x" data-i18n-aria="lb_close" onclick="closeLB()" type="button">×</button><div class="lbstage"><img alt="Vorschau in voller Größe" id="lbimg" src=""/><iframe id="lbframe" src="" title="Live-Vorschau"></iframe></div></div>
 <!-- ===== BARRIEREFREIHEITS-WERKZEUGLEISTE (unten links) ===== -->
 <button aria-expanded="false" aria-haspopup="dialog" aria-label="Barrierefreiheit" class="a11y-launch" data-i18n-aria="a11y_open" id="a11yLaunch" onclick="a11yToggle()" type="button">
 <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="4" fill="currentColor" r="1.6"></circle><path d="M3.5 8h17"></path><path d="M9 8v4l-1.6 7M15 8v4l1.6 7"></path><path d="M9 12h6"></path></svg>
 </button>
-<div aria-labelledby="a11yTitle" aria-modal="false" class="a11y-panel" id="a11yPanel" role="dialog">
+<div aria-labelledby="a11yTitle" aria-modal="false" class="a11y-panel" id="a11yPanel" role="dialog" data-cf-eigenes-panel>
 <div class="a11y-head">
 <span aria-hidden="true" class="hic"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><circle cx="12" cy="4" fill="currentColor" r="1.6"></circle><path d="M3.5 8h17"></path><path d="M9 8v4l-1.6 7M15 8v4l1.6 7"></path><path d="M9 12h6"></path></svg></span>
 <h2 data-i18n="a11y_title" id="a11yTitle">Barrierefreiheit</h2>
@@ -770,10 +785,12 @@ var FPC_TURNSTILE_SITEKEY = window.FPC_TURNSTILE_SITEKEY || "";
 <span class="tlab" data-i18n="a11y_motion">Bewegung reduzieren</span>
 <span aria-hidden="true" class="sw"></span>
 </button>
-<button class="a11y-speak" id="speakBtn" onclick="toggleSpeak()" style="display:none" type="button">
+<button aria-pressed="false" class="a11y-speak" id="speakBtn" onclick="cfSpeakToggle()" type="button">
 <svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="18"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"></path></svg>
-<span data-i18n="a11y_read" id="speakLabel">Seite vorlesen</span>
+<span data-i18n="a11y_read" id="speakLabel">Seite vorlesen · KI-Stimme</span>
 </button>
+<p class="a11y-ki-zeile" data-i18n="a11y_read_sub" id="a11ySpeakSub">Synthetische KI-Stimme (Text-zu-Sprache), liest nur den Seitentext.</p>
+<p class="a11y-bf"><a data-i18n="a11y_bf_link" href="barrierefreiheit.html">Erklärung zur Barrierefreiheit</a></p>
 </div>
 </div>
 <!-- ===== CAPTAIN-HELFER-WIDGET ===== -->
@@ -971,6 +988,8 @@ var I18N={
   faq8_q:"Was, wenn ich Hilfe will?",faq8_a:"Du kannst dir die Seite auch persönlich vom Captain bauen und betreuen lassen — vor Ort, mit Hand. Sprich uns einfach an.",
   /* verdeckt 2026-08-05 auf Toms Anweisung, Betrag bleibt fuer spaetere Reaktivierung: "... Vor Ort 1.976 €" */ upsell_h:"Lieber, ich komme zu dir? · Vor Ort Preis auf Anfrage",upsell_p:"Du musst nichts selbst anfassen: Ich besuche dich persönlich, schalte deine Seite live und binde dein Frontend an dein Backend an — oder baue dir ein neues.",upsell_btn:"Vor-Ort-Termin sichern",
   footer_owner:"Thomas Knörnschild",footer_imprint:"Impressum",footer_privacy:"Datenschutz",footer_terms:"AGB",footer_contact:"Kontakt",
+  foot_barrierefrei:"Barrierefreiheit",
+  foot_ki_hinweis:"Transparenz: Diese Website wurde von CaptainForge mit KI-Unterstützung gestaltet und gebaut. Die Filmszenen, der Wächter, das Auge, die Stadt-Loops und weitere Illustrationen sind KI-generiert und als solche gekennzeichnet (EU AI Act, Art. 50). Die Vorlesefunktion nutzt eine synthetische KI-Stimme (Text-zu-Sprache) und liest ausschließlich den Text dieser Seite. Kein KI-Inhalt zeigt eine reale Person.",
   steps:["Verbinde mit dem Captain …","Lese deine komplette Seite (auch Impressum, Datenschutz, AGB) …","Übernehme deine Texte 1:1 …","Hole Farben, Logo & Schrift …","Inszeniere deine Seite cinematic neu …","Qualitäts-Prüfung …"],
   skip_link:"Zum Inhalt springen",
   privacy_title:"Kurz zur Transparenz.",privacy_body:"Wir nutzen nur technisch notwendige Speicherung (deine Sprache und Einstellungen) — kein Tracking, keine Werbe-Cookies. Die Webadresse, die du eingibst, verwenden wir ausschließlich, um deine kostenlose Vorschau zu bauen.",privacy_accept:"Verstanden & los",privacy_more:"Datenschutzerklärung lesen",capfly_hint:"Captain-Game – bald spielbar",capfly_label:"Fliegender Captain – Spiel folgt bald",
@@ -994,7 +1013,10 @@ var I18N={
   a11y_open:"Barrierefreiheit öffnen",a11y_title:"Barrierefreiheit",a11y_close:"Schließen",
   a11y_fontsize:"Schriftgröße",a11y_fs_normal:"Normale Schriftgröße",a11y_fs_large:"Große Schrift",a11y_fs_xlarge:"Sehr große Schrift",
   a11y_contrast:"Kontrast erhöhen",a11y_motion:"Bewegung reduzieren",
-  a11y_read:"Seite vorlesen",a11y_stop:"Vorlesen stoppen"
+  a11y_read:"Seite vorlesen · KI-Stimme",a11y_stop:"Vorlesen stoppen",
+  a11y_read_sub:"Synthetische KI-Stimme (Text-zu-Sprache), liest nur den Seitentext.",
+  a11y_read_unavail:"In diesem Browser nicht verfügbar",
+  a11y_bf_link:"Erklärung zur Barrierefreiheit"
  },
  en:{
   title:"Frontpage Captain — Your website becomes cinema. See it first, then pay.",
@@ -1067,6 +1089,8 @@ var I18N={
   faq8_q:"What if I want help?",faq8_a:"You can also have the Captain build and look after your site in person — on site, by hand. Just get in touch.",
   upsell_h:"Prefer it all from one source?",upsell_p:"If you'd rather not do it yourself: the Captain builds your site in person, on site, with individual support — all the way to award level.",upsell_btn:"Have the Captain do it",
   footer_owner:"Thomas Knörnschild",footer_imprint:"Legal notice",footer_privacy:"Privacy",footer_terms:"Terms",footer_contact:"Contact",
+  foot_barrierefrei:"Accessibility",
+  foot_ki_hinweis:"Transparency: This website was designed and built by CaptainForge with AI assistance. The film scenes, the guardian, the eye, the city loops and further illustrations are AI-generated and labelled as such (EU AI Act, Art. 50). The read-aloud function uses a synthetic AI voice (text to speech) and reads only the text of this page. No AI content depicts a real person.",
   steps:["Connecting to the Captain …","Reading your complete site (incl. legal notice, privacy, terms) …","Carrying over your text 1:1 …","Fetching colours, logo & fonts …","Restaging your site, cinematic …","Quality check …"],
   skip_link:"Skip to content",
   privacy_title:"Welcome aboard",privacy_body:"We only use technically necessary storage (your language and settings) — no tracking, no advertising cookies. The web address you enter is used solely to build your free preview.",privacy_accept:"Got it — let's go",privacy_more:"Read privacy policy",capfly_hint:"Captain game – coming soon",capfly_label:"Flying Captain – game coming soon",
@@ -1090,7 +1114,10 @@ var I18N={
   a11y_open:"Open accessibility",a11y_title:"Accessibility",a11y_close:"Close",
   a11y_fontsize:"Font size",a11y_fs_normal:"Normal font size",a11y_fs_large:"Large font",a11y_fs_xlarge:"Extra large font",
   a11y_contrast:"Increase contrast",a11y_motion:"Reduce motion",
-  a11y_read:"Read page aloud",a11y_stop:"Stop reading"
+  a11y_read:"Read page aloud · AI voice",a11y_stop:"Stop reading",
+  a11y_read_sub:"Synthetic AI voice (text to speech), reads the page text only.",
+  a11y_read_unavail:"Not available in this browser",
+  a11y_bf_link:"Accessibility statement"
  },
  fr:{
   title:"Frontpage Captain — Votre site devient cinéma. Voir d'abord, payer ensuite.",
@@ -1163,6 +1190,8 @@ var I18N={
   faq8_q:"Et si je veux de l'aide ?",faq8_a:"Vous pouvez aussi confier au Captain la création et le suivi de votre site en personne — sur place, à la main. Contactez-nous simplement.",
   upsell_h:"Vous préférez tout en une seule main ?",upsell_p:"Si vous ne voulez pas le faire vous-même : le Captain crée votre site en personne, sur place, avec un suivi individuel — jusqu'au niveau des prix.",upsell_btn:"Confier au Captain",
   footer_owner:"Thomas Knörnschild",footer_imprint:"Mentions légales",footer_privacy:"Confidentialité",footer_terms:"CGV",footer_contact:"Contact",
+  foot_barrierefrei:"Accessibilité",
+  foot_ki_hinweis:"Transparence : ce site a été conçu et réalisé par CaptainForge avec l'aide de l'IA. Les scènes de film, le gardien, l'œil, les boucles urbaines et d'autres illustrations sont générés par IA et signalés comme tels (EU AI Act, Art. 50). La fonction de lecture à voix haute utilise une voix IA synthétique (synthèse vocale) et lit exclusivement le texte de cette page. Aucun contenu IA ne représente une personne réelle.",
   steps:["Connexion au Captain …","Lecture de votre site complet (mentions légales, confidentialité, CGV incluses) …","Reprise de vos textes à l'identique …","Récupération des couleurs, du logo et des polices …","Mise en scène cinématique de votre site …","Contrôle qualité …"],
   skip_link:"Aller au contenu",
   privacy_title:"Bienvenue à bord",privacy_body:"Nous n'utilisons qu'un stockage techniquement nécessaire (votre langue et vos réglages) — aucun pistage, aucun cookie publicitaire. L'adresse que vous saisissez sert uniquement à créer votre aperçu gratuit.",privacy_accept:"Compris, c'est parti",privacy_more:"Lire la politique de confidentialité",capfly_hint:"Jeu Captain – bientôt",capfly_label:"Captain volant – jeu bientôt disponible",
@@ -1186,7 +1215,10 @@ var I18N={
   a11y_open:"Ouvrir l'accessibilité",a11y_title:"Accessibilité",a11y_close:"Fermer",
   a11y_fontsize:"Taille du texte",a11y_fs_normal:"Taille normale",a11y_fs_large:"Grande police",a11y_fs_xlarge:"Très grande police",
   a11y_contrast:"Augmenter le contraste",a11y_motion:"Réduire les animations",
-  a11y_read:"Lire la page à voix haute",a11y_stop:"Arrêter la lecture"
+  a11y_read:"Lire la page · voix IA",a11y_stop:"Arrêter la lecture",
+  a11y_read_sub:"Voix IA synthétique (synthèse vocale), lit uniquement le texte de la page.",
+  a11y_read_unavail:"Non disponible dans ce navigateur",
+  a11y_bf_link:"Déclaration d'accessibilité"
  },
  nl:{
   title:"Frontpage Captain — Jouw website wordt cinema. Eerst zien, dan betalen.",
@@ -1259,6 +1291,8 @@ var I18N={
   faq8_q:"Wat als ik hulp wil?",faq8_a:"Je kunt je site ook persoonlijk door de Captain laten bouwen en begeleiden — ter plaatse, met de hand. Neem gewoon contact op.",
   upsell_h:"Liever alles uit één hand?",upsell_p:"Als je het niet zelf wilt doen: de Captain bouwt je site persoonlijk, ter plaatse, met individuele begeleiding — tot in de awardklasse.",upsell_btn:"Captain het laten doen",
   footer_owner:"Thomas Knörnschild",footer_imprint:"Colofon",footer_privacy:"Privacy",footer_terms:"Voorwaarden",footer_contact:"Contact",
+  foot_barrierefrei:"Toegankelijkheid",
+  foot_ki_hinweis:"Transparantie: deze website is door CaptainForge met AI-ondersteuning ontworpen en gebouwd. De filmscènes, de wachter, het oog, de stadslussen en overige illustraties zijn AI-gegenereerd en als zodanig gekenmerkt (EU AI Act, Art. 50). De voorleesfunctie gebruikt een synthetische AI-stem (tekst-naar-spraak) en leest uitsluitend de tekst van deze pagina. Geen enkele AI-inhoud toont een echte persoon.",
   steps:["Verbinden met de Captain …","Je volledige site lezen (incl. colofon, privacy, voorwaarden) …","Je teksten 1-op-1 overnemen …","Kleuren, logo & lettertype ophalen …","Je site cinematisch opnieuw vormgeven …","Kwaliteitscontrole …"],
   skip_link:"Naar de inhoud springen",
   privacy_title:"Welkom aan boord",privacy_body:"We gebruiken alleen technisch noodzakelijke opslag (je taal en instellingen) — geen tracking, geen advertentiecookies. Het webadres dat je invoert gebruiken we uitsluitend om je gratis voorbeeld te bouwen.",privacy_accept:"Begrepen, we gaan",privacy_more:"Lees privacyverklaring",capfly_hint:"Captain-game – binnenkort",capfly_label:"Vliegende Captain – game binnenkort",
@@ -1282,7 +1316,10 @@ var I18N={
   a11y_open:"Toegankelijkheid openen",a11y_title:"Toegankelijkheid",a11y_close:"Sluiten",
   a11y_fontsize:"Tekstgrootte",a11y_fs_normal:"Normale tekstgrootte",a11y_fs_large:"Grote tekst",a11y_fs_xlarge:"Extra grote tekst",
   a11y_contrast:"Contrast verhogen",a11y_motion:"Beweging beperken",
-  a11y_read:"Pagina voorlezen",a11y_stop:"Voorlezen stoppen"
+  a11y_read:"Pagina voorlezen · AI-stem",a11y_stop:"Voorlezen stoppen",
+  a11y_read_sub:"Synthetische AI-stem (tekst-naar-spraak), leest alleen de paginatekst.",
+  a11y_read_unavail:"Niet beschikbaar in deze browser",
+  a11y_bf_link:"Toegankelijkheidsverklaring"
  },
  ar:{
   title:"فرونت بيج كابتن — موقعك بحُلّة عصرية. شاهِد أولاً، ثم ادفع.",
@@ -1355,6 +1392,8 @@ var I18N={
   faq8_q:"ماذا لو أردتُ مساعدة؟",faq8_a:"يمكنك أيضًا أن يبني الكابتن موقعك ويعتني به شخصيًا — في موقعك، يدويًا. تواصل معنا ببساطة.",
   upsell_h:"تفضّل كل شيء من جهة واحدة؟",upsell_p:"إن لم ترغب في فعلها بنفسك: يبني الكابتن موقعك شخصيًا، في موقعك، برعاية فردية — حتى مستوى الجوائز.",upsell_btn:"دع الكابتن يتولّى الأمر",
   footer_owner:"توماس كنورنشيلد",footer_imprint:"البيانات القانونية",footer_privacy:"الخصوصية",footer_terms:"الشروط",footer_contact:"تواصل",
+  foot_barrierefrei:"إمكانية الوصول",
+  foot_ki_hinweis:"الشفافية: تم تصميم وبناء هذا الموقع بواسطة CaptainForge بمساعدة الذكاء الاصطناعي. مشاهد الفيلم، الحارس، العين، حلقات المدينة والرسوم التوضيحية الأخرى مُولَّدة بالذكاء الاصطناعي ومُعلَّمة على هذا النحو (EU AI Act, Art. 50). تستخدم وظيفة القراءة الصوتية صوتًا اصطناعيًا بالذكاء الاصطناعي (تحويل النص إلى كلام) وتقرأ فقط نص هذه الصفحة. لا يُظهر أي محتوى بالذكاء الاصطناعي شخصًا حقيقيًا.",
   steps:["جارٍ الاتصال بالكابتن …","قراءة موقعك بالكامل (بما في ذلك البيانات القانونية والخصوصية والشروط) …","نقل نصوصك كما هي تمامًا …","جلب الألوان والشعار والخطوط …","إعادة تصميم موقعك سينمائيًا …","فحص الجودة …"],
   skip_link:"تخطَّ إلى المحتوى",
   privacy_title:"أهلاً بك على متن السفينة",privacy_body:"نستخدم فقط تخزينًا ضروريًا تقنيًا (لغتك وإعداداتك) — بلا تتبّع وبلا ملفّات تعريف إعلانية. العنوان الذي تُدخله يُستخدم فقط لإنشاء معاينتك المجانية.",privacy_accept:"فهمت، لننطلق",privacy_more:"اقرأ سياسة الخصوصية",capfly_hint:"لعبة الكابتن – قريبًا",capfly_label:"الكابتن الطائر – اللعبة قريبًا",
@@ -1378,7 +1417,10 @@ var I18N={
   a11y_open:"فتح إمكانية الوصول",a11y_title:"إمكانية الوصول",a11y_close:"إغلاق",
   a11y_fontsize:"حجم الخط",a11y_fs_normal:"حجم خط عادي",a11y_fs_large:"خط كبير",a11y_fs_xlarge:"خط كبير جدًا",
   a11y_contrast:"زيادة التباين",a11y_motion:"تقليل الحركة",
-  a11y_read:"قراءة الصفحة بصوت عالٍ",a11y_stop:"إيقاف القراءة"
+  a11y_read:"قراءة الصفحة · صوت ذكاء اصطناعي",a11y_stop:"إيقاف القراءة",
+  a11y_read_sub:"صوت ذكاء اصطناعي (تحويل النص إلى كلام)، يقرأ نص الصفحة فقط.",
+  a11y_read_unavail:"غير متاح في هذا المتصفح",
+  a11y_bf_link:"بيان إمكانية الوصول"
  }
 };
 var cur='de';
@@ -1408,9 +1450,9 @@ function setLang(l){
   if(pb)pb.textContent=(chosen==='B')?dict.pick_chosen:dict.pick_btn;
   /* Helfer-Widget: Chips bei Sprachwechsel neu (Verlauf bleibt erhalten) */
   if(typeof FPC!=='undefined'&&FPC&&FPC.relang)FPC.relang();
-  /* A11y: laufendes Vorlesen stoppen (Sprache ändert sich) + Button-Text neu */
-  if(typeof speakStop==='function')speakStop();
-  if(typeof paintSpeak==='function')paintSpeak();
+  /* A11y: cf-layer stoppt das Vorlesen selbst über seinen eigenen html[lang]-MutationObserver;
+     hier nur den eigenen Knopf/Subzeile neu zeichnen (Text kommt aus data-i18n oben, Zustand aus cf-layer). */
+  if(typeof cfSpeakPaint==='function')cfSpeakPaint();
   try{localStorage.setItem('fpc_lang',l);}catch(e){}
 }
 /* Film-Regie + Sterne */
@@ -2071,75 +2113,67 @@ function setFontSize(n){
 }
 function applyHC(){document.documentElement.classList.toggle('hc',!!A11Y.hc);var b=document.getElementById('hcToggle');if(b)b.setAttribute('aria-pressed',A11Y.hc?'true':'false');}
 function toggleHC(){A11Y.hc=!A11Y.hc;applyHC();a11ySave();}
-function applyMotion(){document.documentElement.classList.toggle('no-motion',!!A11Y.motion);var b=document.getElementById('motionToggle');if(b)b.setAttribute('aria-pressed',A11Y.motion?'true':'false');}
+/* Pausiert alle Autoplay-Videos der Seite (dsgate-eye, augevid, theater-scan, prevbg, pakete-bg — alle 5),
+   nicht nur die per CSS ausgeblendeten. Solange A11Y.motion aktiv ist, wird ein erneutes Starten abgefangen
+   (Capture-Listener auf 'play'), analog zu cf-layer.js videosAnhalten()/cf-ruhe (siehe BERICHT Abschnitt 5). */
+function pauseAlleVideos(){
+  var v=document.getElementsByTagName('video'),i;
+  for(i=0;i<v.length;i++){try{if(!v[i].paused){v[i].pause();}}catch(e){}}
+}
+document.addEventListener('play',function(e){
+  if(A11Y.motion&&e.target&&e.target.tagName==='VIDEO'){try{e.target.pause();}catch(err){}}
+},true);
+function applyMotion(){document.documentElement.classList.toggle('no-motion',!!A11Y.motion);var b=document.getElementById('motionToggle');if(b)b.setAttribute('aria-pressed',A11Y.motion?'true':'false');if(A11Y.motion){pauseAlleVideos();}}
 function toggleMotion(){A11Y.motion=!A11Y.motion;applyMotion();a11ySave();}
 /* Panel öffnen/schließen (tastatur-bedienbar, Esc schließt) */
+var _a11ySpeakPoll=null;
 function a11yOpen(){
   var p=document.getElementById('a11yPanel'),l=document.getElementById('a11yLaunch');
   if(!p)return;p.classList.add('on');if(l)l.setAttribute('aria-expanded','true');
   var first=document.getElementById('fsA');setTimeout(function(){try{first.focus();}catch(e){}},60);
+  cfSpeakPaint();
+  if(_a11ySpeakPoll)clearInterval(_a11ySpeakPoll);
+  _a11ySpeakPoll=setInterval(cfSpeakPaint,400);
 }
 function a11yClose(){
   var p=document.getElementById('a11yPanel'),l=document.getElementById('a11yLaunch');
   if(!p)return;p.classList.remove('on');if(l){l.setAttribute('aria-expanded','false');try{l.focus();}catch(e){}}
+  if(_a11ySpeakPoll){clearInterval(_a11ySpeakPoll);_a11ySpeakPoll=null;}
 }
 function a11yToggle(){var p=document.getElementById('a11yPanel');if(p&&p.classList.contains('on'))a11yClose();else a11yOpen();}
 document.addEventListener('keydown',function(e){
   if(e.key==='Escape'){var p=document.getElementById('a11yPanel');if(p&&p.classList.contains('on')){e.stopPropagation();a11yClose();}}
 });
-/* ===== Vorlesen (Web Speech) ===== */
-var _speaking=false;
-var SPEECH_OK=('speechSynthesis'in window)&&(typeof SpeechSynthesisUtterance!=='undefined');
-var SPEECH_LANG={de:'de-DE',en:'en-US',fr:'fr-FR',nl:'nl-NL',ar:'ar-SA'};
-function speakStop(){if(!SPEECH_OK)return;try{window.speechSynthesis.cancel();}catch(e){}_speaking=false;paintSpeak();}
-function speakLabel(){var d=I18N[cur]||I18N.de;return _speaking?(d.a11y_stop||'Stop'):(d.a11y_read||'Read');}
-function paintSpeak(){
-  var b=document.getElementById('speakBtn'),l=document.getElementById('speakLabel');
-  if(b)b.classList.toggle('speaking',_speaking);
-  if(l)l.textContent=speakLabel();
-  if(b)b.setAttribute('aria-pressed',_speaking?'true':'false');
+/* ===== Vorlesen: geteilte CaptainForge-Schicht (window.cfVorlesen aus cf-layer.js) =====
+   Eigener Knopf bleibt (data-cf-eigenes-panel), ruft aber dieselbe Vorlese-Engine wie alle anderen
+   Seiten auf, damit Leiste/Pause/Stopp einheitlich sind und keine zweite Stimme parallel laufen kann. */
+function cfSpeakAvailable(){return !!(window.cfVorlesen&&window.cfVorlesen.verfuegbar&&window.cfVorlesen.verfuegbar());}
+function cfSpeakActive(){return !!(window.cfVorlesen&&window.cfVorlesen.aktiv&&window.cfVorlesen.aktiv());}
+function cfSpeakPaint(){
+  var b=document.getElementById('speakBtn'),sub=document.getElementById('a11ySpeakSub');
+  if(!b)return;
+  var vf=cfSpeakAvailable(),aktiv=cfSpeakActive();
+  b.disabled=!vf;
+  b.classList.toggle('speaking',aktiv);
+  b.setAttribute('aria-pressed',aktiv?'true':'false');
+  if(sub){
+    var d=I18N[cur]||I18N.de;
+    sub.textContent=vf?(d.a11y_read_sub||''):((d.a11y_read_sub||'')+' — '+(d.a11y_read_unavail||''));
+  }
 }
-/* Sammelt den sichtbaren Kern-Inhalt (Hero + Lead + Kern-Sektionen), keine Deko/versteckten Teile */
-function collectReadText(){
-  var sels=['#start h1','#start .lead',
-            '#sogehts .sec-h h2','#sogehts .sec-sub',
-            '.st3 h3','.st3 p',
-            '.tcard h3','.tcard p',
-            '#preis .sec-h h2','#preis .sec-sub',
-            '.pcard .pname','.pcard .pdesc',
-            '#faq .sec-h h2','#faq details summary','#faq details p'];
-  var parts=[];
-  sels.forEach(function(s){
-    document.querySelectorAll(s).forEach(function(el){
-      if(el.closest('[aria-hidden=true]'))return;
-      var t=(el.textContent||'').replace(/\s+/g,' ').trim();
-      if(t)parts.push(t);
-    });
-  });
-  return parts.join('. ');
+function cfSpeakToggle(){
+  if(!cfSpeakAvailable())return;
+  window.cfVorlesen.toggle();
+  cfSpeakPaint();
 }
-function toggleSpeak(){
-  if(!SPEECH_OK)return;
-  if(_speaking){speakStop();return;}
-  var text=collectReadText();if(!text)return;
-  try{
-    window.speechSynthesis.cancel();
-    var u=new SpeechSynthesisUtterance(text);
-    u.lang=SPEECH_LANG[cur]||'de-DE';
-    u.rate=1;u.pitch=1;
-    u.onend=function(){_speaking=false;paintSpeak();};
-    u.onerror=function(){_speaking=false;paintSpeak();};
-    _speaking=true;paintSpeak();
-    window.speechSynthesis.speak(u);
-  }catch(e){_speaking=false;paintSpeak();}
-}
-/* Init: gespeicherte Einstellungen anwenden; Bewegung-Default = OS-Präferenz; Vorlese-Button nur wenn unterstützt */
+/* Init: gespeicherte Einstellungen anwenden; Bewegung-Default = OS-Präferenz.
+   cf-layer.js lädt "defer" und ist beim Ausführen dieses Inline-Scripts noch nicht fertig geladen —
+   darum wird der Vorlese-Zustand zusätzlich nach dem load-Event nachgezeichnet. */
 (function initA11y(){
   try{var s=localStorage.getItem('fpc_a11y');if(s){var o=JSON.parse(s);if(o){A11Y.fs=(o.fs===2||o.fs===3)?o.fs:1;A11Y.hc=!!o.hc;A11Y.motion=('motion'in o)?!!o.motion:reduce;}}else{A11Y.motion=reduce;}}catch(e){A11Y.motion=reduce;}
   setFontSize(A11Y.fs);applyHC();applyMotion();
-  var sb=document.getElementById('speakBtn');
-  if(sb)sb.style.display=SPEECH_OK?'':'none';
-  paintSpeak();
+  cfSpeakPaint();
+  window.addEventListener('load',cfSpeakPaint);
 })();
 
 /* ===================== FLIEGENDER CAPTAIN (capFly) ===================== */
