@@ -855,6 +855,7 @@ if(MOTOR_BASE&&location.protocol==='https:'&&/^http:\/\//i.test(MOTOR_BASE)){
 }
 var MOTOR_ON=false;        /* true erst, wenn /api/health den Captain bestätigt */
 var jobId=null;            /* aktueller Build-Job (null im Demo) */
+var buildOk=false;         /* true erst nach /api/status done|done_with_warnings — Kauf-Pflichtbedingung (M2 P1-1) */
 var styURLs={A:"",B:""};   /* Live-Vorschau-URLs der beiden Stile (Motor-Fall) */
 function probeMotor(){
   if(!MOTOR_BASE)return Promise.resolve(false);
@@ -954,7 +955,7 @@ var I18N={
   co_cref:"Freiwillig: Ihr dürft meine fertige Seite als Referenz/Beispiel zeigen und verlinken. (Keine Pflicht — keine Auswirkung auf Preis oder Leistung.)",
   co_paybtn:"Sicher bezahlen & Dateien holen",co_secure:"Zahlung sicher über Stripe",
   co_paynote:"Du zahlst erst jetzt, nachdem du dein fertiges Ergebnis gesehen hast. Klappt der Bau einmal nicht, zahlst du nichts.",
-  order_one:"Classic",order_classic:"Classic / Zeitgenössisch",order_cinematic:"Cinematic",
+  order_one:"Classic",order_cinematic:"Cinematic",
   done_h:"Fast geschafft — wir prüfen deine Zahlung.",done_p:"Sobald deine Zahlung eingegangen und verifiziert ist, schalten wir deinen Download hier frei.",
   done_dl1:"Website-Dateien herunterladen (.zip)",done_dl2:"Direkt online stellen (deine-firma.frontpagecaptain.de)",
   pay_pending:"Zahlung wird geprüft … Dieses Fenster aktualisiert sich automatisch, sobald deine Zahlung eingegangen ist.",
@@ -973,8 +974,10 @@ var I18N={
   lb_dialog:"Vorschau in voller Größe",lb_close:"Vorschau schließen",
   price_h:"Ein fairer Festpreis.",price_sub:"Kein „ab“, keine Überraschung. Du weißt vorher genau, was es kostet.",
   price_badge:"Empfohlen",
-  price_card1_h:"Classic / Zeitgenössisch — 777 €",price_card1_p:"Eine moderne Version deiner Seite in deinem Wunsch-Stil — alle Dateien zum Download, inkl. Rechtstexte.",
-  price_card2_h:"Cinematic",/* Ankerpreis entfernt 2026-08-05: Preis fuer ein nicht existierendes Produkt (Risiko §5a UWG) */ pak_vor_price:"Preis auf Anfrage",price_card2_p:"Deine Seite + filmischer Hintergrund aus deinen Bildern + Logo filmisch inszeniert.",
+  /* B-184/B-155 (M2 Punkt 5): alte Preiskarte "Classic / Zeitgenössisch — 777 €" + doppelte
+     Cinematic-Kurzbeschreibung entfernt — es bleibt EINE Karte "Cinematic Frontend" (Text im
+     pak-grid-HTML, unverändert). pak_vor_price bleibt, wird noch verwendet (data-i18n). */
+  pak_vor_price:"Preis auf Anfrage",
   price_card3_h:"Vor-Ort Captain-Edition",price_card3_p:"Das Auge baut deine Seite persönlich, vor Ort, mit individueller Betreuung — bis zur Award-Liga.",
   price_btn:"Jetzt kostenlos ansehen",
   faq_h:"Häufige Fragen.",
@@ -1016,7 +1019,9 @@ var I18N={
   a11y_read:"Seite vorlesen · KI-Stimme",a11y_stop:"Vorlesen stoppen",
   a11y_read_sub:"Synthetische KI-Stimme (Text-zu-Sprache), liest nur den Seitentext.",
   a11y_read_unavail:"In diesem Browser nicht verfügbar",
-  a11y_bf_link:"Erklärung zur Barrierefreiheit"
+  a11y_bf_link:"Erklärung zur Barrierefreiheit",
+  err_motor_down:"Der Captain-Motor ist gerade nicht erreichbar. Bitte in ein paar Minuten noch einmal versuchen — es wird nichts berechnet.",
+  err_retry:"Nochmal versuchen"
  },
  en:{
   title:"Frontpage Captain — Your website becomes cinema. See it first, then pay.",
@@ -1055,7 +1060,7 @@ var I18N={
   co_cref:"Optional: You may show and link to my finished site as a reference/example. (Not required — no effect on price or service.)",
   co_paybtn:"Pay securely & get the files",co_secure:"Payment secured by Stripe",
   co_paynote:"You only pay now, after seeing your finished result. If the build ever fails, you pay nothing.",
-  order_one:"Classic",order_classic:"Classic / Contemporary",order_cinematic:"Cinematic",
+  order_one:"Classic",order_cinematic:"Cinematic",
   done_h:"Almost there — we're verifying your payment.",done_p:"As soon as your payment has arrived and been verified, we unlock your download right here.",
   done_dl1:"Download website files (.zip)",done_dl2:"Put it online directly (your-company.frontpagecaptain.de)",
   pay_pending:"Verifying payment … This window updates automatically as soon as your payment has arrived.",
@@ -1074,8 +1079,10 @@ var I18N={
   lb_dialog:"Full-size preview",lb_close:"Close preview",
   price_h:"One fair fixed price.",price_sub:"No “from”, no surprises. You know exactly what it costs up front.",
   price_badge:"Recommended",
-  price_card1_h:"Classic / Contemporary — 777 €",price_card1_p:"A modern version of your site in your chosen style — all files to download, incl. legal texts.",
-  price_card2_h:"Cinematic",/* Ankerpreis entfernt 2026-08-05: Preis fuer ein nicht existierendes Produkt (Risiko §5a UWG) */ pak_vor_price:"Price on request",price_card2_p:"Your site + a cinematic background made from your own images + your logo cinematically staged.",
+  /* B-184/B-155 (M2 Punkt 5): alte Preiskarte "Classic / Contemporary — 777 €" + doppelte
+     Cinematic-Kurzbeschreibung entfernt — es bleibt EINE Karte "Cinematic Frontend" (Text im
+     pak-grid-HTML, unverändert). pak_vor_price bleibt, wird noch verwendet (data-i18n). */
+  pak_vor_price:"Price on request",
   price_card3_h:"On-site Captain Edition",price_card3_p:"The Captain builds your site in person, on site, with individual support — all the way to award level.",
   price_btn:"See it free now",
   faq_h:"Frequently asked.",
@@ -1117,7 +1124,9 @@ var I18N={
   a11y_read:"Read page aloud · AI voice",a11y_stop:"Stop reading",
   a11y_read_sub:"Synthetic AI voice (text to speech), reads the page text only.",
   a11y_read_unavail:"Not available in this browser",
-  a11y_bf_link:"Accessibility statement"
+  a11y_bf_link:"Accessibility statement",
+  err_motor_down:"The Captain engine is not reachable right now. Please try again in a few minutes — nothing will be charged.",
+  err_retry:"Try again"
  },
  fr:{
   title:"Frontpage Captain — Votre site devient cinéma. Voir d'abord, payer ensuite.",
@@ -1156,7 +1165,7 @@ var I18N={
   co_cref:"Facultatif : vous pouvez présenter et mettre en lien mon site terminé comme référence/exemple. (Sans obligation — aucun effet sur le prix ou la prestation.)",
   co_paybtn:"Payer en sécurité & récupérer les fichiers",co_secure:"Paiement sécurisé via Stripe",
   co_paynote:"Vous ne payez que maintenant, après avoir vu votre résultat fini. Si la création échoue, vous ne payez rien.",
-  order_one:"Classic",order_classic:"Classic / Contemporain",order_cinematic:"Cinématique",
+  order_one:"Classic",order_cinematic:"Cinématique",
   done_h:"Presque fini — nous vérifions votre paiement.",done_p:"Dès que votre paiement est reçu et vérifié, nous débloquons votre téléchargement ici.",
   done_dl1:"Télécharger les fichiers du site (.zip)",done_dl2:"Mettre en ligne directement (votre-entreprise.frontpagecaptain.de)",
   pay_pending:"Vérification du paiement … Cette fenêtre se met à jour automatiquement dès que votre paiement est reçu.",
@@ -1175,8 +1184,10 @@ var I18N={
   lb_dialog:"Aperçu en grand format",lb_close:"Fermer l'aperçu",
   price_h:"Un prix fixe et juste.",price_sub:"Pas de « à partir de », pas de surprise. Vous savez à l'avance ce que ça coûte.",
   price_badge:"Recommandé",
-  price_card1_h:"Classic / Contemporain — 777 €",price_card1_p:"Une version moderne de votre site dans le style de votre choix — tous les fichiers à télécharger, textes légaux inclus.",
-  price_card2_h:"Cinématique",/* Ankerpreis entfernt 2026-08-05: Preis fuer ein nicht existierendes Produkt (Risiko §5a UWG) */ pak_vor_price:"Prix sur demande",price_card2_p:"Votre site + un arrière-plan cinématographique réalisé à partir de vos images + votre logo mis en scène de façon cinématique.",
+  /* B-184/B-155 (M2 Punkt 5): alte Preiskarte "Classic / Contemporain — 777 €" + doppelte
+     Cinematic-Kurzbeschreibung entfernt — es bleibt EINE Karte "Cinematic Frontend" (Text im
+     pak-grid-HTML, unverändert). pak_vor_price bleibt, wird noch verwendet (data-i18n). */
+  pak_vor_price:"Prix sur demande",
   price_card3_h:"Édition Captain sur place",price_card3_p:"Le Captain crée votre site en personne, sur place, avec un suivi individuel — jusqu'au niveau des prix.",
   price_btn:"Voir gratuitement maintenant",
   faq_h:"Questions fréquentes.",
@@ -1218,7 +1229,9 @@ var I18N={
   a11y_read:"Lire la page · voix IA",a11y_stop:"Arrêter la lecture",
   a11y_read_sub:"Voix IA synthétique (synthèse vocale), lit uniquement le texte de la page.",
   a11y_read_unavail:"Non disponible dans ce navigateur",
-  a11y_bf_link:"Déclaration d'accessibilité"
+  a11y_bf_link:"Déclaration d'accessibilité",
+  err_motor_down:"Le moteur Captain est momentanément injoignable. Merci de réessayer dans quelques minutes — rien ne sera facturé.",
+  err_retry:"Réessayer"
  },
  nl:{
   title:"Frontpage Captain — Jouw website wordt cinema. Eerst zien, dan betalen.",
@@ -1257,7 +1270,7 @@ var I18N={
   co_cref:"Vrijwillig: jullie mogen mijn afgewerkte site als referentie/voorbeeld tonen en eraan linken. (Geen verplichting — geen invloed op prijs of dienst.)",
   co_paybtn:"Veilig betalen & bestanden ophalen",co_secure:"Betaling veilig via Stripe",
   co_paynote:"Je betaalt pas nu, nadat je je afgewerkte resultaat hebt gezien. Lukt de bouw een keer niet, dan betaal je niets.",
-  order_one:"Classic",order_classic:"Classic / Eigentijds",order_cinematic:"Cinematisch",
+  order_one:"Classic",order_cinematic:"Cinematisch",
   done_h:"Bijna klaar — we verifiëren je betaling.",done_p:"Zodra je betaling binnen is en geverifieerd, schakelen we je download hier vrij.",
   done_dl1:"Websitebestanden downloaden (.zip)",done_dl2:"Direct online zetten (jouw-bedrijf.frontpagecaptain.de)",
   pay_pending:"Betaling wordt gecontroleerd … Dit venster werkt automatisch bij zodra je betaling binnen is.",
@@ -1276,8 +1289,10 @@ var I18N={
   lb_dialog:"Voorvertoning op volledig formaat",lb_close:"Voorvertoning sluiten",
   price_h:"Eén eerlijke vaste prijs.",price_sub:"Geen ‘vanaf’, geen verrassing. Je weet vooraf precies wat het kost.",
   price_badge:"Aanbevolen",
-  price_card1_h:"Classic / Eigentijds — 777 €",price_card1_p:"Eén moderne versie van je site in je gewenste stijl — alle bestanden om te downloaden, incl. juridische teksten.",
-  price_card2_h:"Cinematisch",/* Ankerpreis entfernt 2026-08-05: Preis fuer ein nicht existierendes Produkt (Risiko §5a UWG) */ pak_vor_price:"Prijs op aanvraag",price_card2_p:"Je site + een filmische achtergrond uit je eigen beelden + je logo filmisch in scène gezet.",
+  /* B-184/B-155 (M2 Punkt 5): alte Preiskarte "Classic / Eigentijds — 777 €" + doppelte
+     Cinematic-Kurzbeschreibung entfernt — es bleibt EINE Karte "Cinematic Frontend" (Text im
+     pak-grid-HTML, unverändert). pak_vor_price bleibt, wird noch verwendet (data-i18n). */
+  pak_vor_price:"Prijs op aanvraag",
   price_card3_h:"Captain-editie op locatie",price_card3_p:"De Captain bouwt je site persoonlijk, ter plaatse, met individuele begeleiding — tot in de awardklasse.",
   price_btn:"Nu gratis bekijken",
   faq_h:"Veelgestelde vragen.",
@@ -1319,7 +1334,9 @@ var I18N={
   a11y_read:"Pagina voorlezen · AI-stem",a11y_stop:"Voorlezen stoppen",
   a11y_read_sub:"Synthetische AI-stem (tekst-naar-spraak), leest alleen de paginatekst.",
   a11y_read_unavail:"Niet beschikbaar in deze browser",
-  a11y_bf_link:"Toegankelijkheidsverklaring"
+  a11y_bf_link:"Toegankelijkheidsverklaring",
+  err_motor_down:"De Captain-motor is op dit moment niet bereikbaar. Probeer het over een paar minuten opnieuw — er wordt niets berekend.",
+  err_retry:"Opnieuw proberen"
  },
  ar:{
   title:"فرونت بيج كابتن — موقعك بحُلّة عصرية. شاهِد أولاً، ثم ادفع.",
@@ -1358,7 +1375,7 @@ var I18N={
   co_cref:"اختياري: يجوز لكم عرض موقعي المُنجَز كمرجع/مثال والربط إليه. (غير إلزامي — لا يؤثر في السعر أو الخدمة.)",
   co_paybtn:"ادفع بأمان واحصل على الملفات",co_secure:"الدفع آمن عبر Stripe",
   co_paynote:"تدفع الآن فقط، بعد أن ترى نتيجتك المُنجَزة. وإن تعذّر البناء، فلن تدفع شيئًا.",
-  order_one:"كلاسيكي",order_classic:"كلاسيكي / معاصر",order_cinematic:"سينمائي",
+  order_one:"كلاسيكي",order_cinematic:"سينمائي",
   done_h:"أوشكنا على الانتهاء — نتحقق من دفعتك.",done_p:"بمجرد وصول دفعتك والتحقق منها، نفتح لك التنزيل هنا.",
   done_dl1:"تنزيل ملفات الموقع (.zip)",done_dl2:"النشر مباشرةً (your-company.frontpagecaptain.de)",
   pay_pending:"يتم التحقق من الدفع … تتحدّث هذه النافذة تلقائياً بمجرد وصول دفعتك.",
@@ -1377,8 +1394,10 @@ var I18N={
   lb_dialog:"معاينة بالحجم الكامل",lb_close:"إغلاق المعاينة",
   price_h:"سعر ثابت وعادل.",price_sub:"بلا «ابتداءً من»، وبلا مفاجآت. تعرف مسبقًا تمامًا كم سيكلّف.",
   price_badge:"موصى به",
-  price_card1_h:"كلاسيكي / معاصر — 777 €",price_card1_p:"نسخة عصرية من موقعك بالأسلوب الذي تريده — كل الملفات للتنزيل، شامل النصوص القانونية.",
-  price_card2_h:"سينمائي",/* Ankerpreis entfernt 2026-08-05: Preis fuer ein nicht existierendes Produkt (Risiko §5a UWG) */ pak_vor_price:"السعر عند الطلب",price_card2_p:"موقعك + خلفية سينمائية من صورك + شعارك مُقدَّم بأسلوب سينمائي.",
+  /* B-184/B-155 (M2 Punkt 5): alte Preiskarte "كلاسيكي / معاصر — 777 €" + doppelte
+     Cinematic-Kurzbeschreibung entfernt — es bleibt EINE Karte "Cinematic Frontend" (Text im
+     pak-grid-HTML, unverändert). pak_vor_price bleibt, wird noch verwendet (data-i18n). */
+  pak_vor_price:"السعر عند الطلب",
   price_card3_h:"إصدار الكابتن في الموقع",price_card3_p:"يبني الكابتن موقعك شخصيًا، في موقعك، برعاية فردية — حتى مستوى الجوائز.",
   price_btn:"شاهِد مجانًا الآن",
   faq_h:"أسئلة شائعة.",
@@ -1420,7 +1439,9 @@ var I18N={
   a11y_read:"قراءة الصفحة · صوت ذكاء اصطناعي",a11y_stop:"إيقاف القراءة",
   a11y_read_sub:"صوت ذكاء اصطناعي (تحويل النص إلى كلام)، يقرأ نص الصفحة فقط.",
   a11y_read_unavail:"غير متاح في هذا المتصفح",
-  a11y_bf_link:"بيان إمكانية الوصول"
+  a11y_bf_link:"بيان إمكانية الوصول",
+  err_motor_down:"محرك الكابتن غير متاح حاليًا. يرجى المحاولة مرة أخرى بعد بضع دقائق — لن يتم احتساب أي تكلفة.",
+  err_retry:"حاول مرة أخرى"
  }
 };
 var cur='de';
@@ -1587,20 +1608,28 @@ function startPreview(){if(_running)return;
   bar.style.width='0%';
   var t0=Date.now(),raf=0;(function tk(){clk.textContent=fmt(Date.now()-t0);raf=requestAnimationFrame(tk);})();
 
-  /* ----- DEMO-FALLBACK (unverändertes Verhalten, wenn kein Motor) ----- */
+  /* ----- MOTOR-AUSFALL (M2 P1-1): ehrliche Störung statt Bau-Theater -----
+     Vorher lief hier ein simulierter Fortschrittsbalken, der am Ende #preview einblendete, als wäre
+     wirklich gebaut worden — der Kauf-Knopf ließ sich danach freischalten, obwohl nie ein echter Job
+     existierte (genau das Loch, das 08.–13.09. offen war). Jetzt: kein Fortschrittstheater, kein
+     #preview, sofort die ehrliche Meldung + Kontakt-Link. gate()/pay() verweigern zusätzlich jeden
+     Kauf ohne MOTOR_ON+jobId+buildOk — das hier ist die ehrliche Kundenkommunikation dazu. */
   if(!MOTOR_ON){
-    var STP=STEPS();
-    var i=0,iv=setInterval(function(){if(i<STP.length){txt.innerHTML=(host?'<b style="color:var(--teal)">'+esc(host)+'</b> · ':'')+STP[i];bar.style.width=Math.round((i+1)/STP.length*100)+'%';i++;}
-      else{clearInterval(iv);cancelAnimationFrame(raf);document.getElementById('preview').classList.add('on');document.getElementById('preview').scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('goBtn').disabled=false;_running=false;}},1150);
+    cancelAnimationFrame(raf);
+    document.getElementById('goBtn').disabled=false;_running=false;
+    showBuildError('motor_down');
     return;
   }
 
   /* ----- ECHTER BAU über den Captain-Motor ----- */
+  buildOk=false;
   _theaterFx={raf:raf,t0:t0,host:host,bar:bar,txt:txt,stepI:0};
   var STP=STEPS();txt.innerHTML=(host?'<b style="color:var(--teal)">'+esc(host)+'</b> · ':'')+STP[0];
   /* Bot-Schutz: mit Sitekey Token holen, ohne Sitekey leerer String → Body wie heute (kein cfToken). */
   getTurnstileToken().then(function(cfToken){
-    var payload={url:url,prefs:collectPrefs()};
+    /* kino/herofilm/typo3d/paket: M2-Vertrag Punkt 1 — Motor baut ohne diese Flags heute 0 Bytes Kino,
+       obwohl "Cinematic Frontend" das einzige verkaufte Produkt ist (B-157/P3-KINO §2). */
+    var payload={url:url,prefs:collectPrefs(),kino:true,herofilm:true,typo3d:true,paket:"cinematic"};
     if(payload.prefs.wish)payload.brief=payload.prefs.wish;   /* Abwärtskompat: Wunsch auch als brief */
     if(cfToken)payload.cfToken=cfToken;
     fetch(MOTOR_BASE+"/api/build",{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
@@ -1663,7 +1692,15 @@ function renderVariants(result){
       return;                                   /* NIE die Seite eines anderen Kunden zeigen */
     }
   }catch(e){/* Netz darf nie den Bau kippen */}
+  buildOk=true;   /* echter Bau, status done|done_with_warnings — Kauf-Voraussetzung erfüllt (M2 P1-1) */
   var aPath=v.zeitgenoessisch||'',bPath=v.cinematic||'';
+  /* M2 Vertrag Punkt 4: /api/status liefert künftig NUR NOCH EINEN Eintrag ({"cinematic":url}).
+     Robust für 1 UND 2 Einträge: fehlt "cinematic" (unerwarteter Key) UND "zeitgenoessisch",
+     aber es existiert genau ein Eintrag, nimm den — statt eine leere Vorschau zu zeigen. */
+  if(!bPath&&!aPath){
+    var _vkeys=Object.keys(v);
+    if(_vkeys.length)bPath=v[_vkeys[0]]||'';
+  }
   styURLs.A=aPath?(MOTOR_BASE+aPath):'';
   styURLs.B=bPath?(MOTOR_BASE+bPath):'';
   var src=styURLs.B||styURLs.A;
@@ -1698,22 +1735,34 @@ function showBuildError(kind){
   _running=false;document.getElementById('goBtn').disabled=false;
   var th=document.getElementById('theater');th.classList.add('on');
   var old=document.getElementById('builderr');if(old)old.remove();
-  var de=(cur!=='en');
-  var head=de?'Der Captain konnte gerade nicht bauen.':'The Captain could not build right now.';
-  var body=de?'Du zahlst nichts. Magst du es nochmal versuchen?':'You pay nothing. Want to try again?';
-  var sub=kind?('Code: '+esc(String(kind))):'';
-  var btn=de?'Nochmal versuchen':'Try again';
   var box=document.createElement('div');box.className='builderr';box.id='builderr';
-  box.innerHTML='<div class="ehead">'+esc(head)+'</div><div>'+esc(body)+'</div>'+(sub?'<div class="esub">'+sub+'</div>':'')+'<button type="button" onclick="resetBuild()">'+esc(btn)+'</button>';
+  if(kind==='motor_down'){
+    /* M2 P1-1: ehrliche, 5-sprachige Störungsmeldung bei Motor-Ausfall — kein Bau-Theater, kein #preview. */
+    var d=I18N[cur]||I18N.de;
+    var msg=d.err_motor_down||I18N.de.err_motor_down;
+    var contact=d.footer_contact||I18N.de.footer_contact||'Kontakt';
+    var retry=d.err_retry||I18N.de.err_retry||'Nochmal versuchen';
+    box.innerHTML='<div class="ehead">'+esc(msg)+'</div>'
+      +'<div class="esub"><a href="kontakt.html" target="_self">'+esc(contact)+'</a></div>'
+      +'<button type="button" onclick="resetBuild()">'+esc(retry)+'</button>';
+  }else{
+    var de=(cur!=='en');
+    var head=de?'Der Captain konnte gerade nicht bauen.':'The Captain could not build right now.';
+    var body=de?'Du zahlst nichts. Magst du es nochmal versuchen?':'You pay nothing. Want to try again?';
+    var sub=kind?('Code: '+esc(String(kind))):'';
+    var btn=de?'Nochmal versuchen':'Try again';
+    box.innerHTML='<div class="ehead">'+esc(head)+'</div><div>'+esc(body)+'</div>'+(sub?'<div class="esub">'+sub+'</div>':'')+'<button type="button" onclick="resetBuild()">'+esc(btn)+'</button>';
+  }
   th.appendChild(box);
 }
 function resetBuild(){
-  jobId=null;_running=false;
+  jobId=null;_running=false;buildOk=false;
   var box=document.getElementById('builderr');if(box)box.remove();
   document.getElementById('theater').classList.remove('on');
   document.getElementById('tbar').style.width='0%';
   document.getElementById('goBtn').disabled=false;
   var u=document.getElementById('url');if(u)u.focus();
+  try{probeMotor();}catch(e){}   /* Motor könnte inzwischen wieder erreichbar sein (M2 P1-1) */
 }
 function pick(which){chosen=which;chosenImg=which==='A'?'assets/monitor/proof-blanke.webp?v=h1':'assets/monitor/proof-gigacaptain.webp?v=h1';
   var sa=document.getElementById('styA');if(sa)sa.classList.toggle('sel',which==='A');
@@ -1727,12 +1776,34 @@ function pick(which){chosen=which;chosenImg=which==='A'?'assets/monitor/proof-bl
 function applyPaket(){
   var d=I18N[cur];var cine=(chosen==='B');
   document.getElementById('priceTag').innerHTML=cine?'777&nbsp;€':'777&nbsp;€';
-  var ot=document.getElementById('orderTitle');if(ot)ot.textContent=cine?(d.order_cinematic||'Cinematic'):(d.order_classic||d.order_one||'Classic');
+  /* Nur noch EIN Produkt (Cinematic Frontend, B-184/B-155) — order_classic-Fallback entfernt. */
+  var ot=document.getElementById('orderTitle');if(ot)ot.textContent=d.order_cinematic||'Cinematic';
 }
 function upgradeToggle(){applyPaket();}
-function gate(){var ok=chosen&&document.getElementById('c1').checked&&document.getElementById('c2').checked&&document.getElementById('c3').checked&&document.getElementById('c4').checked&&/.+@.+\..+/.test(document.getElementById('email').value);document.getElementById('payBtn').disabled=!ok;}
+/* M2 P1-1: Kauf nur bei echtem Bau — MOTOR_ON && jobId && buildOk (status done|done_with_warnings)
+   sind Pflichtbedingungen, zusätzlich zu den bisherigen Checkboxen/E-Mail. */
+function gate(){var ok=chosen&&MOTOR_ON&&jobId&&buildOk&&document.getElementById('c1').checked&&document.getElementById('c2').checked&&document.getElementById('c3').checked&&document.getElementById('c4').checked&&/.+@.+\..+/.test(document.getElementById('email').value);document.getElementById('payBtn').disabled=!ok;}
 /* Stripe-Direktkauf verdeckt 2026-08-05, Preis auf Anfrage — Link für spätere Reaktivierung: vorort:'https://buy.stripe.com/14A00j3ksgPpeQk6A487K05' */
 var PAYLINKS={classic:'https://buy.stripe.com/aFabJ12gocz99w05w087K04',cinematic:'https://buy.stripe.com/aFabJ12gocz99w05w087K04',vorort:'kontakt.html'};
+/* M2 Vertrag Punkt 4/B-161: Bezahllinks vom Motor holen (Single Source of Truth), sobald erreichbar.
+   Die obigen PAYLINKS bleiben NUR Fallback, falls /api/pakete nicht erreichbar ist oder (noch) keine
+   Links liefert — dann bleibt exakt das heutige Verhalten, nur mit einer Konsolen-Warnung. */
+function fetchPakete(){
+  if(!MOTOR_BASE)return;
+  fetch(MOTOR_BASE+"/api/pakete",{cache:'no-store'})
+    .then(function(r){if(!r.ok)throw 0;return r.json();})
+    .then(function(j){
+      var pk=(j&&j.pakete)||{};
+      var applied=false;
+      ['cinematic','vorort'].forEach(function(k){
+        var p=pk[k];if(!p)return;
+        var link=p.payUrl||p.url||p.link||p.stripeLink||p.checkoutUrl||'';
+        if(link&&/^https?:\/\//i.test(link)){PAYLINKS[k]=link;applied=true;}
+      });
+      if(!applied)console.warn('[FPC] /api/pakete lieferte keine Bezahllinks — bleibe bei den hartkodierten PAYLINKS (Fallback).');
+    })
+    .catch(function(){console.warn('[FPC] /api/pakete nicht erreichbar — bleibe bei den hartkodierten PAYLINKS (Fallback).');});
+}
 /* Setzt die Done-Sektion in den PENDING-Zustand zurück: Download-Knopf inert + gesperrt,
    Verified-Hinweis aus, Pending-Hinweis an. Wird VOR jedem Bezahlvorgang aufgerufen,
    damit nie ein „freigeschalteter“ Knopf aus einem alten Lauf stehenbleibt. */
@@ -1757,6 +1828,10 @@ function vorortGate(){
   return false;
 }
 function pay(){
+  /* M2 P1-1: Verteidigung in der Tiefe. gate() hält payBtn schon gesperrt ohne MOTOR_ON+jobId+buildOk,
+     aber pay() selbst verweigert zusätzlich jede Zahlung ohne echten Job — nie Stripe ohne
+     client_reference_id öffnen (das war das Loch: Zahlung ohne Auftragsbezug). */
+  if(!MOTOR_ON||!jobId||!buildOk)return false;
   var cine=(chosen==='B');
   var link=PAYLINKS.cinematic;
   /* NETZ 1: Bestellung lokal sichern, damit der Download nach Fenster-Schließen wiederkommt. */
@@ -1766,13 +1841,10 @@ function pay(){
   /* job_id an den Stripe-Link hängen, damit der Webhook im Motor weiß, welcher Auftrag bezahlt wurde
      (→ /api/delivery-Auto-Freischaltung + Recovery-Netze greifen). Stripe spiegelt client_reference_id
      in die Checkout-Session, die der Webhook ausliest. */
-  if(jobId){link += (link.indexOf('?')>=0?'&':'?') + 'client_reference_id=' + encodeURIComponent(jobId);}
+  link += (link.indexOf('?')>=0?'&':'?') + 'client_reference_id=' + encodeURIComponent(jobId);
   if(link&&link.indexOf('https://buy.stripe.com')===0){try{window.open(link,'_blank','noopener');}catch(e){}}
-  /* Download wird AUSSCHLIESSLICH durch /api/delivery (verifizierte Zahlung) freigeschaltet.
-     Ohne Motor/Job bleibt der Knopf gesperrt und ehrlich als „nach Zahlung“ markiert. */
-  if(MOTOR_ON&&MOTOR_BASE&&jobId){
-    startDeliveryPolling(jobId);
-  }
+  /* Download wird AUSSCHLIESSLICH durch /api/delivery (verifizierte Zahlung) freigeschaltet. */
+  startDeliveryPolling(jobId);
   document.getElementById('checkout').classList.remove('on');
   var done=document.getElementById('done');done.classList.add('on');done.scrollIntoView({behavior:'smooth',block:'center'});
 }
@@ -1957,7 +2029,7 @@ document.getElementById('url').addEventListener('keydown',function(e){if(e.key==
 /* Sprache initialisieren (Default Deutsch) */
 (function(){var l='de';try{var s=localStorage.getItem('fpc_lang');if(s&&I18N[s])l=s;}catch(e){}setLang(l);})();
 /* Motor prüfen (Motor-Status für API-Aufrufe) — danach NETZ 1: Bestellung wiederherstellen. */
-probeMotor().then(function(){try{restoreOrder();}catch(e){}
+probeMotor().then(function(){try{fetchPakete();}catch(e){}try{restoreOrder();}catch(e){}
   /* Auto-Start aus ?url= ERST nach Motor-Check — sonst Demo statt echtem Build bei Cold-Start */
   try{var u=new URLSearchParams(location.search).get('url');if(u){var f=document.getElementById('url');if(f&&!f.value)f.value=u;if(typeof startPreview==='function')startPreview();}}catch(e){}});
 
