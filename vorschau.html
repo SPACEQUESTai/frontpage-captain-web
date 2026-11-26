@@ -893,6 +893,8 @@ function bauVergessen(){try{localStorage.removeItem(BAU_KEY);}catch(e){}}
 function _v1Passt(r){var u=_fpcWunschUrl();return !u||_fpcDomain(u)===_fpcDomain(r.url);}
 /* Adresse in der Adresszeile mitfuehren: eine im Feld getippte Adresse ueberlebt Neuladen und Sprachwechsel,
    und das harte Veto (#225) baut weiterhin genau das, was in der Adresszeile steht. */
+/* V1: was an den Motor geht, traegt immer ein Schema — 'deine-firma.de' wird 'https://deine-firma.de'; das Feld bleibt wie getippt */
+function _v1MotorUrl(u){u=String(u||'').trim();if(u&&u.indexOf('://')<0)u='https://'+u;return u;}
 function _v1UrlInAdresszeile(u){try{history.replaceState(history.state,'',location.pathname+(u?('?url='+encodeURIComponent(u)):'')+location.hash);}catch(e){}}
 
 /* ===================== BOT-SCHUTZ (Cloudflare Turnstile, unsichtbar, optional) =====================
@@ -1056,6 +1058,7 @@ var I18N={
   err_v1_rejected:"Der Captain kann diesen Auftrag gerade nicht annehmen. Versuch es später noch einmal — oder schreib uns.",
   err_v1_timeout:"Dein Bau braucht ungewöhnlich lange. Versuch es noch einmal — oder schreib uns, wir sehen nach.",
   err_v1_job_lost:"Dieser Bau ist nicht mehr abrufbar. Starte ihn bitte noch einmal — oder schreib uns.",
+  err_v1_url_invalid:"Diese Adresse können wir nicht lesen. Gib bitte die öffentliche Adresse deiner Website ein — so, wie man sie im Browser aufruft.",
   err_build_head:"Der Captain konnte gerade nicht bauen.",
   err_build_body:"Du zahlst nichts. Magst du es nochmal versuchen?",
   m0_review:"Deine Vorschau ist fertig. Bevor wir sie übergeben, prüfen wir sie noch einmal von Hand.",
@@ -1176,6 +1179,7 @@ var I18N={
   err_v1_rejected:"The Captain can't accept this request right now. Please try again later — or drop us a line.",
   err_v1_timeout:"Your build is taking unusually long. Try again — or drop us a line and we'll look into it.",
   err_v1_job_lost:"This build is no longer available. Please start it again — or drop us a line.",
+  err_v1_url_invalid:"We can't read this address. Please enter the public address of your website — the one people open in their browser.",
   err_build_head:"The Captain could not build right now.",
   err_build_body:"You pay nothing. Want to try again?",
   m0_review:"Your preview is ready. Before we hand it over, we'll check it once more by hand.",
@@ -1296,6 +1300,7 @@ var I18N={
   err_v1_rejected:"Le Captain ne peut pas accepter cette demande pour le moment. Réessayez plus tard — ou écrivez-nous.",
   err_v1_timeout:"Votre création prend un temps inhabituel. Réessayez — ou écrivez-nous, nous vérifions.",
   err_v1_job_lost:"Cette création n'est plus disponible. Merci de la relancer — ou écrivez-nous.",
+  err_v1_url_invalid:"Nous ne pouvons pas lire cette adresse. Saisissez l'adresse publique de votre site — celle que l'on ouvre dans le navigateur.",
   err_build_head:"Le Captain n'a pas pu construire pour le moment.",
   err_build_body:"Vous ne payez rien. Voulez-vous réessayer ?",
   m0_review:"Votre aperçu est prêt. Avant de vous le remettre, nous le vérifions encore une fois à la main.",
@@ -1416,6 +1421,7 @@ var I18N={
   err_v1_rejected:"De Captain kan deze aanvraag nu niet aannemen. Probeer het later opnieuw — of stuur ons een bericht.",
   err_v1_timeout:"Je build duurt ongewoon lang. Probeer het opnieuw — of stuur ons een bericht, dan kijken we mee.",
   err_v1_job_lost:"Deze build is niet meer beschikbaar. Start hem opnieuw — of stuur ons een bericht.",
+  err_v1_url_invalid:"Dit adres kunnen we niet lezen. Vul het openbare adres van je website in — zoals je het in de browser opent.",
   err_build_head:"De Captain kon nu niet bouwen.",
   err_build_body:"Je betaalt niets. Wil je het opnieuw proberen?",
   m0_review:"Je preview is klaar. Voordat we hem overdragen, controleren we hem nog een keer met de hand.",
@@ -1536,6 +1542,7 @@ var I18N={
   err_v1_rejected:"لا يستطيع الكابتن قبول هذا الطلب حاليًا. حاول لاحقًا مرة أخرى — أو راسلنا.",
   err_v1_timeout:"يستغرق البناء وقتًا أطول من المعتاد. حاول مرة أخرى — أو راسلنا وسنتحقق.",
   err_v1_job_lost:"هذا البناء لم يعد متاحًا. يُرجى بدؤه من جديد — أو راسلنا.",
+  err_v1_url_invalid:"لا يمكننا قراءة هذا العنوان. أدخِل العنوان العام لموقعك — كما يُفتح في المتصفح.",
   err_build_head:"لم يتمكن الكابتن من البناء حاليًا.",
   err_build_body:"لن تدفع شيئًا. هل تريد المحاولة مرة أخرى؟",
   m0_review:"معاينتك جاهزة. قبل أن نسلّمها لك، سنراجعها مرة أخرى يدويًا.",
@@ -1735,19 +1742,21 @@ function startPreview(opts){if(_running)return;
   getTurnstileToken().then(function(cfToken){
     /* kino/herofilm/typo3d/paket: M2-Vertrag Punkt 1 — Motor baut ohne diese Flags heute 0 Bytes Kino,
        obwohl "Cinematic Frontend" das einzige verkaufte Produkt ist (B-157/P3-KINO §2). */
-    var payload={url:url,prefs:collectPrefs(),kino:true,herofilm:true,typo3d:true,paket:"cinematic"};
+    var payload={url:_v1MotorUrl(url),prefs:collectPrefs(),kino:true,herofilm:true,typo3d:true,paket:"cinematic"};
     if(payload.prefs.wish)payload.brief=payload.prefs.wish;   /* Abwärtskompat: Wunsch auch als brief */
     if(cfToken)payload.cfToken=cfToken;
     if(_m0Rebuild)payload.rebuild=true;   /* M0 (B-421) */
     /* V1: antwortet der Motor nicht binnen 45 s, gilt er als nicht erreichbar */
     var _ctl=null,_tmo=0;try{_ctl=new AbortController();_tmo=setTimeout(function(){try{_ctl.abort();}catch(e){}},45000);}catch(e){}
     fetch(MOTOR_BASE+"/api/build",{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:_ctl?_ctl.signal:undefined})
-      .then(function(r){clearTimeout(_tmo);if(r.status>=400&&r.status<500)throw 'rejected';if(!r.ok)throw 'unreachable';return r.json();})
+      .then(function(r){clearTimeout(_tmo);
+        if(r.status>=400&&r.status<500)return r.json().catch(function(){return {};}).then(function(j){throw _v1UrlAbgelehnt(j&&(j.error||j.hinweis||j.detail))?'url_invalid':'rejected';});
+        if(!r.ok)throw 'unreachable';return r.json();})
       .then(function(d){if(!d||!d.jobId)throw 0;_m0RebuildLeft=(typeof d.rebuildLeft==='number')?d.rebuildLeft:null;jobId=d.jobId;
         bauMerken({job:String(d.jobId),url:url,t0:t0,rb:_m0RebuildLeft});
         pollStatus(jobId,t0);})
       .catch(function(k){clearTimeout(_tmo);theaterStop({raf:raf});
-        showBuildError(k==='rejected'?'rejected':((k==='unreachable'||(k&&(k.name==='TypeError'||k.name==='AbortError')))?'unreachable':undefined));})
+        showBuildError((k==='rejected'||k==='url_invalid')?k:((k==='unreachable'||(k&&(k.name==='TypeError'||k.name==='AbortError')))?'unreachable':undefined));})
       .then(function(){resetTurnstile();});   /* Token ist Single-Use → immer zurücksetzen */
   });
 }
@@ -1784,7 +1793,7 @@ function pollStatus(id,t0){
         /* M0 15.10.2026 (B-416): needs_review = das Artefakt ist FERTIG (result liegt vor), es wird nur
            vor der Uebergabe von Hand geprueft. Vorher lief der Kunde hier in den 13-Min-Timeout. */
         if(d.status==='needs_review'){renderVariants(d.result,{review:true});return;}
-        if(d.status==='error'){theaterStop(_theaterFx);bauVergessen();showBuildError(d.error);return;}
+        if(d.status==='error'){theaterStop(_theaterFx);bauVergessen();showBuildError(_v1UrlAbgelehnt(d.error)?'url_invalid':d.error);return;}
         /* M0: nur running/queued weiterpollen — jeder andere Status endet sofort ehrlich statt im Timeout. */
         if(d.status!=='running'&&d.status!=='queued'){theaterStop(_theaterFx);bauVergessen();showBuildError('status_unknown');return;}
         theaterTick(typeof d.progress==='number'?d.progress:undefined);
@@ -1910,7 +1919,7 @@ function showBuildError(kind){
     var dv=I18N[cur]||I18N.de;
     box.innerHTML='<div class="ehead" role="alert">'+esc(dv[V1_FEHLER[kind]]||I18N.de[V1_FEHLER[kind]])+'</div>'
       +'<div class="esub"><a href="kontakt.html" target="_self">'+esc(dv.footer_contact||I18N.de.footer_contact||'Kontakt')+'</a></div>'
-      +'<button type="button" onclick="retryBuild()">'+esc(dv.err_retry||I18N.de.err_retry||'Nochmal versuchen')+'</button>';
+      +'<button type="button" onclick="'+(kind==='url_invalid'?'resetBuild':'retryBuild')+'()">'+esc(dv.err_retry||I18N.de.err_retry||'Nochmal versuchen')+'</button>';
   }else{
     /* V1: gleicher Wortlaut wie bisher (de/en), jetzt ueber den Uebersetzungsweg und mit Kontaktweg */
     var dg=I18N[cur]||I18N.de;
@@ -1924,7 +1933,9 @@ function showBuildError(kind){
   }
   th.appendChild(box);
 }
-var V1_FEHLER={unreachable:'err_v1_unreachable',rejected:'err_v1_rejected',timeout:'err_v1_timeout',job_lost:'err_v1_job_lost'};
+var V1_FEHLER={unreachable:'err_v1_unreachable',rejected:'err_v1_rejected',timeout:'err_v1_timeout',job_lost:'err_v1_job_lost',url_invalid:'err_v1_url_invalid'};
+/* V1: Motor meldet eine nicht erlaubte Adresse (z. B. localhost, interne Adresse) */
+function _v1UrlAbgelehnt(s){return /url nicht erlaubt|nicht erlaubt.*(http|url)|url not allowed/i.test(String(s||''));}
 /* V1: neuer Versuch — ein noch gemerkter Bau wird fortgesetzt, sonst wird neu gestartet */
 function retryBuild(){
   resetBuild();
@@ -2156,7 +2167,7 @@ function recoverFindDownload(){
   if(!MOTOR_ON||!MOTOR_BASE){_recMsg(recT('rec_offline'),'err');return;}
   _recMsg(recT('rec_busy'),'busy');
   fetch(MOTOR_BASE+"/api/recover-onpage",{method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({email:e,url:u})})
+        body:JSON.stringify({email:e,url:_v1MotorUrl(u)})})
     .then(function(r){
       if(r.status===429){_recMsg(recT('rec_ratelimited'),'err');return null;}
       return r.ok?r.json():null;

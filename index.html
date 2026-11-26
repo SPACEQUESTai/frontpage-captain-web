@@ -1414,17 +1414,31 @@ function setLang(l){
 <script>
 /* V1: Hintergrundbilder und Video-Standbilder weiter unten erst laden, wenn der Abschnitt in die Naehe kommt */
 (function(){
-  var els=[].slice.call(document.querySelectorAll('.steps-band .bgv,.proof .p-headzone .pz-poster,.captain .sek-poster,video[data-v1-poster]'));
+  /* Gruppen teilen sich dasselbe Bild — sie werden gemeinsam freigegeben, damit es nur einmal geladen wird */
+  var gruppen=[['.steps-band .bgv','.proof .p-headzone .pz-poster','#stepsVid','#proofCity'],['.captain .sek-poster','#sekBg']].map(function(g){
+    return [].slice.call(document.querySelectorAll(g.join(',')));
+  });
   function nah(el){
     el.classList.add('v1-nah');
     var p=el.getAttribute('data-v1-poster');
     if(p&&!el.getAttribute('poster')) el.setAttribute('poster',p);
   }
-  if(!('IntersectionObserver' in window)){ els.forEach(nah); return; }
-  var io=new IntersectionObserver(function(en){
-    en.forEach(function(e){ if(e.isIntersecting){ io.unobserve(e.target); nah(e.target); } });
+  function frei(g){
+    if(g.v1los) return; g.v1los=true;
+    g.forEach(function(el){ if(io) io.unobserve(el); });
+    var url=''; g.forEach(function(el){ url=url||el.getAttribute('data-v1-poster')||''; });
+    if(!url){ g.forEach(nah); return; }
+    /* erst einmal laden, dann Hintergrund und Standbild aus dem Speicher des Browsers bedienen */
+    var im=new Image(), fertig=function(){ g.forEach(nah); };
+    im.onload=fertig; im.onerror=fertig; im.src=url;
+  }
+  var io=null;
+  if(!('IntersectionObserver' in window)){ gruppen.forEach(frei); return; }
+  io=new IntersectionObserver(function(en){
+    en.forEach(function(e){ if(!e.isIntersecting) return;
+      gruppen.forEach(function(g){ if(g.indexOf(e.target)>-1) frei(g); }); });
   },{rootMargin:'200px 0px'});
-  els.forEach(function(el){ io.observe(el); });
+  gruppen.forEach(function(g){ g.forEach(function(el){ io.observe(el); }); });
 })();
 </script>
 <script defer src="assets/motion.min.js"></script>
