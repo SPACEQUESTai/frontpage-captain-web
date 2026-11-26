@@ -798,6 +798,8 @@ var FPC_TURNSTILE_SITEKEY = window.FPC_TURNSTILE_SITEKEY || "";
 <style id="m0-style">/* M0 15.10.2026 (B-416/B-421) */
 .m0notes{max-width:900px;margin:12px auto 0;text-align:center;position:relative;z-index:5}   /* ueber dem Monitor (#styB ragt beim Einblenden hinein) */
 .tstep .c.r4n{white-space:nowrap;flex:none}
+/* R4v-b: am Handy nichts mehr ausserhalb des Bildes — Kopfzeilen-Knopf ausgeblendet (derselbe Weg steht als Hauptknopf darunter), Knoepfe duerfen umbrechen */
+@media(max-width:560px){header .btn.ghost{display:none}.btn{max-width:100%;white-space:normal;justify-content:center;text-align:center;line-height:1.25;min-height:44px}.btn svg{flex:none}}
 .r4note{max-width:900px;margin:12px auto 0;text-align:center;position:relative;z-index:5;font-size:.98rem;line-height:1.5;color:#e8eef5}
 [dir=rtl] .r4note{text-align:center}
 .m0note{margin:6px 0;font-size:.98rem;line-height:1.5;color:#e8eef5}
