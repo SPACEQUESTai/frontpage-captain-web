@@ -878,24 +878,37 @@ function probeMotor(){
    Im Browser (localStorage, Schluessel 'fpc_bau') steht nur: Auftragsnummer, eingegebene Web-Adresse,
    Startzeit, Rest des einmaligen Neubaus und das Ablaufdatum (Start + 60 Minuten). Lesen und Schreiben in try/catch;
    abgelaufene oder kaputte Eintraege werden beim Lesen geloescht, Fehler des Baus loeschen den Eintrag sofort. */
+/* Schalter (Notausgang ohne neues Hochladen: Wert hier aendern):
+   FPC_V1_MERKEN = false  -> der Eintrag 'fpc_bau' wird NIE gelesen, geschrieben oder geloescht; Neuladen verhaelt sich wie bisher.
+   FPC_V1_MERKEN = true   -> ein laufender oder fertiger Bau wird nach Neuladen/Zurueckkommen zuerst beim Motor abgefragt.
+   Umschalten gehoert zusammen mit dem Textstand der Datenschutzerklaerung. */
+var FPC_V1_MERKEN=false;
+/* FPC_V1_ZUSAGE_UEBERSETZT = false -> der allgemeine Fehlerkasten ("... Du zahlst nichts ...") zeigt in fr/nl/ar wie bisher den deutschen Text;
+   true -> die uebersetzten Saetze (I18N err_build_head/err_build_body) erscheinen. Erst nach Durchsicht der Uebersetzungen auf true. */
+var FPC_V1_ZUSAGE_UEBERSETZT=false;
 var BAU_KEY='fpc_bau',BAU_TTL=3600000;
-function bauMerken(r){try{r.v=1;r.exp=r.t0+BAU_TTL;localStorage.setItem(BAU_KEY,JSON.stringify(r));}catch(e){}}
+function bauMerken(r){if(!FPC_V1_MERKEN)return;try{r.v=1;r.exp=r.t0+BAU_TTL;localStorage.setItem(BAU_KEY,JSON.stringify(r));}catch(e){}}
 function bauLesen(){
+  if(!FPC_V1_MERKEN)return null;
   try{
     var s=localStorage.getItem(BAU_KEY);if(!s)return null;
-    var r=JSON.parse(s);
+    var r=null;try{r=JSON.parse(s);}catch(e){r=null;}
     if(!r||r.v!==1||typeof r.job!=='string'||!r.job||r.job.length>200||typeof r.url!=='string'||!r.url||r.url.length>2048||
-       typeof r.t0!=='number'||typeof r.exp!=='number'||!(r.exp>Date.now())){localStorage.removeItem(BAU_KEY);return null;}
+       typeof r.t0!=='number'||typeof r.exp!=='number'){localStorage.removeItem(BAU_KEY);return null;}
+    if(!(r.exp>Date.now())){localStorage.removeItem(BAU_KEY);return {abgelaufen:true,url:r.url};}   /* abgelaufen: Eintrag weg, Besucher bekommt die Wahl */
+    if(r.t0>Date.now())r.t0=Date.now();   /* Startzeit nie in der Zukunft */
     return r;
   }catch(e){return null;}
 }
-function bauVergessen(){try{localStorage.removeItem(BAU_KEY);}catch(e){}}
+function bauVergessen(){if(!FPC_V1_MERKEN)return;try{localStorage.removeItem(BAU_KEY);}catch(e){}}
 function _v1Passt(r){var u=_fpcWunschUrl();return !u||_fpcDomain(u)===_fpcDomain(r.url);}
-/* Adresse in der Adresszeile mitfuehren: eine im Feld getippte Adresse ueberlebt Neuladen und Sprachwechsel,
-   und das harte Veto (#225) baut weiterhin genau das, was in der Adresszeile steht. */
+/* Die im Feld getippte Adresse bleibt beim Sprachwechsel stehen (kein Neuladen); gebaut wird nur nach Klick/Enter
+   oder wenn die Seite mit einer vollstaendigen ?url= von der Startseite kommt. */
 /* V1: was an den Motor geht, traegt immer ein Schema — 'deine-firma.de' wird 'https://deine-firma.de'; das Feld bleibt wie getippt */
-function _v1MotorUrl(u){u=String(u||'').trim();if(u&&u.indexOf('://')<0)u='https://'+u;return u;}
-function _v1UrlInAdresszeile(u){try{history.replaceState(history.state,'',location.pathname+(u?('?url='+encodeURIComponent(u)):'')+location.hash);}catch(e){}}
+function _v1Vollstaendig(u){u=String(u||'').trim();if(!u||/\s/.test(u))return false;return u.indexOf('://')>=0||u.indexOf('.')>=0;}   /* ohne Schema: mindestens ein Punkt, kein Leerzeichen (gleiche Regel wie der Motor) */
+function _v1MotorUrl(u){u=String(u||'').trim();if(u&&u.indexOf('://')<0&&_v1Vollstaendig(u))u='https://'+u;return u;}
+/* Tippen aendert nur das Feld; eine mitgebrachte ?url= wird beim Tippen aus der Adresszeile genommen, damit Neuladen nichts startet */
+function _v1AdresszeileLeeren(){try{if(_fpcWunschUrl())history.replaceState(history.state,'',location.pathname+location.hash);}catch(e){}}
 
 /* ===================== BOT-SCHUTZ (Cloudflare Turnstile, unsichtbar, optional) =====================
    Ohne FPC_TURNSTILE_SITEKEY passiert NICHTS: kein Script, kein Widget, kein Token → heutiges Verhalten.
@@ -1714,6 +1727,7 @@ function startPreview(opts){if(_running)return;
   var _wunsch=_fpcWunschUrl();
   if(_wunsch){var _f=document.getElementById('url');if(_f)_f.value=_wunsch;}
   var url=(document.getElementById('url').value||'').trim();if(!url){document.getElementById('url').focus();return;}
+  if(!_v1Vollstaendig(url)){showBuildError('url_invalid');return;}   /* V1b: halbe Eingabe wird nicht gebaut */
   var host=url.replace(/^https?:\/\//,'').replace(/\/.*$/,'').replace(/[^a-z0-9.\-]/gi,'').slice(0,40);
   _running=true;document.getElementById('goBtn').disabled=true;document.getElementById('theater').classList.add('on');
   var oldErr=document.getElementById('builderr');if(oldErr)oldErr.remove();
@@ -1772,13 +1786,12 @@ function theaterTick(progress){
     fx.txt.innerHTML=(fx.host?'<b style="color:var(--teal)">'+esc(fx.host)+'</b> · ':'')+STP[fx.stepI];
   }
 }
-function pollStatus(id,t0){
-  var start=t0||Date.now(),TIMEOUT=780000,failSince=0;
+function pollStatus(id,t0,frisch){
+  var start=t0||Date.now(),TIMEOUT=780000,failSince=0,tstart=frisch?Date.now():start;   /* V1b: nach Rueckkehr zaehlt die Wartezeit ab Rueckkehr; erst fragen, dann urteilen */
   /* V1: kommt 90 s lang keine brauchbare Antwort, sieht der Besucher eine Meldung mit Weg weiter (Eintrag bleibt) */
   function funkstille(){if(!failSince)failSince=Date.now();if(Date.now()-failSince>90000){theaterStop(_theaterFx);showBuildError('unreachable');return true;}return false;} /* 13 Min (WELLE #166: Kunden-Builds fahren jetzt den Final-Pfad, Motor darf 400s+300s Final-Aufschlag bauen) — Motor darf bis 400s bauen; Frontend nicht vorher aufgeben (Multi-Page-Seiten brauchen länger) */
   (function loop(){
     if(jobId!==id)return;                         /* neuer Job hat übernommen */
-    if(Date.now()-start>TIMEOUT){theaterStop(_theaterFx);bauVergessen();showBuildError('timeout');return;}
     fetch(MOTOR_BASE+"/api/status/"+encodeURIComponent(id),{cache:'no-store'})
       .then(function(r){
         if(r.status===404){theaterStop(_theaterFx);bauVergessen();showBuildError('job_lost');return null;}
@@ -1796,6 +1809,7 @@ function pollStatus(id,t0){
         if(d.status==='error'){theaterStop(_theaterFx);bauVergessen();showBuildError(_v1UrlAbgelehnt(d.error)?'url_invalid':d.error);return;}
         /* M0: nur running/queued weiterpollen — jeder andere Status endet sofort ehrlich statt im Timeout. */
         if(d.status!=='running'&&d.status!=='queued'){theaterStop(_theaterFx);bauVergessen();showBuildError('status_unknown');return;}
+        if(Date.now()-tstart>TIMEOUT){theaterStop(_theaterFx);bauVergessen();showBuildError('timeout');return;}   /* nur ein noch laufender Bau kann zu lange dauern */
         theaterTick(typeof d.progress==='number'?d.progress:undefined);
         setTimeout(loop,1500);
       })
@@ -1923,10 +1937,11 @@ function showBuildError(kind){
   }else{
     /* V1: gleicher Wortlaut wie bisher (de/en), jetzt ueber den Uebersetzungsweg und mit Kontaktweg */
     var dg=I18N[cur]||I18N.de;
-    var head=dg.err_build_head||I18N.de.err_build_head;
-    var body=dg.err_build_body||I18N.de.err_build_body;
+    var dz=FPC_V1_ZUSAGE_UEBERSETZT?dg:((cur==='en')?I18N.en:I18N.de);   /* V1b: bis zur Durchsicht der Uebersetzungen wie bisher (fr/nl/ar deutsch) */
+    var head=dz.err_build_head||I18N.de.err_build_head;
+    var body=dz.err_build_body||I18N.de.err_build_body;
     var sub=kind?('Code: '+esc(String(kind))):'';
-    var btn=dg.err_retry||I18N.de.err_retry;
+    var btn=dz.err_retry||I18N.de.err_retry;
     box.innerHTML='<div class="ehead">'+esc(head)+'</div><div>'+esc(body)+'</div>'+(sub?'<div class="esub">'+sub+'</div>':'')
       +'<div class="esub"><a href="kontakt.html" target="_self">'+esc(dg.footer_contact||I18N.de.footer_contact||'Kontakt')+'</a></div>'
       +'<button type="button" onclick="resetBuild()">'+esc(btn)+'</button>';
@@ -1946,7 +1961,6 @@ function retryBuild(){
 function v1Fortsetzen(r){
   if(_running)return;
   var f=document.getElementById('url');if(f)f.value=r.url;
-  if(!_fpcWunschUrl())_v1UrlInAdresszeile(r.url);
   var host=r.url.replace(/^https?:\/\//,'').replace(/\/.*$/,'').replace(/[^a-z0-9.\-]/gi,'').slice(0,40);
   _running=true;document.getElementById('goBtn').disabled=true;document.getElementById('theater').classList.add('on');
   var oldErr=document.getElementById('builderr');if(oldErr)oldErr.remove();
@@ -1956,7 +1970,7 @@ function v1Fortsetzen(r){
   (function tk(){clk.textContent=fmt(Date.now()-r.t0);fx.raf=requestAnimationFrame(tk);})();
   _theaterFx=fx;buildOk=false;jobId=r.job;_m0RebuildLeft=(typeof r.rb==='number')?r.rb:null;
   var STP=STEPS();txt.innerHTML=(host?'<b style="color:var(--teal)">'+esc(host)+'</b> · ':'')+STP[0];
-  pollStatus(jobId,r.t0);
+  pollStatus(jobId,r.t0,true);
 }
 function resetBuild(){
   jobId=null;_running=false;buildOk=false;
@@ -2231,15 +2245,18 @@ document.addEventListener('keydown',function(e){
   if(e.key==='Escape'&&document.getElementById('lb').classList.contains('on'))closeLB();
 });
 document.getElementById('url').addEventListener('keydown',function(e){if(e.key==='Enter')startPreview();});
-document.getElementById('url').addEventListener('input',function(){_v1UrlInAdresszeile(this.value.trim());});   /* V1 */
+document.getElementById('url').addEventListener('input',_v1AdresszeileLeeren);   /* V1b: Tippen startet nie einen Bau */
 /* Sprache initialisieren (Default Deutsch) */
 (function(){var l='de';try{var s=localStorage.getItem('fpc_lang');if(s&&I18N[s])l=s;}catch(e){}setLang(l);})();
 /* Motor prüfen (Motor-Status für API-Aufrufe) — danach NETZ 1: Bestellung wiederherstellen. */
 probeMotor().then(function(){try{fetchPakete();}catch(e){}try{restoreOrder();}catch(e){}
   /* V1: laeuft fuer diese Adresse schon ein Bau (Neuladen, Zurueckkommen), wird er fortgesetzt statt neu gestartet */
-  try{var _b=bauLesen();if(_b&&_v1Passt(_b)){v1Fortsetzen(_b);return;}}catch(e){}
-  /* Auto-Start aus ?url= ERST nach Motor-Check — sonst Demo statt echtem Build bei Cold-Start */
-  try{var u=new URLSearchParams(location.search).get('url');if(u){var f=document.getElementById('url');if(f&&!f.value)f.value=u;if(typeof startPreview==='function')startPreview();}}catch(e){}});
+  try{var _b=bauLesen();
+    if(_b&&_b.abgelaufen){if(_v1Passt(_b)){showBuildError('job_lost');return;}}      /* V1b: abgelaufen -> Eintrag weg, Wahl anbieten, kein Bau ohne Klick */
+    else if(_b&&_v1Passt(_b)){v1Fortsetzen(_b);return;}}catch(e){}
+  /* Auto-Start aus ?url= ERST nach Motor-Check — sonst Demo statt echtem Build bei Cold-Start.
+     V1b: nur mit vollstaendiger Adresse (wie von der Startseite); eine halbe Adresse wird nur ins Feld uebernommen. */
+  try{var u=new URLSearchParams(location.search).get('url');if(u){var f=document.getElementById('url');if(f&&!f.value)f.value=u;if(_v1Vollstaendig(u)&&typeof startPreview==='function')startPreview();}}catch(e){}});
 
 /* ===================== CAPTAIN-HELFER-WIDGET (FAQ + scoped Bot) ===================== */
 /* Stufe 1: eingebautes FAQ (offline, immer). Stufe 2: /api/ask, wenn Motor erreichbar.
