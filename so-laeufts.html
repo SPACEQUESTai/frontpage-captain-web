@@ -13,6 +13,14 @@
 <link rel="stylesheet" href="assets/cf-layer.css?v=20260912cf1"/>
 <script defer src="assets/cf-layer.js?v=20260912cf1"></script>
 <script defer src="assets/fpc-ui.js?v=20260912cf1"></script>
+<style id="v1-tast">
+/* V1: Tastflaechen ab 44 px (Menue-Knopf, Sprachknoepfe und Kopf-Knopf im Handy-Menue) */
+html .fpc-burger{position:relative}
+html .fpc-burger::after{content:"";position:absolute;inset:-2px}
+html #fpcMnav .langsw{gap:4px;flex-wrap:wrap}
+html #fpcMnav .langsw button{min-width:44px;min-height:44px}
+html #fpcMnav a.cta{min-height:44px;display:flex;align-items:center;justify-content:center}
+</style>
 <link rel="canonical" href="https://frontpagecaptain.com/so-laeufts"/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Frontpage Captain"/>
@@ -42,6 +50,7 @@
 <a class="lnk on" data-i18n="nav_so-laeufts" href="so-laeufts.html">So läuft's</a>
 <a class="lnk" data-i18n="nav_online" href="so-online.html">Online gehen</a>
 <a class="lnk" data-i18n="nav_preise" href="preise.html">Preise</a>
+<a class="lnk" data-i18n="nav_vor-ort" href="vor-ort.html">Vor Ort</a>
 <div aria-label="Sprache / Language" class="langsw" role="group"><button aria-label="Deutsch" data-lang="de" onclick="setLang('de')">DE</button><button aria-label="English" data-lang="en" onclick="setLang('en')">EN</button><button aria-label="Français" data-lang="fr" onclick="setLang('fr')">FR</button><button aria-label="Nederlands" data-lang="nl" onclick="setLang('nl')">NL</button><button aria-label="العربية" data-lang="ar" onclick="setLang('ar')">AR</button></div><a class="cta" data-i18n="hdr_cta" href="vorschau.html">Verwandlung starten</a>
 </nav>
 </div>

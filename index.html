@@ -223,11 +223,21 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
 }
 </style>
 <link rel="icon" type="image/png" href="assets/auge-icon.png"/>
-<link rel="preload" as="image" href="assets/hero/poster-mobile.webp" media="(max-width:900px)" fetchpriority="high"/>
+<link rel="preload" as="image" href="assets/hero/poster-hoch.webp" media="(max-width:900px) and (max-aspect-ratio:3/5)" fetchpriority="high"/>
 <link rel="preload" as="image" href="assets/hero/poster-2160.webp" media="(min-width:901px)" fetchpriority="high"/>
 <link rel="stylesheet" href="assets/cf-layer.css?v=20260912cf1"/>
 <script defer src="assets/cf-layer.js?v=20260912cf1"></script>
 <script defer src="assets/fpc-ui.js?v=20260912cf1"></script>
+<style id="v1-leicht">
+/* V1: leichterer Ladeweg und Tastflaechen ab 44 px; der erste Bildschirm sieht gleich aus */
+@media (max-width:900px) and (max-aspect-ratio:3/5){html .hero-cine .hero-bgposter{background-image:url("assets/hero/poster-hoch.webp")}}
+html.js .steps-band .bgv:not(.v1-nah),html.js .proof .p-headzone .pz-poster:not(.v1-nah),html.js .captain .sek-poster:not(.v1-nah){background-image:none}
+html .fpc-burger{position:relative}
+html .fpc-burger::after{content:"";position:absolute;inset:-2px}
+html #fpcMnav .langsw{gap:4px;flex-wrap:wrap}
+html #fpcMnav .langsw button{min-width:44px;min-height:44px}
+html #fpcMnav a.cta{min-height:44px;display:flex;align-items:center;justify-content:center}
+</style>
 <link rel="canonical" href="https://frontpagecaptain.com/"/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Frontpage Captain"/>
@@ -259,6 +269,7 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
       <a class="lnk" href="#beweis" data-i18n="nv_beweis">Beweis</a>
       <a class="lnk" href="so-online.html" data-i18n="nv_online">Online gehen</a>
       <a class="lnk" href="preise.html" data-i18n="nv_preise">Preise</a>
+      <a class="lnk" href="vor-ort.html" data-i18n="nv_vorort">Vor Ort</a>
       <div class="langsw" aria-label="Sprache / Language" role="group">
         <button data-lang="de" onclick="setLang('de')" aria-label="Deutsch">DE</button>
         <button data-lang="en" onclick="setLang('en')" aria-label="English">EN</button>
@@ -417,11 +428,11 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
     body.no-motion #txtFilm{display:none}
     </style>
     <div class="hero-bgposter" aria-hidden="true"></div>
-    <video id="heroEye" muted loop playsinline preload="none" poster="assets/hero/poster-mobile.webp" aria-hidden="true"></video>
+    <video id="heroEye" muted loop playsinline preload="none" aria-hidden="true"></video>
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="g-crack" aria-hidden="true"></div>
     <div class="g-stage" id="gStage" aria-hidden="true">
-      <img id="gImg" src="assets/hero/guardian.webp" alt=""/>
+      <picture style="display:contents"><source media="(max-width:700px)" srcset="assets/hero/guardian-mobile.webp"/><img id="gImg" src="assets/hero/guardian.webp" alt=""/></picture>
       <div class="g-dust"></div>
       <canvas id="gFx" width="10" height="10"></canvas>
     </div>
@@ -479,9 +490,18 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
         if(innerWidth>900){var p=new Image();p.src='assets/hero/poster-2160.webp';
           p.onload=function(){v.poster='assets/hero/poster-2160.webp';};}
         if(innerWidth<=700&&gimg) gimg.src='assets/hero/guardian-mobile.webp';
-        if(!noMotion()){
+        var startVid=function(){
+          if(noMotion()||v.getAttribute('src')) return;
           v.src=file; v.preload='auto'; v.load();
           v.addEventListener('canplay',function(){ v.play().then(function(){v.classList.add('on');}).catch(function(){}); },{once:true});
+        };
+        if(!noMotion()){
+          /* V1: Handy laedt den Film erst nach der ersten Handlung (Beruehren, Rollen, Taste) — bis dahin steht das Standbild */
+          if(innerWidth<=900){
+            var evs=['pointerdown','touchstart','keydown','scroll','wheel'];
+            var goVid=function(){ evs.forEach(function(n){ removeEventListener(n,goVid,{passive:true}); }); startVid(); };
+            evs.forEach(function(n){ addEventListener(n,goVid,{passive:true}); });
+          } else startVid();
         }
       }catch(e){}
 
@@ -505,7 +525,7 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
             /* v-cine8: KEIN schwarzer Lade-Balken — 3D bleibt unsichtbar bis das Modell WIRKLICH geladen ist.
                Erst mv-'load' → Klasse .mv (2D-Bild weg, 3D sichtbar, Landung startet ab diesem Moment). */
             stage.classList.add('pre3d');
-            stage.insertBefore(mv, gimg);
+            stage.insertBefore(mv, gimg.parentNode===stage?gimg:gimg.parentNode);
             mv.addEventListener('load',function(){
               stage.classList.add('mv'); stage.classList.remove('pre3d');
               try{ alignCrack(); }catch(e){}
@@ -812,7 +832,7 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
     body.no-motion .tcard::after{animation:none}
     </style>
     <div class="sek-poster" aria-hidden="true"></div>
-    <video id="sekBg" muted playsinline preload="none" poster="assets/monitor/sektion-standbild.webp?v=s7" aria-hidden="true"></video>
+    <video id="sekBg" muted playsinline preload="none" data-v1-poster="assets/monitor/sektion-standbild.webp?v=s7" aria-hidden="true"></video>
     <div class="sek-scrim" aria-hidden="true"></div>
     <div class="wrap" id="capWrap">
       <div class="cap-head">
@@ -891,7 +911,7 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
     @media(prefers-reduced-motion:reduce){#stepsVid{display:none}}
     body.no-motion #stepsVid{display:none}
     </style>
-    <div class="bgv" aria-hidden="true"><video id="stepsVid" muted loop playsinline preload="none" poster="assets/stadt/stadt-poster.webp"></video></div>
+    <div class="bgv" aria-hidden="true"><video id="stepsVid" muted loop playsinline preload="none" data-v1-poster="assets/stadt/stadt-poster.webp"></video></div>
     <script>
     /* v-steps1: Stadt lazy laden + nur sichtbar abspielen (nie unnoetige 4K-Decodes) */
     (function(){
@@ -1024,7 +1044,7 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
     </style>
     <div class="p-headzone">
       <div class="pz-poster" aria-hidden="true"></div>
-      <video id="proofCity" muted loop playsinline preload="none" poster="assets/stadt/stadt-poster.webp" aria-hidden="true"></video>
+      <video id="proofCity" muted loop playsinline preload="none" data-v1-poster="assets/stadt/stadt-poster.webp" aria-hidden="true"></video>
       <div class="pz-scrim" aria-hidden="true"></div>
       <div class="p-head">
         <div class="kick" data-i18n="p_kick">Schon gebaut</div>
@@ -1033,19 +1053,19 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
       </div>
     </div>
     <div class="pm-stage" id="proofMon">
-      <img src="assets/monitor/monitor-tech.webp" alt="" aria-hidden="true"/>
+      <img src="assets/monitor/monitor-tech.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"/>
       <div class="p-screen" id="pScreen" aria-roledescription="Slideshow" aria-label="Referenzen — klicken oder ziehen zum Wechseln">
         <div class="p-track" id="pTrack">
           <div class="p-slide on">
-            <img src="assets/monitor/proof-blanke.webp?v=h1" alt="Grundschule Blanke" draggable="false"/>
+            <img src="assets/monitor/proof-blanke.webp?v=h1" alt="Grundschule Blanke" draggable="false" loading="lazy" decoding="async"/>
             <div class="p-cap"><span class="t">Grundschule Blanke</span><span class="tag" data-i18n="pr1tag">Schule · Pilot-Projekt</span></div>
           </div>
           <div class="p-slide">
-            <img src="assets/monitor/proof-gigacaptain.webp?v=h1" alt="GiGaCaptain" draggable="false"/>
+            <img src="assets/monitor/proof-gigacaptain.webp?v=h1" alt="GiGaCaptain" draggable="false" loading="lazy" decoding="async"/>
             <div class="p-cap"><span class="t">GiGaCaptain</span><span class="tag" data-i18n="pr2tag">Marktplatz · Live</span></div>
           </div>
           <div class="p-slide">
-            <img src="assets/monitor/proof-weddingcaptain.webp?v=h1" alt="Wedding Captain" draggable="false"/>
+            <img src="assets/monitor/proof-weddingcaptain.webp?v=h1" alt="Wedding Captain" draggable="false" loading="lazy" decoding="async"/>
             <div class="p-cap"><span class="t">Wedding Captain</span><span class="tag" data-i18n="pr3tag">Hochzeit · Live</span></div>
           </div>
         </div>
@@ -1227,6 +1247,7 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
             slot.appendChild(mv);
           }
           /* model-viewer-Script laedt die Hero bereits auf Desktop; falls noch nicht registriert, kurz warten */
+          function go(){
           if(window.customElements&&customElements.get('model-viewer')) build();
           else {
             var tries=0, iv=setInterval(function(){
@@ -1234,6 +1255,14 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
               else if(++tries>40)clearInterval(iv);
             },250);
           }
+          }
+          /* V1: das 3D-Modell im Preisblock wird erst geladen, wenn der Block in die Naehe kommt */
+          if('IntersectionObserver' in window){
+            var pio=new IntersectionObserver(function(en){
+              for(var i=0;i<en.length;i++){ if(en[i].isIntersecting){ pio.disconnect(); go(); return; } }
+            },{rootMargin:'600px 0px'});
+            pio.observe(slot);
+          } else go();
         }catch(e){}
       })();
       </script>
@@ -1279,7 +1308,7 @@ html[dir="rtl"] .hero .eyebrow::before{order:0}
 <script>
 /* ===== i18n (5 Sprachen, inline · self-contained) — Mechanik wie assets/i18n.js ===== */
 var TX = {
-de:{skip:'Zum Inhalt springen',nv_warum:'Warum cinematic',nv_lauft:'So läuft’s',nv_beweis:'Beweis',nv_online:'Online gehen',nv_preise:'Preise',nv_cta:'Verwandlung starten',
+de:{skip:'Zum Inhalt springen',nv_warum:'Warum cinematic',nv_lauft:'So läuft’s',nv_beweis:'Beweis',nv_online:'Online gehen',nv_preise:'Preise',nv_vorort:'Vor Ort',nv_cta:'Verwandlung starten',
 h_eyebrow:'Wir drehen den Markt',h_h1:'<span class="ln"><span>Deine Website</span></span><span class="ln"><span>wird <span class="kino">Kino.</span></span></span>',h_sub:'Gib mir deine Adresse — mein Auge liest deine bestehende Website: jeden Text, dein Logo, deine Farben. Und baut daraus deine komplette Website neu — Start- und alle Unterseiten — als Auftritt, der den ersten Moment besitzt. <b>Erst sehen, dann zahlen.</b>',h_ph:'deine-firma.de',h_btn:'Verwandlung starten ▸',h_t1:'Erst sehen, dann zahlen',h_t2:'Barrierefreiheit eingebaut (BFSG)',h_t3:'Kein Abo',h_scroll:'Scrollen',
 c_kick:'Dein Captain ist kein Mensch',c_h2:'Einer liest. Einer baut. <span class="accent">Einer liefert.</span>',c_lead:'Hinter jeder Verwandlung steht kein Baukasten und kein Template-Karussell, sondern eine Maschine, die deine Seite bis in die letzte Ecke scannt, sie premium neu baut und hinstellt, als hätte ein ganzes Studio Wochen daran gearbeitet. In einer Stunde statt in Wochen.',c_d1h:'Liest alles',c_d1p:'Jeden Text, jedes Logo, jede Farbe, jede Unterseite — inklusive Impressum, Datenschutz und AGB.',c_d2h:'Baut Gold',c_d2p:'Dein Inhalt Wort für Wort, dein Design auf Premium-Niveau. Cinematic, barrierefrei, schnell.',c_d3h:'Liefert sauber',c_d3p:'Als Datei-Paket zum Selber-Hochladen — oder der Captain kommt vorbei und schaltet live.',
 s_kick:'So läuft’s',s_h2:'Vier Schritte. Mehr brauchst du nicht.',s_lead:'Kein Briefing-Marathon, keine Fragebögen. Du gibst eine Adresse — der Captain übernimmt.',s_1h:'Adresse rein',s_1p:'Der Captain liest deine komplette Website — jede Unterseite, Text, Logo, Farben, Bilder.',s_2h:'Verwandlung sehen',s_2p:'Er baut daraus dein Kino-Erlebnis. Du schaust es fertig an — nicht als Skizze.',s_3h:'Erst dann zahlen',s_3p:'Gefällt sie dir, zahlst du. Gefällt sie nicht, kostet sie nichts.',s_4h:'Live gehen',s_4p:'Datei-Paket laden — oder der Captain kommt vorbei und bindet dein Backend an.',s_teaser:'In wenigen Minuten online — wir zeigen dir jeden Klick →',
@@ -1288,7 +1317,7 @@ pz_kick:'Preise',pz_h2:'Ein Produkt. Zwei Wege. Ehrlich bepreist.',pz_lead:'Kein
 t_kick:'Dein Vertrauen',t_h2:'Du gehst null Risiko. Das ist der ganze Trick.',t_p1:'„Erst sehen, dann zahlen" ist keine Floskel — es ist die Grundregel. Der Captain baut deine Seite fertig, du schaust sie dir an, und erst wenn sie dich überzeugt, fließt Geld. Gefällt sie dir nicht, gehst du ohne Kosten und ohne Verpflichtung.',t_p2:'Und wir geben dir ein Versprechen, das sonst keiner gibt: <strong>kein erfundenes Wort — maschinell geprüft.</strong> Jede Seite durchläuft unsere Wortgleichheits-Prüfung, bevor du sie siehst. Deine Inhalte bleiben deine Inhalte — Wort für Wort. Wir ändern, wie deine Seite wirkt, nie was auf ihr steht.',
 e_h2:'Bereit, deine Website zum Kino zu machen?',e_p:'Wir machen es kleinen Unternehmen leicht, in die neue digitale Welt einzutauchen: Du gibst eine Adresse — der Captain macht Kino daraus. Und du zahlst erst, wenn du es gesehen hast.',e_cta:'Verwandlung starten ▸',f_tag:'Deine Website wird Kino.',f_impress:'Impressum',f_daten:'Datenschutz',f_agb:'AGB',f_kontakt:'Kontakt',foot_barrierefrei:'Barrierefreiheit',foot_ki_hinweis:'Transparenz: Diese Website wurde von CaptainForge mit KI-Unterstützung gestaltet und gebaut. Die Filmszenen, der Wächter, das Auge, die Stadt-Loops und weitere Illustrationen sind KI-generiert und als solche gekennzeichnet (EU AI Act, Art. 50). Die Vorlesefunktion nutzt eine synthetische KI-Stimme (Text-zu-Sprache) und liest ausschließlich den Text dieser Seite. Kein KI-Inhalt zeigt eine reale Person.'},
 
-en:{skip:'Skip to content',nv_warum:'Why cinematic',nv_lauft:'How it works',nv_beweis:'Proof',nv_online:'Go live',nv_preise:'Pricing',nv_cta:'Start the transformation',
+en:{skip:'Skip to content',nv_warum:'Why cinematic',nv_lauft:'How it works',nv_beweis:'Proof',nv_online:'Go live',nv_preise:'Pricing',nv_vorort:'On-site',nv_cta:'Start the transformation',
 h_eyebrow:'We’re flipping the market',h_h1:'<span class="ln"><span>Your website</span></span><span class="ln"><span>becomes <span class="kino">cinema.</span></span></span>',h_sub:'Give me your address — my eye reads your existing site: every word, your logo, your colours. And rebuilds your complete website — home page and every subpage — as a presence that owns the first moment. <b>See it first, pay later.</b>',h_ph:'your-company.com',h_btn:'Start the transformation ▸',h_t1:'See it first, pay later',h_t2:'Accessibility built in (BFSG)',h_t3:'No subscription',h_scroll:'Scroll',
 c_kick:'Your Captain isn’t human',c_h2:'One reads. One builds. <span class="accent">One delivers.</span>',c_lead:'Behind every transformation there is no page builder and no template carousel, but a machine that scans your site into every last corner, rebuilds it at premium level and puts it up as if an entire studio had worked on it for weeks. In one hour instead of weeks.',c_d1h:'Reads everything',c_d1p:'Every text, every logo, every colour, every subpage — including imprint, privacy and terms.',c_d2h:'Builds gold',c_d2p:'Your content word for word, your design at premium level. Cinematic, accessible, fast.',c_d3h:'Delivers clean',c_d3p:'As a file package to upload yourself — or the Captain comes by and takes it live.',
 s_kick:'How it works',s_h2:'Four steps. That’s all it takes.',s_lead:'No briefing marathon, no questionnaires. You give one address — the Captain takes over.',s_1h:'Address in',s_1p:'The Captain reads your whole website — every subpage, text, logo, colours, images.',s_2h:'See the transformation',s_2p:'He turns it into your cinematic experience. You see it finished — not as a sketch.',s_3h:'Only then pay',s_3p:'If you like it, you pay. If you don’t, it costs nothing.',s_4h:'Go live',s_4p:'Upload the file package — or the Captain comes by and connects your backend.',s_teaser:'Online in minutes — we show you every click →',
@@ -1297,7 +1326,7 @@ pz_kick:'Pricing',pz_h2:'One product. Two ways. Honestly priced.',pz_lead:'No su
 t_kick:'Your trust',t_h2:'You take zero risk. That’s the whole trick.',t_p1:'“See it first, pay later” isn’t a slogan — it’s the ground rule. The Captain finishes your site, you look at it, and only when it convinces you does money change hands. If you don’t like it, you walk away at no cost and no obligation.',t_p2:'And we make you a promise no one else makes: <strong>not one invented word — machine-verified.</strong> Every page passes our word-match check before you ever see it. Your content stays your content — word for word. We change how your site feels, never what it says.',
 e_h2:'Ready to turn your website into cinema?',e_p:'We make it easy for small businesses to step into the new digital world: you give us an address — the Captain turns it into cinema. And you pay only once you’ve seen it.',e_cta:'Start the transformation ▸',f_tag:'Your website becomes cinema.',f_impress:'Imprint',f_daten:'Privacy',f_agb:'Terms',f_kontakt:'Contact',foot_barrierefrei:'Accessibility',foot_ki_hinweis:'Transparency: This website was designed and built by CaptainForge with AI support. The film scenes, the guardian, the eye, the city loops and other illustrations are AI-generated and labelled as such (EU AI Act, Art. 50). The read-aloud feature uses a synthetic AI voice (text-to-speech) and reads only the text of this page. No AI content shows a real person.'},
 
-fr:{skip:'Aller au contenu',nv_warum:'Pourquoi cinématique',nv_lauft:'Comment ça marche',nv_beweis:'Preuves',nv_online:'Mise en ligne',nv_preise:'Tarifs',nv_cta:'Lancer la transformation',
+fr:{skip:'Aller au contenu',nv_warum:'Pourquoi cinématique',nv_lauft:'Comment ça marche',nv_beweis:'Preuves',nv_online:'Mise en ligne',nv_preise:'Tarifs',nv_vorort:'Sur place',nv_cta:'Lancer la transformation',
 h_eyebrow:'Nous changeons le marché',h_h1:'<span class="ln"><span>Votre site</span></span><span class="ln"><span>devient <span class="kino">du cinéma.</span></span></span>',h_sub:'Donnez-moi votre adresse — mon œil lit votre site existant : chaque texte, votre logo, vos couleurs. Et reconstruit votre site complet — page d’accueil et toutes les sous-pages — en une présence qui s’empare du premier instant. <b>Voir d’abord, payer ensuite.</b>',h_ph:'votre-entreprise.fr',h_btn:'Lancer la transformation ▸',h_t1:'Voir d’abord, payer ensuite',h_t2:'Accessibilité intégrée (BFSG)',h_t3:'Sans abonnement',h_scroll:'Défiler',
 c_kick:'Votre Captain n’est pas humain',c_h2:'L’un lit. L’un construit. <span class="accent">L’un livre.</span>',c_lead:'Derrière chaque transformation, il n’y a ni constructeur de site ni carrousel de modèles, mais une machine qui scanne votre site jusque dans le moindre recoin, le reconstruit au niveau premium et le présente comme si tout un studio y avait travaillé des semaines. En une heure au lieu de semaines.',c_d1h:'Lit tout',c_d1p:'Chaque texte, chaque logo, chaque couleur, chaque sous-page — y compris mentions légales, confidentialité et CGV.',c_d2h:'Construit en or',c_d2p:'Votre contenu mot pour mot, votre design au niveau premium. Cinématique, accessible, rapide.',c_d3h:'Livre proprement',c_d3p:'Sous forme de paquet de fichiers à téléverser vous-même — ou le Captain passe et met en ligne.',
 s_kick:'Comment ça marche',s_h2:'Quatre étapes. Rien de plus.',s_lead:'Pas de marathon de briefing, pas de questionnaires. Vous donnez une adresse — le Captain prend le relais.',s_1h:'L’adresse',s_1p:'Le Captain lit tout votre site — chaque sous-page, texte, logo, couleurs, images.',s_2h:'Voir la transformation',s_2p:'Il en fait votre expérience cinématique. Vous la voyez finie — pas en croquis.',s_3h:'Payer ensuite',s_3p:'Si elle vous plaît, vous payez. Sinon, elle ne coûte rien.',s_4h:'Mise en ligne',s_4p:'Téléversez le paquet de fichiers — ou le Captain passe et connecte votre backend.',s_teaser:'En ligne en quelques minutes — on vous montre chaque clic →',
@@ -1306,7 +1335,7 @@ pz_kick:'Tarifs',pz_h2:'Un produit. Deux voies. Un prix honnête.',pz_lead:'Sans
 t_kick:'Votre confiance',t_h2:'Vous ne prenez aucun risque. C’est toute l’astuce.',t_p1:'« Voir d’abord, payer ensuite » n’est pas un slogan — c’est la règle de base. Le Captain finit votre site, vous le regardez, et l’argent ne circule que lorsqu’il vous convainc. S’il ne vous plaît pas, vous partez sans frais et sans engagement.',t_p2:'Et nous vous faisons une promesse que personne d’autre ne fait : <strong>pas un mot inventé — vérifié par machine.</strong> Chaque page passe notre contrôle de correspondance mot à mot avant que vous ne la voyiez. Vos contenus restent vos contenus — mot pour mot. Nous changeons l’effet de votre site, jamais ce qui y est écrit.',
 e_h2:'Prêt à transformer votre site en cinéma ?',e_p:'Nous permettons aux petites entreprises d’entrer facilement dans le nouveau monde numérique : vous donnez une adresse — le Captain en fait du cinéma. Et vous ne payez qu’après l’avoir vu.',e_cta:'Lancer la transformation ▸',f_tag:'Votre site devient du cinéma.',f_impress:'Mentions légales',f_daten:'Confidentialité',f_agb:'CGV',f_kontakt:'Contact',foot_barrierefrei:'Accessibilité',foot_ki_hinweis:'Transparence : ce site a été conçu et réalisé par CaptainForge avec l’aide de l’IA. Les scènes filmiques, le gardien, l’œil, les boucles de ville et d’autres illustrations sont générées par IA et signalées comme telles (EU AI Act, Art. 50). La fonction de lecture à voix haute utilise une voix IA synthétique (synthèse vocale) et ne lit que le texte de cette page. Aucun contenu IA ne montre une personne réelle.'},
 
-nl:{skip:'Naar inhoud',nv_warum:'Waarom cinematic',nv_lauft:'Zo werkt het',nv_beweis:'Bewijs',nv_online:'Online gaan',nv_preise:'Prijzen',nv_cta:'Start de transformatie',
+nl:{skip:'Naar inhoud',nv_warum:'Waarom cinematic',nv_lauft:'Zo werkt het',nv_beweis:'Bewijs',nv_online:'Online gaan',nv_preise:'Prijzen',nv_vorort:'Ter plaatse',nv_cta:'Start de transformatie',
 h_eyebrow:'Wij draaien de markt om',h_h1:'<span class="ln"><span>Jouw website</span></span><span class="ln"><span>wordt <span class="kino">cinema.</span></span></span>',h_sub:'Geef me je adres — mijn oog leest je bestaande site: elke tekst, je logo, je kleuren. En bouwt je complete website opnieuw — homepage en alle subpagina’s — als een presentatie die het eerste moment pakt. <b>Eerst zien, dan betalen.</b>',h_ph:'jouw-bedrijf.nl',h_btn:'Start de transformatie ▸',h_t1:'Eerst zien, dan betalen',h_t2:'Toegankelijkheid ingebouwd (BFSG)',h_t3:'Geen abonnement',h_scroll:'Scrollen',
 c_kick:'Jouw Captain is geen mens',c_h2:'Eén leest. Eén bouwt. <span class="accent">Eén levert.</span>',c_lead:'Achter elke transformatie zit geen websitebouwer en geen template-carrousel, maar een machine die je site tot in elke hoek scant, hem premium opnieuw bouwt en neerzet alsof een hele studio er weken aan heeft gewerkt. In één uur in plaats van weken.',c_d1h:'Leest alles',c_d1p:'Elke tekst, elk logo, elke kleur, elke subpagina — inclusief colofon, privacy en voorwaarden.',c_d2h:'Bouwt goud',c_d2p:'Jouw inhoud woord voor woord, jouw ontwerp op premium niveau. Cinematic, toegankelijk, snel.',c_d3h:'Levert netjes',c_d3p:'Als bestandspakket om zelf te uploaden — of de Captain komt langs en zet het live.',
 s_kick:'Zo werkt het',s_h2:'Vier stappen. Meer heb je niet nodig.',s_lead:'Geen briefingmarathon, geen vragenlijsten. Jij geeft één adres — de Captain neemt het over.',s_1h:'Adres erin',s_1p:'De Captain leest je complete website — elke subpagina, tekst, logo, kleuren, beelden.',s_2h:'Transformatie zien',s_2p:'Hij maakt er jouw cinema-ervaring van. Je ziet hem af — niet als schets.',s_3h:'Pas dan betalen',s_3p:'Bevalt hij je, dan betaal je. Bevalt hij niet, dan kost hij niets.',s_4h:'Live gaan',s_4p:'Upload het bestandspakket — of de Captain komt langs en koppelt je backend.',s_teaser:'In enkele minuten online — we tonen je elke klik →',
@@ -1315,7 +1344,7 @@ pz_kick:'Prijzen',pz_h2:'Eén product. Twee wegen. Eerlijk geprijsd.',pz_lead:'G
 t_kick:'Jouw vertrouwen',t_h2:'Je loopt nul risico. Dat is de hele truc.',t_p1:'“Eerst zien, dan betalen” is geen kreet — het is de basisregel. De Captain maakt je site af, jij bekijkt hem, en pas als hij je overtuigt, gaat er geld over. Bevalt hij niet, dan vertrek je zonder kosten en zonder verplichting.',t_p2:'En we doen je een belofte die verder niemand doet: <strong>geen verzonnen woord — machinaal gecontroleerd.</strong> Elke pagina passeert onze woordgelijkheids-check voordat jij hem ziet. Jouw inhoud blijft jouw inhoud — woord voor woord. We veranderen hoe je site overkomt, nooit wat erop staat.',
 e_h2:'Klaar om je website cinema te maken?',e_p:'Wij maken het kleine bedrijven makkelijk om de nieuwe digitale wereld in te stappen: jij geeft een adres — de Captain maakt er cinema van. En je betaalt pas als je het hebt gezien.',e_cta:'Start de transformatie ▸',f_tag:'Jouw website wordt cinema.',f_impress:'Colofon',f_daten:'Privacy',f_agb:'Voorwaarden',f_kontakt:'Contact',foot_barrierefrei:'Toegankelijkheid',foot_ki_hinweis:'Transparantie: deze website is door CaptainForge met AI-ondersteuning ontworpen en gebouwd. De filmscènes, de Wachter, het oog, de stad-loops en andere illustraties zijn AI-gegenereerd en als zodanig gekenmerkt (EU AI Act, Art. 50). De voorleesfunctie gebruikt een synthetische AI-stem (tekst-naar-spraak) en leest uitsluitend de tekst van deze pagina voor. Geen enkele AI-inhoud toont een echte persoon.'},
 
-ar:{skip:'تخطَّ إلى المحتوى',nv_warum:'لماذا سينمائي',nv_lauft:'كيف يعمل',nv_beweis:'الدليل',nv_online:'النشر المباشر',nv_preise:'الأسعار',nv_cta:'ابدأ التحويل',
+ar:{skip:'تخطَّ إلى المحتوى',nv_warum:'لماذا سينمائي',nv_lauft:'كيف يعمل',nv_beweis:'الدليل',nv_online:'النشر المباشر',nv_preise:'الأسعار',nv_vorort:'حضور شخصي',nv_cta:'ابدأ التحويل',
 h_eyebrow:'نحن نقلب السوق',h_h1:'<span class="ln"><span>موقعك</span></span><span class="ln"><span>يصبح <span class="kino">سينما.</span></span></span>',h_sub:'أعطِني عنوانك — عيني تقرأ موقعك الحالي: كل نص، شعارك، ألوانك. وتعيد بناء موقعك الكامل — الصفحة الرئيسية وكل الصفحات الفرعية — كحضور يمتلك اللحظة الأولى. <b>شاهد أولًا، وادفع لاحقًا.</b>',h_ph:'your-company.com',h_btn:'ابدأ التحويل ◂',h_t1:'شاهد أولًا، وادفع لاحقًا',h_t2:'إمكانية الوصول مدمجة (BFSG)',h_t3:'بدون اشتراك',h_scroll:'مرِّر',
 c_kick:'الكابتن ليس إنسانًا',c_h2:'واحد يقرأ. واحد يبني. <span class="accent">واحد يسلّم.</span>',c_lead:'خلف كل تحويل لا يوجد منشئ مواقع ولا قوالب جاهزة، بل آلة تمسح موقعك حتى آخر زاوية، وتعيد بناءه بمستوى راقٍ وتقدّمه كأن استوديو كاملًا عمل عليه أسابيع. في ساعة واحدة بدل أسابيع.',c_d1h:'يقرأ كل شيء',c_d1p:'كل نص، كل شعار، كل لون، كل صفحة فرعية — بما في ذلك بيانات النشر والخصوصية والشروط.',c_d2h:'يبني ذهبًا',c_d2p:'محتواك كلمة بكلمة، وتصميمك بمستوى راقٍ. سينمائي، متاح للجميع، وسريع.',c_d3h:'يسلّم بنظافة',c_d3p:'كحزمة ملفات ترفعها بنفسك — أو يأتي الكابتن وينشره مباشرة.',
 s_kick:'كيف يعمل',s_h2:'أربع خطوات. لا تحتاج أكثر.',s_lead:'لا ماراثون استبيانات ولا استمارات. تعطي عنوانًا واحدًا — والكابتن يتولّى الباقي.',s_1h:'أدخِل العنوان',s_1p:'الكابتن يقرأ موقعك بالكامل — كل صفحة فرعية، النص والشعار والألوان والصور.',s_2h:'شاهد التحويل',s_2p:'يحوّله إلى تجربتك السينمائية. تراه جاهزًا — لا كمسوّدة.',s_3h:'ثم ادفع',s_3p:'إن أعجبك، تدفع. وإن لم يعجبك، لا يكلّفك شيئًا.',s_4h:'انشره مباشرة',s_4p:'ارفع حزمة الملفات — أو يأتي الكابتن ويربط الواجهة الخلفية.',s_teaser:'على الإنترنت خلال دقائق — نُريك كل نقرة ←',
@@ -1373,11 +1402,32 @@ function setLang(l){
     go('vorschau.html'+(u?('?url='+encodeURIComponent(u)):''));
   });
   [].slice.call(document.querySelectorAll('a[href="vorschau.html"]')).forEach(function(a){
-    a.addEventListener('click', function(e){ e.preventDefault(); go('vorschau.html'); });
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      /* V1: steht oben schon eine Adresse im Feld, geht sie mit in die Vorschau */
+      var inp=form?form.querySelector('input'):null; var u=inp?inp.value.trim():'';
+      go('vorschau.html'+(u?('?url='+encodeURIComponent(u)):''));
+    });
   });
 })();
 </script>
-<script src="assets/motion.min.js"></script>
-<script src="assets/motion-fx.js"></script>
+<script>
+/* V1: Hintergrundbilder und Video-Standbilder weiter unten erst laden, wenn der Abschnitt in die Naehe kommt */
+(function(){
+  var els=[].slice.call(document.querySelectorAll('.steps-band .bgv,.proof .p-headzone .pz-poster,.captain .sek-poster,video[data-v1-poster]'));
+  function nah(el){
+    el.classList.add('v1-nah');
+    var p=el.getAttribute('data-v1-poster');
+    if(p&&!el.getAttribute('poster')) el.setAttribute('poster',p);
+  }
+  if(!('IntersectionObserver' in window)){ els.forEach(nah); return; }
+  var io=new IntersectionObserver(function(en){
+    en.forEach(function(e){ if(e.isIntersecting){ io.unobserve(e.target); nah(e.target); } });
+  },{rootMargin:'200px 0px'});
+  els.forEach(function(el){ io.observe(el); });
+})();
+</script>
+<script defer src="assets/motion.min.js"></script>
+<script defer src="assets/motion-fx.js"></script>
 </body>
 </html>
