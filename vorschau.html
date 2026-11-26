@@ -1832,8 +1832,8 @@ function theaterTick(progress){
 }
 /* ===== R4v: Vorschau frueh zeigen, Balken mit echten Stufen ===== */
 function r4Leer(v){return v===undefined||v===null||v===''||v===false||(Array.isArray(v)&&!v.length)||(typeof v==='object'&&!Array.isArray(v)&&!Object.keys(v).length);}
-/* Vertrag R4: review = null (kein Befund) oder Objekt; nur defekt===true (oder gemeldeter Platzhalter / Bild ohne Quelle) ist ein Fehler */
-function r4Defekt(v){return !!(v&&typeof v==='object'&&(v.defekt===true||v.platzhalter>0||v.bilder_ohne_src>0));}
+/* Vertrag R4 (Nachtrag R4d): nur review.sperrt === true kuendigt einen gesperrten Endzustand an; alles andere (auch defekt:true, Platzhalter, Bild ohne Quelle) nicht */
+function r4Defekt(v){return !!(v&&typeof v==='object'&&v.sperrt===true);}
 function r4Weg(){['r4hint','r4pages'].forEach(function(i){var e=document.getElementById(i);if(e)e.remove();});}
 function r4PayLock(){
   var b=document.getElementById('payBtn');if(!b)return;
@@ -1916,7 +1916,7 @@ function pollStatus(id,t0,frisch){
         if(d.status!=='running'&&d.status!=='queued'){theaterStop(_theaterFx);bauVergessen();showBuildError('status_unknown');return;}
         if(Date.now()-tstart>TIMEOUT){theaterStop(_theaterFx);bauVergessen();showBuildError('timeout');return;}   /* nur ein noch laufender Bau kann zu lange dauern */
         if(r4Frueh(d,id)===false)return;   /* R4v */
-        if(!r4Stufen(d))theaterTick(typeof d.progress==='number'?d.progress:undefined);
+        if(!r4Stufen(d)&&!_r4Modus)theaterTick(typeof d.progress==='number'?d.progress:undefined);
         setTimeout(loop,1500);
       })
       .catch(function(){if(funkstille())return;setTimeout(loop,1500);});   /* Netzwerk-Hiccup: nicht abbrechen */
