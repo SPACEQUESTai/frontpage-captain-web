@@ -797,6 +797,11 @@ var FPC_TURNSTILE_SITEKEY = window.FPC_TURNSTILE_SITEKEY || "";
 </div>
 <style id="m0-style">/* M0 15.10.2026 (B-416/B-421) */
 .m0notes{max-width:900px;margin:12px auto 0;text-align:center;position:relative;z-index:5}   /* ueber dem Monitor (#styB ragt beim Einblenden hinein) */
+.tstep .c.r4n{white-space:nowrap;flex:none}
+/* R4v-b: am Handy nichts mehr ausserhalb des Bildes — Kopfzeilen-Knopf ausgeblendet (derselbe Weg steht als Hauptknopf darunter), Knoepfe duerfen umbrechen */
+@media(max-width:560px){header .btn.ghost{display:none}.btn{max-width:100%;white-space:normal;justify-content:center;text-align:center;line-height:1.25;min-height:44px}.btn svg{flex:none}}
+.r4note{max-width:900px;margin:12px auto 0;text-align:center;position:relative;z-index:5;font-size:.98rem;line-height:1.5;color:#e8eef5}
+[dir=rtl] .r4note{text-align:center}
 .m0note{margin:6px 0;font-size:.98rem;line-height:1.5;color:#e8eef5}
 .m0review{color:var(--gold-hi,#ffd27f);font-weight:600}
 .m0note a{color:var(--teal,#3fe0d0);text-decoration:underline}
@@ -865,6 +870,11 @@ if(MOTOR_BASE&&location.protocol==='https:'&&/^http:\/\//i.test(MOTOR_BASE)){
 }
 var MOTOR_ON=false;        /* true erst, wenn /api/health den Captain bestätigt */
 var jobId=null;            /* aktueller Build-Job (null im Demo) */
+var _r4Frueh=null;         /* R4v: Job-ID, fuer die die Vorschau frueh gezeigt wurde */
+var _r4Modus=false;        /* R4v: Balken zeigt echte Stufen */
+var _r4Max=-1;             /* R4v: hoechste gemeldete Stufe (Balken faellt nie) */
+var _r4G=0;                /* R4v: Stufen gesamt */
+var _r4Pay='';             /* R4v: Grund der Kauf-Sperre: '' | 'frueh' | 'review' */
 var buildOk=false;         /* true erst nach /api/status done|done_with_warnings — Kauf-Pflichtbedingung (M2 P1-1) */
 var styURLs={A:"",B:""};   /* Live-Vorschau-URLs der beiden Stile (Motor-Fall) */
 function probeMotor(){
@@ -886,6 +896,10 @@ var FPC_V1_MERKEN=false;
 /* FPC_V1_ZUSAGE_UEBERSETZT = false -> der allgemeine Fehlerkasten ("... Du zahlst nichts ...") zeigt in fr/nl/ar wie bisher den deutschen Text;
    true -> die uebersetzten Saetze (I18N err_build_head/err_build_body) erscheinen. Erst nach Durchsicht der Uebersetzungen auf true. */
 var FPC_V1_ZUSAGE_UEBERSETZT=false;
+/* R4v: FPC_R4_FRUEH = true -> meldet der Motor beim laufenden Bau eine fertige, sofort geprueft Vorschau ('vorschau') und/oder echte Stufen
+   ('stufeNr'/'stufenGesamt'), zeigt die Seite die Vorschau einmal frueh (Kauf bleibt bis zum Endzustand gesperrt) und im Balken die Stufen.
+   FPC_R4_FRUEH = false -> beide Felder werden ueberlesen, Verhalten wie bisher. Ohne die Felder ist beides gleich. */
+var FPC_R4_FRUEH=true;
 var BAU_KEY='fpc_bau',BAU_TTL=3600000;
 function bauMerken(r){if(!FPC_V1_MERKEN)return;try{r.v=1;r.exp=r.t0+BAU_TTL;localStorage.setItem(BAU_KEY,JSON.stringify(r));}catch(e){}}
 function bauLesen(){
@@ -1082,7 +1096,12 @@ var I18N={
   m0_page_many:"{n} Seiten",
   m0_cut_thin:"Diese Vorschau zeigt {p} — deine bisherigen Unterseiten waren zu knapp für eigene Seiten.",
   m0_cut_time:"Diese Vorschau zeigt {p} — für die übrigen Unterseiten hat die Bauzeit nicht gereicht.",
-  m0_cut_error:"Diese Vorschau zeigt {p} — die Unterseiten konnten wir diesmal nicht bauen."
+  m0_cut_error:"Diese Vorschau zeigt {p} — die Unterseiten konnten wir diesmal nicht bauen.",
+  r4_hint:"Deine Vorschau ist da. Die gründliche Prüfung läuft noch.",
+  r4_pages:"Die Unterseiten werden noch geprüft.",
+  r4_pay_wait:"Kaufen ist erst möglich, wenn die Prüfung abgeschlossen ist.",
+  r4_stufe:"Stufe {x} von {y}",
+  r4_stufen:["Gelesen", "Bilder", "Seiten gebaut", "Sofort-Prüfung", "Vorschau bereit", "Tiefenprüfung", "Fertig"]
  },
  en:{
   title:"Frontpage Captain — Your website becomes cinema. See it first, then pay.",
@@ -1203,7 +1222,12 @@ var I18N={
   m0_page_many:"{n} pages",
   m0_cut_thin:"This preview shows {p} — your existing subpages were too thin for pages of their own.",
   m0_cut_time:"This preview shows {p} — build time ran out before the remaining subpages.",
-  m0_cut_error:"This preview shows {p} — we couldn't build the subpages this time."
+  m0_cut_error:"This preview shows {p} — we couldn't build the subpages this time.",
+  r4_hint:"Your preview is here. The thorough check is still running.",
+  r4_pages:"The subpages are still being checked.",
+  r4_pay_wait:"Buying is possible once the check is complete.",
+  r4_stufe:"Step {x} of {y}",
+  r4_stufen:["Read", "Images", "Pages built", "Quick check", "Preview ready", "Thorough check", "Done"]
  },
  fr:{
   title:"Frontpage Captain — Votre site devient cinéma. Voir d'abord, payer ensuite.",
@@ -1324,7 +1348,12 @@ var I18N={
   m0_page_many:"{n} pages",
   m0_cut_thin:"Cet aperçu montre {p} — vos sous-pages actuelles étaient trop minces pour des pages à part.",
   m0_cut_time:"Cet aperçu montre {p} — le temps de construction n'a pas suffi pour les autres sous-pages.",
-  m0_cut_error:"Cet aperçu montre {p} — nous n'avons pas pu construire les sous-pages cette fois."
+  m0_cut_error:"Cet aperçu montre {p} — nous n'avons pas pu construire les sous-pages cette fois.",
+  r4_hint:"Votre aperçu est là. Le contrôle approfondi est encore en cours.",
+  r4_pages:"Les sous-pages sont encore en cours de contrôle.",
+  r4_pay_wait:"L'achat est possible une fois le contrôle terminé.",
+  r4_stufe:"Étape {x} sur {y}",
+  r4_stufen:["Lu", "Images", "Pages construites", "Contrôle rapide", "Aperçu prêt", "Contrôle approfondi", "Terminé"]
  },
  nl:{
   title:"Frontpage Captain — Jouw website wordt cinema. Eerst zien, dan betalen.",
@@ -1445,7 +1474,12 @@ var I18N={
   m0_page_many:"{n} pagina's",
   m0_cut_thin:"Deze preview toont {p} — je huidige subpagina's waren te summier voor eigen pagina's.",
   m0_cut_time:"Deze preview toont {p} — de bouwtijd was niet genoeg voor de overige subpagina's.",
-  m0_cut_error:"Deze preview toont {p} — de subpagina's konden we deze keer niet bouwen."
+  m0_cut_error:"Deze preview toont {p} — de subpagina's konden we deze keer niet bouwen.",
+  r4_hint:"Je preview is er. De grondige controle loopt nog.",
+  r4_pages:"De subpagina's worden nog gecontroleerd.",
+  r4_pay_wait:"Kopen kan zodra de controle klaar is.",
+  r4_stufe:"Stap {x} van {y}",
+  r4_stufen:["Gelezen", "Beelden", "Pagina's gebouwd", "Snelle controle", "Preview klaar", "Grondige controle", "Klaar"]
  },
  ar:{
   title:"فرونت بيج كابتن — موقعك بحُلّة عصرية. شاهِد أولاً، ثم ادفع.",
@@ -1566,7 +1600,12 @@ var I18N={
   m0_page_many:"{n} صفحات",
   m0_cut_thin:"تعرض هذه المعاينة {p} — صفحاتك الفرعية الحالية كانت قصيرة جدًا لتكون صفحات مستقلة.",
   m0_cut_time:"تعرض هذه المعاينة {p} — لم يكفِ وقت البناء لبقية الصفحات الفرعية.",
-  m0_cut_error:"تعرض هذه المعاينة {p} — لم نتمكن من بناء الصفحات الفرعية هذه المرة."
+  m0_cut_error:"تعرض هذه المعاينة {p} — لم نتمكن من بناء الصفحات الفرعية هذه المرة.",
+  r4_hint:"معاينتك جاهزة. الفحص الشامل لا يزال جاريًا.",
+  r4_pages:"لا تزال الصفحات الفرعية قيد الفحص.",
+  r4_pay_wait:"يمكن الشراء بعد اكتمال الفحص.",
+  r4_stufe:"المرحلة {x} من {y}",
+  r4_stufen:["القراءة", "الصور", "بناء الصفحات", "الفحص السريع", "المعاينة جاهزة", "الفحص الشامل", "اكتمل"]
  }
 };
 var cur='de';
@@ -1749,7 +1788,7 @@ function startPreview(opts){if(_running)return;
   }
 
   /* ----- ECHTER BAU über den Captain-Motor ----- */
-  buildOk=false;
+  buildOk=false;r4Reset();
   _theaterFx={raf:raf,t0:t0,host:host,bar:bar,txt:txt,stepI:0};
   var STP=STEPS();txt.innerHTML=(host?'<b style="color:var(--teal)">'+esc(host)+'</b> · ':'')+STP[0];
   /* Bot-Schutz: mit Sitekey Token holen, ohne Sitekey leerer String → Body wie heute (kein cfToken). */
@@ -1777,6 +1816,11 @@ function startPreview(opts){if(_running)return;
 /* Theater-Fortschritt anhand optionaler progress (0..100) oder Step-Index */
 function theaterTick(progress){
   var fx=_theaterFx;if(!fx)return;var STP=STEPS();
+  if(_r4Modus&&typeof progress==='number'){   /* R4v: im Stufen-Modus nur Fuellung und Endstand, keine erfundene Prozentzahl */
+    fx.bar.style.width=Math.max(2,Math.min(100,Math.round(progress)))+'%';
+    if(progress>=100){var pe3=document.getElementById('tpct');if(pe3)pe3.textContent=_r4G+' / '+_r4G;}
+    return;
+  }
   if(typeof progress==='number'&&progress>=0){
     var pct=Math.max(2,Math.min(100,Math.round(progress)));fx.bar.style.width=pct+'%';var pe=document.getElementById('tpct');if(pe)pe.textContent=pct+' %';
     var si=Math.min(STP.length-1,Math.floor(progress/100*STP.length));
@@ -1785,6 +1829,67 @@ function theaterTick(progress){
     fx.stepI=Math.min(STP.length-1,fx.stepI+1);var sp=Math.round((fx.stepI+1)/STP.length*92);fx.bar.style.width=sp+'%';var pe2=document.getElementById('tpct');if(pe2)pe2.textContent=sp+' %';
     fx.txt.innerHTML=(fx.host?'<b style="color:var(--teal)">'+esc(fx.host)+'</b> · ':'')+STP[fx.stepI];
   }
+}
+/* ===== R4v: Vorschau frueh zeigen, Balken mit echten Stufen ===== */
+function r4Leer(v){return v===undefined||v===null||v===''||v===false||(Array.isArray(v)&&!v.length)||(typeof v==='object'&&!Array.isArray(v)&&!Object.keys(v).length);}
+/* Vertrag R4: review = null (kein Befund) oder Objekt; nur defekt===true (oder gemeldeter Platzhalter / Bild ohne Quelle) ist ein Fehler */
+function r4Defekt(v){return !!(v&&typeof v==='object'&&(v.defekt===true||v.platzhalter>0||v.bilder_ohne_src>0));}
+function r4Weg(){['r4hint','r4pages'].forEach(function(i){var e=document.getElementById(i);if(e)e.remove();});}
+function r4PayLock(){
+  var b=document.getElementById('payBtn');if(!b)return;
+  var h=document.getElementById('r4payhint');
+  if(!_r4Pay){b.removeAttribute('aria-disabled');b.removeAttribute('aria-describedby');if(h)h.remove();return;}
+  var key=(_r4Pay==='review')?'m0_review':'r4_pay_wait';
+  if(!h){h=document.createElement('p');h.id='r4payhint';h.className='paynote';h.setAttribute('role','status');b.insertAdjacentElement('afterend',h);}
+  h.setAttribute('data-i18n',key);
+  var dd=I18N[cur]||I18N.de;h.textContent=dd[key]||I18N.de[key];
+  b.setAttribute('aria-disabled','true');b.setAttribute('aria-describedby','r4payhint');
+}
+function r4Reset(){var pc=document.getElementById('tpct');if(pc)pc.classList.remove('r4n');_r4Frueh=null;_r4Modus=false;_r4Max=-1;_r4G=0;_r4Pay='';r4Weg();r4PayLock();}
+function r4Zurueck(){   /* Bau scheitert nach frueher Vorschau: Vorschau wieder weg, wie vor dem Bau */
+  var pv=document.getElementById('preview');if(pv)pv.classList.remove('on');
+  var zr=document.getElementById('zoomrow');if(zr)zr.style.display='none';
+  r4Reset();
+}
+function r4Zeige(){
+  var pv=document.getElementById('preview');if(!pv)return;
+  r4Weg();
+  var dd=I18N[cur]||I18N.de,D=I18N.de;
+  var a=document.createElement('p');a.id='r4pages';a.className='r4note';a.setAttribute('role','status');a.setAttribute('data-i18n','r4_pages');a.textContent=dd.r4_pages||D.r4_pages;
+  var sub=pv.querySelector('.sec-sub');if(sub)sub.insertAdjacentElement('afterend',a);else pv.insertBefore(a,pv.firstChild);
+  var h=document.createElement('p');h.id='r4hint';h.className='r4note';h.setAttribute('role','status');h.setAttribute('data-i18n','r4_hint');h.textContent=dd.r4_hint||D.r4_hint;
+  var zr=document.getElementById('zoomrow');if(zr)zr.insertAdjacentElement('afterend',h);else pv.appendChild(h);
+}
+/* true = weiter abfragen, false = abbrechen (Vorschau verworfen) */
+function r4Frueh(d,id){
+  if(!FPC_R4_FRUEH||_r4Frueh===id)return true;
+  var vs=d.vorschau;if(!vs||typeof vs!=='object')return true;
+  var vv=vs.variants;if(!vv||typeof vv!=='object')return true;
+  var k=Object.keys(vv);if(!k.length)return true;
+  var pth=vv.cinematic||vv.zeitgenoessisch||vv[k[0]];if(typeof pth!=='string'||!pth)return true;
+  _r4Frueh=id;
+  var rv=r4Defekt(vs.review);
+  _r4Pay=rv?'review':'frueh';
+  var ok=renderVariants(vs,{frueh:true,review:rv});
+  if(ok===false){_r4Frueh=null;_r4Pay='';r4PayLock();return false;}
+  r4PayLock();
+  return true;
+}
+function r4Stufen(d){
+  if(!FPC_R4_FRUEH)return false;
+  var n=d.stufeNr,g=d.stufenGesamt;
+  if(typeof n!=='number'||typeof g!=='number'||n%1!==0||g%1!==0||g<1||n<0||n>g)return false;
+  var fx=_theaterFx;if(!fx)return false;
+  _r4Modus=true;_r4G=g;
+  if(n<_r4Max)n=_r4Max;else _r4Max=n;   /* nie rueckwaerts */
+  var dd=I18N[cur]||I18N.de,D=I18N.de;
+  var lbl=(dd.r4_stufe||D.r4_stufe).replace('{x}',String(n)).replace('{y}',String(g));
+  var ws=dd.r4_stufen||D.r4_stufen;
+  if(n>=1&&ws&&ws.length===g&&ws[n-1])lbl+=': '+ws[n-1];
+  fx.bar.style.width=Math.max(2,Math.min(96,Math.round(n/g*100)))+'%';
+  var pe=document.getElementById('tpct');if(pe){pe.textContent=n+' / '+g;pe.classList.add('r4n');}
+  fx.txt.innerHTML=(fx.host?'<b style="color:var(--teal)">'+esc(fx.host)+'</b> · ':'')+esc(lbl);
+  return true;
 }
 function pollStatus(id,t0,frisch){
   var start=t0||Date.now(),TIMEOUT=780000,failSince=0,tstart=frisch?Date.now():start;   /* V1b: nach Rueckkehr zaehlt die Wartezeit ab Rueckkehr; erst fragen, dann urteilen */
@@ -1810,7 +1915,8 @@ function pollStatus(id,t0,frisch){
         /* M0: nur running/queued weiterpollen — jeder andere Status endet sofort ehrlich statt im Timeout. */
         if(d.status!=='running'&&d.status!=='queued'){theaterStop(_theaterFx);bauVergessen();showBuildError('status_unknown');return;}
         if(Date.now()-tstart>TIMEOUT){theaterStop(_theaterFx);bauVergessen();showBuildError('timeout');return;}   /* nur ein noch laufender Bau kann zu lange dauern */
-        theaterTick(typeof d.progress==='number'?d.progress:undefined);
+        if(r4Frueh(d,id)===false)return;   /* R4v */
+        if(!r4Stufen(d))theaterTick(typeof d.progress==='number'?d.progress:undefined);
         setTimeout(loop,1500);
       })
       .catch(function(){if(funkstille())return;setTimeout(loop,1500);});   /* Netzwerk-Hiccup: nicht abbrechen */
@@ -1832,13 +1938,16 @@ function renderVariants(result,opts){
       var gb0=document.getElementById('goBtn');if(gb0)gb0.disabled=false;_running=false;
       bauVergessen();showBuildError('fremde_seite');
       try{console.error('[FPC #225] Vorschau verworfen: angefragt '+_soll+', geliefert '+_ist);}catch(e){}
-      return;                                   /* NIE die Seite eines anderen Kunden zeigen */
+      return false;                             /* NIE die Seite eines anderen Kunden zeigen */
     }
   }catch(e){/* Netz darf nie den Bau kippen */}
   buildOk=true;   /* echter Bau, status done|done_with_warnings — Kauf-Voraussetzung erfüllt (M2 P1-1) */
   /* M0 15.10.2026 (B-416): needs_review wird ANGEZEIGT, aber NICHT kaufbar — die Lieferung nach Zahlung
      laeuft automatisch (/api/delivery prueft keinen Status), die Hand-Pruefung kaeme sonst zu spaet. */
   if(opts&&opts.review)buildOk=false;
+  var frueh=!!(opts&&opts.frueh);   /* R4v: fruehe Vorschau — Kauf bleibt gesperrt, Bau laeuft weiter */
+  if(frueh)buildOk=false;
+  if(!frueh){r4Weg();_r4Pay=((opts&&opts.review)&&(_r4Frueh||_r4Modus))?'review':'';r4PayLock();}
   var aPath=v.zeitgenoessisch||'',bPath=v.cinematic||'';
   /* M2 Vertrag Punkt 4: /api/status liefert künftig NUR NOCH EINEN Eintrag ({"cinematic":url}).
      Robust für 1 UND 2 Einträge: fehlt "cinematic" (unerwarteter Key) UND "zeitgenoessisch",
@@ -1855,6 +1964,12 @@ function renderVariants(result,opts){
   var host=(_theaterFx&&_theaterFx.host)||'';
   var urlEl=document.getElementById('bigmonUrl');if(urlEl&&host)urlEl.textContent=host;
   function finish(){
+    if(frueh){   /* R4v: Uhr und Balken laufen weiter, Rahmen einmal zeigen */
+      r4Zeige();prev.classList.add('on');
+      var zr1=document.getElementById('zoomrow');if(zr1&&src)zr1.style.display='block';
+      prev.scrollIntoView({behavior:'smooth',block:'start'});
+      return;
+    }
     if(typeof theaterStop==='function')theaterStop(_theaterFx);
     var th=document.getElementById('theater');if(th)th.classList.remove('on');
     prev.classList.add('on');
@@ -1863,17 +1978,20 @@ function renderVariants(result,opts){
     var gb=document.getElementById('goBtn');if(gb)gb.disabled=false;_running=false;
   }
   /* ECHTER Ladebalken: Bau fertig -> 94%, dann erst 100% wenn die Vorschau-iframe WIRKLICH geladen ist */
-  if(box&&src){
-    theaterTick(94);
+  var oldIfr=box?box.querySelector('iframe'):null;
+  if(box&&src&&!frueh&&_r4Frueh&&oldIfr&&oldIfr.getAttribute('src')===src){
+    theaterTick(94);theaterTick(100);finish();   /* R4v: Rahmen steht schon, nicht neu laden */
+  }else if(box&&src){
+    if(!frueh)theaterTick(94);
     var ifr=document.createElement('iframe');
     ifr.src=src;ifr.title='Live-Vorschau deiner Seite';ifr.setAttribute('loading','eager');
     ifr.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-forms');
     ifr.style.cssText='width:100%;aspect-ratio:16/9;height:auto;border:0;display:block;background:#04060f';
     var fin=false;
-    ifr.onload=function(){if(fin)return;fin=true;theaterTick(100);setTimeout(finish,450);};
-    setTimeout(function(){if(!fin){fin=true;theaterTick(100);finish();}},9000);
+    ifr.onload=function(){if(fin)return;fin=true;if(frueh){finish();return;}theaterTick(100);setTimeout(finish,450);};
+    setTimeout(function(){if(!fin){fin=true;if(!frueh)theaterTick(100);finish();}},9000);
     box.innerHTML='';box.appendChild(ifr);
-  }else{theaterTick(100);finish();}
+  }else{if(!frueh)theaterTick(100);finish();}
   var existing=document.getElementById('qanote');if(existing)existing.remove();
   if(result.qa_warning){var n=document.createElement('p');n.id='qanote';n.className='qanote';n.textContent=(cur==='en'?'Preview created.':'Vorschau erstellt.');prev.querySelector('.sec-sub').insertAdjacentElement('afterend',n);}
   try{m0Notes(result,opts);}catch(e){}   /* M0 (B-416/B-421): Hinweise duerfen die Vorschau nie kippen */
@@ -1893,7 +2011,7 @@ function m0Notes(result,opts){
     var p=(n===1)?T('m0_page_one'):T('m0_page_many').replace('{n}',String(n));
     html+='<p class="m0note m0cut">'+esc(T(ck).replace('{p}',p))+'</p>';
   }
-  if(_m0RebuildLeft!==null){
+  if(_m0RebuildLeft!==null&&!(opts&&opts.frueh)){
     if(_m0RebuildLeft>0)html+='<button type="button" class="m0rebuild" id="m0RebuildBtn" onclick="m0Rebuild()">'+esc(T('m0_rebuild_btn'))+'</button>';
     else html+='<p class="m0note m0used">'+esc(T('m0_rebuild_used'))+' <a href="kontakt.html" target="_self">'+esc(T('footer_contact')||'Kontakt')+'</a></p>';
   }
@@ -1908,6 +2026,7 @@ function m0Rebuild(){
   startPreview({rebuild:true});
 }
 function showBuildError(kind){
+  if(_r4Frueh)r4Zurueck();   /* R4v: scheitert der Bau nach der fruehen Vorschau, verschwindet sie wieder */
   _running=false;document.getElementById('goBtn').disabled=false;
   var th=document.getElementById('theater');th.classList.add('on');
   var old=document.getElementById('builderr');if(old)old.remove();
@@ -1968,12 +2087,12 @@ function v1Fortsetzen(r){
   bar.style.width='0%';
   var fx={raf:0,t0:r.t0,host:host,bar:bar,txt:txt,stepI:0};
   (function tk(){clk.textContent=fmt(Date.now()-r.t0);fx.raf=requestAnimationFrame(tk);})();
-  _theaterFx=fx;buildOk=false;jobId=r.job;_m0RebuildLeft=(typeof r.rb==='number')?r.rb:null;
+  _theaterFx=fx;buildOk=false;r4Reset();jobId=r.job;_m0RebuildLeft=(typeof r.rb==='number')?r.rb:null;
   var STP=STEPS();txt.innerHTML=(host?'<b style="color:var(--teal)">'+esc(host)+'</b> · ':'')+STP[0];
   pollStatus(jobId,r.t0,true);
 }
 function resetBuild(){
-  jobId=null;_running=false;buildOk=false;
+  jobId=null;_running=false;buildOk=false;r4Reset();
   var box=document.getElementById('builderr');if(box)box.remove();
   document.getElementById('theater').classList.remove('on');
   document.getElementById('tbar').style.width='0%';
