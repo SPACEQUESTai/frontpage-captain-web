@@ -339,7 +339,9 @@ footer{background:#05090e;border-top:1px solid var(--line);margin-top:60px;paddi
 .builderr{margin-top:14px;background:rgba(255,93,177,.08);border:1px solid rgba(255,93,177,.34);border-radius:14px;padding:16px 18px;color:#ffe3f1;font-size:.94rem;line-height:1.5}
 .builderr .ehead{font-family:var(--f-d);font-weight:800;color:#ffb3da;margin-bottom:6px;letter-spacing:.02em}
 .builderr .esub{color:#d6c3d6;font-size:.84rem;margin:4px 0 12px}
-.builderr button{font-family:var(--f-d);font-weight:800;font-size:.78rem;letter-spacing:.05em;color:#06131a;background:linear-gradient(120deg,var(--gold-hi),var(--gold));border:0;border-radius:99px;padding:.55rem 1.1rem;cursor:pointer}
+@media (pointer:coarse){html .langsw button{position:relative}html .langsw button::after{content:"";position:absolute;left:-1px;right:-1px;top:50%;height:44px;transform:translateY(-50%)}}
+.builderr .esub a{display:inline-block;min-height:44px;line-height:44px}
+.builderr button{min-height:44px;font-family:var(--f-d);font-weight:800;font-size:.78rem;letter-spacing:.05em;color:#06131a;background:linear-gradient(120deg,var(--gold-hi),var(--gold));border:0;border-radius:99px;padding:.55rem 1.1rem;cursor:pointer}
 .qanote{margin-top:10px;font-size:.8rem;color:var(--teal);text-align:center;letter-spacing:.02em}
 /* ===== SCOPE-BOX (Erwartungsmanagement im Checkout) ===== */
 .scopebox{margin:14px 0 6px;background:rgba(8,14,32,.5);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
@@ -634,14 +636,14 @@ var FPC_TURNSTILE_SITEKEY = window.FPC_TURNSTILE_SITEKEY || "";
 <!-- Datenschutz-Willkommens-Popup (erster Besuch) -->
 <div aria-describedby="dsGateBody" aria-labelledby="dsGateTitle" aria-modal="true" id="dsGate" role="dialog">
 <div class="dsgate-card">
-<div aria-hidden="true" class="dsgate-eye"><video autoplay="" loop="" muted="" playsinline="" poster="assets/auge-scan-poster.jpg"><source src="assets/auge-scan.mp4" type="video/mp4"/></video><span class="dsgate-ring"></span></div>
+<div aria-hidden="true" class="dsgate-eye"><video data-v1-auto="" loop="" muted="" playsinline="" preload="none" poster="assets/auge-scan-poster.jpg"><source src="assets/auge-scan.mp4" type="video/mp4"/></video><span class="dsgate-ring"></span></div>
 <h2 data-i18n="privacy_title" id="dsGateTitle">Kurz zur Transparenz.</h2>
 <p data-i18n="privacy_body" id="dsGateBody">Wir nutzen nur technisch notwendige Speicherung (deine Sprache und Einstellungen) — kein Tracking, keine Werbe-Cookies. Die Webadresse, die du eingibst, verwenden wir ausschließlich, um deine kostenlose Vorschau zu bauen.</p>
 <button class="btn ds-accept" data-i18n="privacy_accept" id="dsGateAccept" onclick="dsGateAccept()" type="button">Verstanden &amp; los</button>
 <a class="ds-more" data-i18n="privacy_more" href="datenschutz.html" rel="noopener" target="_blank">Datenschutzerklärung lesen</a>
 </div>
 </div>
-<div class="film" id="film"><video aria-hidden="true" autoplay="" class="augevid" loop="" muted="" playsinline="" poster="assets/auge-poster.jpg"><source src="assets/auge-gen1.mp4" type="video/mp4"/></video></div>
+<div class="film" id="film"><video aria-hidden="true" data-v1-auto="" class="augevid" loop="" muted="" playsinline="" preload="none" poster="assets/auge-poster.jpg"><source src="assets/auge-gen1.mp4" type="video/mp4"/></video></div>
 <div class="scrim"></div><div class="vig"></div>
 <header><div class="wrap bar">
 <div class="brand"><a class="brandlink" href="index.html"><img alt="Das Auge" class="augelogo" src="assets/auge-icon.png"/><b>FRONTPAGE <span>CAPTAIN</span></b></a></div>
@@ -676,18 +678,18 @@ var FPC_TURNSTILE_SITEKEY = window.FPC_TURNSTILE_SITEKEY || "";
 <div class="hintline" data-i18n="hintline" data-i18n-html="">Das muss <b>deine eigene</b> Seite sein. Die Vorschau kostet nichts und verpflichtet dich zu nichts.</div>
 <button class="btn" id="goBtn" onclick="startPreview()"><svg fill="none" height="20" stroke="#06131a" stroke-width="2.4" viewbox="0 0 24 24" width="20"><path d="M12 19V5M5 12l7-7 7 7"></path></svg><span data-i18n="gobtn">Meine cinematic Vorschau ansehen</span></button>
 </div>
-<div class="theater" id="theater"><div aria-hidden="true" class="theater-scan"><video autoplay="" loop="" muted="" playsinline="" poster="assets/auge-scan-poster.jpg"><source src="assets/auge-scan.mp4" type="video/mp4"/></video><span class="scanline"></span></div><div class="theater-body"><p class="theater-head">Gleich wird deine Seite Kino.</p><p class="theater-cap" data-i18n="theater_cap">Das Auge liest deine Seite, ordnet deine Inhalte und inszeniert sie neu — gleich siehst du, was daraus werden kann.</p><div class="tstep"><span class="s" id="tstepText">Verbinde …</span><span class="c pct" id="tpct">0&nbsp;%</span><span class="c" id="tclock">00:00</span></div><div class="bar2"><i id="tbar"></i></div></div></div>
+<div class="theater" id="theater"><div aria-hidden="true" class="theater-scan"><video data-v1-auto="" loop="" muted="" playsinline="" preload="none" data-v1-poster="assets/auge-scan-poster.jpg"><source src="assets/auge-scan.mp4" type="video/mp4"/></video><span class="scanline"></span></div><div class="theater-body"><p class="theater-head">Gleich wird deine Seite Kino.</p><p class="theater-cap" data-i18n="theater_cap">Das Auge liest deine Seite, ordnet deine Inhalte und inszeniert sie neu — gleich siehst du, was daraus werden kann.</p><div class="tstep"><span class="s" id="tstepText">Verbinde …</span><span class="c pct" id="tpct">0&nbsp;%</span><span class="c" id="tclock">00:00</span></div><div class="bar2"><i id="tbar"></i></div></div></div>
 </div>
 </section>
 <!-- PREVIEW -->
-<section class="preview" id="preview"><video aria-hidden="true" autoplay="" class="prevbg" loop="" muted="" playsinline="" poster="assets/auge-gen3-poster.jpg"><source src="assets/auge-gen3.mp4" type="video/mp4"/></video><div aria-hidden="true" class="prevbg-scrim"></div>
+<section class="preview" id="preview"><video aria-hidden="true" data-v1-auto="" class="prevbg" loop="" muted="" playsinline="" preload="none" data-v1-poster="assets/auge-gen3-poster.jpg"><source src="assets/auge-gen3.mp4" type="video/mp4"/></video><div aria-hidden="true" class="prevbg-scrim"></div>
 <div class="sec-h"><h2 data-i18n="preview_h" data-i18n-html="">So sieht <span class="g">deine</span> neue Seite aus.</h2></div>
 <p class="sec-sub" data-i18n="preview_sub">Klick dich durch — alle Unterseiten, in voller Größe, genau so wie sie später erscheint.</p>
 <div class="styles">
 <div class="bigmon" id="styB"><div class="bigmon-screen"><div class="bigmon-bar"><i></i><i></i><i></i><span class="bigmon-url" id="bigmonUrl">deine-seite.de</span></div><div class="browser"><div class="prev-ph"><span data-i18n="prev_ph">Deine Vorschau erscheint hier — sobald das Auge gebaut hat.</span></div></div></div><div class="bigmon-foot"><div><b data-i18n="styB_name">Deine cinematic Seite</b><br/><span class="st" data-i18n="styB_desc">Fertig gebaut aus deiner bestehenden Seite</span></div><button class="pick" data-i18n="pick_btn" onclick="pick('B')">Diese Seite holen</button></div></div>
 </div>
 <div class="zoomrow" id="zoomrow" style="display:none"><a data-i18n="zoom_link" href="#" onclick="openChosenFull();return false">Vorschau in voller Größe ansehen</a></div>
-</section><section class="fpc-pakete" id="pakete"><video aria-hidden="true" autoplay="" class="pakete-bg" loop="" muted="" playsinline="" poster="assets/auge-gen2-poster.jpg"><source src="assets/auge-gen2.mp4" type="video/mp4"/></video><div aria-hidden="true" class="pakete-scrim"></div><div class="wrap"><div class="sec-h"><h2>Zwei Wege zu <span class="g">deiner</span> Seite.</h2></div><p class="sec-sub">Erst die Vorschau — dann entscheidest du, wie du sie bekommst.</p><div class="pak-grid"><div class="pak"><div class="pak-tag">Fertig zum Download</div><h3>Cinematic Frontend</h3><div class="pak-price">777 €</div><p class="pak-sub">Deine Seite, neu inszeniert — als sauberes Datei-Paket für deinen Hoster.</p><ul><li><svg fill="none" height="16" stroke="#3fe0d0" stroke-width="2.6" viewbox="0 0 24 24" width="16"><path d="M5 13l4 4L19 7"></path></svg>Alle Unterseiten, Texte &amp; Bilder 1:1</li><li><svg fill="none" height="16" stroke="#3fe0d0" stroke-width="2.6" viewbox="0 0 24 24" width="16"><path d="M5 13l4 4L19 7"></path></svg>Deine Marke bleibt: Logo, Farben, Stimme</li><li><svg fill="none" height="16" stroke="#3fe0d0" stroke-width="2.6" viewbox="0 0 24 24" width="16"><path d="M5 13l4 4L19 7"></path></svg>Barrierefreiheit eingebaut</li><li><svg fill="none" height="16" stroke="#3fe0d0" stroke-width="2.6" viewbox="0 0 24 24" width="16"><path d="M5 13l4 4L19 7"></path></svg>Erst sehen, dann zahlen</li></ul><button class="pick" onclick="pick('B')">Diese Seite holen</button></div><div class="pak vor"><div class="pak-tag">Persönliche Betreuung</div><h3>Captain vor Ort</h3><!-- verdeckt 2026-08-05 auf Toms Anweisung, Betrag bleibt fuer spaetere Reaktivierung: <div class="pak-price">1.976 €</div> --><div class="pak-price" data-i18n="pak_vor_price">Preis auf Anfrage</div><p class="pak-sub">Ich komme zu dir, schalte live und binde dein Frontend ans Backend an — oder baue dir ein neues.</p><ul><li><svg fill="none" height="16" stroke="#ffd27f" stroke-width="2.6" viewbox="0 0 24 24" width="16"><path d="M5 13l4 4L19 7"></path></svg>Alles aus dem Cinematic Frontend</li><li><svg fill="none" height="16" stroke="#ffd27f" stroke-width="2.6" viewbox="0 0 24 24" width="16"><path d="M5 13l4 4L19 7"></path></svg>Persönliche Installation &amp; Live-Schaltung</li><li><svg fill="none" height="16" stroke="#ffd27f" stroke-width="2.6" viewbox="0 0 24 24" width="16"><path d="M5 13l4 4L19 7"></path></svg>Anbindung ans Backend — oder Neubau</li><li><svg fill="none" height="16" stroke="#ffd27f" stroke-width="2.6" viewbox="0 0 24 24" width="16"><path d="M5 13l4 4L19 7"></path></svg>Du lehnst dich zurück, ich mach den Rest</li></ul><a class="pick gold" href="kontakt.html" target="_self" onclick="return vorortGate()">Vor-Ort-Termin sichern</a></div></div></div></section>
+</section><section class="fpc-pakete" id="pakete"><video aria-hidden="true" data-v1-auto="" class="pakete-bg" loop="" muted="" playsinline="" preload="none" data-v1-poster="assets/auge-gen2-poster.jpg"><source src="assets/auge-gen2.mp4" type="video/mp4"/></video><div aria-hidden="true" class="pakete-scrim"></div><div class="wrap"><div class="sec-h"><h2>Zwei Wege zu <span class="g">deiner</span> Seite.</h2></div><p class="sec-sub">Erst die Vorschau — dann entscheidest du, wie du sie bekommst.</p><div class="pak-grid"><div class="pak"><div class="pak-tag">Fertig zum Download</div><h3>Cinematic Frontend</h3><div class="pak-price">777 €</div><p class="pak-sub">Deine Seite, neu inszeniert — als sauberes Datei-Paket für deinen Hoster.</p><ul><li><svg fill="none" height="16" stroke="#3fe0d0" stroke-width="2.6" viewbox="0 0 24 24" width="16"><path d="M5 13l4 4L19 7"></path></svg>Alle Unterseiten, Texte &amp; Bilder 1:1</li><li><svg fill="none" height="16" stroke="#3fe0d0" stroke-width="2.6" viewbox="0 0 24 24" width="16"><path d="M5 13l4 4L19 7"></path></svg>Deine Marke bleibt: Logo, Farben, Stimme</li><li><svg fill="none" height="16" stroke="#3fe0d0" stroke-width="2.6" viewbox="0 0 24 24" width="16"><path d="M5 13l4 4L19 7"></path></svg>Barrierefreiheit eingebaut</li><li><svg fill="none" height="16" stroke="#3fe0d0" stroke-width="2.6" viewbox="0 0 24 24" width="16"><path d="M5 13l4 4L19 7"></path></svg>Erst sehen, dann zahlen</li></ul><button class="pick" onclick="pick('B')">Diese Seite holen</button></div><div class="pak vor"><div class="pak-tag">Persönliche Betreuung</div><h3>Captain vor Ort</h3><!-- verdeckt 2026-08-05 auf Toms Anweisung, Betrag bleibt fuer spaetere Reaktivierung: <div class="pak-price">1.976 €</div> --><div class="pak-price" data-i18n="pak_vor_price">Preis auf Anfrage</div><p class="pak-sub">Ich komme zu dir, schalte live und binde dein Frontend ans Backend an — oder baue dir ein neues.</p><ul><li><svg fill="none" height="16" stroke="#ffd27f" stroke-width="2.6" viewbox="0 0 24 24" width="16"><path d="M5 13l4 4L19 7"></path></svg>Alles aus dem Cinematic Frontend</li><li><svg fill="none" height="16" stroke="#ffd27f" stroke-width="2.6" viewbox="0 0 24 24" width="16"><path d="M5 13l4 4L19 7"></path></svg>Persönliche Installation &amp; Live-Schaltung</li><li><svg fill="none" height="16" stroke="#ffd27f" stroke-width="2.6" viewbox="0 0 24 24" width="16"><path d="M5 13l4 4L19 7"></path></svg>Anbindung ans Backend — oder Neubau</li><li><svg fill="none" height="16" stroke="#ffd27f" stroke-width="2.6" viewbox="0 0 24 24" width="16"><path d="M5 13l4 4L19 7"></path></svg>Du lehnst dich zurück, ich mach den Rest</li></ul><a class="pick gold" href="kontakt.html" target="_self" onclick="return vorortGate()">Vor-Ort-Termin sichern</a></div></div></div></section>
 <!-- CHECKOUT -->
 <section class="checkout" id="checkout">
 <div class="sec-h" style="text-align:left"><h2 data-i18n="co_h" style="font-size:1.5rem">Fast fertig.</h2></div>
@@ -872,6 +874,41 @@ function probeMotor(){
     .then(function(j){MOTOR_ON=!!(j&&j.captain);return MOTOR_ON;})
     .catch(function(){MOTOR_ON=false;return false;});
 }
+/* ===== V1: ein laufender Bau uebersteht Neuladen und Zurueckkommen =====
+   Im Browser (localStorage, Schluessel 'fpc_bau') steht nur: Auftragsnummer, eingegebene Web-Adresse,
+   Startzeit, Rest des einmaligen Neubaus und das Ablaufdatum (Start + 60 Minuten). Lesen und Schreiben in try/catch;
+   abgelaufene oder kaputte Eintraege werden beim Lesen geloescht, Fehler des Baus loeschen den Eintrag sofort. */
+/* Schalter (Notausgang ohne neues Hochladen: Wert hier aendern):
+   FPC_V1_MERKEN = false  -> der Eintrag 'fpc_bau' wird NIE gelesen, geschrieben oder geloescht; Neuladen verhaelt sich wie bisher.
+   FPC_V1_MERKEN = true   -> ein laufender oder fertiger Bau wird nach Neuladen/Zurueckkommen zuerst beim Motor abgefragt.
+   Umschalten gehoert zusammen mit dem Textstand der Datenschutzerklaerung. */
+var FPC_V1_MERKEN=false;
+/* FPC_V1_ZUSAGE_UEBERSETZT = false -> der allgemeine Fehlerkasten ("... Du zahlst nichts ...") zeigt in fr/nl/ar wie bisher den deutschen Text;
+   true -> die uebersetzten Saetze (I18N err_build_head/err_build_body) erscheinen. Erst nach Durchsicht der Uebersetzungen auf true. */
+var FPC_V1_ZUSAGE_UEBERSETZT=false;
+var BAU_KEY='fpc_bau',BAU_TTL=3600000;
+function bauMerken(r){if(!FPC_V1_MERKEN)return;try{r.v=1;r.exp=r.t0+BAU_TTL;localStorage.setItem(BAU_KEY,JSON.stringify(r));}catch(e){}}
+function bauLesen(){
+  if(!FPC_V1_MERKEN)return null;
+  try{
+    var s=localStorage.getItem(BAU_KEY);if(!s)return null;
+    var r=null;try{r=JSON.parse(s);}catch(e){r=null;}
+    if(!r||r.v!==1||typeof r.job!=='string'||!r.job||r.job.length>200||typeof r.url!=='string'||!r.url||r.url.length>2048||
+       typeof r.t0!=='number'||typeof r.exp!=='number'){localStorage.removeItem(BAU_KEY);return null;}
+    if(!(r.exp>Date.now())){localStorage.removeItem(BAU_KEY);return {abgelaufen:true,url:r.url};}   /* abgelaufen: Eintrag weg, Besucher bekommt die Wahl */
+    if(r.t0>Date.now())r.t0=Date.now();   /* Startzeit nie in der Zukunft */
+    return r;
+  }catch(e){return null;}
+}
+function bauVergessen(){if(!FPC_V1_MERKEN)return;try{localStorage.removeItem(BAU_KEY);}catch(e){}}
+function _v1Passt(r){var u=_fpcWunschUrl();return !u||_fpcDomain(u)===_fpcDomain(r.url);}
+/* Die im Feld getippte Adresse bleibt beim Sprachwechsel stehen (kein Neuladen); gebaut wird nur nach Klick/Enter
+   oder wenn die Seite mit einer vollstaendigen ?url= von der Startseite kommt. */
+/* V1: was an den Motor geht, traegt immer ein Schema — 'deine-firma.de' wird 'https://deine-firma.de'; das Feld bleibt wie getippt */
+function _v1Vollstaendig(u){u=String(u||'').trim();if(!u||/\s/.test(u))return false;return u.indexOf('://')>=0||u.indexOf('.')>=0;}   /* ohne Schema: mindestens ein Punkt, kein Leerzeichen (gleiche Regel wie der Motor) */
+function _v1MotorUrl(u){u=String(u||'').trim();if(u&&u.indexOf('://')<0&&_v1Vollstaendig(u))u='https://'+u;return u;}
+/* Tippen aendert nur das Feld; eine mitgebrachte ?url= wird beim Tippen aus der Adresszeile genommen, damit Neuladen nichts startet */
+function _v1AdresszeileLeeren(){try{if(_fpcWunschUrl())history.replaceState(history.state,'',location.pathname+location.hash);}catch(e){}}
 
 /* ===================== BOT-SCHUTZ (Cloudflare Turnstile, unsichtbar, optional) =====================
    Ohne FPC_TURNSTILE_SITEKEY passiert NICHTS: kein Script, kein Widget, kein Token → heutiges Verhalten.
@@ -1030,6 +1067,13 @@ var I18N={
   a11y_bf_link:"Erklärung zur Barrierefreiheit",
   err_motor_down:"Der Captain-Motor ist gerade nicht erreichbar. Bitte in ein paar Minuten noch einmal versuchen — es wird nichts berechnet.",
   err_retry:"Nochmal versuchen"  /* M0 15.10.2026 (B-416/B-421) */,
+  err_v1_unreachable:"Der Captain antwortet gerade nicht. Prüf kurz deine Verbindung und versuch es noch einmal — oder schreib uns.",
+  err_v1_rejected:"Der Captain kann diesen Auftrag gerade nicht annehmen. Versuch es später noch einmal — oder schreib uns.",
+  err_v1_timeout:"Dein Bau braucht ungewöhnlich lange. Versuch es noch einmal — oder schreib uns, wir sehen nach.",
+  err_v1_job_lost:"Dieser Bau ist nicht mehr abrufbar. Starte ihn bitte noch einmal — oder schreib uns.",
+  err_v1_url_invalid:"Diese Adresse können wir nicht lesen. Gib bitte die öffentliche Adresse deiner Website ein — so, wie man sie im Browser aufruft.",
+  err_build_head:"Der Captain konnte gerade nicht bauen.",
+  err_build_body:"Du zahlst nichts. Magst du es nochmal versuchen?",
   m0_review:"Deine Vorschau ist fertig. Bevor wir sie übergeben, prüfen wir sie noch einmal von Hand.",
   m0_status_unknown:"Der Captain meldet für deine Vorschau einen Zustand, den diese Seite nicht kennt. Schreib uns kurz — wir sehen sofort nach.",
   m0_rebuild_btn:"Noch einmal bauen lassen",
@@ -1144,6 +1188,13 @@ var I18N={
   a11y_bf_link:"Accessibility statement",
   err_motor_down:"The Captain engine is not reachable right now. Please try again in a few minutes — nothing will be charged.",
   err_retry:"Try again"  /* M0 15.10.2026 (B-416/B-421) */,
+  err_v1_unreachable:"The Captain isn't responding right now. Check your connection and try again — or drop us a line.",
+  err_v1_rejected:"The Captain can't accept this request right now. Please try again later — or drop us a line.",
+  err_v1_timeout:"Your build is taking unusually long. Try again — or drop us a line and we'll look into it.",
+  err_v1_job_lost:"This build is no longer available. Please start it again — or drop us a line.",
+  err_v1_url_invalid:"We can't read this address. Please enter the public address of your website — the one people open in their browser.",
+  err_build_head:"The Captain could not build right now.",
+  err_build_body:"You pay nothing. Want to try again?",
   m0_review:"Your preview is ready. Before we hand it over, we'll check it once more by hand.",
   m0_status_unknown:"The Captain reports a state for your preview that this page doesn't recognise. Drop us a line — we'll look into it right away.",
   m0_rebuild_btn:"Build it once more",
@@ -1258,6 +1309,13 @@ var I18N={
   a11y_bf_link:"Déclaration d'accessibilité",
   err_motor_down:"Le moteur Captain est momentanément injoignable. Merci de réessayer dans quelques minutes — rien ne sera facturé.",
   err_retry:"Réessayer"  /* M0 15.10.2026 (B-416/B-421) */,
+  err_v1_unreachable:"Le Captain ne répond pas pour le moment. Vérifiez votre connexion et réessayez — ou écrivez-nous.",
+  err_v1_rejected:"Le Captain ne peut pas accepter cette demande pour le moment. Réessayez plus tard — ou écrivez-nous.",
+  err_v1_timeout:"Votre création prend un temps inhabituel. Réessayez — ou écrivez-nous, nous vérifions.",
+  err_v1_job_lost:"Cette création n'est plus disponible. Merci de la relancer — ou écrivez-nous.",
+  err_v1_url_invalid:"Nous ne pouvons pas lire cette adresse. Saisissez l'adresse publique de votre site — celle que l'on ouvre dans le navigateur.",
+  err_build_head:"Le Captain n'a pas pu construire pour le moment.",
+  err_build_body:"Vous ne payez rien. Voulez-vous réessayer ?",
   m0_review:"Votre aperçu est prêt. Avant de vous le remettre, nous le vérifions encore une fois à la main.",
   m0_status_unknown:"Le Captain signale pour votre aperçu un état que cette page ne connaît pas. Écrivez-nous un mot — nous regardons tout de suite.",
   m0_rebuild_btn:"Le faire reconstruire une fois",
@@ -1372,6 +1430,13 @@ var I18N={
   a11y_bf_link:"Toegankelijkheidsverklaring",
   err_motor_down:"De Captain-motor is op dit moment niet bereikbaar. Probeer het over een paar minuten opnieuw — er wordt niets berekend.",
   err_retry:"Opnieuw proberen"  /* M0 15.10.2026 (B-416/B-421) */,
+  err_v1_unreachable:"De Captain reageert op dit moment niet. Controleer je verbinding en probeer het opnieuw — of stuur ons een bericht.",
+  err_v1_rejected:"De Captain kan deze aanvraag nu niet aannemen. Probeer het later opnieuw — of stuur ons een bericht.",
+  err_v1_timeout:"Je build duurt ongewoon lang. Probeer het opnieuw — of stuur ons een bericht, dan kijken we mee.",
+  err_v1_job_lost:"Deze build is niet meer beschikbaar. Start hem opnieuw — of stuur ons een bericht.",
+  err_v1_url_invalid:"Dit adres kunnen we niet lezen. Vul het openbare adres van je website in — zoals je het in de browser opent.",
+  err_build_head:"De Captain kon nu niet bouwen.",
+  err_build_body:"Je betaalt niets. Wil je het opnieuw proberen?",
   m0_review:"Je preview is klaar. Voordat we hem overdragen, controleren we hem nog een keer met de hand.",
   m0_status_unknown:"De Captain meldt voor je preview een status die deze pagina niet kent. Stuur ons even een bericht — we kijken meteen.",
   m0_rebuild_btn:"Nog een keer laten bouwen",
@@ -1486,6 +1551,13 @@ var I18N={
   a11y_bf_link:"بيان إمكانية الوصول",
   err_motor_down:"محرك الكابتن غير متاح حاليًا. يرجى المحاولة مرة أخرى بعد بضع دقائق — لن يتم احتساب أي تكلفة.",
   err_retry:"حاول مرة أخرى"  /* M0 15.10.2026 (B-416/B-421) */,
+  err_v1_unreachable:"الكابتن لا يستجيب حاليًا. تحقّق من اتصالك وحاول مرة أخرى — أو راسلنا.",
+  err_v1_rejected:"لا يستطيع الكابتن قبول هذا الطلب حاليًا. حاول لاحقًا مرة أخرى — أو راسلنا.",
+  err_v1_timeout:"يستغرق البناء وقتًا أطول من المعتاد. حاول مرة أخرى — أو راسلنا وسنتحقق.",
+  err_v1_job_lost:"هذا البناء لم يعد متاحًا. يُرجى بدؤه من جديد — أو راسلنا.",
+  err_v1_url_invalid:"لا يمكننا قراءة هذا العنوان. أدخِل العنوان العام لموقعك — كما يُفتح في المتصفح.",
+  err_build_head:"لم يتمكن الكابتن من البناء حاليًا.",
+  err_build_body:"لن تدفع شيئًا. هل تريد المحاولة مرة أخرى؟",
   m0_review:"معاينتك جاهزة. قبل أن نسلّمها لك، سنراجعها مرة أخرى يدويًا.",
   m0_status_unknown:"يُبلغ الكابتن عن حالة لمعاينتك لا تعرفها هذه الصفحة. راسلنا باختصار — وسنتحقق فورًا.",
   m0_rebuild_btn:"إعادة البناء مرة واحدة",
@@ -1655,6 +1727,7 @@ function startPreview(opts){if(_running)return;
   var _wunsch=_fpcWunschUrl();
   if(_wunsch){var _f=document.getElementById('url');if(_f)_f.value=_wunsch;}
   var url=(document.getElementById('url').value||'').trim();if(!url){document.getElementById('url').focus();return;}
+  if(!_v1Vollstaendig(url)){showBuildError('url_invalid');return;}   /* V1b: halbe Eingabe wird nicht gebaut */
   var host=url.replace(/^https?:\/\//,'').replace(/\/.*$/,'').replace(/[^a-z0-9.\-]/gi,'').slice(0,40);
   _running=true;document.getElementById('goBtn').disabled=true;document.getElementById('theater').classList.add('on');
   var oldErr=document.getElementById('builderr');if(oldErr)oldErr.remove();
@@ -1683,14 +1756,21 @@ function startPreview(opts){if(_running)return;
   getTurnstileToken().then(function(cfToken){
     /* kino/herofilm/typo3d/paket: M2-Vertrag Punkt 1 — Motor baut ohne diese Flags heute 0 Bytes Kino,
        obwohl "Cinematic Frontend" das einzige verkaufte Produkt ist (B-157/P3-KINO §2). */
-    var payload={url:url,prefs:collectPrefs(),kino:true,herofilm:true,typo3d:true,paket:"cinematic"};
+    var payload={url:_v1MotorUrl(url),prefs:collectPrefs(),kino:true,herofilm:true,typo3d:true,paket:"cinematic"};
     if(payload.prefs.wish)payload.brief=payload.prefs.wish;   /* Abwärtskompat: Wunsch auch als brief */
     if(cfToken)payload.cfToken=cfToken;
     if(_m0Rebuild)payload.rebuild=true;   /* M0 (B-421) */
-    fetch(MOTOR_BASE+"/api/build",{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
-      .then(function(r){if(!r.ok)throw 0;return r.json();})
-      .then(function(d){if(!d||!d.jobId)throw 0;_m0RebuildLeft=(typeof d.rebuildLeft==='number')?d.rebuildLeft:null;jobId=d.jobId;pollStatus(jobId);})
-      .catch(function(){theaterStop({raf:raf});showBuildError();})
+    /* V1: antwortet der Motor nicht binnen 45 s, gilt er als nicht erreichbar */
+    var _ctl=null,_tmo=0;try{_ctl=new AbortController();_tmo=setTimeout(function(){try{_ctl.abort();}catch(e){}},45000);}catch(e){}
+    fetch(MOTOR_BASE+"/api/build",{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:_ctl?_ctl.signal:undefined})
+      .then(function(r){clearTimeout(_tmo);
+        if(r.status>=400&&r.status<500)return r.json().catch(function(){return {};}).then(function(j){throw _v1UrlAbgelehnt(j&&(j.error||j.hinweis||j.detail))?'url_invalid':'rejected';});
+        if(!r.ok)throw 'unreachable';return r.json();})
+      .then(function(d){if(!d||!d.jobId)throw 0;_m0RebuildLeft=(typeof d.rebuildLeft==='number')?d.rebuildLeft:null;jobId=d.jobId;
+        bauMerken({job:String(d.jobId),url:url,t0:t0,rb:_m0RebuildLeft});
+        pollStatus(jobId,t0);})
+      .catch(function(k){clearTimeout(_tmo);theaterStop({raf:raf});
+        showBuildError((k==='rejected'||k==='url_invalid')?k:((k==='unreachable'||(k&&(k.name==='TypeError'||k.name==='AbortError')))?'unreachable':undefined));})
       .then(function(){resetTurnstile();});   /* Token ist Single-Use → immer zurücksetzen */
   });
 }
@@ -1706,31 +1786,34 @@ function theaterTick(progress){
     fx.txt.innerHTML=(fx.host?'<b style="color:var(--teal)">'+esc(fx.host)+'</b> · ':'')+STP[fx.stepI];
   }
 }
-function pollStatus(id){
-  var start=Date.now(),TIMEOUT=780000; /* 13 Min (WELLE #166: Kunden-Builds fahren jetzt den Final-Pfad, Motor darf 400s+300s Final-Aufschlag bauen) — Motor darf bis 400s bauen; Frontend nicht vorher aufgeben (Multi-Page-Seiten brauchen länger) */
+function pollStatus(id,t0,frisch){
+  var start=t0||Date.now(),TIMEOUT=780000,failSince=0,tstart=frisch?Date.now():start;   /* V1b: nach Rueckkehr zaehlt die Wartezeit ab Rueckkehr; erst fragen, dann urteilen */
+  /* V1: kommt 90 s lang keine brauchbare Antwort, sieht der Besucher eine Meldung mit Weg weiter (Eintrag bleibt) */
+  function funkstille(){if(!failSince)failSince=Date.now();if(Date.now()-failSince>90000){theaterStop(_theaterFx);showBuildError('unreachable');return true;}return false;} /* 13 Min (WELLE #166: Kunden-Builds fahren jetzt den Final-Pfad, Motor darf 400s+300s Final-Aufschlag bauen) — Motor darf bis 400s bauen; Frontend nicht vorher aufgeben (Multi-Page-Seiten brauchen länger) */
   (function loop(){
     if(jobId!==id)return;                         /* neuer Job hat übernommen */
-    if(Date.now()-start>TIMEOUT){theaterStop(_theaterFx);showBuildError('timeout');return;}
     fetch(MOTOR_BASE+"/api/status/"+encodeURIComponent(id),{cache:'no-store'})
       .then(function(r){
-        if(r.status===404){theaterStop(_theaterFx);showBuildError('job_lost');return null;}
+        if(r.status===404){theaterStop(_theaterFx);bauVergessen();showBuildError('job_lost');return null;}
         if(!r.ok)return {_hiccup:true};
         return r.json();
       })
       .then(function(d){
         if(jobId!==id||d===null)return;
-        if(d._hiccup){setTimeout(loop,1500);return;}  /* HTTP-Wackler: weiterpollen */
+        if(d._hiccup){if(funkstille())return;setTimeout(loop,1500);return;}  /* HTTP-Wackler: weiterpollen */
+        failSince=0;
         if(d.status==='done'||d.status==='done_with_warnings'){renderVariants(d.result);return;}
         /* M0 15.10.2026 (B-416): needs_review = das Artefakt ist FERTIG (result liegt vor), es wird nur
            vor der Uebergabe von Hand geprueft. Vorher lief der Kunde hier in den 13-Min-Timeout. */
         if(d.status==='needs_review'){renderVariants(d.result,{review:true});return;}
-        if(d.status==='error'){theaterStop(_theaterFx);showBuildError(d.error);return;}
+        if(d.status==='error'){theaterStop(_theaterFx);bauVergessen();showBuildError(_v1UrlAbgelehnt(d.error)?'url_invalid':d.error);return;}
         /* M0: nur running/queued weiterpollen — jeder andere Status endet sofort ehrlich statt im Timeout. */
-        if(d.status!=='running'&&d.status!=='queued'){theaterStop(_theaterFx);showBuildError('status_unknown');return;}
+        if(d.status!=='running'&&d.status!=='queued'){theaterStop(_theaterFx);bauVergessen();showBuildError('status_unknown');return;}
+        if(Date.now()-tstart>TIMEOUT){theaterStop(_theaterFx);bauVergessen();showBuildError('timeout');return;}   /* nur ein noch laufender Bau kann zu lange dauern */
         theaterTick(typeof d.progress==='number'?d.progress:undefined);
         setTimeout(loop,1500);
       })
-      .catch(function(){setTimeout(loop,1500);});   /* Netzwerk-Hiccup: nicht abbrechen */
+      .catch(function(){if(funkstille())return;setTimeout(loop,1500);});   /* Netzwerk-Hiccup: nicht abbrechen */
   })();
 }
 function renderVariants(result,opts){
@@ -1747,7 +1830,7 @@ function renderVariants(result,opts){
       if(typeof theaterStop==='function')theaterStop(_theaterFx);
       var th0=document.getElementById('theater');if(th0)th0.classList.remove('on');
       var gb0=document.getElementById('goBtn');if(gb0)gb0.disabled=false;_running=false;
-      showBuildError('fremde_seite');
+      bauVergessen();showBuildError('fremde_seite');
       try{console.error('[FPC #225] Vorschau verworfen: angefragt '+_soll+', geliefert '+_ist);}catch(e){}
       return;                                   /* NIE die Seite eines anderen Kunden zeigen */
     }
@@ -1845,15 +1928,49 @@ function showBuildError(kind){
     box.innerHTML='<div class="ehead">'+esc(du.m0_status_unknown||I18N.de.m0_status_unknown)+'</div>'
       +'<div class="esub"><a href="kontakt.html" target="_self">'+esc(du.footer_contact||I18N.de.footer_contact||'Kontakt')+'</a></div>'
       +'<button type="button" onclick="resetBuild()">'+esc(du.err_retry||I18N.de.err_retry||'Nochmal versuchen')+'</button>';
+  }else if(V1_FEHLER[kind]){
+    /* V1: Motor antwortet nicht, lehnt ab, braucht zu lange oder kennt den Bau nicht mehr — Meldung, Kontakt, neuer Versuch */
+    var dv=I18N[cur]||I18N.de;
+    box.innerHTML='<div class="ehead" role="alert">'+esc(dv[V1_FEHLER[kind]]||I18N.de[V1_FEHLER[kind]])+'</div>'
+      +'<div class="esub"><a href="kontakt.html" target="_self">'+esc(dv.footer_contact||I18N.de.footer_contact||'Kontakt')+'</a></div>'
+      +'<button type="button" onclick="'+(kind==='url_invalid'?'resetBuild':'retryBuild')+'()">'+esc(dv.err_retry||I18N.de.err_retry||'Nochmal versuchen')+'</button>';
   }else{
-    var de=(cur!=='en');
-    var head=de?'Der Captain konnte gerade nicht bauen.':'The Captain could not build right now.';
-    var body=de?'Du zahlst nichts. Magst du es nochmal versuchen?':'You pay nothing. Want to try again?';
+    /* V1: gleicher Wortlaut wie bisher (de/en), jetzt ueber den Uebersetzungsweg und mit Kontaktweg */
+    var dg=I18N[cur]||I18N.de;
+    var dz=FPC_V1_ZUSAGE_UEBERSETZT?dg:((cur==='en')?I18N.en:I18N.de);   /* V1b: bis zur Durchsicht der Uebersetzungen wie bisher (fr/nl/ar deutsch) */
+    var head=dz.err_build_head||I18N.de.err_build_head;
+    var body=dz.err_build_body||I18N.de.err_build_body;
     var sub=kind?('Code: '+esc(String(kind))):'';
-    var btn=de?'Nochmal versuchen':'Try again';
-    box.innerHTML='<div class="ehead">'+esc(head)+'</div><div>'+esc(body)+'</div>'+(sub?'<div class="esub">'+sub+'</div>':'')+'<button type="button" onclick="resetBuild()">'+esc(btn)+'</button>';
+    var btn=dz.err_retry||I18N.de.err_retry;
+    box.innerHTML='<div class="ehead">'+esc(head)+'</div><div>'+esc(body)+'</div>'+(sub?'<div class="esub">'+sub+'</div>':'')
+      +'<div class="esub"><a href="kontakt.html" target="_self">'+esc(dg.footer_contact||I18N.de.footer_contact||'Kontakt')+'</a></div>'
+      +'<button type="button" onclick="resetBuild()">'+esc(btn)+'</button>';
   }
   th.appendChild(box);
+}
+var V1_FEHLER={unreachable:'err_v1_unreachable',rejected:'err_v1_rejected',timeout:'err_v1_timeout',job_lost:'err_v1_job_lost',url_invalid:'err_v1_url_invalid'};
+/* V1: Motor meldet eine nicht erlaubte Adresse (z. B. localhost, interne Adresse) */
+function _v1UrlAbgelehnt(s){return /url nicht erlaubt|nicht erlaubt.*(http|url)|url not allowed/i.test(String(s||''));}
+/* V1: neuer Versuch — ein noch gemerkter Bau wird fortgesetzt, sonst wird neu gestartet */
+function retryBuild(){
+  resetBuild();
+  var r=bauLesen();
+  probeMotor().then(function(){if(r&&_v1Passt(r)){v1Fortsetzen(r);}else{startPreview();}});
+}
+/* V1: gemerkten Bau fortsetzen — Uhr laeuft ab dem echten Start weiter, Anzeige wie bei startPreview */
+function v1Fortsetzen(r){
+  if(_running)return;
+  var f=document.getElementById('url');if(f)f.value=r.url;
+  var host=r.url.replace(/^https?:\/\//,'').replace(/\/.*$/,'').replace(/[^a-z0-9.\-]/gi,'').slice(0,40);
+  _running=true;document.getElementById('goBtn').disabled=true;document.getElementById('theater').classList.add('on');
+  var oldErr=document.getElementById('builderr');if(oldErr)oldErr.remove();
+  var bar=document.getElementById('tbar'),txt=document.getElementById('tstepText'),clk=document.getElementById('tclock');
+  bar.style.width='0%';
+  var fx={raf:0,t0:r.t0,host:host,bar:bar,txt:txt,stepI:0};
+  (function tk(){clk.textContent=fmt(Date.now()-r.t0);fx.raf=requestAnimationFrame(tk);})();
+  _theaterFx=fx;buildOk=false;jobId=r.job;_m0RebuildLeft=(typeof r.rb==='number')?r.rb:null;
+  var STP=STEPS();txt.innerHTML=(host?'<b style="color:var(--teal)">'+esc(host)+'</b> · ':'')+STP[0];
+  pollStatus(jobId,r.t0,true);
 }
 function resetBuild(){
   jobId=null;_running=false;buildOk=false;
@@ -2064,7 +2181,7 @@ function recoverFindDownload(){
   if(!MOTOR_ON||!MOTOR_BASE){_recMsg(recT('rec_offline'),'err');return;}
   _recMsg(recT('rec_busy'),'busy');
   fetch(MOTOR_BASE+"/api/recover-onpage",{method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({email:e,url:u})})
+        body:JSON.stringify({email:e,url:_v1MotorUrl(u)})})
     .then(function(r){
       if(r.status===429){_recMsg(recT('rec_ratelimited'),'err');return null;}
       return r.ok?r.json():null;
@@ -2128,12 +2245,18 @@ document.addEventListener('keydown',function(e){
   if(e.key==='Escape'&&document.getElementById('lb').classList.contains('on'))closeLB();
 });
 document.getElementById('url').addEventListener('keydown',function(e){if(e.key==='Enter')startPreview();});
+document.getElementById('url').addEventListener('input',_v1AdresszeileLeeren);   /* V1b: Tippen startet nie einen Bau */
 /* Sprache initialisieren (Default Deutsch) */
 (function(){var l='de';try{var s=localStorage.getItem('fpc_lang');if(s&&I18N[s])l=s;}catch(e){}setLang(l);})();
 /* Motor prüfen (Motor-Status für API-Aufrufe) — danach NETZ 1: Bestellung wiederherstellen. */
 probeMotor().then(function(){try{fetchPakete();}catch(e){}try{restoreOrder();}catch(e){}
-  /* Auto-Start aus ?url= ERST nach Motor-Check — sonst Demo statt echtem Build bei Cold-Start */
-  try{var u=new URLSearchParams(location.search).get('url');if(u){var f=document.getElementById('url');if(f&&!f.value)f.value=u;if(typeof startPreview==='function')startPreview();}}catch(e){}});
+  /* V1: laeuft fuer diese Adresse schon ein Bau (Neuladen, Zurueckkommen), wird er fortgesetzt statt neu gestartet */
+  try{var _b=bauLesen();
+    if(_b&&_b.abgelaufen){if(_v1Passt(_b)){showBuildError('job_lost');return;}}      /* V1b: abgelaufen -> Eintrag weg, Wahl anbieten, kein Bau ohne Klick */
+    else if(_b&&_v1Passt(_b)){v1Fortsetzen(_b);return;}}catch(e){}
+  /* Auto-Start aus ?url= ERST nach Motor-Check — sonst Demo statt echtem Build bei Cold-Start.
+     V1b: nur mit vollstaendiger Adresse (wie von der Startseite); eine halbe Adresse wird nur ins Feld uebernommen. */
+  try{var u=new URLSearchParams(location.search).get('url');if(u){var f=document.getElementById('url');if(f&&!f.value)f.value=u;if(_v1Vollstaendig(u)&&typeof startPreview==='function')startPreview();}}catch(e){}});
 
 /* ===================== CAPTAIN-HELFER-WIDGET (FAQ + scoped Bot) ===================== */
 /* Stufe 1: eingebautes FAQ (offline, immer). Stufe 2: /api/ask, wenn Motor erreichbar.
@@ -2415,6 +2538,33 @@ function dsGateAccept(){
 })();
 </script>
 <script>
+/* V1: Videos laden und spielen erst, wenn sie zu sehen sind (Handy: erst nach der ersten Handlung).
+   Ruhige Bewegung (Betriebssystem oder Bedienhilfe) startet nichts. */
+(function(){
+  var vids=[].slice.call(document.querySelectorAll('video[data-v1-auto]'));if(!vids.length)return;
+  var sicht=[],frei=innerWidth>900;
+  function ruhig(){try{return !!(window.A11Y&&A11Y.motion)||document.documentElement.classList.contains('no-motion');}catch(e){return false;}}
+  function pruefen(){
+    vids.forEach(function(v){
+      var an=sicht.indexOf(v)>-1;
+      if(an){var p=v.getAttribute('data-v1-poster');if(p&&!v.getAttribute('poster'))v.setAttribute('poster',p);}
+      if(an&&frei&&!ruhig()){if(v.paused){var q=v.play();if(q&&q.catch)q.catch(function(){});}}
+      else if(!v.paused){try{v.pause();}catch(e){}}
+    });
+  }
+  if(!frei){
+    var evs=['pointerdown','touchstart','keydown','scroll','wheel'];
+    var los=function(){evs.forEach(function(n){removeEventListener(n,los,{passive:true});});frei=true;pruefen();};
+    evs.forEach(function(n){addEventListener(n,los,{passive:true});});
+  }
+  if(!('IntersectionObserver' in window)){sicht=vids.slice();pruefen();return;}
+  var io=new IntersectionObserver(function(en){
+    en.forEach(function(e){var i=sicht.indexOf(e.target);if(e.isIntersecting&&i<0)sicht.push(e.target);if(!e.isIntersecting&&i>-1)sicht.splice(i,1);});
+    pruefen();
+  });
+  vids.forEach(function(v){io.observe(v);});
+  document.addEventListener('click',function(){setTimeout(pruefen,0);},true);   /* z. B. Bewegung wieder eingeschaltet */
+})();
 /* Vollbild der GEWAEHLTEN echten Vorschau (statt fremdem Screenshot) */
 function openChosenFull(){try{var u=styURLs[chosen||'B']||styURLs.B||styURLs.A;if(u&&typeof openLBFrame==='function'){openLBFrame(u);}}catch(e){}}
 </script>
