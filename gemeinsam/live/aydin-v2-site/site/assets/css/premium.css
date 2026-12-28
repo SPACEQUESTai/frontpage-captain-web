@@ -1,0 +1,55 @@
+/* Premium-Pass 13.12.: Preisliste kompakter, Team als Zeilenkarten, Schichten-Fahrt kürzer */
+@media (max-width:640px){
+  .stage{height:430vh}
+  .svc{gap:10px}
+  .svc li{padding:16px 18px 14px;gap:6px}
+  .svc li>p:not(.svc__no):not(.svc__p){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .svc h3{font-size:1.45rem}
+  .svc__p{padding-top:10px}
+  .people{gap:12px}
+  .pp:not(.pp--big){display:grid;grid-template-columns:112px minmax(0,1fr)}
+  .pp:not(.pp--big) img{height:100%;aspect-ratio:auto;min-height:150px}
+  .pp:not(.pp--big) .pp__t{padding:14px 16px;gap:4px}
+  .pp:not(.pp--big) h3{font-size:1.3rem}
+  .pp:not(.pp--big) .pp__f{display:none}
+  .pp--big img{aspect-ratio:4/3}
+  .team-wide img{max-height:40svh;object-fit:cover}
+}
+@media (max-width:760px) and (orientation:portrait){.hero{--hh:min(177.78vw,calc(100svh - 290px))}}
+
+@media (orientation:landscape) and (max-height:560px) and (min-height:501px){
+  .hero{min-height:max(390px,100svh);padding-top:calc(var(--nav-h) + 2px);padding-bottom:16px}
+  .hero__media{left:44%}
+  .hero__frame img{object-position:62% 35%}
+  .hero__media::after{background:linear-gradient(90deg,rgba(14,43,45,1) 0%,rgba(14,43,45,0) 28%),linear-gradient(0deg,rgba(14,43,45,1) 0%,rgba(14,43,45,0) 36%),linear-gradient(180deg,rgba(14,43,45,.7) 0%,rgba(14,43,45,.35) 40%,rgba(14,43,45,0) 60%)}
+  .hero__body{max-width:50%;padding:0}
+  .hero__title{font-size:clamp(22px,3.3vw,28px)}
+  .hero__title .line{display:inline;overflow:visible;padding:0;margin:0}
+  .hero__lead,.hero__note{display:none}
+  .hero__ctas{margin-top:12px;gap:8px;flex-wrap:nowrap}.hero__ctas .btn--lg{--bh:46px;padding:0 16px;font-size:15px;white-space:nowrap;flex:0 0 auto}
+  .board,.hero__ki{display:none}
+}
+@media (max-width:760px) and (orientation:portrait){.hero__media{height:min(42svh,100vw)}}
+@media (max-width:760px) and (orientation:portrait) and (max-height:760px){.hero__lead{display:none}}
+@media (max-width:760px) and (orientation:portrait) and (max-height:700px){.hero__media{height:min(36svh,100vw)}}
+@media (max-width:760px) and (orientation:landscape) and (max-height:560px){
+  .hero__media{position:absolute;inset:0 0 0 44%;height:auto;margin:0;order:0}
+  .hero{display:grid;grid-template-columns:minmax(0,1fr);align-content:start}
+  .hero__brand{order:0;width:42%}.hero__body{order:1;max-width:42%}.hero__ctas .btn--line{display:none}
+}
+
+/* premium-2: Querformat-Hero aus dem 1. Durchlauf (717x512) auch für kleine Querformat-Handys (667x375) */
+@media (orientation:landscape) and (max-height:500px) and (max-width:760px){
+  .hero{min-height:max(390px,100svh);padding-top:calc(var(--nav-h) + 2px);padding-bottom:16px}
+  .hero__media{left:44%}
+  .hero__frame img{object-position:62% 35%}
+  .hero__media::after{background:linear-gradient(90deg,rgba(14,43,45,1) 0%,rgba(14,43,45,0) 28%),linear-gradient(0deg,rgba(14,43,45,1) 0%,rgba(14,43,45,0) 36%),linear-gradient(180deg,rgba(14,43,45,.7) 0%,rgba(14,43,45,.35) 40%,rgba(14,43,45,0) 60%)}
+  .hero__body{max-width:50%;padding:0}
+  .hero__title{font-size:clamp(22px,3.3vw,28px)}
+  .hero__title .line{display:inline;overflow:visible;padding:0;margin:0}
+  .hero__lead,.hero__note{display:none}
+  .hero__ctas{margin-top:12px;gap:8px;flex-wrap:nowrap}.hero__ctas .btn--lg{--bh:46px;padding:0 16px;font-size:15px;white-space:nowrap;flex:0 0 auto}
+  .board,.hero__ki{display:none}
+}
+@media (orientation:landscape) and (max-height:500px) and (max-width:760px){ .hero .hero__title{font-size:26px!important;line-height:1.1!important} .hero .hero__ctas{margin-top:10px!important} }
+@media (orientation:landscape) and (max-height:500px) and (max-width:760px){ .hero{min-height:100svh!important;height:100svh!important;align-content:start!important;row-gap:14px!important} .hero .hero__brand{height:auto!important;min-height:0!important} .hero .hero__body{max-width:255px!important;align-self:start!important} .hero .hero__title{font-size:24px!important} }

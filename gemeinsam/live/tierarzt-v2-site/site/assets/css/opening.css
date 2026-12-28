@@ -1,0 +1,15 @@
+/* tierarzt-v2 | opening */
+@media(max-width:900px) and (orientation:portrait){#top .hero__frame--tall img{object-position:50% 36%!important;transform:none!important}}
+@media(max-width:760px) and (orientation:portrait){#top .hero__frame--tall .kibild{left:50%!important;top:7%!important;bottom:auto!important;transform:translateX(-50%)!important;background:#14291dd1}}
+#top .hero__wordmark{text-shadow:0 1px 0 #163324,0 3px 6px #0e201660}
+#top .hero__lead{text-wrap:pretty}
+@media(min-width:901px){#top .hero__title,#top .hero__lead{color:#fffbed;text-shadow:0 1px 8px #102015c9}}
+@media(max-width:760px) and (orientation:portrait){#top .hero__media{width:min(68vw,268px)!important}}
+@supports (animation-timeline: scroll(root block)) {
+ @media (prefers-reduced-motion:no-preference) {
+  @keyframes opening-0 { from{scale:1;translate:0 0}to{scale:1.075;translate:1% 1.8%} }
+  .opening-live #top .hero__frame img {animation:opening-0 auto linear both;animation-timeline:scroll(root block);animation-range:0px 90svh}
+  @keyframes opening-1 { from{translate:0 0}to{translate:0 -4px} }
+  .opening-live #top .hero__wordmark {animation:opening-1 auto linear both;animation-timeline:scroll(root block);animation-range:0px 85svh}
+ }
+}

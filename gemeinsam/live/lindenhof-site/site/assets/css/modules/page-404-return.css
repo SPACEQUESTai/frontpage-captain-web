@@ -1,0 +1,4 @@
+/* page-404-return v1 – Grundstil; Spielfläche/Seitenleiste kommen aus site.css (.game, .game__side) */
+.rt__game{cursor:pointer}
+.rt__end{display:grid;gap:12px;padding-top:6px}
+.rt__wt{font-family:var(--fd);font-style:italic;font-size:clamp(24px,1rem + 1.4vw,32px);line-height:1.2}

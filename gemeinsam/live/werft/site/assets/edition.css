@@ -1,0 +1,38 @@
+:is(.sceneFilm,.scenePlate){position:absolute;inset:0;pointer-events:none;object-fit:cover;width:100%;height:100%;opacity:0;transition:opacity .28s ease}
+.hold :is(.sceneFilm,.scenePlate),.movie :is(.sceneFilm,.scenePlate){z-index:-2}
+.filmMode :is(.sceneFilm,.scenePlate).primed,.filmMode :is(.sceneFilm,.scenePlate).opening{opacity:1}
+html:not(.filmMode) .filmText,.filmMode .sceneText{display:none!important}
+.filmMode .hold .caption{color:white;text-shadow:0 2px 20px #06153050}
+.filmMode .hold .veil{background:linear-gradient(90deg,rgba(5,16,37,.85),rgba(7,22,43,.56) 24%,transparent 62%),linear-gradient(0deg,#020c21dd,transparent 26%,transparent 75%,#0110278f)}
+.filmMode .hold .veil:after{opacity:0}
+.filmMode #mast:not(.solid):not(:has(.burger[aria-expanded=true])){background:linear-gradient(#05132899,transparent);color:white;border-color:#fff4}
+.filmMode #mast:not(.solid):not(:has(.burger[aria-expanded=true])) .word svg{color:white}
+.filmMode.still .hold:not(.playing) #autoplay{visibility:visible;pointer-events:auto}
+.filmMode .movie .veil{background:linear-gradient(90deg,#02141fbd,rgba(5,24,40,.49) 23%,transparent 65%),linear-gradient(0deg,#021728da,transparent 25%,transparent 72%,#061825a3)}
+.filmMode .screen .scrim{background:linear-gradient(#090c14da,transparent 26%,transparent 56%,#080909df)}
+.filmMode .screen .ticker{text-shadow:0 2px 14px #000b}
+@media (max-aspect-ratio:9/10){
+ .filmMode .hold .veil,.filmMode .movie .veil{background:linear-gradient(#061225cf,#00142c82 34%,transparent 63%,transparent 74%,#010e21ea)}
+ .filmMode .caption .intro,.filmMode .chapter p{text-shadow:0 1px 5px #061225,0 0 20px #061225ef}
+ .filmMode .movie .chapter h1,.filmMode .movie .chapter h2{text-shadow:0 2px 18px #091a2b80}
+}
+@media(prefers-reduced-motion:reduce){:is(.sceneFilm,.scenePlate){transition:none}}
+
+@media (min-aspect-ratio:11/10) {
+ .movie:has(:is(.sceneFilm,.scenePlate)) #stage{background:#071d2c}
+ .movie :is(.sceneFilm,.scenePlate){left:16%;width:84%;object-position:44% 50%;mask-image:linear-gradient(to right,transparent,#000 22%);-webkit-mask-image:linear-gradient(to right,transparent,#000 22%)}
+ .filmMode .movie #stage>canvas,.filmMode .movie #stage>.still{opacity:0}
+ .filmMode .movie .veil{background:linear-gradient(90deg,#02141f8a,rgba(5,24,40,.36) 32%,transparent 60%),linear-gradient(0deg,#021728da,transparent 25%,transparent 72%,#061825a3)}
+}
+@media (max-aspect-ratio:9/10) and (min-height:650px) {
+ .filmMode .movie #story{bottom:max(19svh,148px)}
+ .filmMode .movie .chapter{height:100%}
+ .filmMode .movie .chapter .start{margin-top:auto}
+}
+
+/* Isolated film stage */
+html:not([data-render]) :is(.movie #stage,.hold #mount,.movie #stage *,.hold #mount *),
+html.filmMode :is(.movie #stage,.hold #mount,.movie #stage *,.hold #mount *){opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:none!important;animation:none!important}
+html :is(.sceneFilm,.scenePlate){transition:none!important;animation:none!important}
+html:not(.filmMode) :is(.sceneFilm,.scenePlate),html.filmMode .sceneFilm:not(.primed),html.filmMode .sceneFilm.primed + .scenePlate{opacity:0!important;visibility:hidden!important}
+html.filmMode .sceneFilm:not(.primed) + .scenePlate,html.filmMode .sceneFilm.primed{opacity:1!important;visibility:visible!important}

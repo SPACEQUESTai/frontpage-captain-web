@@ -1,0 +1,7 @@
+/* Selbst gehostete Schriften (SIL OFL 1.1), gesubsettet und eingebettet, damit die Seite auch per file:// ohne externe Anfragen läuft */
+@font-face{font-family:'Playfair';font-style:normal;font-display:swap;font-weight:300 900;font-stretch:87.5% 112.5%;src:url(/gemeinsam/fonts/bee6e6679968618c8744.woff2) format('woff2')}
+@font-face{font-family:'Playfair';font-style:italic;font-display:swap;font-weight:300 900;font-stretch:87.5% 112.5%;src:url(/gemeinsam/fonts/035b1fdcc7ef500d3ea5.woff2) format('woff2')}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-display:swap;font-weight:400 700;font-stretch:75% 100%;src:url(/gemeinsam/fonts/ee16aee409d5e617f58b.woff2) format('woff2')}
+@font-face{font-family:'Martian Mono';font-style:normal;font-display:swap;font-weight:100 800;font-stretch:75% 112.5%;src:url(/gemeinsam/fonts/5e8fb5a8baed2efd31e0.woff2) format('woff2')}
+@font-face{font-family:'Nothing You Could Do';font-style:normal;font-display:swap;font-weight:400;src:url(/gemeinsam/fonts/84e79a16406aaa9d2bc8.woff2) format('woff2')}
+@font-face{font-family:'Herr Von Muellerhoff';font-style:normal;font-display:swap;font-weight:400;src:url(/gemeinsam/fonts/180aa0b738448f105501.woff2) format('woff2')}

@@ -1,0 +1,49 @@
+/* Individualisierung 12.12. — SAUM „Cover“: Magazin-Titelseite – Masthead SAUM oben zentriert, Ausgabezeile mit Linien, darunter links die Cover-Lines (Satz, Text, Buttons), rechts das Coverbild; 3D-Kapitel als Bildunterschrift „Abb. 0n“ unten links; Seitenwechsel als horizontales Schieben */
+.hero__wordmark{letter-spacing:-.03em}
+@media (min-width:901px) and (min-height:501px){
+  .hero__brand{top:calc(var(--nav-h) + var(--safe-t) + 6px);bottom:auto;display:flex;flex-direction:column;align-items:center;text-align:center;padding-bottom:0}
+  .hero__wordmark{margin:0 auto}
+  .hero__tag{position:static!important;display:flex!important;align-items:center;gap:16px;width:min(100%,1180px);margin-top:12px;padding:0!important;background:none!important;border-radius:0;justify-content:center}
+  .hero__tag::before,.hero__tag::after{content:"";flex:1;height:1px;background:currentColor;opacity:.45}
+  .hero__media{top:calc(var(--nav-h) + var(--safe-t) + var(--mh,200px) + 22px);bottom:clamp(18px,3vh,30px);right:max(var(--pad),var(--safe-r));width:calc(61% - var(--pad))}
+  .hero__media::after{background:none}
+  .hero__ki{top:12px;left:12px}
+  .hero__body{padding-top:calc(var(--nav-h) + var(--safe-t) + var(--mh,200px) + clamp(34px,6vh,64px))}
+  .hero__title{font-size:clamp(40px,4.2vw,74px)}
+  .hero__title::before{content:"";display:block;width:56px;height:2px;background:var(--ink);margin:0 0 22px}
+}
+@media (max-width:900px) and (min-height:501px){
+  .hero__brand{order:0!important;text-align:center;padding-top:calc(var(--nav-h) + var(--safe-t) + 4px)!important;display:flex;flex-direction:column;align-items:center}
+  .hero__wordmark{margin:0 auto}
+  .hero__tag{display:flex!important;align-items:center;gap:12px;width:100%;justify-content:center;margin-top:8px}
+  .hero__tag::before,.hero__tag::after{content:"";flex:1;height:1px;background:currentColor;opacity:.4}
+  .hero__media{order:1!important;margin:14px max(var(--pad),var(--safe-r)) 0 max(var(--pad),var(--safe-l))}
+  .hero__media::before{display:none}
+  .hero__body{order:2!important}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .hero__brand{top:calc(var(--nav-h) + 2px);bottom:auto!important;padding-bottom:0}
+  .hero__body{padding-top:calc(var(--nav-h) + var(--mh,90px) + 10px)!important}
+}
+/* 3D: Bildunterschrift unten links */
+.stage{counter-reset:abb}
+.chapter{counter-increment:abb}
+.chapter__no::before{content:"Abb. "}
+.stage__dots{display:none!important}
+@media (min-width:901px) and (min-height:501px){
+  html:not(.stage-static) .chapter,html:not(.stage-static) .chapter[data-side="r"]{left:max(var(--pad),var(--safe-l))!important;right:auto!important;top:auto;bottom:clamp(36px,7vh,70px);width:min(400px,30vw);padding:16px 20px 18px;background:#f2efe9;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;border-top:1px solid var(--ink);border-radius:0;box-shadow:none;transform:translateY(calc((1 - var(--o)) * 18px))}
+  .chapter__h{font-size:clamp(26px,2.2vw,38px)}
+  .chapter p{font-size:17px}
+}
+@media (max-width:900px),(max-height:500px){
+  html:not(.stage-static) .chapter{background:#f2efe9;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;border-top:2px solid var(--ink);border-radius:0;box-shadow:0 20px 40px -30px rgba(22,20,18,.5)}
+}
+/* Editorial: Rubrik-Linien an Labels */
+main > section.section .label{display:inline-flex;align-items:center;gap:14px}
+main > section.section .label::after{content:"";width:64px;height:1px;background:currentColor;opacity:.5}
+main > section.section{overflow-x:clip}
+@media (max-width:560px) and (min-height:501px){.hero__frame--tall{top:calc(-0.06 * 100vw * 16 / 9)!important}}
+
+/* audit-b 12.12. KI-Bild-Marke an jedem generierten Foto */
+.kibild{position:absolute;z-index:6;left:0;top:0;visibility:hidden;pointer-events:none;margin:0;padding:6px 9px;border-radius:999px;font-size:13px;font-weight:600;line-height:1;font-family:inherit;font-style:normal;text-transform:none;letter-spacing:.05em;white-space:nowrap;background:rgba(22,20,18,.68);color:rgb(242,239,233);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.kibild.is-on{visibility:visible}

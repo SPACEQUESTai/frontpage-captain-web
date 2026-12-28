@@ -1,0 +1,9 @@
+/* footer-herzmonitor — Bildschirm des Herzmonitors (Farben über --hm-bg, --hm-grid, --hm-glow, --hm-text) */
+.hm{--hm-bg:#0b1511;--hm-grid:rgba(170,230,200,.07);--hm-glow:#bff3d6;--hm-text:#f4efe6;--hm-bezel:#24362e}
+.hm__screen{position:relative;width:100%;aspect-ratio:3.2/1;min-height:180px;border-radius:26px;overflow:hidden;background:var(--hm-bg);box-shadow:inset 0 0 0 10px var(--hm-bezel),inset 0 0 0 11px rgba(255,255,255,.06),0 30px 60px -30px rgba(0,0,0,.7);cursor:pointer;touch-action:manipulation}
+.hm__screen canvas{position:absolute;inset:10px;width:calc(100% - 20px)!important;height:calc(100% - 20px)!important;display:block;border-radius:16px}
+.hm__screen:focus-visible{outline:3px solid var(--hm-text);outline-offset:4px}
+.hm__hud{position:absolute;right:26px;top:22px;font:600 14px/1 system-ui,sans-serif;letter-spacing:.06em;color:var(--hm-glow);opacity:.85;font-variant-numeric:tabular-nums;transition:opacity .2s}
+.hm__hud b{font-size:26px;font-weight:600}
+.hm__hud.is-beat{opacity:1;text-shadow:0 0 12px var(--hm-glow)}
+@media (max-width:600px){.hm__screen{aspect-ratio:1.9/1;min-height:170px;border-radius:20px;box-shadow:inset 0 0 0 7px var(--hm-bezel),0 24px 50px -30px rgba(0,0,0,.7)}.hm__screen canvas{inset:7px;width:calc(100% - 14px)!important;height:calc(100% - 14px)!important;border-radius:13px}.hm__hud{right:18px;top:16px}.hm__hud b{font-size:21px}}

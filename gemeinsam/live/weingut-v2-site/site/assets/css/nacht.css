@@ -1,0 +1,16 @@
+/* Nachtschicht 13.12. – Feinschliff Scrolllänge & Ablauf */
+/* Längste Seite (31 Handy-Bildschirme): drei Scroll-Bühnen gestrafft, Takt bleibt ruhig */
+.stage{height:460vh}
+.pour{height:340vh}
+.family{height:220vh}
+@media (max-width:760px){.family{height:190vh}}
+@media (prefers-reduced-motion:reduce){.stage,.pour,.family{height:auto}}
+/* Regel: Termin-CTA in der Navigation auf jeder Breite – war unter 760px mit der Linkleiste ausgeblendet */
+@media (max-width:760px){
+  .nav__links{display:flex!important;align-items:center;gap:0;margin-left:auto;margin-right:12px}
+  .nav__links>:not(.nav__cta){display:none!important}
+}
+@media (max-width:480px){.nav__links .nav__cta{white-space:normal!important;width:min-content;text-align:center;line-height:1.15;padding:6px 12px!important;font-size:12px!important;letter-spacing:.08em}.nav__links .nav__cta svg,.nav__links .nav__cta [class*=arr]{display:none!important}.nav__links{margin-right:8px}}
+@media (max-width:480px){.nav__logo{gap:10px!important}.nav__word{font-size:19px!important;letter-spacing:.04em!important}.nav__word small{letter-spacing:.2em!important;font-size:12px!important}}
+@media (max-width:370px){.nav{padding-left:12px!important;padding-right:12px!important}.nav__logo svg{display:none}.nav__links{margin-right:6px}}
+@media (max-width:480px){.nav__links .nav__cta{font-size:13px!important;letter-spacing:.04em!important;padding:6px 10px!important}.nav__word small{font-size:13px!important;letter-spacing:.16em!important}}

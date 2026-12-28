@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070a11">
+<title>Polhöhe — Sternwarte am Torfgrat · Harz</title>
+<link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="assets/common.css"><link rel="stylesheet" href="assets/sky.css">
+<script defer src="assets/site.js"></script><link rel="stylesheet" href="assets/scope.css">
+</head>
+<body>
+<a href="#programm" class="skip">Zum Programm</a>
+<div class="fallback"></div><canvas id="film" aria-hidden="true"></canvas>
+<header>
+ <a href="#anfang" class="logo" aria-label="Polhöhe, Start"><svg width="37" height="37" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="21" cy="21" r="13"/><ellipse cx="21" cy="21" rx="22.5" ry="6.5" transform="rotate(-39 21 21)"/><circle cx="32" cy="8" r="2" fill="currentColor"/></svg>Polhöhe</a>
+ <nav id="links"><a href="#phase">Mondphasen</a><a href="#umrundung">Rundflug</a><a href="atlas.html">Mondatlas</a><a href="#finsternis">Finsternis</a><a href="#programm">Programm</a></nav>
+ <div class="tools"><button data-motion></button><a href="#programm" class="book">Karten <span>↗</span></a><button data-menu aria-controls="links" aria-label="Menü" aria-expanded="false"></button></div>
+</header>
+<main id="anfang">
+ <section class="frame first" id="start">
+  <div class="copy">
+   <p class="tag"><i></i> Sternwarte am Torfgrat · Harz</p>
+   <h1>Ganz nah<br>am <em>Mond.</em></h1>
+   <a class="visit" href="#programm">Eine Nacht auswählen <span>↗</span></a>
+  </div>
+  <div class="base"><a href="#relief"><span class="drop">↓</span> Die Reise beginnen</a><span>01 — 05 &nbsp; / &nbsp; Anflug</span></div>
+ </section>
+ <section class="frame" id="relief">
+  <div class="copy right"><p class="tag">02 — 05 &nbsp; / &nbsp; Streiflicht</p>
+   <h2>Ein Schatten<br>verrät die <em>Höhe.</em></h2>
+   <p>An der Grenze zwischen Tag und Nacht fällt das Licht flach auf den Mond. Dort werden selbst kleine Erhebungen sichtbar. Verschiebe die Sonne und beobachte die Ränder der Krater.</p>
+   <label for="sun">Sonnenstand <output id="angle">Flach</output></label>
+   <input type="range" min="0" max="100" step="1" value="36" id="sun">
+   <small>Relief für diese Ansicht verstärkt</small><a class="explore" href="atlas.html">Mondatlas öffnen ↗</a>
+  </div>
+ </section>
+ <section class="frame" id="phase">
+  <div class="copy">
+   <p class="tag">03 — 05 &nbsp; / &nbsp; Umlauf</p>
+   <h2>Der Mond<br>bleibt <em>rund.</em></h2>
+   <p>Wir sehen immer einen anderen Teil der beleuchteten Hälfte. Lass im Modell einen Monat in Sekunden vergehen.</p>
+   <label for="orbit"><span id="phaseName">Zunehmender Halbmond</span><output id="light">50 %</output></label>
+   <input type="range" id="orbit" min="0" max="360" value="90" step="1">
+   <div class="presets"><button data-orbit="35">Sichel</button><button data-orbit="90">Halbmond</button><button data-orbit="180">Vollmond</button></div>
+  </div>
+ </section>
+ <section id="umrundung"><div class="frame around"><div id="dragOrbit" aria-hidden="true" title="Waagerecht ziehen, um den Mond zu drehen"></div><div class="copy">
+   <p class="tag">04 — 05 &nbsp; / &nbsp; Rundflug</p>
+   <h2 id="side">Vorderseite</h2><p id="faces">Einmal rund um den Mond.</p>
+   <div id="arc"><span>Rotation<em class="dragTip"> · Ziehen ↔</em></span><strong id="long">000°</strong></div>
+   <div class="presets" role="group" aria-label="Ansicht"><button data-turn>0°</button><button data-turn>90°</button><button data-turn>180°</button><button data-turn>270°</button><button data-turn>360°</button></div>
+   <a class="explore" href="atlas.html#artemis">Artemis II · 5 Fotos der Crew ↗</a><br>
+   <a class="explore" href="atlas.html#poles">Beide Pole im Atlas ↗</a>
+   <small>3D-Modell aus LRO-Daten · Licht simuliert</small>
+  </div></div></section>
+ <section id="finsternis"><div class="frame occult">
+  <div class="copy">
+   <p class="tag">05 — 05 &nbsp; / &nbsp; Sonnenfinsternis</p>
+   <h2>Mitten am Tag<br>wird es <em>Nacht.</em></h2>
+   <h3 id="stageName">Erster Kontakt</h3>
+   <p id="eclipseText">Der Mond schiebt sich vor die Sonne. An ihrem Rand fehlt zunächst nur eine kleine Ecke.</p>
+   <div id="eclipseIndex"><i></i></div>
+   <div class="presets"><button data-contact="0">Beginn</button><button data-contact=".5">Totalität</button><button data-contact="1">Ausklang</button></div>
+   <small>Simulation im Zeitraffer</small>
+  </div>
+ </div></section>
+ <section id="programm">
+  <div class="dates"><div class="intro"><p class="tag">Gastnächte &nbsp; / &nbsp; Herbst 2027</p><h2>Unter der <em>Kuppel.</em></h2></div>
+   <div class="shows">
+    <article><time datetime="2027-10-08T20:30">08. Oktober <b>20:30 Uhr</b></time><div><h3>Das erste Fernrohr</h3><p>Ein Abend für Neugierige. Du richtest das Teleskop selbst aus, stellst scharf und entdeckst, was sich mit jedem Okular verändert.</p></div><button data-event="0">18 € <span>↗</span></button></article>
+    <article><time datetime="2027-10-16T19:00">16. Oktober <b>19:00 Uhr</b></time><div><h3>Reise zum Mond</h3><p>An der großen Mondkarte suchen wir drei Krater. Anschließend vergleichen wir das Relief mit dem Blick durch den Refraktor.</p></div><button data-event="1">22 € <span>↗</span></button></article>
+    <article><time datetime="2027-10-29T21:00">29. Oktober <b>21:00 Uhr</b></time><div><h3>Lichtjahre im Sucher</h3><p>Eine kleine Gruppe, eine lange Belichtung. Wir zeichnen Sternspuren auf und nehmen einen Abzug mit nach Hause.</p></div><button data-event="2">34 € <span>↗</span></button></article>
+   </div>
+   <p class="more">Die Preise gelten pro Person. Bei dichter Bewölkung findet das Programm am Projektor im Kuppelsaal statt.</p>
+  </div>
+ </section>
+ <section id="besuch"><p class="tag">Am Torfgrat &nbsp; / &nbsp; Haus 7</p><h2>Der letzte Kilometer<br>gehört der <em>Nacht.</em></h2>
+  <div class="info"><p>Vom Parkplatz Waldhaus fährt unser Kleinbus 30 Minuten vor Beginn bis zur Kuppel. Die Rückfahrt ist in der Karte enthalten.</p><p>Die Kuppel bleibt kühl. Bring eine warme Jacke mit. Für den stufenlosen Zugang öffnet das Team den Eingang am Ostflügel.</p></div>
+  <a class="visit" href="#programm">Zu den Gastnächten <span>↑</span></a>
+ </section>
+</main>
+<footer><a href="#anfang" class="sign">Polhöhe<span>↑</span></a><div class="credit"><span>Sternwarte am Torfgrat</span><button data-show="sources">Bildquellen &amp; Hinweise</button><span>CaptainForge · KI-gestützte Demo</span></div></footer>
+<dialog id="sources"><div><button data-close aria-label="Schließen">×</button><h3>Polhöhe</h3><p>Ein fiktives Haus. Alle Termine sind Beispiele. Es werden keine Anfragen versendet.</p><p>Farb- und Höhendaten aus dem CGI Moon Kit von NASA’s Scientific Visualization Studio. Visualisierung von Ernie Wright. Sternkarte aus Deep Star Maps 2020, NASA/Goddard Space Flight Center Scientific Visualization Studio. Gaia DR2 – ESA/Gaia/DPAC.</p><p>Die Beleuchtung ist interaktiv und zeigt keine Vorhersage des aktuellen Himmels.</p><button class="visit" data-close>Schließen</button></div></dialog>
+<dialog id="ticket"><div><button data-close aria-label="Schließen">×</button><p class="tag">Polhöhe / Gastkarte</p><img class="skyprint" loading="lazy" src="assets/stars.jpg" alt="Milchstraße über einer Reihe von Radioteleskopen"><h3 id="name"></h3><p id="date"></p><div id="options"><label for="people">Personen</label><select id="people"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div><p class="sum" id="sum" aria-live="polite"></p><p id="note">Lokale Vorschau ohne Buchung und Zahlung.</p><button class="visit" id="make">Musterkarte erstellen</button></div></dialog>
+</body></html>

@@ -1,0 +1,11 @@
+/* Sun through linen, reflecting on the casing and curtain rail. */
+#top.hero{background-color:#eee3d3;background-image:linear-gradient(120deg,transparent 18%,#fff9e99c 29%,transparent 38%,#fffbef99 63%,transparent 70%)}
+#top .ix-curtain{background:repeating-linear-gradient(90deg,#ad9a79 0,#e6d6b7 6px,#fff0d3 12px,#e6d8bc 16px,#b8a47f 22px,#968668 25px);box-shadow:2px 12px 19px -5px #3826125e}
+#top .hero__frame img{filter:saturate(.97) contrast(1.05)}
+#top.hero .hero__media{box-shadow:0 25px 48px -16px #6149276e}
+#top .hero__brand .hero__wordmark{color:#152f3b!important;text-shadow:0 1px #fff3da}
+#top .hero__title{color:#193446;letter-spacing:-.034em}
+#top .hero__tag{color:#53412e}
+@media (orientation:landscape) and (min-height:670px){
+ #top .hero__body{background:#fffaf0f2;box-shadow:0 24px 40px -17px #593c1b65,inset 0 3px #b78a40}
+}

@@ -1,0 +1,21 @@
+#stage .stage__vignette{background:radial-gradient(ellipse 79% 74% at 50% 50%,transparent 34%,#f0e9df44 64%,#dfd2bd85 97%)!important}
+#hero .hero__word{color:#182234;text-shadow:0 1px 2px #fff3e3}
+#hero .hero__brand{background:radial-gradient(closest-side,#f7f3edc2 54%,transparent 100%)}
+#hero .hero__sub{color:#3c342f;text-shadow:0 1px 2px #fff,0 0 5px #fff7e6}
+#hero .zb__ring{stroke:#976848;opacity:.81}
+#hero .zb__h{stroke:#193768;opacity:.92}
+#hero .hero__title em{color:#193673}
+#hero .hero__lead{color:#222431;line-height:1.55;text-wrap:pretty}
+#hero .config__sw button{box-shadow:0 2px 6px #57392526}
+#hero .hero__live{color:#343b49;font-variant-numeric:tabular-nums}
+@media(min-width:1280px) and (min-height:700px){#hero .hero__title{background:radial-gradient(ellipse closest-side,#fff9edef 55%,#f7f2e7b5 76%,transparent)}}
+
+#hero .zb{opacity:.32!important}
+#stage #werk .chapter:before{background:radial-gradient(closest-side,#eee9e1 60%,#eee9e1e3 78%,transparent)!important}
+@media(min-width:961px) and (min-height:601px){#stage #werk .chapter{max-width:min(26vw,410px)}#stage #werk .chapter:nth-child(even){right:var(--pad)}}
+@media(min-width:1280px) and (min-height:700px){#hero .hero__brand{transform:scale(.88);transform-origin:center top}}
+@media(min-width:961px) and (min-height:601px){
+ #stage #werk .chapter{max-width:min(26vw,410px)!important}
+ #stage #werk .chapter:nth-child(even){right:calc(var(--pad) + 32px)!important}
+ #stage .stage__progress{right:1.75vw}
+}

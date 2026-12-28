@@ -1,0 +1,15 @@
+
+@media (orientation:landscape) and (max-height:500px){
+#stage .readout,#stage .wirbel{display:none}
+ html:not(.rm) #stage .chapter{width:43vw;max-width:none;bottom:auto;top:55%;transform:translateY(-50%)!important;padding:13px 15px!important;line-height:1.2}
+ html:not(.rm) #stage .chapter:nth-child(even){right:2vw;left:auto}
+ html:not(.rm) #stage .chapter:nth-child(odd){left:2vw;right:auto}
+ #stage .chapter .chapter__num{margin-bottom:4px}
+ #stage .chapter h2{font-size:clamp(23px,3.35vw,30px);margin-bottom:8px}
+ #stage .chapter p{font-size:15px;line-height:1.35}
+ #stage .chapter .spec{margin-top:8px;padding-top:8px;gap:9px}
+ #stage .chapter .spec li{font-size:13px}
+ #stage .chapter .spec b{font-size:22px}
+ #stage .tl-labels{translate:-6vw 0}
+ #stage .tl-node{font-size:12px;padding:4px 6px}
+}

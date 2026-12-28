@@ -1,0 +1,1 @@
+:where(main,footer) :is(p,li,blockquote,figcaption){text-wrap:pretty} :is(a,button,input,summary,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:3px}.pp__role{hyphens:auto;overflow-wrap:anywhere} @media(max-width:420px){.pp__role{letter-spacing:.015em;white-space:normal}}

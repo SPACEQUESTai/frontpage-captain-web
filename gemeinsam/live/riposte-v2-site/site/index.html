@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="de" class="is-loading">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RIPOSTE · Kasseler Fechtgesellschaft 1911 e.V. – Fechten in Kassel</title>
+<meta name="description" content="Florett, Degen und Säbel für Kinder ab 7, Jugendliche, Erwachsene, Veteranen und Rollstuhlfechter. Fechtmeister, sechs Bahnen mit Meldern, vier Wochen kostenloses Probetraining in Kassel-Nord.">
+<meta name="theme-color" content="#0b0c0e">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/modules/footer-finale.css">
+<link rel="stylesheet" href="assets/css/modules/fx-blade-slash.css">
+<link rel="stylesheet" href="assets/css/modules/btn-arrow.css">
+<link rel="stylesheet" href="assets/css/modules/motion-toggle.css">
+<link rel="stylesheet" href="assets/css/v2.css">
+<script>
+  (function(){var d=document.documentElement,m=window.matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]motion=reduced/.test(location.search);if(m)d.classList.add('reduced');
+  try{var c=document.createElement('canvas');if(!c.getContext('webgl2'))d.classList.add('no-webgl');}catch(e){d.classList.add('no-webgl');}})();
+</script>
+<link rel="stylesheet" href="assets/css/indiv.css">
+<link rel="stylesheet" href="assets/css/nacht.css">
+<link rel="stylesheet" href="assets/css/premium.css">
+<link rel="stylesheet" href="assets/css/opening.css">
+
+<link rel="stylesheet" href="assets/css/touch.css">
+<link rel="stylesheet" href="assets/css/hero.css">
+
+<link rel="stylesheet" href="assets/css/typesetting.css">
+<script src="assets/js/exhibition.js"></script><link rel="stylesheet" href="assets/css/composition.css">
+<link rel="stylesheet" href="assets/css/direction.css">
+<link rel="stylesheet" href="film/motion.css"><script>if(new URLSearchParams(location.search).get("film")!=="live"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.setAttribute("data-cf-screen","")</script><style>html[data-cf-screen] :is(#stage-canvas,.stage-fallback){opacity:0!important;visibility:hidden!important;transition:none!important;pointer-events:none!important}</style><link rel="preload" href="film/cover.jpg" as="image"></head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<!-- Preloader: Klinge wächst mit dem Ladefortschritt, dann öffnet ein Schnitt die Seite -->
+<div id="preloader" aria-hidden="true">
+  <div class="pre-half pre-a"></div><div class="pre-half pre-b"></div>
+  <div class="pre-inner">
+    <div class="pre-mark">RIPOSTE</div>
+    <div class="pre-blade"><span class="pre-blade-fill"></span><span class="pre-glint"></span></div>
+    <div class="pre-row"><span class="pre-label">Ausrüstung wird angelegt</span><span class="pre-num">00</span></div>
+  </div>
+  <div class="pre-cut"></div>
+</div>
+
+<!-- Seitenübergang: zwei Hälften schließen sich entlang der Klinge -->
+<div id="transition" aria-hidden="true"><div class="tr-a"></div><div class="tr-b"></div><div class="tr-line"></div></div>
+
+<canvas id="stage-canvas" aria-hidden="true"></canvas>
+<div class="cursor" aria-hidden="true"><span class="cursor-blade"></span><span class="cursor-dot"></span></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="RIPOSTE – zur Startseite">
+    <span class="wm" data-cut><span class="wm-a">RIPOSTE</span><span class="wm-b" aria-hidden="true">RIPOSTE</span></span>
+    <span class="brand-sub">Kassel<br>seit 1911</span>
+  </a>
+  <nav class="nav-links" aria-label="Hauptnavigation">
+    <a href="#club">Club</a><a href="#waffen">Waffen</a><a href="#training">Training</a><a href="#team">Team</a><a href="#geschichte">Geschichte</a><a href="#beitraege">Beiträge</a>
+  </nav>
+  <div class="nav-right">
+    <button class="snd" type="button" aria-pressed="false" aria-label="Hallenton einschalten"><span class="snd-bars"><i></i><i></i><i></i><i></i></span><span class="snd-l">Ton aus</span></button>
+    <a class="btn btn-cta nav-cta" href="#termin" data-magnet><span class="lamp"></span><span>Probetraining</span></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menü öffnen"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Mobiles Menü">
+    <a class="menu-cta" href="#termin"><span class="lamp"></span>Training anfragen<small>Probetraining · 4 Wochen kostenlos</small></a>
+    <a href="#club"><i>01</i>Club</a><a href="#waffen"><i>02</i>Waffen</a><a href="#training"><i>03</i>Training</a><a href="#team"><i>04</i>Team</a><a href="#geschichte"><i>05</i>Geschichte</a><a href="#beitraege"><i>06</i>Beiträge</a><a href="#faq"><i>07</i>Fragen</a>
+  </nav>
+  <div class="menu-foot"><span>Am Kupferhammer 9 · 34127 Kassel</span><button class="snd snd-m" type="button" aria-pressed="false"><span class="snd-bars"><i></i><i></i><i></i><i></i></span><span class="snd-l">Ton aus</span></button></div>
+</div>
+
+<main id="inhalt">
+<!-- ===================== BÜHNE: Eine Phrase in sieben Bewegungen ===================== -->
+<section class="stage" id="top" data-iv-stage aria-label="Eine Phrase in sieben Bewegungen">
+  <div class="stage-pin">
+    <div class="stage-fallback" aria-hidden="true">
+      <img src="assets/img/saebel.webp" fetchpriority="high" alt="" data-ch="0"><img src="assets/img/hansgeorg.webp" decoding="async" alt="" data-ch="1"><img src="assets/img/halle.webp" decoding="async" alt="" data-ch="2"><img src="assets/img/degen.webp" decoding="async" alt="" data-ch="3"><img src="assets/img/lektion.webp" decoding="async" alt="" data-ch="4"><img src="assets/img/florett.webp" decoding="async" alt="" data-ch="5"><img src="assets/img/masken.webp" decoding="async" alt="" data-ch="6"><img src="assets/img/still-7.webp" alt="" data-ch="7">
+    </div>
+    <div class="scrim"></div>
+    <span class="venue-credit" aria-hidden="true">KI-Bild</span>
+
+    <!-- Kapitel 0: Hero -->
+    <div class="panel hero" data-ch="0">
+      <div class="hero-top">
+        <p class="tagline">Kasseler Fechtgesellschaft 1911 e.V.</p>
+        <p class="hero-claim">Parieren. Antworten.<br><em>Seit 1911.</em></p>
+      </div>
+      <h1 class="hero-logo" aria-label="RIPOSTE">
+        <span class="hl-a" aria-hidden="true">RIPOSTE</span><span class="hl-b" aria-hidden="true">RIPOSTE</span>
+        <svg class="hl-line" aria-hidden="true" preserveAspectRatio="none"><line x1="0" y1="0" x2="0" y2="0"/></svg>
+      </h1>
+      <div class="hero-foot">
+        <p class="hero-lead">Florett, Degen und Säbel in einer alten Kupferhammer-Halle in Kassel-Nord. Für Kinder ab sieben, für Spätstarter mit fünfzig und für alle dazwischen.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-cta btn-lg" href="#termin" data-magnet><span class="lamp"></span><span>Training anfragen</span></a>
+          <a class="btn btn-ghost" href="#ch1" data-scroll="0.15"><span>Die Phrase ansehen</span><span class="arr" aria-hidden="true">↓</span></a>
+          <button type="button" class="btn btn-ghost xr-btn" data-xr hidden><span class="xr-ico" aria-hidden="true"></span><span>In VR ansehen</span></button>
+        </div>
+        <p class="hero-note">Probetraining vier Wochen kostenlos · Ausrüstung leihen wir</p>
+      </div>
+    </div>
+
+    <article class="panel ch side-l" data-ch="1" id="ch1"><p class="ch-n"><b>01</b> Salut</p><h2 class="ch-h">Jedes Gefecht beginnt <em>mit einem Gruß.</em></h2><p class="ch-p">Klinge vor das Gesicht, Blick zum Gegner, zum Kampfgericht, zum Publikum. Bei uns lernen Kinder das, bevor sie ein einziges Mal zustechen dürfen.</p><p class="hand">„Wer nicht grüßt, ficht nicht.“ – Andrzej</p></article>
+    <article class="panel ch side-r" data-ch="2"><p class="ch-n"><b>02</b> En garde</p><h2 class="ch-h">Vierzehn Meter. <em>Zwei Linien.</em></h2><p class="ch-p">Die Bahn ist 14 Meter lang und kaum zwei Meter breit. Wer hinten über die Linie tritt, verliert einen Treffer. Mehr Platz braucht kein Mut.</p></article>
+    <article class="panel ch side-l" data-ch="3"><p class="ch-n"><b>03</b> Ausfall</p><h2 class="ch-h">Der Gast greift an. <em>0,3 Sekunden.</em></h2><p class="ch-p">Ein guter Ausfall ist schneller als ein Lidschlag. Man sieht ihn nicht kommen, man liest ihn: an der Schulter, am Knie, am Atem.</p></article>
+    <article class="panel ch side-r" data-ch="4"><p class="ch-n"><b>04</b> Parade</p><h2 class="ch-h">Nicht ausweichen. <em>Zuhören.</em></h2><p class="ch-p">Die Parade ist kein Rückzug. Sie nimmt die Klinge des anderen, mit dem starken Teil der eigenen, genau dort, wo sie schwach ist.</p><p class="hand">Forte gegen Faible. Immer.</p></article>
+    <article class="panel ch side-l" data-ch="5"><p class="ch-n"><b>05</b> Riposte</p><h2 class="ch-h">Und dann: <em>antworten.</em></h2><p class="ch-p">Die Riposte ist der Gegenangriff aus der Parade heraus, ruhig, gerade, ohne Zorn. Grünes Licht, 14:15. Unser Verein trägt diesen Moment im Namen.</p></article>
+    <article class="panel ch side-c" data-ch="6"><p class="ch-n"><b>06</b> Durch die Maske</p><h2 class="ch-h">Von hier aus siehst du <em>nur eins.</em></h2><p class="ch-p">Die nächste Aktion. Keine Schule, kein Büro, kein Handy. Zwei Stunden lang nur der Mensch gegenüber.</p></article>
+    <article class="panel ch side-l ch-final" data-ch="7"><p class="ch-n"><b>07</b> Deine Waffe</p><h2 class="ch-h">Florett, Degen <em>oder Säbel?</em></h2><p class="ch-p">Drei Waffen, drei Temperamente. Wähle eine, wir zeigen dir, wie sie gebaut ist.</p>
+      <div class="wpick" role="radiogroup" aria-label="Waffe wählen">
+        <button type="button" role="radio" aria-checked="true" data-w="0">Florett</button><button type="button" role="radio" aria-checked="false" data-w="1">Degen</button><button type="button" role="radio" aria-checked="false" data-w="2">Säbel</button>
+      </div>
+      <p class="wspec mono" aria-live="polite">Stoßwaffe · unter 500 g · 110 cm · Trefferfläche Rumpf</p>
+      <div class="final-ctas"><a class="btn btn-cta" href="#termin" data-magnet><span class="lamp"></span><span>Training anfragen</span></a><button type="button" class="btn btn-ghost xr-btn" data-xr hidden><span class="xr-ico" aria-hidden="true"></span><span>In VR ansehen</span></button></div>
+    </article>
+
+    <!-- Melder-HUD: Gefechtsuhr und Trefferstand laufen mit -->
+    <div class="hud" aria-hidden="true">
+      <div class="hud-score"><span class="hl hl-r"></span><span class="hs-l">14</span><span class="hs-c">:</span><span class="hs-r">14</span><span class="hl hl-g"></span></div>
+      <div class="hud-meta"><span class="hud-clock">3:00</span><span class="hud-ch"><b>00</b>/07 · Salut</span></div>
+      <div class="hud-ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="piste" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b><span>En garde</span><span>Touché</span></div>
+    <div class="scroll-hint" aria-hidden="true"><span>Scrollen</span><i></i></div>
+  </div>
+</section>
+
+<!-- ===================== CLUB ===================== -->
+<section class="sec light club" id="club">
+  <div class="wrap">
+    <p class="label"><span class="ln"></span>Der Club</p>
+    <h2 class="statement split">Wir bringen Menschen bei, <em>unter Druck</em> klar zu denken. Mit einer Klinge in der Hand, und meistens mit einem Lachen unter der Maske.</h2>
+    <div class="stats">
+      <div class="stat"><b data-count="1911">1911</b><span>gegründet im Hinterzimmer eines Gasthauses</span></div>
+      <div class="stat"><b data-count="312">312</b><span>Mitglieder von 7 bis 84 Jahren</span></div>
+      <div class="stat"><b data-count="6">6</b><span>Bahnen mit fest eingebauten Meldern</span></div>
+      <div class="stat"><b data-count="3">3</b><span>Waffen, eine Halle, ein Fechtmeister</span></div>
+    </div>
+  </div>
+  <figure class="wide-img reveal-cut" data-parallax>
+    <img src="assets/img/halle.webp" alt="Die Fechthalle am Kupferhammer: alte Backsteinhalle mit sechs Metallbahnen, Meldern und hohen Stahlfenstern in der Abenddämmerung" loading="lazy" width="2400" height="1029">
+    <figcaption><span>Fechthalle am Kupferhammer, Kassel-Nord. Bis 1987 wurde hier Kupfer gewalzt.</span><span class="ki">KI-Bild</span></figcaption>
+  </figure>
+</section>
+
+<!-- ===================== BRIEF ===================== -->
+<section class="sec light letter" id="brief">
+  <div class="wrap letter-grid">
+    <figure class="letter-photo tilt">
+      <img src="assets/img/fechtmeister.webp" alt="Fechtmeister Andrzej Wolański in weißer Fechtjacke, die Arme verschränkt, in der Halle am Kupferhammer" loading="lazy" width="1000" height="1321"><span class="kibild" aria-hidden="true">KI-Bild</span>
+      <figcaption><span>Andrzej Wolański, Fechtmeister seit 1998</span><span class="ki">KI-Bild</span></figcaption>
+      <span class="sticky-note hand">Erst die Füße,<br>dann die Klinge.</span>
+    </figure>
+    <div class="letter-body">
+      <p class="label"><span class="ln"></span>Ein Brief vom Fechtmeister</p>
+      <h2 class="h2 split">Fechten ist ein Gespräch <em>mit sehr kurzen Sätzen.</em></h2>
+      <div class="letter-text">
+        <p class="salut-line">Liebe Eltern, liebe Neugierige,</p>
+        <p>als ich 1994 mit zwei Koffern und drei Floretts aus Poznań nach Kassel kam, konnte ich auf Deutsch genau zwei Wörter: „Halt“ und „Treffer“. Den Rest hat mir dieser Verein beigebracht.</p>
+        <p>Wer angreift, stellt eine Frage. Wer pariert, hört zu. Und wer ripostiert, antwortet: ruhig, genau, ohne Zorn. Deshalb heißen wir so.</p>
+        <p>In meiner ersten Stunde lernen Sie nicht, wie man trifft. Sie lernen, wie man grüßt, wie man steht und wie man verliert. Das Treffen kommt danach von selbst.</p>
+        <p>Kommen Sie einfach vorbei. Hallenschuhe reichen, den Rest leihen wir Ihnen. Ich freue mich auf Sie.</p>
+        <p class="sign-pre">Ihr</p>
+        <svg class="signature" viewBox="0 0 520 130" role="img" aria-label="Unterschrift Andrzej Wolański"><text x="6" y="92">Andrzej Wolański</text></svg>
+        <p class="sign-role mono">Fechtmeister · Akademie der Fechtkunst Deutschlands</p>
+      </div>
+      <p class="margin-note hand" aria-hidden="true">Linkshänder? Nicht verstecken,<br>die sind Gold wert! ↗</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WAFFEN ===================== -->
+<section class="sec dark weapons" id="waffen">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label"><span class="ln"></span>Drei Waffen</p>
+      <h2 class="h2 split">Drei Waffen. <em>Drei Temperamente.</em></h2>
+    </div>
+    <div class="wx">
+      <div class="wx-tabs" role="tablist" aria-label="Waffen">
+        <button role="tab" id="t-florett" aria-selected="true" aria-controls="wx-panel" data-i="0"><i>01</i>Florett</button>
+        <button role="tab" id="t-degen" aria-selected="false" aria-controls="wx-panel" data-i="1" tabindex="-1"><i>02</i>Degen</button>
+        <button role="tab" id="t-saebel" aria-selected="false" aria-controls="wx-panel" data-i="2" tabindex="-1"><i>03</i>Säbel</button>
+      </div>
+      <div class="wx-stage">
+        <div class="slash-slider" data-slider>
+          <canvas class="ss-canvas" aria-hidden="true"></canvas>
+          <img class="ss-fallback" src="assets/img/florett.webp" alt="Zwei Florettfechterinnen in Silberwesten stehen sich in En-garde-Stellung gegenüber" width="2000" height="1125">
+          <span class="ki ss-ki">KI-Bild</span>
+          <div class="ss-count mono"><b>01</b> / 03</div>
+          <div class="ss-drag mono" aria-hidden="true">Ziehen oder wischen ⟷</div>
+        </div>
+        <div class="wx-info" id="wx-panel" role="tabpanel" aria-live="polite">
+          <h3 class="wx-name">Florett</h3>
+          <p class="wx-lead">Die Schule der Präzision. Hier fangen fast alle Kinder an.</p>
+          <dl class="wx-facts">
+            <div><dt>Art</dt><dd data-f="art">Stoßwaffe</dd></div>
+            <div><dt>Gewicht</dt><dd data-f="gew">unter 500 g</dd></div>
+            <div><dt>Länge</dt><dd data-f="len">110 cm</dd></div>
+            <div><dt>Vorrecht</dt><dd data-f="vor">ja</dd></div>
+            <div><dt>Trefferfläche</dt><dd data-f="ziel">Rumpf mit Elektroweste</dd></div>
+            <div><dt>Bei uns ab</dt><dd data-f="ab">7 Jahren</dd></div>
+          </dl>
+          <svg class="target" viewBox="0 0 200 300" role="img" aria-label="Gültige Trefferfläche">
+            <g class="tg-figure">
+              <ellipse class="z z-head" cx="100" cy="40" rx="24" ry="29"/>
+              <path class="z z-bib" d="M82 66 Q100 80 118 66 L120 80 Q100 92 80 80 Z"/>
+              <path class="z z-torso" d="M70 82 Q100 94 130 82 L136 168 Q100 180 64 168 Z"/>
+              <path class="z z-arm" d="M70 86 L44 150 L34 196 L46 199 L58 156 L74 112 Z"/>
+              <path class="z z-arm" d="M130 86 L156 150 L166 196 L154 199 L142 156 L126 112 Z"/>
+              <path class="z z-leg" d="M66 170 Q83 178 99 178 L97 286 L80 286 Z"/>
+              <path class="z z-leg" d="M134 170 Q117 178 101 178 L103 286 L120 286 Z"/>
+            </g>
+            <line class="tg-waist" x1="20" y1="168" x2="180" y2="168"/>
+          </svg>
+          <p class="target-cap mono">Leuchtend: gültige Trefferfläche</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FÜR WEN (horizontal) ===================== -->
+
+<section class="sec dark groups" id="training">
+  <div class="groups-pin">
+    <div class="wrap groups-head">
+      <p class="label"><span class="ln"></span>Für jedes Alter</p>
+      <h2 class="h2 split">Niemand ist zu jung. <em>Niemand ist zu spät.</em></h2>
+    </div>
+    <div class="groups-track" data-iv-group>
+      <article class="gcard"><figure><img src="assets/img/bambini.webp" alt="Kinder in weißen Fechtjacken üben Beinarbeit in einer Reihe, eine Trainerin macht die Fechtstellung vor" loading="lazy" width="1800" height="1200"><span class="ki">KI-Bild</span></figure><div class="gc-body"><p class="gc-age mono">7–10 Jahre</p><h3>Bambini</h3><p>Kunststoff-Florett, viel Beinarbeit, viele Spiele. Nach drei Monaten das erste Abzeichen.</p><p class="gc-time mono">Mo + Mi · 16:30</p></div></article>
+      <article class="gcard"><figure><img src="assets/img/lektion.webp" alt="Ein Fechtmeister gibt einem Mädchen eine Lektion, sie macht einen tiefen Ausfall" loading="lazy" width="2000" height="1125"><span class="ki">KI-Bild</span></figure><div class="gc-body"><p class="gc-age mono">11–17 Jahre</p><h3>Jugend</h3><p>Florett oder Säbel, Lektionen beim Fechtmeister, Hessen-Turniere ab U13, wenn man will.</p><p class="gc-time mono">Mo 18:00 · Do 17:00</p></div></article>
+      <article class="gcard"><figure><img src="assets/img/degen.webp" alt="Zwei Degenfechter, einer trifft im Ausfall den Oberschenkel des Gegners, rote Lampe leuchtet" loading="lazy" width="2000" height="1125"><span class="ki">KI-Bild</span></figure><div class="gc-body"><p class="gc-age mono">ab 18</p><h3>Einsteiger</h3><p>Der Degenkurs für Erwachsene. Zehn Abende, danach freies Fechten. Unsere älteste Einsteigerin war 63.</p><p class="gc-time mono">Mo · 19:30</p></div></article>
+      <article class="gcard"><figure><img src="assets/img/saebel.webp" alt="Zwei Säbelfechter in silbernen Jacken greifen gleichzeitig an, grüne Lampe im Hintergrund" loading="lazy" width="2000" height="1125"><span class="ki">KI-Bild</span></figure><div class="gc-body"><p class="gc-age mono">Kader</p><h3>Leistung</h3><p>Viermal pro Woche, Hessenkader, Deutsche Meisterschaften. Für die, die mehr wollen.</p><p class="gc-time mono">Mi 18:00 · Do 19:00</p></div></article>
+      <article class="gcard"><figure><img src="assets/img/hansgeorg.webp" alt="Hans-Georg Rehbein, 79, grüßt mit dem Degen vor dem Gesicht" loading="lazy" width="1000" height="1321"><span class="ki">KI-Bild</span></figure><div class="gc-body"><p class="gc-age mono">40+</p><h3>Veteranen</h3><p>Degen mit Erfahrung. Danach Apfelschorle und die Frage, wer wen 1987 in Gießen geschlagen hat.</p><p class="gc-time mono">Mi · 20:00</p></div></article>
+      <article class="gcard"><figure><img src="assets/img/rollstuhl.webp" alt="Zwei Rollstuhlfechter in fest verankerten Rollstühlen kreuzen die Degen, eine Trainerin schaut zu" loading="lazy" width="1800" height="1350"><span class="ki">KI-Bild</span></figure><div class="gc-body"><p class="gc-age mono">alle Altersgruppen</p><h3>Rollstuhlfechten</h3><p>Zwei feste Gestelle, Leihstühle, ebenerdige Halle. Seit 2004 bei uns, paralympisch seit 1960.</p><p class="gc-time mono">Di · 17:00</p></div></article>
+    </div>
+    <div class="groups-progress" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
+<!-- ===================== TRAININGSPLAN ===================== -->
+<section class="sec light plan" id="plan">
+  <div class="wrap">
+    <div class="sec-head row">
+      <div><p class="label"><span class="ln"></span>Trainingszeiten</p><h2 class="h2 split">Der Trainingsplan <em>am Kupferhammer.</em></h2></div>
+      <div class="chips" role="group" aria-label="Trainingsplan filtern">
+        <button type="button" class="chip on" data-f="all" aria-pressed="true">Alle</button><button type="button" class="chip" data-f="florett" aria-pressed="false">Florett</button><button type="button" class="chip" data-f="degen" aria-pressed="false">Degen</button><button type="button" class="chip" data-f="saebel" aria-pressed="false">Säbel</button><button type="button" class="chip" data-f="kinder" aria-pressed="false">Kinder</button><button type="button" class="chip" data-f="erw" aria-pressed="false">Erwachsene</button>
+      </div>
+    </div>
+    <div class="week">
+      <div class="day"><h3>Montag</h3>
+        <div class="slot" data-t="florett kinder probe"><span class="mono">16:30–18:00</span><b>Bambini 7–10</b><i>Florett · Selin</i></div>
+        <div class="slot" data-t="florett kinder probe"><span class="mono">18:00–19:30</span><b>Jugend U13/U15</b><i>Florett · Andrzej</i></div>
+        <div class="slot" data-t="degen erw probe"><span class="mono">19:30–21:30</span><b>Einsteiger Erwachsene</b><i>Degen · Andrzej</i></div></div>
+      <div class="day"><h3>Dienstag</h3>
+        <div class="slot" data-t="florett degen erw kinder probe"><span class="mono">17:00–18:30</span><b>Rollstuhlfechten</b><i>Florett/Degen · Jonas</i></div>
+        <div class="slot" data-t="saebel kinder erw"><span class="mono">18:30–20:30</span><b>Säbel Jugend &amp; Aktive</b><i>Säbel · Selin</i></div></div>
+      <div class="day"><h3>Mittwoch</h3>
+        <div class="slot" data-t="florett kinder probe"><span class="mono">16:30–18:00</span><b>Bambini 7–10</b><i>Florett · Selin</i></div>
+        <div class="slot" data-t="florett kinder erw"><span class="mono">18:00–20:00</span><b>Leistungsgruppe</b><i>Florett · Andrzej</i></div>
+        <div class="slot" data-t="degen erw probe"><span class="mono">20:00–21:30</span><b>Veteranen 40+</b><i>Degen · Hans-Georg</i></div></div>
+      <div class="day"><h3>Donnerstag</h3>
+        <div class="slot" data-t="saebel kinder probe"><span class="mono">17:00–19:00</span><b>Jugend Säbel</b><i>Säbel · Selin</i></div>
+        <div class="slot" data-t="florett degen saebel erw"><span class="mono">19:00–21:30</span><b>Offenes Training</b><i>alle Waffen</i></div></div>
+      <div class="day"><h3>Freitag</h3>
+        <div class="slot" data-t="florett degen saebel kinder erw"><span class="mono">15:00–20:00</span><b>Lektionen</b><i>Einzelunterricht nach Absprache</i></div></div>
+      <div class="day"><h3>Samstag</h3>
+        <div class="slot" data-t="florett kinder erw"><span class="mono">10:00–12:00</span><b>Familienfechten</b><i>1. Samstag im Monat</i></div></div>
+    </div>
+    <p class="plan-note"><span class="hand">Probetraining-Gruppen sind markiert</span> <span class="probe-dot"></span> Ferien: freies Fechten, Do 19:00.</p>
+  </div>
+</section>
+
+<!-- ===================== TEAM ===================== -->
+<section class="sec dark team" id="team">
+  <div class="wrap">
+    <div class="sec-head"><p class="label"><span class="ln"></span>Menschen</p><h2 class="h2 split">Wer dir in der Halle <em>begegnet.</em></h2></div>
+    <div class="team-grid">
+      <article class="person tilt"><figure><img src="assets/img/fechtmeister.webp" alt="Andrzej Wolański" loading="lazy" width="1000" height="1321"><span class="ki">KI-Bild</span><span class="p-note hand">Lieblingsaktion:<br>Kontreriposte</span></figure><h3>Andrzej Wolański</h3><p class="role mono">Fechtmeister · Florett, Degen</p><p class="quote">„Ich habe 31 Jahre lang zugesehen, wie schüchterne Kinder lernen, Nein zu sagen. Mit der Klinge.“</p></article>
+      <article class="person tilt"><figure><img src="assets/img/selin.webp" alt="Selin Aydın" loading="lazy" width="1000" height="1321"><span class="ki">KI-Bild</span><span class="p-note hand">Lieblingsaktion:<br>Flèche</span></figure><h3>Selin Aydın</h3><p class="role mono">A-Trainerin Säbel · Jugendwartin</p><p class="quote">„Säbel ist Schach mit dreihundert Zügen pro Minute. Die Kinder lieben es, die Eltern brauchen etwas länger.“</p></article>
+      <article class="person tilt"><figure><img src="assets/img/katrin.webp" alt="Dr. Katrin Hübenthal" loading="lazy" width="1000" height="1321"><span class="ki">KI-Bild</span><span class="p-note hand">kam als Fechtmama,<br>blieb als Degenfechterin</span></figure><h3>Dr. Katrin Hübenthal</h3><p class="role mono">1. Vorsitzende · Degen seit 2015</p><p class="quote">„Ich saß vier Jahre am Rand und habe Butterbrote geschmiert. Dann hat Andrzej mir eine Maske in die Hand gedrückt.“</p></article>
+      <article class="person tilt"><figure><img src="assets/img/hansgeorg.webp" alt="Hans-Georg Rehbein" loading="lazy" width="1000" height="1321"><span class="ki">KI-Bild</span><span class="p-note hand">Mitglied seit 1961</span></figure><h3>Hans-Georg Rehbein</h3><p class="role mono">Veteranen · Degen · 79 Jahre</p><p class="quote">„Die Halle ist neu. Das Lampenfieber vor dem ersten Gefecht ist es nicht.“</p></article>
+      <article class="person tilt"><figure><img src="assets/img/mats.webp" alt="Mats Riedel" loading="lazy" width="1000" height="1321"><span class="ki">KI-Bild</span><span class="p-note hand">Hessenmeister U15<br>Florett 2026</span></figure><h3>Mats Riedel</h3><p class="role mono">Jugend · Florett · 15 Jahre</p><p class="quote">„Beim ersten Training habe ich nur verloren. Beim zweiten auch. Beim dritten hab ich gemerkt, warum.“</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GESCHICHTE ===================== -->
+<section class="sec light history" id="geschichte">
+  <div class="wrap">
+    <div class="sec-head"><p class="label"><span class="ln"></span>Seit 1911</p><h2 class="h2 split">115 Jahre, <em>ein Gruß.</em></h2></div>
+    <div class="hist-grid">
+      <figure class="archive">
+        <div class="photo-corners"><img src="assets/img/archiv.webp" alt="Schwarzweißfoto von 1953: zehn Fechterinnen und Fechter in alten weißen Jacken posieren in einer Turnhalle, in der Mitte der Fechtmeister mit Schnurrbart" loading="lazy" width="1600" height="1200"></div>
+        <figcaption class="hand">Neugründung, Turnhalle Wehlheiden, Frühjahr 1953.<br>Mitte: Fechtmeister Karl Ostheim.</figcaption>
+        <span class="ki">KI-Bild</span>
+      </figure>
+      <ol class="timeline">
+        <li><b class="mono">1911</b><div><h3>Gegründet im „Weißen Hof“</h3><p>Turnlehrer Carl Wiegand und 13 Freunde treffen sich im Hinterzimmer eines Gasthauses. Erste Waffe: Säbel.</p></div></li>
+        <li><b class="mono">1928</b><div><h3>Die Damen kommen</h3><p>Eine eigene Florettabteilung für Frauen, gegen einigen Widerstand im Vorstand.</p></div></li>
+        <li><b class="mono">1943</b><div><h3>Der Fechtsaal brennt</h3><p>Beim Luftangriff im Oktober wird der Saal zerstört. Die Klingen überleben im Keller eines Mitglieds.</p></div></li>
+        <li><b class="mono">1953</b><div><h3>Wieder auf der Bahn</h3><p>Neugründung in einer Schulturnhalle, mit genau den geretteten Klingen. Das Foto links stammt von diesem Tag.</p></div></li>
+        <li><b class="mono">1994</b><div><h3>Ein Fechtmeister aus Poznań</h3><p>Andrzej Wolański übernimmt das Training. Zehn Jahre später gründet der Verein die Abteilung Rollstuhlfechten.</p></div></li>
+        <li><b class="mono">2019</b><div><h3>Die Halle am Kupferhammer</h3><p>Umzug in eine alte Walzhalle in Kassel-Nord. Sechs Bahnen, feste Melder, endlich eine Dusche, die warm wird.</p></div></li>
+        <li><b class="mono">2026</b><div><h3>312 Mitglieder</h3><p>Die Jüngste ist sieben, der Älteste 84. Beide grüßen vor jedem Gefecht.</p></div></li>
+      </ol>
+    </div>
+    <figure class="notebook reveal-cut">
+      <img src="assets/img/notizbuch.webp" alt="Das aufgeschlagene Lektionsbuch des Fechtmeisters mit Bleistiftskizzen zur Beinarbeit, daneben Stoppuhr und Handschuh" loading="lazy" width="1600" height="1067">
+      <span class="ki">KI-Bild</span>
+      <span class="nb-note hand n1">Mats: Arm zuerst! (nicht Fuß)</span>
+      <span class="nb-note hand n2">Ella 9 J. – 1. Abzeichen ✓</span>
+      <span class="nb-note hand n3">Distanz, Distanz, Distanz.</span>
+    </figure>
+  </div>
+</section>
+
+<!-- ===================== STIMMEN ===================== -->
+<section class="sec dark voices" id="stimmen">
+  <div class="marquee" aria-hidden="true"><div class="mq-track"><span>Salut</span><span>En garde</span><span>Prêts?</span><span>Allez!</span><span>Halte!</span><span>Touché</span><span>Salut</span><span>En garde</span><span>Prêts?</span><span>Allez!</span><span>Halte!</span><span>Touché</span></div></div>
+  <div class="wrap voices-grid">
+    <blockquote class="voice"><p>„Unsere Tochter war das schüchternste Kind der Klasse. Nach einem Jahr Florett grüßt sie jeden Gegner mit festem Blick.“</p><footer>Miriam K., Mutter von Ella (9)</footer></blockquote>
+    <blockquote class="voice"><p>„Ich habe mit 46 angefangen. Andrzej hat mich nie anders behandelt als die Fünfzehnjährigen. Nur geduldiger.“</p><footer>Thorsten B., Degen, seit 2023</footer></blockquote>
+    <blockquote class="voice"><p>„Im Gestell sind alle gleich schnell. Das ist das Schöne am Rollstuhlfechten.“</p><footer>Leonie W., Rollstuhlfechten, Florett</footer></blockquote>
+  </div>
+</section>
+
+<!-- ===================== TERMIN ===================== -->
+<section class="sec light booking" id="termin">
+  <div class="wrap book-grid">
+    <div class="book-intro">
+      <p class="label"><span class="ln"></span>Termin vereinbaren</p>
+      <h2 class="h2 split">Komm zum Probetraining. <em>Vier Wochen gratis.</em></h2>
+      <p class="lead">Wähle Gruppe, Tag und Uhrzeit. Wir bestätigen innerhalb von 24 Stunden per E-Mail. Mitbringen: Hallenschuhe, lange Sporthose, T-Shirt, eine Flasche Wasser.</p>
+      <p class="demo-note mono">Demo-Website: Es werden keine Daten gesendet oder gespeichert.</p>
+      <figure class="book-img"><img src="assets/img/hand.webp" alt="Nahaufnahme: behandschuhte Hand am Griff eines Floretts hinter der Glocke" loading="lazy" width="1100" height="1375"><span class="ki">KI-Bild</span></figure>
+    </div>
+    <form class="book" id="book-form" novalidate>
+      <fieldset class="bstep"><legend><b>1</b> Gruppe</legend>
+        <div class="opts" role="radiogroup" aria-label="Gruppe">
+          <button type="button" class="opt" role="radio" aria-checked="false" data-g="kinder">Kinder 7–10</button>
+          <button type="button" class="opt" role="radio" aria-checked="false" data-g="jugend">Jugend 11–17</button>
+          <button type="button" class="opt" role="radio" aria-checked="false" data-g="erw">Erwachsene Einsteiger</button>
+          <button type="button" class="opt" role="radio" aria-checked="false" data-g="vet">Veteranen 40+</button>
+          <button type="button" class="opt" role="radio" aria-checked="false" data-g="roll">Rollstuhlfechten</button>
+        </div>
+      </fieldset>
+      <fieldset class="bstep"><legend><b>2</b> Tag</legend>
+        <div class="cal"><div class="cal-head"><button type="button" class="cal-nav" data-d="-1" aria-label="Vorheriger Monat">←</button><span class="cal-month mono"></span><button type="button" class="cal-nav" data-d="1" aria-label="Nächster Monat">→</button></div>
+        <div class="cal-grid" role="grid"></div></div>
+        <p class="hint">Bitte zuerst eine Gruppe wählen, dann zeigen wir die passenden Trainingstage.</p>
+      </fieldset>
+      <fieldset class="bstep"><legend><b>3</b> Uhrzeit</legend><div class="slots"></div></fieldset>
+      <fieldset class="bstep"><legend><b>4</b> Über dich</legend>
+        <div class="fields">
+          <label><span>Name</span><input name="name" autocomplete="name" required></label>
+          <label><span>E-Mail</span><input name="email" type="email" autocomplete="email" required></label>
+          <label><span>Alter der fechtenden Person</span><input name="alter" inputmode="numeric" pattern="[0-9]*" maxlength="2" required></label>
+          <label class="check"><input type="checkbox" name="links"><span>Linkshänder<em class="hand"> – sehr willkommen!</em></span></label>
+        </div>
+      </fieldset>
+      <div class="book-foot">
+        <p class="summary mono" aria-live="polite">Noch nichts gewählt.</p>
+        <button class="btn btn-cta btn-lg" type="submit" data-magnet><span class="lamp"></span><span>Termin vereinbaren</span></button>
+      </div>
+      <div class="book-done" hidden>
+        <div class="done-lamps"><span class="hl hl-g on"></span></div>
+        <h3>Touché. <em>Bis bald in der Halle.</em></h3>
+        <p class="done-text"></p>
+        <p class="mono small">Demo: Es wurde nichts gesendet. Du kannst den Termin aber in deinen Kalender übernehmen.</p>
+        <div class="done-ctas"><a class="btn btn-ghost ics" download="probetraining-riposte.ics" href="#"><span>Kalendereintrag (.ics)</span></a><button type="button" class="btn btn-ghost again"><span>Neuen Termin wählen</span></button></div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ===================== BEITRÄGE ===================== -->
+<section class="sec dark fees" id="beitraege">
+  <div class="wrap">
+    <div class="sec-head"><p class="label"><span class="ln"></span>Beiträge</p><h2 class="h2 split">Günstiger, <em>als du denkst.</em></h2></div>
+    <div class="fee-grid" data-iv-group>
+      <div class="fee"><p class="mono">Kinder &amp; Jugend bis 17</p><b><span data-count="24">24</span> €</b><span>im Monat</span></div>
+      <div class="fee"><p class="mono">Schule, Studium, Ausbildung bis 27</p><b><span data-count="26">26</span> €</b><span>im Monat</span></div>
+      <div class="fee hi"><p class="mono">Erwachsene</p><b><span data-count="36">36</span> €</b><span>im Monat</span></div>
+      <div class="fee"><p class="mono">Familien</p><b><span data-count="58">58</span> €</b><span>im Monat, alle zusammen</span></div>
+    </div>
+    <ul class="fee-list">
+      <li>Probetraining vier Wochen kostenlos, ohne Vertrag</li>
+      <li>Leihausrüstung im ersten Jahr frei, danach 6 € im Monat</li>
+      <li>Aufnahmegebühr 40 € (entfällt für Kinder bis 10)</li>
+      <li>Bildung-und-Teilhabe-Paket der Stadt Kassel wird angenommen</li>
+    </ul>
+    <a class="link-arrow page-link" href="agb.html">Beitragsordnung &amp; AGB lesen <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="sec light faq" id="faq">
+  <div class="wrap faq-grid">
+    <div><p class="label"><span class="ln"></span>Fragen</p><h2 class="h2 split">Was Eltern <em>uns fragen.</em></h2>
+      <figure class="faq-img"><img src="assets/img/masken.webp" alt="Weiße Fechtmasken hängen an Holzhaken an einer weiß gestrichenen Backsteinwand, darunter Klingen und ein Handschuh" loading="lazy" width="1100" height="1375"><span class="ki">KI-Bild</span></figure></div>
+    <div class="acc">
+      <details><summary>Ist Fechten gefährlich?</summary><p>Fechten gehört zu den verletzungsärmsten Sportarten überhaupt. Die Klingen sind stumpf und biegsam, Maske, Jacke und Unterziehweste sind genormt und halten 800 bzw. 350 Newton aus. Blaue Flecken gibt es, Knochenbrüche praktisch nie.</p></details>
+      <details><summary>Was muss ich zum Probetraining mitbringen?</summary><p>Hallenschuhe mit heller Sohle, eine lange Sporthose, ein T-Shirt und etwas zu trinken. Maske, Jacke, Handschuh und Waffe stellen wir, für Rechts- und Linkshänder.</p></details>
+      <details><summary>Ab welchem Alter geht es los?</summary><p>Ab sieben Jahren in der Bambini-Gruppe, mit Kunststoffklingen. Mit etwa zehn wechseln die Kinder zum Metall-Florett.</p></details>
+      <details><summary>Ich bin über 40. Ist das nicht zu spät?</summary><p>Nein. Degen ist eine Waffe für Geduldige, und Erfahrung schlägt oft Tempo. In der Veteranengruppe fechten Menschen von 40 bis 84.</p></details>
+      <details><summary>Muss man Turniere fechten?</summary><p>Nein. Etwa ein Drittel unserer Mitglieder ficht Turniere. Der Rest kommt, weil zwei Stunden ohne Handy guttun.</p></details>
+      <details><summary>Ist die Halle barrierefrei?</summary><p>Ja. Ebenerdiger Zugang, breite Türen, ein rollstuhlgerechtes WC und zwei feste Gestelle für Rollstuhlfechten.</p></details>
+      <details><summary>Was kostet eigene Ausrüstung später?</summary><p>Ein Einsteigerset (Maske, Jacke, Hose, Handschuh, zwei Klingen) kostet etwa 250 bis 350 €. Wir haben eine Tauschbörse für gebrauchte Sachen und beraten vor dem Kauf.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ANFAHRT ===================== -->
+<section class="sec dark visit" id="anfahrt">
+  <div class="wrap visit-grid">
+    <div>
+      <p class="label"><span class="ln"></span>Anfahrt</p>
+      <h2 class="h2">Fechthalle <em>am Kupferhammer</em></h2>
+      <address>Am Kupferhammer 9<br>34127 Kassel-Nord</address>
+      <dl class="visit-dl">
+        <div><dt>Straßenbahn</dt><dd>Haltestelle Kupferhammer, 4 Minuten zu Fuß</dd></div>
+        <div><dt>Fahrrad</dt><dd>überdachte Bügel für 40 Räder am Eingang</dd></div>
+        <div><dt>Telefon</dt><dd><a href="#" data-demo>0561 739 19 11</a> (Di + Do, 17–19 Uhr)</dd></div>
+        <div><dt>E-Mail</dt><dd><a href="#" data-demo>hallo@riposte-kassel.de</a></dd></div>
+      </dl>
+      <a class="btn btn-cta" href="#termin" data-magnet><span class="lamp"></span><span>Training anfragen</span></a>
+    </div>
+    <figure class="map" aria-label="Schematische Karte: Lage der Fechthalle in Kassel-Nord an der Fulda">
+      <svg viewBox="0 0 600 460" aria-hidden="true">
+        <defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="8" stroke="rgba(239,237,230,.08)" stroke-width="2"/></pattern></defs>
+        <rect width="600" height="460" fill="url(#hatch)"/>
+        <path class="m-river" d="M420 0 C 400 90, 470 150, 440 230 S 380 360, 430 460"/>
+        <path class="m-road" d="M0 300 L600 250"/><path class="m-road" d="M120 0 L240 460"/><path class="m-road" d="M0 120 C 200 140, 300 100, 600 130"/>
+        <path class="m-tram" d="M0 330 L230 300 L330 210 L600 190"/>
+        <circle class="m-stop" cx="330" cy="210" r="7"/><text class="m-t" x="342" y="204">Kupferhammer</text>
+        <g class="m-pin" transform="translate(300 160)"><circle r="16"/><circle class="m-pulse" r="16"/><path d="M-7 7 L7 -7" /></g>
+        <text class="m-t m-big" x="250" y="132">RIPOSTE</text>
+        <text class="m-t m-dim" x="452" y="300">Fulda</text>
+        <text class="m-t m-dim" x="30" y="430">↙ Innenstadt · Hbf 2,6 km</text>
+        <text class="m-t m-dim" x="30" y="40">↖ Bergpark Wilhelmshöhe</text>
+      </svg>
+      <figcaption class="mono">Schematisch, nicht maßstäblich</figcaption>
+    </figure>
+  </div>
+</section>
+</main>
+
+
+<footer class="foot" id="footer" data-ff-mode="slash">
+  <div class="ff__bg" aria-hidden="true"></div>
+  <div class="foot-head" data-ff-rise>
+    <div>
+      <div class="foot-lamps" aria-hidden="true"><span class="hl hl-r"></span><span class="hl hl-g"></span></div>
+      <p class="foot-claim">Salut. <em>Bis Montag.</em></p>
+      <p class="foot-when">Training Montag bis Freitag · Am Kupferhammer 9, Kassel-Nord</p>
+    </div>
+    <a class="btn btn-cta foot-cta" href="#termin"><span class="lamp"></span><span>Training anfragen</span></a>
+  </div>
+  <p class="foot-logo ff__word" data-ff-fit="1" aria-hidden="true"><span>RIPOSTE</span></p>
+  <div class="foot-score" data-ff-rise>
+    <p class="foot-hint" aria-hidden="true">Quer über das Wort wischen oder tippen</p>
+    <p class="foot-touche" aria-live="polite"><b id="toucheN">0</b> <span id="toucheT">Treffer</span></p>
+    <button class="foot-blade" type="button" id="bladeBtn">Klinge ziehen</button>
+  </div>
+  <div class="foot-row">
+    <p>Kasseler Fechtgesellschaft RIPOSTE 1911 e.V.<br>Mitglied im Hessischen Fechterverband und im Deutschen Fechter-Bund</p>
+    <nav aria-label="Rechtliches"><a class="page-link" href="impressum.html">Impressum</a><a class="page-link" href="datenschutz.html">Datenschutz</a><a class="page-link" href="agb.html">Beitragsordnung &amp; AGB</a></nav>
+    <div id="motionHost"></div>
+  </div>
+  <ul class="foot-fine"><li>Fiktive Demo-Website</li><li>Verein, Personen, Adressen und Nummern erfunden</li><li>Alle Fotos KI-generiert</li><li>Keine Cookies, keine externen Anfragen</li></ul>
+</footer>
+
+<script src="assets/js/slides.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/indiv.js"></script>
+<script src="assets/js/kibild.js" defer></script>
+<script defer src="assets/js/opening.js"></script>
+
+<script defer src="assets/js/touch.js"></script>
+<script defer src="assets/js/continuity.js"></script>
+<script defer src="assets/js/pace.js"></script>
+<script defer src="assets/js/flight.js"></script>
+<script defer src="assets/js/bridge.js"></script>
+<script src="film/motion.js"></script><link rel="stylesheet" href="film/adapt.css"><script src="film/adapt.js"></script><link rel="stylesheet" href="film/reader.css"><script src="film/reader.js"></script></body>
+</html>

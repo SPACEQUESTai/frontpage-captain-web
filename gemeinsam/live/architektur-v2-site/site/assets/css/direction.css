@@ -1,0 +1,43 @@
+
+@media(max-width:760px) and (orientation:portrait){
+html:not(.rm) #modell.cfg{max-height:54svh;overscroll-behavior:contain;overflow-y:auto;padding:14px}
+#modell.cfg .cfg__group{margin-top:8px}#modell.cfg .cfg__nums{padding-block:8px;margin-block:8px}
+#modell.cfg .cfg__act{margin-top:8px}#modell.cfg .cfg__opts button{min-height:40px}
+}
+
+
+@media(max-width:760px) and (orientation:portrait){
+#stage .readout{top:12px;right:14px;left:auto;display:flex;gap:4px}
+#stage .readout span{font-size:11px;line-height:1.2}
+html:not(.rm) #modell.cfg{max-height:56svh;padding:10px 12px}
+#modell.cfg .chapter__num{display:none}
+#modell.cfg .cfg__group{margin-block:5px}
+#modell.cfg .cfg__nums{padding-block:3px;margin-block:4px;gap:3px 8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#modell.cfg .cfg__nums div{padding:3px 0}
+#modell.cfg .cfg__nums dt{line-height:1.18;font-size:11px;letter-spacing:0}
+#modell.cfg .cfg__nums dd{font-size:14px;line-height:1.25}
+#modell.cfg h2{margin-bottom:5px}
+#modell.cfg .cfg__k{margin-bottom:3px}
+#modell.cfg .cfg__act{margin-top:5px}
+}
+
+/* Landscape stage */
+@media (orientation:landscape) and (max-height:500px) and (min-width:560px){
+html:not(.rm) #stage .chapter{width:37.5vw;max-width:330px;inset:23% auto auto 2vw!important;transform:none!important;padding:14px}
+html:not(.rm) #stage .chapter:nth-child(even){inset:23% 2vw auto auto!important}
+#stage .chapter p{font-size:15px;line-height:1.38}
+html:not(.rm) #modell.cfg{inset:3svh max(14px,var(--safe-r,0px)) auto auto!important;transform:none!important;width:min(49vw,430px);max-height:94svh;padding:14px}
+#modell .cfg__group{display:grid;grid-template-columns:24% 1fr;align-items:center;margin-bottom:6px}
+#modell .cfg__k{font-size:12px;line-height:1.1;letter-spacing:0;margin:0}
+#modell .cfg__k span{display:none}
+#modell .cfg__opts button{min-height:40px;padding-inline:0;gap:4px;font-size:15px}
+#modell .cfg__nums{margin:8px 0}
+#modell .cfg__nums div{padding:4px 0}
+#modell .cfg__nums dt{font-size:12px;line-height:1.1}
+#modell .cfg__nums dd{font-size:16px;line-height:1.2}
+#modell .cfg__act button{min-height:44px;padding-block:9px}
+#modell #cfgOrder{flex:1;justify-content:center}
+#stage .hero__body{width:33vw!important}
+#stage .hero__title{font-size:clamp(17px,2.4vw,25px)!important}
+#hero .hero__ctas .btn{font-size:15px;line-height:1.2;padding:8px 14px;min-height:44px}
+}

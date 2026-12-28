@@ -1,0 +1,1 @@
+:where(main,footer) :is(p,li,blockquote,figcaption){text-wrap:pretty} :is(a,button,input,summary,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:3px}.laib__n{hyphens:auto;overflow-wrap:anywhere} @media(max-width:420px){.laib__n{font-size:clamp(17px,5.1vw,22px);letter-spacing:-.03em}}

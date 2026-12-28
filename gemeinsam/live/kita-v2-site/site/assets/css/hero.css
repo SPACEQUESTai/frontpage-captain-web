@@ -1,0 +1,10 @@
+#top .hero__media{box-shadow:0 0 0 6px #fffbee,0 0 0 8px #f2be43,0 18px 34px -18px #3b251f55}
+#top .hero__title em{color:#295f40;text-underline-offset:.09em}
+#top .hero__wordmark{color:#174c3e;text-shadow:0 .018em #fff7db,0 .042em #edb321}
+#top .hero__frame img {filter:saturate(1.13) contrast(1.045)}
+#top .hero__ki{background:#fffae8;color:#32402d}
+#top .next{z-index:3}
+@media (max-width:900px) and (orientation:portrait){
+ #top .hero__ki{top:auto!important;bottom:15%!important;left:50%!important;right:auto!important;max-width:67%;width:max-content;white-space:normal;text-align:center;line-height:1.16;transform:translateX(-50%)!important;border-radius:11px;font-size:12px;padding:4px 8px}
+ #top .hero__body{padding-top:27px!important}
+}

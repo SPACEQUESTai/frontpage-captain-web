@@ -1,0 +1,6 @@
+/* footer-voilevorhang v1 */
+.vv [data-vv-panel]{position:relative;border-radius:22px;overflow:hidden;background:#0f1824;aspect-ratio:16/6.6;min-height:220px;touch-action:pan-y;cursor:grab;box-shadow:0 30px 60px -30px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,240,210,.1)}
+.vv [data-vv-panel]:active{cursor:grabbing}
+.vv [data-vv-panel]:focus-visible{outline:3px solid var(--vv-focus,#f2eee6);outline-offset:4px}
+.vv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media (max-width:640px){.vv [data-vv-panel]{aspect-ratio:4/3.3;min-height:240px}}

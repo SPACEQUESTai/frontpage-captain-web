@@ -1,0 +1,1 @@
+:where(main,footer) :is(p,li,blockquote,figcaption){text-wrap:pretty} :is(a,button,input,summary,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:3px}dt{hyphens:auto;overflow-wrap:anywhere} @media(max-width:420px){dt{letter-spacing:.012em;font-size:12px}.hero__ki{font-size:12px;line-height:1.35}}

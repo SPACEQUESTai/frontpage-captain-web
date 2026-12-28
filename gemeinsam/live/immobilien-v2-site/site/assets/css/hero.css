@@ -1,0 +1,21 @@
+/* The lake property gives way to the interactive site model. */
+#hero .hero__title {letter-spacing:-.018em}
+#hero .hero__title .line:last-child {font-style:italic}
+#hero .hero__trust span::before {color:#963f26}
+#hero .hero__cta .btn--primary{background-color:#a7422a;border-color:#a7422a}
+#hero .hero__cta .btn--primary:hover{background:#7a2c21}
+@media(min-width:761px) and (min-height:501px){
+ #hero::before{border-top:3px double #b48a54;box-shadow:0 -16px 54px -21px #06194388}
+ #hero .hero__top{border-color:#b29468}
+}
+@supports (animation-timeline:scroll(root block)){
+ @media(prefers-reduced-motion:no-preference) and (min-height:501px){
+  #stage .stage__wash{background:linear-gradient(180deg,#f9f4e5e6,transparent 19%),url('../img/l-stadtvilla.webp') 50% 56% /cover;inset:0 0 42%;opacity:1!important;animation:me-open auto linear both;animation-timeline:scroll(root block);animation-range:0 44vh}
+  @keyframes me-open{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 0 100%)}}
+ }
+ @media(prefers-reduced-motion:no-preference) and (max-width:760px) and (min-height:501px){#stage .stage__wash{bottom:0;background-size:100% 20%,auto 68%;background-position:center top;background-repeat:no-repeat}}
+}
+
+@media(min-width:761px) and (min-height:501px){#hero.hero{isolation:isolate}}@media(min-width:761px) and (max-height:1000px) and (min-height:501px){#hero.hero{background:linear-gradient(to bottom,transparent 58%,#f4efe4 74%)!important}}@media(prefers-reduced-motion:reduce) and (min-height:501px){
+ #stage:has(#hero:not([style*="opacity: 0;"])) .stage__wash{background:linear-gradient(180deg,#f9f4e580,transparent 28%),url('../img/l-stadtvilla.webp') 50% 56%/cover;inset:0 0 42%;opacity:1!important;pointer-events:none}
+}

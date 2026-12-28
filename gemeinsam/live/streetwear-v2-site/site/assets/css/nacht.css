@@ -1,0 +1,6 @@
+/* Nachtschicht 13.12. – Feinschliff Scrolllänge & Ablauf */
+.stage{height:460vh}
+@media (max-width:480px){
+  .crew .member__img{aspect-ratio:1/1;overflow:hidden}
+  .crew img.member__img,.crew .member__img img{width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 25%}
+}

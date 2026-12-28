@@ -1,0 +1,7 @@
+/* Nachtschicht 13.12. – Feinschliff Scrolllänge & Ablauf */
+@media (max-width:460px){
+  /* Team am Handy als ruhige Liste (Porträt links, Text rechts) statt bildschirmhoher Karten */
+  .crew li{display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:16px;row-gap:4px;align-items:start;position:relative}
+  .crew li .crew__img{grid-column:1;grid-row:1 / span 3;margin:0;aspect-ratio:4/5}
+  .crew li>:not(.crew__img):not(.kibild){grid-column:2}
+}

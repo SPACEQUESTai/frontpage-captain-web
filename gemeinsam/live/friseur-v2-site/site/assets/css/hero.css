@@ -1,0 +1,10 @@
+/* Warm plaster and brushed brass around the salon mirror. */
+#top.hero{background-color:#ead6bd;background-image:radial-gradient(ellipse at 45% 21%,#fff7ec,transparent 52%),linear-gradient(113deg,#ebd6ba,#f0e2d4 43%,#dfbfa5)}
+#top.hero .hero__media{box-shadow:0 0 0 3px #ffefd7,0 0 0 4px #a67e52,0 0 0 7px #f4e1d0,0 0 0 8px #97714c87,0 29px 42px -23px #7339176b}
+#top .hero__media img{filter:saturate(.91) contrast(1.08)}
+#top .hero__media .hot span{background:#fff9ef;color:#391e12;box-shadow:0 3px 13px -4px #2715077a}
+#top.hero .hero__title em{color:#873816}
+#top .hero__title .line{color:#2e190e;text-shadow:0 0 9px #fff3e7,0 1px #fffaf3}
+#top .hero__tag{color:#6a493c}
+#top.hero .hero__wordmark{color:#482513}
+#top .hero__lead{color:#4b3324}

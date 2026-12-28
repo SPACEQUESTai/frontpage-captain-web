@@ -1,0 +1,73 @@
+/* Individualisierung 12.12. — AYDIN „Musterbuch“: helles Leinen, Bild im gepolsterten Rahmen mit Steppnaht, Wortmarke überlappt den Rahmen, Hänge-Etikett statt Infokasten, Keder-Linien statt Farbblöcke */
+.hero{background:var(--linen);color:var(--t-l)}
+.hero .hero__title,.hero .hero__wordmark{color:var(--ink)}
+.hero .hero__lead,.hero .hero__note,.hero .hero__tag{color:var(--t-l2);text-shadow:none}
+.hero .hero__title{text-shadow:none}
+.hero .btn--line{color:var(--ink);border-color:var(--ink)}
+.hero__media::after{background:linear-gradient(0deg,rgba(14,43,45,.28),rgba(14,43,45,0) 30%)!important}
+.hero__media{border-radius:34px;overflow:hidden;box-shadow:0 30px 60px -34px rgba(14,43,45,.55),0 0 0 1px rgba(14,43,45,.12)}
+.hero__media::before{content:"";position:absolute;inset:12px;border:2px dashed rgba(239,230,216,.75);border-radius:24px;z-index:2;pointer-events:none}
+/* Hänge-Etikett am Rahmen */
+.board{background:#f7f1e6;color:var(--ink);border-radius:6px 6px 6px 6px;box-shadow:0 18px 30px -18px rgba(14,43,45,.55);width:250px;padding:20px 18px 14px;clip-path:polygon(14% 0,86% 0,100% 12%,100% 100%,0 100%,0 12%)}
+.board::before{content:"";position:absolute;left:50%;top:9px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--linen-3);box-shadow:inset 0 0 0 2px rgba(14,43,45,.35)}
+.board__h{color:var(--t-l2);border-bottom-color:rgba(14,43,45,.25);padding-top:8px}
+.board li{font-size:15px}
+.board__sig{font-family:var(--f-h);font-size:26px;color:var(--ink)}
+.ix-string{position:absolute;width:2px;background:linear-gradient(rgba(14,43,45,.55),rgba(14,43,45,.3));transform-origin:top}
+@media (min-width:761px) and (min-aspect-ratio:9/10) and (min-height:501px){
+  .hero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-rows:auto minmax(0,1fr);column-gap:clamp(24px,3vw,48px);padding-bottom:clamp(26px,4vh,44px)}
+  .hero__media{position:relative;inset:auto;z-index:0;grid-column:2;grid-row:1/-1;margin-top:10px}
+  .hero__frame img{object-position:56% 40%}
+  .hero__brand{grid-column:1/-1;grid-row:1;z-index:3;padding:clamp(6px,3vh,34px) 0 0;width:68%;overflow:visible}
+  .hero__tag{order:2;margin-top:10px}
+  .hero__wordmark{text-shadow:0 2px 0 var(--linen),0 0 22px rgba(239,230,216,.6)}
+  .hero__body{grid-column:1;grid-row:2;align-self:end;max-width:560px;padding:0 0 6px}
+  .hero__title{font-size:clamp(38px,3.6vw,60px)}
+  .hero__ki{top:auto;bottom:26px;right:auto;left:calc(52.5% + 26px)}
+  .board{position:absolute;right:calc(max(var(--pad),var(--safe-r)) + 34px);bottom:auto;top:calc(var(--nav-h) + var(--safe-t) + 110px);transform:rotate(4deg);transform-origin:50% -60px;z-index:4}
+}
+@media (max-width:760px){
+  .hero{display:flex;flex-direction:column;padding-bottom:28px;background:var(--linen)}
+  .hero__brand{order:0;padding:6px 0 0;text-shadow:none}
+  .hero__tag{order:2;margin:6px 0 0}
+  .hero__media{order:1;position:relative;inset:auto;height:min(64svh,122vw);margin-top:16px;z-index:0}
+  .hero__frame{position:absolute;inset:0}
+  .hero__body{order:2;min-height:0;padding:22px 0 0}
+  .hero__title{font-size:clamp(30px,8.6vw,40px)}
+  .hero__title .line{display:block}
+  .hero__lead{margin-top:14px;padding-top:0;text-shadow:none}
+  .board{display:block;position:relative;margin:24px auto 4px;transform:rotate(-2deg);width:min(300px,88%)}
+}
+@media (min-width:761px) and (max-aspect-ratio:9/10){
+  .hero__media{border-radius:34px}
+  .board{transform:rotate(-2deg)}
+}
+/* 3D-Kapitel: Hänge-Etikett rechts statt Glaskarte links */
+@media (min-width:761px){
+  .chapter,.chapter[data-side="l"],.chapter[data-side="r"]{left:auto!important;right:max(calc(var(--pad) + 10px),var(--safe-r));width:min(400px,34vw);background:#f7f1e6;color:var(--ink);-webkit-backdrop-filter:none;backdrop-filter:none;border:0;border-radius:8px;box-shadow:0 30px 50px -24px rgba(0,0,0,.6);padding:34px 26px 24px;clip-path:polygon(10% 0,90% 0,100% 8%,100% 100%,0 100%,0 8%);transform:translateY(calc(-50% + (1 - var(--o,0)) * 26px)) rotate(1.5deg)}
+  .chapter::before{content:"";position:absolute;left:50%;top:12px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--linen-3);box-shadow:inset 0 0 0 2px rgba(14,43,45,.35)}
+  .chapter__no{color:var(--t-l2)!important}
+  .chapter p:not(.chapter__no){color:var(--t-l2)!important}
+  .chapter .sw__t{color:var(--ink)}
+}
+@media (max-width:760px){.chapter{background:#f7f1e6!important;color:var(--ink);-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.chapter__no,.chapter p:not(.chapter__no){color:var(--t-l2)!important}.chapter .sw__t{color:var(--ink)}}
+/* Sektionen: Keder-Linie statt harter Bandkante, Registerreiter-Label */
+.sec+.sec::before,.stage+.sec::before{content:"";position:absolute;left:max(var(--pad),var(--safe-l));right:max(var(--pad),var(--safe-r));top:0;height:7px;border-radius:7px;background:repeating-linear-gradient(90deg,var(--ink-3) 0 2px,transparent 2px 6px),linear-gradient(var(--linen-3),var(--linen-3));opacity:.55;transform:translateY(-50%)}
+.sec .label{background:var(--linen-2);color:var(--ink);opacity:1;padding:9px 16px 8px;border-radius:10px 10px 0 0;border:1px solid rgba(14,43,45,.18);border-bottom:2px dashed rgba(14,43,45,.35)}
+.sec.dark .label{background:var(--ink-3);color:var(--t-d);border-color:rgba(239,230,216,.2);border-bottom-color:rgba(239,230,216,.4)}
+.svc li{border-radius:16px}
+.svc li::before{content:"";position:absolute;inset:7px;border:1.5px dashed rgba(14,43,45,.18);border-radius:11px;pointer-events:none}
+.svc li.svc--dark::before{border-color:rgba(239,230,216,.22)}
+html.rm .ix-roll{clip-path:none!important}
+/* Nav über hellem Leinen-Hero */
+.nav:not(.is-scrolled){color:var(--ink);--mark-cut:var(--linen)}
+.nav:not(.is-scrolled) .nav__mark{color:var(--ink)}
+.nav:not(.is-scrolled) .nav__links{background:rgba(247,241,230,.78);border-color:var(--line-l)}
+.nav:not(.is-scrolled) .nav__links a:hover{background:rgba(14,43,45,.08)}
+.nav:not(.is-scrolled) .nav__burger{background:var(--ink);color:var(--linen);border-color:var(--ink)}
+@media (min-width:761px) and (min-aspect-ratio:9/10) and (min-height:501px){
+  .board{top:auto;bottom:clamp(70px,12vh,120px);right:calc(max(var(--pad),var(--safe-r)) + 26px);width:270px;transform:rotate(-3deg)}
+}
+.stage__dots{display:none!important}
+/* Nacht 13.12.: Porträts auf dem Handy flacher – Team-Abschnitt deutlich kürzer, Gesichter bleiben im Bild */
+@media (max-width:600px){.pp:not(.pp--big) img{aspect-ratio:4/3}}

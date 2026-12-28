@@ -1,0 +1,12 @@
+/* Chalk and oxidized copper under the existing fill animation. */
+#top .hero__frame img{filter:grayscale(1) sepia(.12) contrast(1.16)}
+#top .hero__wordmark .wm .ch{-webkit-text-stroke-color:#ffe8cf;background-image:linear-gradient(0deg,#ff5e1f 0%,#ffb16f 48%,transparent 49%);paint-order:stroke fill}
+#top.hero .hero__title .line:first-child{color:#ff733a;text-shadow:0 2px #6b2913}
+#top.hero .hero__title .line:last-child{color:#fff8e9}
+#top .hero__tag{color:#eee1d3}
+#top .next{border-top-color:#ff6e36!important}
+#top .next .next__t{color:#ffdab8}
+#top .hero__ki{background:#12100ec9}
+@media(prefers-reduced-motion:reduce){
+ #top .hero__wordmark .wm .ch{color:#f9f5e9;-webkit-text-stroke:0;background:none}
+}

@@ -1,0 +1,332 @@
+/* Let the route move but keep its current paper label in the reading area. */
+.cf-grips,.cf-grips>[hidden]{display:none!important}
+#route>.route__stage.cf-show:has(>.cf-grips)~:is(.move,.route__intro),
+.route__stage.cf-show:has(>.cf-grips)>.route__hud{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+.route__stage.cf-show>.cf-grips{display:block!important;position:absolute;z-index:4;bottom:7%;left:4%;width:min(32%,390px);pointer-events:none}
+.cf-grips>.move__card{width:100%;margin:0;transform:rotate(-.6deg);font-size:clamp(15px,1.15vw,18px);line-height:1.48}
+.cf-grips .move__n span{margin-left:auto;letter-spacing:0;font-variant-numeric:tabular-nums}
+.cf-climb-intro{color:white;text-shadow:0 2px 6px #10121488}
+.cf-climb-intro h2{color:white;font-size:clamp(34px,4.2vw,72px);line-height:.98}
+.cf-climb-intro p{color:#efefef;margin-top:12px}
+.route__stage.cf-show:has(.cf-grips[data-step="0"])>.cf-motion::after{background:linear-gradient(35deg,#0f1011ed,transparent 59%)}
+@media (max-width:980px),(orientation:portrait){
+ .route__stage.cf-show>.cf-grips{left:50%;transform:translateX(-50%);width:min(94%,445px);bottom:max(4%,env(safe-area-inset-bottom))}
+ .cf-grips>.move__card{font-size:15px;line-height:1.42;padding:16px 21px}
+ .cf-grips>.move__card h3{font-size:22px;margin-bottom:8px}
+ .cf-grips .move__n{font-size:12px;margin-bottom:8px}
+ .cf-grips .move__end{margin-top:9px}
+ .cf-climb-intro{padding:10px}
+ .cf-climb-intro p{font-size:16px;line-height:1.5}
+ .route__stage.cf-show:has(>.cf-grips)>.cf-motion video{height:56%!important;top:8%!important;object-position:50% center!important}
+}
+@media (max-height:660px) and (max-width:980px){
+ .route__stage.cf-show>.cf-grips{bottom:12px}
+ .cf-grips>.move__card{font-size:14px;padding:12px 18px;line-height:1.36}
+ .cf-grips>.move__card h3{font-size:19px;margin-bottom:6px}
+ .cf-grips>.move__card .btn{font-size:14px;min-height:44px;padding:9px 14px}
+ .cf-grips .move__n{font-size:11px;letter-spacing:.085em}
+ .route__stage.cf-show:has(>.cf-grips)>.cf-motion video{height:45%!important;top:11%!important}
+}
+@media (max-height:450px) and (orientation:landscape){
+ .route__stage.cf-show>.cf-grips{left:12px;transform:none;width:min(46%,390px);max-height:calc(100% - 85px);overflow-y:auto;pointer-events:auto}
+ .route__stage.cf-show:has(>.cf-grips)>.cf-motion video{height:100%!important;top:0!important;left:22%!important}
+}
+.cf-ice-intro{display:none}
+#spielzug .cf-show[data-rink]~.sz__intro{visibility:hidden!important}
+#spielzug .cf-show[data-rink]>.cf-motion::after{background:linear-gradient(28deg,#050c12 5%,#050c12c9 20%,transparent 50%)}
+#spielzug .cf-show[data-rink]>.tick,#spielzug .cf-show[data-rink="0"]>.cf-ice-intro{display:block;position:absolute;z-index:3;top:auto;bottom:9%;left:5%;width:min(36vw,410px);opacity:1!important;transition:none;transform:none;border:0;padding:0}
+#spielzug .cf-show[data-rink] .tick__i{display:none!important}
+#spielzug .cf-show[data-rink] .tick__i.cf-play{display:grid!important;grid-template-columns:52px 1fr;gap:12px;opacity:1!important;transition:none;padding:0}
+#spielzug .cf-show[data-rink] .tick__i::before{display:none}
+#spielzug .cf-show[data-rink] .tick__i.cf-play p,#spielzug .cf-show .cf-ice-intro p{display:block;max-height:none;transition:none;color:#f8fafc;line-height:1.43;margin-top:8px;font-size:clamp(16px,1.3vw,19px)}
+#spielzug .cf-show .cf-ice-intro h2{font-size:clamp(33px,4vw,70px)}
+#spielzug .cf-show .tick__i.cf-play h3{font-size:clamp(27px,2.7vw,46px)}
+@media(orientation:portrait){
+ #spielzug .cf-show[data-rink]>.tick,#spielzug .cf-show[data-rink="0"]>.cf-ice-intro{width:90%;bottom:8%}
+ #spielzug .cf-show[data-rink]>.cf-motion::after{background:linear-gradient(0deg,#080d12 18%,#080d12e3 32%,transparent 59%)}
+ #spielzug .cf-show[data-rink]>.cf-motion video{height:56%!important;top:8%!important}
+}
+#lagemodell .cf-show.cf-fourth .stage__count b{font-size:0!important}
+#lagemodell .cf-show.cf-fourth .stage__count b::before{content:'04';font-size:15px}
+#lagemodell .cf-show.cf-fourth .stage__dots i:last-child{opacity:.33}
+#lagemodell .cf-show.cf-fourth .stage__dots i:nth-child(4){opacity:1}
+#lagemodell .cf-show>.cf-caption{visibility:hidden!important;opacity:0!important;transition:none!important}
+#lagemodell .cf-show>.cf-caption.cf-reading{visibility:visible!important;opacity:1!important;transition:none!important}
+@media (max-width:760px){
+ body[data-cf-adapt="sonnwerk"].cf-show #tele.cf-clear{visibility:hidden!important;opacity:0!important;transition:none!important}
+ body[data-cf-adapt="sonnwerk"].cf-show #nav{background:#0b0b17!important;box-shadow:0 0 0 14px #0b0b17,0 16px 21px 5px #0b0b1799;backdrop-filter:none}
+ body[data-cf-adapt="sonnwerk"].cf-show #nav::before{background:none}
+ body[data-cf-adapt="tomlewi-b"].cf-show #top{overflow:visible}
+ body[data-cf-adapt="tomlewi-b"].cf-show #top .hero__inner{translate:0 var(--cf-lift,0px);opacity:calc(1 - var(--cf-retreat,0))!important}
+ body[data-cf-adapt="tomlewi-b"].cf-show #top .hero__inner.cf-left:not(:focus-within){visibility:hidden!important}
+ body[data-cf-adapt="tomlewi-b"].cf-show #top .hero__inner:focus-within{opacity:1!important}
+ body[data-cf-adapt="tomlewi-b"]:is(.cf-show,.cf-still)>.cf-motion video{top:10%!important;height:min(49svh,97vw)!important;mask-image:linear-gradient(transparent,#000 6%,#000 85%,transparent)!important}
+ body[data-cf-adapt="tomlewi-b"].cf-show #top .hero__cta{flex-flow:row wrap;gap:8px}
+ body[data-cf-adapt="tomlewi-b"].cf-show #top .hero__cta a{font-size:14px;min-height:44px;padding:12px 15px}
+ body[data-cf-adapt="tomlewi-b"].cf-show #top .hero__inner .ph{margin-bottom:13px}
+ #stage [data-cf-adapt="architektur"].cf-show .readout{top:calc(var(--nav-h,72px) + 10px)!important;gap:2px!important;right:10px!important;opacity:1!important}
+ #stage [data-cf-adapt="architektur"].cf-show .readout span{background:#efede4!important;color:#242422!important;padding:4px 5px;font-size:clamp(10px,2.77vw,12px)!important}
+ #stage [data-cf-adapt="architektur"].cf-show .sheet{top:calc(var(--nav-h,72px) + 43px)!important}
+ #stage [data-cf-adapt="architektur"].cf-show .sheet__corner--tl,#stage [data-cf-adapt="architektur"].cf-show .sheet__corner--tr{display:none!important}
+ #rad [data-cf-adapt]:is(.cf-show,.cf-still)>.cf-motion video{height:min(45svh,88vw)!important;top:15%!important}
+ #rad [data-cf-adapt].cf-show>.stage__head{background:#091623;left:0;right:0;top:var(--nav-h,76px);width:100%;padding:5px 16px;box-sizing:border-box;height:40px;align-items:center}
+ #rad [data-cf-adapt].cf-show>.stage__head .label{font-size:11px;letter-spacing:.045em}
+ #rad [data-cf-adapt].cf-show>.stage__head .stage__count{font-size:11px}
+ #rad [data-cf-adapt].cf-show>.hud{top:calc(var(--nav-h,76px) + 8px);right:24%;height:24px;text-align:center;gap:5px;color:white}
+ #rad [data-cf-adapt].cf-show>.hud span{font-size:11px;letter-spacing:0}
+ #rad [data-cf-adapt].cf-show>.hud b{font-size:15px}
+ #aufbau :is(.cf-show,.cf-still)>.cf-motion::after{background:linear-gradient(180deg,#19273c 0,#19273cf2 187px,transparent 245px,transparent 73%,#19273c)}
+ #aufbau .cf-show .build__hint{font-size:15px;line-height:1.32;color:#fff;max-width:calc(100vw - 76px);opacity:1}
+}
+@media (max-width:380px){
+ #rad [data-cf-adapt].cf-show>.hud{right:22%}
+ #rad [data-cf-adapt].cf-show>.hud span{font-size:10px}
+ #rad [data-cf-adapt].cf-show>.stage__head .label{font-size:10px;letter-spacing:0}
+ body[data-cf-adapt="tomlewi-b"].cf-show #top .hero__cta a{font-size:13px;padding:10px 11px}
+}
+@media (max-height:665px) and (max-width:760px){
+ #aufbau :is(.cf-show,.cf-still)>.cf-motion::after{background:linear-gradient(180deg,#19273c 0,#19273cf2 146px,transparent 185px,transparent 73%,#19273c)}
+ #aufbau .cf-show .build__hint{font-size:13px;line-height:1.25}
+ body[data-cf-adapt="tomlewi-b"].cf-show #top .hero__wm{font-size:12svh}
+ body[data-cf-adapt="tomlewi-b"].cf-show #top .hero__cta a{font-size:13px;min-height:44px}
+ body[data-cf-adapt="tomlewi-b"]:is(.cf-show,.cf-still)>.cf-motion video{top:12%!important;height:41svh!important}
+}
+@media(max-width:760px){
+ body[data-cf-adapt="tomlewi-b"].cf-show #top .hero__line{transform:none!important}
+ body[data-cf-adapt="tomlewi-b"].cf-show #top .hero__wm{margin-bottom:13px!important}
+ #rad [data-cf-adapt].cf-show>.hud{align-items:center}
+ #rad [data-cf-adapt].cf-show>.stage__head .stage__count{padding-inline:0;color:#ddd}
+ #rad [data-cf-adapt].cf-show>.stage__head .label{color:#e1e4eb}
+ #rad [data-cf-adapt].cf-show>.hud span{color:#dee5ee}
+ #aufbau .cf-show .build__head .h2{max-width:calc(100vw - 79px);font-size:min(9vw,40px)!important}
+}
+@media (max-width:760px) and (max-height:690px) and (orientation:portrait){
+ #rad [data-cf-adapt].cf-show>.hud{right:23%;gap:3px;letter-spacing:0}
+ #rad [data-cf-adapt].cf-show>.stage__head{padding-inline:11px}
+ #rad [data-cf-adapt].cf-show>.stage__head .stage__count{letter-spacing:0}
+ #rad [data-cf-adapt].cf-show>.stage__head .stage__count b{font-size:13px}
+ #rad [data-cf-adapt]:is(.cf-show,.cf-still)>.cf-motion video{height:42svh!important;top:17%!important}
+ #stage [data-cf-adapt="architektur"]:is(.cf-show,.cf-still)>.cf-motion video{top:12%!important;height:50svh!important}
+ #lagemodell [data-cf-adapt]:is(.cf-show,.cf-still)>.cf-motion video{height:49svh!important;top:10%!important}
+ :is(#stage,#rad,#lagemodell) [data-cf-adapt]:is([data-cf-adapt="autohaus"],[data-cf-adapt="architektur"],[data-cf-adapt="cannabis"]).cf-show .chapter.cf-caption{
+   padding:12px 14px!important;bottom:12px!important;top:auto!important;line-height:1.35!important}
+ :is(#stage,#rad,#lagemodell) [data-cf-adapt]:is([data-cf-adapt="autohaus"],[data-cf-adapt="architektur"],[data-cf-adapt="cannabis"]).cf-show .chapter.cf-caption h2{
+   font-size:21px!important;line-height:1.04!important;margin:5px 0!important}
+ :is(#stage,#rad,#lagemodell) [data-cf-adapt]:is([data-cf-adapt="autohaus"],[data-cf-adapt="architektur"],[data-cf-adapt="cannabis"]).cf-show .chapter.cf-caption p{
+   font-size:14px!important;line-height:1.35!important;margin:0!important}
+ :is(#stage,#rad,#lagemodell) [data-cf-adapt]:is([data-cf-adapt="autohaus"],[data-cf-adapt="architektur"],[data-cf-adapt="cannabis"]).cf-show .chapter.cf-caption :is(p.chapter__num,p.chapter__no){
+   font-size:11px!important;letter-spacing:.08em!important}
+ :is(#rad,#lagemodell) [data-cf-adapt].cf-show .chapter.cf-caption p.chapter__spec{padding-top:6px!important;margin-top:6px!important;font-size:12px!important}
+ :is(#rad,#lagemodell) [data-cf-adapt].cf-show .chapter.cf-caption p.chapter__spec b{font-size:14px!important}
+ #rad [data-cf-adapt].cf-show .chapter.cf-caption{background:#091623f5!important}
+ #stage [data-cf-adapt="architektur"].cf-show .chapter.cf-caption,#lagemodell [data-cf-adapt].cf-show .chapter.cf-caption{background:#f3efe6f5!important}
+ #aufbau .cf-show .build__steps{bottom:13px!important;left:12px!important;right:12px!important}
+ #aufbau .cf-show .step{gap:9px;padding:12px 14px!important;border-radius:11px}
+ #aufbau .cf-show .step h3{margin:0 0 5px!important;font-size:22px!important}
+ #aufbau .cf-show .step h3 small{font-size:12px;line-height:1.1;margin-top:2px!important}
+ #aufbau .cf-show .step p{font-size:14px!important;line-height:1.3!important;margin:0!important}
+ #aufbau .cf-show .step :is(.tag,.step__tag){margin-top:5px}
+ #aufbau :is(.cf-show,.cf-still)>.cf-motion video{height:44svh!important;top:24%!important}
+ #aufbau .cf-show .build__head{top:calc(var(--navh,68px) + 10px)!important}
+ body[data-cf-adapt="tomlewi-b"].cf-show #top .hero__cta{display:grid;grid-template-columns:1fr 1fr}
+ body[data-cf-adapt="tomlewi-b"].cf-show #top .hero__cta a{font-size:12px;white-space:nowrap;padding-inline:4px;justify-content:center;min-height:44px}
+ body[data-cf-adapt="tomlewi-b"].cf-show #top .hero__cta .ba__arr{display:none}
+ body[data-cf-adapt="tomlewi-b"].cf-show #top .hero__tag{font-size:12px}
+ body[data-cf-adapt="tomlewi-b"].cf-show #deck .tafel{background:#0d090af7!important;padding:12px 15px}
+ body[data-cf-adapt="tomlewi-b"].cf-show #deck .tafel p{font-size:14px;line-height:1.34}
+ body[data-cf-adapt="tomlewi-b"].cf-show #deck .tafel .pitch{padding-block:4px;margin:6px 0 0}
+}
+@media(max-width:760px) and (max-height:690px) and (orientation:portrait){
+ #stage [data-cf-adapt]:is([data-cf-adapt="physio"],[data-cf-adapt="shk"],[data-cf-adapt="schmuck"]).cf-show .chapter{
+   top:auto!important;bottom:12px!important;left:12px!important;right:12px!important;width:auto!important;max-width:none!important;margin:0!important;transform:none!important;padding:12px!important;line-height:1.32!important}
+ #stage [data-cf-adapt]:is([data-cf-adapt="physio"],[data-cf-adapt="shk"],[data-cf-adapt="schmuck"]).cf-show .chapter h2{font-size:21px!important;line-height:1.06!important;margin:4px 0 6px!important}
+ #stage [data-cf-adapt]:is([data-cf-adapt="physio"],[data-cf-adapt="shk"],[data-cf-adapt="schmuck"]).cf-show .chapter p{font-size:14px!important;line-height:1.3!important;margin-block:0!important}
+ #stage [data-cf-adapt]:is([data-cf-adapt="physio"],[data-cf-adapt="shk"],[data-cf-adapt="schmuck"]).cf-show .chapter :is(.chapter__num,.chapter__deg){font-size:11.5px!important;line-height:1.2!important}
+ #stage [data-cf-adapt]:is([data-cf-adapt="physio"],[data-cf-adapt="shk"],[data-cf-adapt="schmuck"]).cf-show .spec{margin:6px 0 0!important;padding-top:5px!important;gap:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #stage [data-cf-adapt]:is([data-cf-adapt="physio"],[data-cf-adapt="shk"],[data-cf-adapt="schmuck"]).cf-show .spec li{font-size:11px!important;line-height:1.23!important}
+ #stage [data-cf-adapt]:is([data-cf-adapt="physio"],[data-cf-adapt="shk"],[data-cf-adapt="schmuck"]).cf-show .spec b{display:block;font-size:15px!important;margin-bottom:3px!important;line-height:1.1!important}
+ #stage [data-cf-adapt]:is([data-cf-adapt="physio"],[data-cf-adapt="shk"],[data-cf-adapt="schmuck"]):is(.cf-show,.cf-still)>.cf-motion video{height:49svh!important;top:10%!important}
+}
+@media (max-width:760px){
+ body[data-cf-adapt="salzgang"].cf-show #start .laternen{left:auto;right:24px;translate:none;gap:min(5vw,22px);transform:scale(.88);transform-origin:right center}
+ body[data-cf-adapt="salzgang"].cf-show #start .hud__bar{margin-right:50%}
+}
+@media(max-width:760px) and (max-height:690px) and (orientation:portrait){
+ #stage [data-cf-adapt="physio"].cf-show .readout{right:12px!important;top:77px!important;max-width:42vw!important;gap:4px}
+ #stage [data-cf-adapt="physio"].cf-show .readout span{font-size:10px!important;line-height:1.26;padding:4px 5px}
+ #stage [data-cf-adapt="physio"].cf-show .chapter{background:#f4f2faf2!important;border-radius:12px}
+ #stage [data-cf-adapt="schmuck"].cf-show .chapter{background:#141419f7!important}
+ #stage [data-cf-adapt="shk"].cf-show .chapter{background:#11191ff7!important}
+ html.motion body[data-cf-adapt="salzgang"].cf-show #start .panel{
+   inset:auto 14px 58px!important;transform:none!important;padding:18px 14px!important;border-radius:42% 42% 5px 5px / 18% 18% 5px 5px!important;width:auto!important;max-width:none;backdrop-filter:blur(8px);background:#100f18e6}
+ body[data-cf-adapt="salzgang"].cf-show #start .panel__k{font-size:11px;line-height:1;margin:0 auto 5px}
+ body[data-cf-adapt="salzgang"].cf-show #start .panel__h{font-size:21px;line-height:1.08;margin:0 0 6px}
+ body[data-cf-adapt="salzgang"].cf-show #start .panel__t{font-size:14px;line-height:1.32;margin:0}
+}
+/* Only active projections replace the source. Keep all navigation, editorial
+   titles, chapter timing, native controls, and fallback scenes intact. */
+[data-cf-adapt]:is(.cf-show,.cf-still)>.cf-motion{pointer-events:none}
+[data-cf-adapt].cf-show>:is(.stage__fallback,.stage__poster,.bahn__poster,.route__poster,.sz__poster,.flug__poster,.flight__poster,.build__svg,.gl-fallback,.buehne-fallback){visibility:hidden!important}
+[data-cf-adapt="sperrwerk"].cf-show>#labels,
+[data-cf-adapt="sonnwerk"].cf-show>#pins,
+[data-cf-adapt].cf-show>.lbls[data-labels],
+[data-cf-adapt="physio"].cf-show>.tl-labels{visibility:hidden!important;opacity:0!important}
+[data-cf-adapt="tomlewi-b"]>#buehne.is-off+.cf-motion{opacity:0}
+[data-cf-adapt="dj"]>.cf-motion,[data-cf-adapt="klamotten"]>.cf-motion{background:transparent}
+[data-cf-adapt="dj"]>.cf-motion video,[data-cf-adapt="klamotten"]>.cf-motion video{height:100%;object-fit:contain;mask-image:none}
+[data-cf-adapt="dj"]>.cf-motion::after,[data-cf-adapt="klamotten"]>.cf-motion::after{display:none}
+@media (orientation:portrait){
+  [data-cf-adapt]:not(body)>.cf-motion{background:transparent}
+  [data-cf-adapt]:not(body):not([data-cf-adapt="dj"],[data-cf-adapt="klamotten"])>.cf-motion video{
+    top:5%;height:64%;object-position:center;mask-image:linear-gradient(transparent,#000 10%,#000 82%,transparent)
+  }
+  [data-cf-adapt="captainforge"]>.cf-motion video{top:0!important;height:100%!important;mask-image:none!important}
+}
+#top [data-cf-adapt="kielwasser"].cf-show>article.panel{
+ opacity:0!important;visibility:hidden!important;transition:opacity .14s ease,visibility 0s .14s!important
+}
+#top [data-cf-adapt="kielwasser"].cf-show>article.panel.cf-split{
+ opacity:1!important;visibility:visible!important;transition:opacity .2s ease .14s,visibility 0s .14s!important
+}
+#top [data-cf-adapt="kielwasser"].cf-show>article.panel>*{filter:none!important;transform:none!important}
+#top [data-cf-adapt="kielwasser"].cf-show[data-bank="left"]>.stage__scrim{--sl:.62!important;--sr:0!important}
+#top [data-cf-adapt="kielwasser"].cf-show[data-bank="right"]>.stage__scrim{--sr:.62!important;--sl:0!important}
+@media(prefers-reduced-motion:reduce){
+ #top [data-cf-adapt="kielwasser"].cf-show>article.panel:is(.panel,.cf-split){transition:none!important}
+}
+/* The screen-space pins of the live implant mockup do not follow the filmed lens. */
+#stage [data-cf-adapt="zahnarzt"].cf-show .parts{display:none!important}
+#stage [data-cf-adapt="zahnarzt"].cf-show[data-read-side]::before,
+#stage [data-cf-adapt="zahnarzt"].cf-show[data-read-side]::after{opacity:0!important}
+#stage [data-cf-adapt="zahnarzt"].cf-show[data-read-side] .hud,
+#stage [data-cf-adapt="zahnarzt"].cf-show[data-read-side] .hud span{color:white!important}
+#stage [data-cf-adapt="zahnarzt"].cf-show[data-read-side]>.cf-motion{background:#050505}
+#stage [data-cf-adapt="zahnarzt"].cf-show[data-read-side]>.cf-motion video{
+  transform:translateX(10%);transition:transform .62s cubic-bezier(.27,.62,.22,1);
+  mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)
+}
+#stage [data-cf-adapt="zahnarzt"].cf-show[data-read-side="right"]>.cf-motion video{transform:translateX(-10%)}
+@media(orientation:portrait){
+ #stage [data-cf-adapt="zahnarzt"].cf-show[data-read-side]>.cf-motion video{
+  transform:none;top:7%;height:46%;mask-image:linear-gradient(transparent,#000 8%,#000 90%,transparent)
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ #stage [data-cf-adapt="zahnarzt"]:is(.cf-show,.cf-still)>.cf-motion video{transition:none!important}
+}
+/* Keep the crown out of the typesetting and the balance wheel clear of the figures. */
+@media(min-width:961px) and (min-height:601px){
+ #stage [data-cf-adapt="uhren"]:is(.cf-show,.cf-still)>.cf-motion{background:linear-gradient(112deg,#bbab9b,#e0d9ce)}
+ #stage [data-cf-adapt="uhren"]:is(.cf-show,.cf-still)>.cf-motion video{
+  mask-image:linear-gradient(90deg,transparent,#000 17%,#000 82%,transparent);
+  transition:transform .68s cubic-bezier(.25,.68,.22,1)
+ }
+ #stage [data-cf-adapt="uhren"].cf-show.cf-reading-on:has(#werk .chapter.cf-reading:nth-child(even))>.cf-motion video{transform:translateX(-6vw)}
+ #stage [data-cf-adapt="uhren"].cf-show.cf-reading-on:has(#werk .chapter.cf-reading:nth-child(odd))>.cf-motion video{transform:translateX(4vw)}
+}
+/* The five distance marks keep their original height in the lane's scroll path. */
+#bahn .cf-lane{display:none}
+#bahn .cf-show~.mark .mark__t{opacity:0!important;pointer-events:none}
+#bahn .cf-show~.bahn__intro{transition:opacity .15s ease}
+#bahn .cf-show.cf-swim~.bahn__intro{opacity:0!important}
+#bahn .cf-show .cf-lane{
+ display:block;position:absolute;z-index:3;top:52%;right:var(--pad);transform:translateY(-50%);
+ width:min(30vw,420px);opacity:0;pointer-events:none;transition:opacity .16s ease;text-shadow:0 2px 6px #002634
+}
+#bahn .cf-show .cf-lane.cf-current{opacity:1;transition:opacity .22s ease .14s}
+#bahn .cf-show .cf-lane .mark__m{font-size:clamp(54px,7vw,107px);white-space:nowrap;line-height:1}
+@media(orientation:portrait){
+ #bahn .cf-show .cf-lane{top:auto;transform:none;width:min(90%,430px);right:5%;bottom:max(7svh,32px)}
+ #bahn .cf-show .cf-lane .mark__m{font-size:clamp(42px,8svh,80px)}
+ #bahn .cf-show .cf-lane p:last-child{font-size:clamp(15px,2svh,20px)}
+}
+@media(orientation:landscape) and (max-height:520px){
+ #bahn .cf-show .cf-lane{top:57%;width:43%}
+ #bahn .cf-show .cf-lane .mark__m{font-size:39px}
+ #bahn .cf-show .cf-lane p:last-child{font-size:14px}
+}
+/* Darken only the lines in front of the copper logo, including on narrow stages. */
+body:has([data-cf-adapt="captainforge"].cf-show) #welten .sec__head{
+ position:relative;isolation:isolate;text-shadow:0 2px 6px rgba(0,0,0,.78)
+}
+body:has([data-cf-adapt="captainforge"].cf-show) #welten .sec__head::after{
+ content:"";position:absolute;z-index:-1;inset:-22% max(-10%, -3vw);pointer-events:none;
+ background:radial-gradient(ellipse at 42% 60%,#080b10b8 0%,#080b1099 38%,transparent 73%)
+}
+body:has([data-cf-adapt="captainforge"].cf-show) #welten .sec__head .lead{color:#f3f0e9}
+@media(orientation:portrait){
+ [data-cf-adapt="fitness"]>.cf-motion video{height:min(54svh,76vw)!important;top:10%!important;object-position:72% center!important}
+}
+/* A short dissolve finishes in clock time even if a reader stops scrolling. */
+html:not(.rm) [data-cf-adapt].cf-show>.chapters>.cf-caption{
+ opacity:0!important;visibility:hidden!important;transition:opacity .14s ease,visibility 0s .14s!important
+}
+html:not(.rm) [data-cf-adapt].cf-show>.chapters>.cf-caption.cf-reading{
+ opacity:1!important;visibility:visible!important;transition:opacity .19s ease .14s,visibility 0s .14s!important
+}
+html:not(.rm) [data-cf-adapt].cf-show>.chapters>.cf-caption{transform:none!important}
+@media(min-width:761px) and (min-height:561px){
+ html:not(.rm) [data-cf-adapt="immobilien"].cf-show>.chapters>.cf-caption,
+ html:not(.rm) [data-cf-adapt="kuechenstudio"].cf-show>.chapters>.cf-caption{transform:translateY(-50%)!important}
+}
+@media(min-width:761px) and (max-width:999px) and (min-height:721px){
+ html:not(.rm) [data-cf-adapt="architektur"].cf-show>.chapters>.cf-caption{transform:translateY(-50%)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html:not(.rm) [data-cf-adapt].cf-show>.chapters>.cf-caption:is(.cf-reading,.cf-caption){transition:none!important}
+}
+@media(max-width:759px) and (orientation:portrait) and (prefers-reduced-motion:no-preference){
+ html:not(.rm) #hoerprobe .cut:not(.cut--flat):has([data-cf-adapt="dj"].cf-show) .cut__tracks{
+   padding-bottom:calc(12svh + 96px + env(safe-area-inset-bottom))
+ }
+ #hoerprobe .cut .hoer__note button{scroll-margin-bottom:calc(100px + env(safe-area-inset-bottom))}
+}
+.cf-loom-on{position:relative;overflow-anchor:none}
+.cf-loom-on>#stoffprobe{position:sticky;top:var(--cf-pin);overflow-anchor:none}
+[data-cf-adapt="klamotten"].cf-show>.stoff__still{visibility:hidden!important}
+[data-cf-adapt="sperrwerk"].cf-show .sig-hud{font-variant-numeric:tabular-nums}
+@media(min-width:1000px){
+  #schuhkarton .cf-show .chapter[data-side]{transform:translateY(calc((1 - var(--o)) * 14px))!important}
+}
+[data-cf-adapt].cf-show>.cf-caption{--o:1!important;opacity:var(--cf-copy)!important;transition:opacity .15s ease calc(var(--cf-copy) * .115s)!important}
+[data-cf-adapt="captainforge"]>.cf-motion::after{background:linear-gradient(90deg,rgba(8,12,16,.68),rgba(8,12,16,.18) 72%),linear-gradient(180deg,#0b0d117a,transparent 30%,#0b0d117a)}
+[data-cf-adapt="hotel"]>.cf-motion::after{background:radial-gradient(ellipse at 50% 49%,rgba(5,13,16,.58) 4%,rgba(5,13,16,.35) 40%,transparent 80%)}
+[data-cf-adapt="padel"]>.cf-motion::after{background:linear-gradient(90deg,rgba(5,14,28,.69),transparent 54%)}
+[data-cf-adapt="fitness"]>.cf-motion::after{background:linear-gradient(-90deg,#09090abe,transparent 58%)}
+@media (max-width:999px) and (orientation:portrait){
+  .cf-loom-on>#stoffprobe{
+    grid-template-columns:1fr;gap:14px;align-content:center;
+    padding-block:calc(var(--nav-h,62px) + 10px) 20px;min-height:100svh
+  }
+  .cf-loom-on>#stoffprobe .kicker{margin:0 0 5px}
+  .cf-loom-on>#stoffprobe h2{margin:0;font-size:clamp(25px,3.8svh,42px);line-height:1.04}
+  .cf-loom-on>#stoffprobe .stoff__lead{margin-top:11px;min-height:4.7em;font-size:clamp(15px,2svh,19px);line-height:1.44}
+  .cf-loom-on>#stoffprobe .stoff__how{margin-top:10px;font-size:15px;line-height:1.3}
+  .cf-loom-on>#stoffprobe .stoff__pick{margin-top:10px}
+  .cf-loom-on>#stoffprobe .stoff__pick button{min-height:44px}
+  .cf-loom-on>#stoffprobe .stoff__stage{height:min(56.25vw,43svh);min-height:0}
+  [data-cf-adapt="captainforge"]>.cf-motion::after{background:#0d101865}
+  [data-cf-adapt="hotel"]>.cf-motion::after{background:linear-gradient(transparent 27%,#09171d9e 46%,#09171d63 72%,transparent)}
+  [data-cf-adapt="fitness"]>.cf-motion::after,[data-cf-adapt="padel"]>.cf-motion::after{background:linear-gradient(transparent 45%,#09090ad9 67%,#09090a96)}
+}
+[data-cf-adapt="shk"].cf-show>.lens{visibility:hidden!important}
+@media (orientation:portrait){
+  [data-cf-adapt="friseur"]:is(.cf-show,.cf-still)>.cf-motion video{height:min(53svh,92vw)!important;top:11%!important}
+  [data-cf-adapt="dachdecker"]:is(.cf-show,.cf-still)>.cf-motion video{height:min(48svh,93vw)!important;top:16%!important}
+  [data-cf-adapt="autohaus"]:is(.cf-show,.cf-still)>.cf-motion video{height:min(54svh,102vw)!important;top:8%!important}
+  [data-cf-adapt="restaurant"]:is(.cf-show,.cf-still)>.cf-motion video{height:min(49svh,93vw)!important;top:8%!important}
+  [data-cf-adapt="grubenwoelfe"]:is(.cf-show,.cf-still)>.cf-motion::after{background:linear-gradient(#0d151db3 8%,transparent 34%,transparent 46%,#0a111c99 69%)}
+}
+@media (orientation:portrait){
+  [data-cf-adapt="stillflug"]:is(.cf-show,.cf-still)>.cf-motion video{height:min(49svh,97vw)!important;top:14%!important}
+  [data-cf-adapt="sperrwerk"].cf-show .sig-log li.on{transition:opacity .28s ease,transform .33s ease}
+}
+@media (orientation:portrait){
+  body:is([data-cf-adapt="tomlewi"],[data-cf-adapt="tomlewi-b"])>.cf-motion{background:#0d0e11}
+  body:is([data-cf-adapt="tomlewi"],[data-cf-adapt="tomlewi-b"])>.cf-motion video{
+    height:min(64svh,117vw);top:4%;
+    mask-image:linear-gradient(transparent,#000 13%,#000 73%,transparent)
+  }
+  body[data-cf-adapt="sonnwerk"]>.cf-motion video{height:68%;top:9%;mask-image:linear-gradient(transparent,#000 15%,#000 80%,transparent)}
+  [data-cf-adapt="uhren"]>.cf-motion video{height:min(56svh,104vw)!important;top:7%!important}
+}

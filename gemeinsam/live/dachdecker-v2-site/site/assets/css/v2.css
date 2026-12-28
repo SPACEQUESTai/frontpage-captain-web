@@ -1,0 +1,156 @@
+/* =====================================================================
+   LINDEMEYER v2 – Restyle 9.12.2026 (Overrides über style.css)
+   Palette „Bau“ (Toms Video v08, @web.love.ed): Basis Navy #1F2A44 · Primär Weiß #FFFFFF / Kalkweiß #EEF1F6 ·
+   Disruptor Hi-Vis-Orange #FF6A13 (nur CTAs, Notdienst-Punkt, angehobene Ziegel). Kupfer/Patina zurückgenommen.
+   Schriften bleiben (eigene Wahl, kein Default): Big Shoulders Display + Red Hat Text/Mono + Permanent Marker.
+   ===================================================================== */
+:root{
+  --night:#1F2A44;--slate:#26334F;--slate2:#2F3D5E;--chalk:#FFFFFF;--paper:#EEF1F6;--ink:#141B2D;--mute:#4f5a6e;--mute-d:#b4bdcc;
+  --sig:#FF6A13;--sig-d:#C24A00;--copper:#8b97ad;--patina:#5d7fa6;--line-d:rgba(255,255,255,.14);--line:rgba(20,27,45,.14);
+}
+body{overflow-x:clip}
+main{position:relative;z-index:1;background:var(--chalk)}
+.btn--sig{color:#141B2D}
+.btn--sig:hover{background:#ff8640}
+.nav.is-scrolled,.page-legal .nav{background:rgba(31,42,68,.92)}
+.hero__shade{background:linear-gradient(180deg,rgba(31,42,68,.55) 0%,rgba(31,42,68,0) 28%,rgba(31,42,68,0) 42%,rgba(31,42,68,.74) 70%,rgba(31,42,68,.96) 100%)}
+.hero__tag span{display:block;font-size:17px;color:rgba(255,255,255,.66);margin-top:4px}
+.hero__face{border-color:#fff}
+.dock{background:rgba(31,42,68,.94)}
+.foot-near .dock{transform:translateY(160%)!important}
+/* Riesige Versalien hinter den Leistungen (Toms Video v08: Typo über Fotos geschichtet) */
+.services{position:relative;overflow:clip}
+.services::before{content:"DACH";position:absolute;right:-.04em;top:.02em;font:900 min(42vw,560px)/.8 var(--disp);color:transparent;-webkit-text-stroke:2px rgba(31,42,68,.07);pointer-events:none;z-index:0}
+.services>*{position:relative;z-index:1}
+/* Mindestgrößen: Fließtext ≥ 17 px */
+figcaption,.foerder__note,label.file,.form__note,.termin__times,.form label:not(.chip){font-size:17px!important}
+.foerder__note,.termin__times{font-family:var(--text)!important}
+/* =================== Footer-Finale „Vorhang + Parallaxe“ =================== */
+.roof{--ff-bg:#161E33;--ff-fg:#fff;background:transparent;color:#fff;padding:0;overflow:clip}
+html:has(.roof.ff--curtain) main{border-radius:0 0 36px 36px;box-shadow:0 40px 70px -24px rgba(0,0,0,.6)}
+.roof .ff__bg{background:#161E33}
+.roof__in{max-width:var(--max);margin:0 auto;padding:clamp(56px,7vw,96px) var(--pad) 0;transform:translateY(calc((1 - var(--ff-p,1)) * -60px))}
+.roof__top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px;padding-bottom:clamp(26px,3vw,40px);border-bottom:1px solid var(--line-d)}
+.roof__line{margin:0;font:800 clamp(30px,4.6vw,64px)/.98 var(--disp);text-transform:uppercase;letter-spacing:.005em;max-width:16ch}
+.roof__cta{display:inline-flex;align-items:center;gap:.3em;color:var(--sig);text-decoration:none;margin-top:.12em;min-height:44px;background:linear-gradient(var(--sig),var(--sig)) 0 100%/0 5px no-repeat;transition:background-size .45s var(--ease)}
+.roof__cta:hover{background-size:100% 5px}
+.roof__cta .ba__arr{width:.8em;height:.8em}
+@media (hover:hover) and (pointer:fine){.roof__cta:hover .ba__arr::before{transform:translateX(130%)}.roof__cta:hover .ba__arr::after{transform:translateX(0)}}
+.roof__sos{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line-d);color:#fff;text-decoration:none;font:500 17px var(--text)}
+.roof__sos b{font-weight:700}
+.roof__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;padding:clamp(22px,3vw,34px) 0 0}
+.roof h3{font:600 13px var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--mute-d);margin:0 0 8px}
+.roof address{font-style:normal}
+.roof address,.roof__grid p{margin:0;font-size:17px;line-height:1.5;color:rgba(255,255,255,.86)}
+.roof__grid p a,.roof__nav a{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;font-size:17px}
+.roof__grid p a:hover,.roof__nav a:hover{color:var(--sig)}
+.roof__nav{display:grid}
+.roof__status{display:flex;align-items:center;gap:10px;min-height:44px}
+.roof__dot{width:10px;height:10px;border-radius:50%;background:#8b97ad;flex:none}
+.roof__status.is-open .roof__dot{background:#3ddc84;box-shadow:0 0 0 4px rgba(61,220,132,.18)}
+.roof__hours{color:var(--mute-d)!important}
+.roof__tiles{position:relative;height:clamp(150px,19vw,280px);margin-top:8px;touch-action:pan-y}
+.roof__tiles canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.roof__name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0}
+.roof__hint{max-width:var(--max);margin:clamp(26px,3vw,40px) auto 0;padding:0 var(--pad);font:500 13px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute-d)}
+.t-mouse{display:none}
+@media (hover:hover) and (pointer:fine){.t-mouse{display:inline}.t-touch{display:none}}
+.roof__legal{max-width:var(--max);margin:0 auto;padding:14px var(--pad) max(18px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 30px;border-top:1px solid var(--line-d)}
+.roof__legal nav{display:flex;gap:4px 26px;flex-wrap:wrap}
+.roof__legal a{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-size:16px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.35)}
+.roof__legal p{margin:0;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;font:500 13px/1.4 var(--mono);color:var(--mute-d)}
+@media (max-width:760px){
+  .roof__grid{grid-template-columns:1fr 1fr}
+  .roof__grid>div:last-child{grid-column:1/-1}.roof__nav{grid-template-columns:1fr 1fr}
+  .roof__tiles{height:auto;aspect-ratio:3.2/1;margin-top:20px}
+  .roof{padding-bottom:calc(env(safe-area-inset-bottom))}
+}
+@media (max-width:420px){.roof__grid{grid-template-columns:1fr}.roof__sos{width:100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.roof__in{transform:none}}
+
+/* btn-arrow .ba setzt display:inline-flex – Nav-CTA bleibt unter 900px versteckt wie im Original */
+/* Polish 11.12.: Nav-CTA bleibt auch auf Phones sichtbar (siehe unten) */
+
+.ba[hidden]{display:none!important}
+
+.roof__legal a{min-width:44px;justify-content:center}
+
+/* v2.1: helle Sektionen brauchen eigenen Grund, weil main jetzt Navy ist (Vorhang-Footer) */
+.intro,.refs{background-color:var(--chalk)}
+.services{background-color:var(--paper)}
+
+/* Desktop: Footer kompakt halten (< 85 % Viewport), damit der Vorhang (kopp #4) wirklich greift */
+@media (min-width:900px){
+  .roof__in{padding-top:clamp(40px,4.2vw,64px)}
+  .roof__line{font-size:clamp(30px,3.6vw,54px)}
+  .roof__top{padding-bottom:22px}
+  .roof__grid{padding-top:20px}
+  .roof__nav{grid-template-columns:1fr 1fr;column-gap:24px}
+  .roof__hint{margin-top:14px}
+  .roof__tiles{height:min(clamp(130px,13vw,210px),21vh);margin-top:4px}
+}
+@media (min-width:900px){
+  .roof__line{max-width:24ch}
+  .roof__tiles{height:min(clamp(120px,12vw,200px),18.5vh)}
+  .roof__legal{padding-top:8px;padding-bottom:10px}
+}
+/* Rechtsseiten: Hinweistext ≥ 17 px */
+.page-legal .foot__note{font:500 17px/1.5 var(--text)!important}
+/* ===== POLISH 11.12. ===== */
+.facts b span{font:inherit;color:inherit;line-height:inherit}
+/* „Termin vereinbaren“ auf allen Breiten in der Navigation */
+@media (max-width:899px){
+  .nav{gap:8px}
+  .nav__cta{display:inline-flex;--h:44px;min-height:44px;padding:0 14px;font-size:14px;white-space:nowrap}
+  .nav__cta.ba{display:inline-flex}
+  .nav__cta svg,.nav__cta .ba__a,.nav__cta [class*=arrow]{display:none}
+}
+@media (max-width:480px){.logo__sub{display:none}.logo__name{font-size:22px}.nav .mark{width:36px;height:36px}}
+@media (max-width:440px){.logo__name{display:none}.nav .mark{width:44px;height:44px}}@media (max-width:360px){.nav__cta{padding:0 10px;font-size:13px}}
+/* Phone quer: kompakter Hero, Notdienst bleibt im Dock und im Menü */
+@media (orientation:landscape) and (max-height:500px){
+  .sosbar{display:none}
+  :root{--navh:60px}
+  .hero__in{padding:calc(var(--navh) + 12px) var(--pad) 18px}
+  .hero__word{font-size:min(calc((100vw - 2 * var(--pad) - 13vw - 12px) / 4.8),19vh)}
+  .hero__tag{margin:8px 0 12px;font-size:17px}
+  .hero__tag span,.hero__who,.hero__scroll{display:none}
+  .hero__cta .btn{--h:46px}
+  .hero{align-items:flex-end}
+}
+main,body>footer,.footer{overflow-x:clip}
+@media (max-width:360px){.nav__burger{min-width:44px;flex:none}}
+/* Prüfung 12.12.: KI-Bild-Kennzeichnung an allen Fotos */
+.ki-tag{position:absolute;left:10px;bottom:10px;z-index:6;font:500 13px/1 inherit;font-family:inherit;letter-spacing:.04em;color:#fff;background:rgba(10,14,20,.62);padding:6px 9px;border-radius:2px;pointer-events:none;white-space:nowrap}
+.serv__img,.ablauf__img,.team__photo,.story__img,.person__img{position:relative}
+.vn>.ki-tag{left:auto;right:10px}
+.ablauf__img>.ki-tag,.team__photo>.ki-tag,.story__img>.ki-tag,.karriere__img>.ki-tag{top:10px;bottom:auto}
+.hero__bg>.ki-tag{top:104px;bottom:auto;left:auto;right:10px}
+
+/* Prüfung 12.12.: Signalorange nur auf Buttons – alles andere in Stahlblau/Grau der eigenen Palette */
+:root{--sec-d:#3b5b85}
+.pitch{background:linear-gradient(to top right,transparent calc(50% - 1.5px),var(--patina) calc(50% - 1.5px) calc(50% + 1.5px),transparent calc(50% + 1.5px)) left/50% 100% no-repeat,linear-gradient(to bottom right,transparent calc(50% - 1.5px),var(--patina) calc(50% - 1.5px) calc(50% + 1.5px),transparent calc(50% + 1.5px)) right/50% 100% no-repeat}
+.hand{color:var(--sec-d)}
+.sosbar{background:var(--paper);color:var(--ink)}
+.kicker .sosbar__dot{background:var(--sec-d)}
+.nav__links a::after{background:var(--chalk)}
+.menu nav i{color:var(--copper)}
+.menu__sos svg{color:var(--copper)}
+.hero__face{border-color:var(--chalk)}
+.facts li:first-child b,.serv__no,.ref__txt .kicker,.rung__time,.years b,.person__since,.map__km{color:var(--sec-d)}
+.serv--sos{background:var(--night);color:var(--chalk)}
+.serv--sos .serv__no,.serv--sos .serv__tag{color:var(--copper)}
+.serv--sos p{color:rgba(243,240,234,.86)}
+.step__no{color:var(--copper)}
+@media (max-width:999px){.build__dot.is-done{background:var(--chalk);border-color:var(--chalk)}}
+.sos__list li::before{background:var(--copper);color:var(--night)}
+.vn__knob{background:var(--chalk)}
+.vn__lbl--b{background:var(--chalk);color:var(--night)}
+.ref blockquote{border-left-color:var(--patina)}
+.jobs em{color:var(--copper)}
+.map__ring--3{border-color:var(--patina)}
+.termin__card a{color:var(--chalk)}
+.roof__grid p a:hover,.roof__nav a:hover{color:var(--chalk)}
+.hero__in::before{background:linear-gradient(to bottom right,transparent calc(50% - 3px),var(--chalk) calc(50% - 3px) calc(50% + 2px),transparent calc(50% + 2px)) left/50% 100% no-repeat,linear-gradient(to bottom left,transparent calc(50% - 3px),var(--chalk) calc(50% - 3px) calc(50% + 2px),transparent calc(50% + 2px)) right/50% 100% no-repeat}
+@media (min-width:1000px){.build__dot.is-done,.build__dot.is-cur{background:none;border:0}.build__dot.is-done::after,.build__dot.is-cur::after{background:var(--chalk)}}
+.ladder__fill{background:linear-gradient(90deg,var(--patina) 0 4px,transparent 4px 32px,var(--patina) 32px 36px)}

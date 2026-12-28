@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#e7dbbd"><title>Kipp Lichtbau · ALVA Tischleuchte</title>
+<link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="assets/common.css"><link rel="stylesheet" href="assets/kipp.css">
+<script defer src="assets/site.js"></script><link rel="stylesheet" href="assets/scope.css">
+</head>
+<body><a class="skip" href="#atelier">Zur Gestaltung</a>
+<div class="rooms" aria-hidden="true"><img src="assets/chair.jpg" alt=""><img src="assets/dawn.jpg" alt=""></div>
+<div class="fallback"></div><canvas id="film" aria-hidden="true"></canvas>
+<header><a href="#alva" class="brand"><svg viewBox="0 0 42 38" width="38" height="36" fill="currentColor"><path d="M1 1h10v17L27 1h13L22 19l17 18H26L11 21v16H1z"/><circle cx="35" cy="19" r="5"/></svg>Kipp</a>
+ <nav id="links"><a href="#bau">Lichtbau</a><a href="#werk">Werkstatt</a><a href="#atelier">Farbstudio</a><a href="#masse">Maße</a><a href="#studio">Kontakt</a></nav>
+ <div class="toptools"><button data-motion></button><button data-show="basket" class="cart" aria-label="Merkliste ansehen">Merkliste <b class="count">0</b></button>
+ <button data-menu aria-controls="links" aria-expanded="false" aria-label="Menü"></button></div></header>
+<main>
+ <section id="alva">
+  <div class="front"><p class="eyebrow"><span class="mark"></span> Kipp Lichtbau &nbsp; / &nbsp; Modell 04</p>
+  <h1>Alva<span>.</span></h1>
+  <p class="sub">Eine Tischleuchte für<br>die Stunden dazwischen.</p>
+  <a class="buy" href="#atelier">Farbe wählen <span>↘</span></a>
+  </div>
+  <div class="edge"><a href="#bau"><span>↓</span> Die Leuchte entdecken</a><button type="button" class="switch" aria-pressed="false"><i></i><span>Licht an</span></button></div>
+ </section>
+ <section id="bau">
+  <div class="detail"><p class="eyebrow">01 &nbsp; / &nbsp; Der Schirm</p>
+   <h2>Ein Bogen<br>aus Metall.</h2><p>Ein flaches Stück Aluminium dreht sich auf der Drückbank. In mehreren Durchgängen ziehen wir es über die Form. Die feine Kante am Saum wird zuletzt nach innen gerollt.</p>
+   <div class="material"><i></i> Aluminium, pulverbeschichtet</div>
+  </div>
+ </section>
+ <section id="werk"><div class="bench"><div class="detail">
+  <p class="eyebrow">Drückbank &nbsp; / &nbsp; <span id="workStep">01 / 06</span></p>
+  <h2 id="workTitle">Die Ronde.</h2><p id="workText"></p>
+  <div class="track" role="group" aria-label="Arbeitsschritt auswählen">
+   <button data-pass="0" aria-label="Ronde">01</button><button data-pass="1" aria-label="Futter">02</button><button data-pass="2" aria-label="Erster Zug">03</button><button data-pass="3" aria-label="Zweiter Zug">04</button><button data-pass="4" aria-label="Saum">05</button><button data-pass="5" aria-label="Farbe">06</button>
+  </div><small>Fertigung im Zeitraffer</small>
+ </div></div></section>
+ <section id="licht">
+  <div class="detail"><p class="eyebrow">02 &nbsp; / &nbsp; Die Lichtquelle</p>
+   <h2>Unter der<br>Haube.</h2>
+   <p>Der Schirm fängt das Licht oben ab. Darunter streut eine Schale aus Opalglas den Schein über den Tisch. Ein Zug an der kleinen Messingkette genügt.</p>
+   <button type="button" class="switch" aria-pressed="false"><i></i><span>Licht an</span></button>
+  </div>
+ </section>
+ <section id="atelier">
+  <div class="config"><p class="eyebrow">03 &nbsp; / &nbsp; Farbstudio</p><h2>Deine Alva.</h2>
+   <div class="row"><span>Oberfläche</span><strong id="paint">Zinnober</strong></div>
+   <div class="palette" role="group" aria-label="Lackfarben">
+    <button data-color="0" style="--v:#c93c19" aria-label="Zinnober" aria-pressed="true"></button>
+    <button data-color="1" style="--v:#f2dfa9" aria-label="Vanille"></button>
+    <button data-color="2" style="--v:#174482" aria-label="Kobaltblau"></button>
+    <button data-color="3" style="--v:#394837" aria-label="Olive"></button>
+    <button data-color="4" style="--v:#51252c" aria-label="Morello"></button>
+   </div>
+   <label class="row" for="power">Lichtstärke <output id="watts">0 %</output></label>
+   <input type="range" min="0" max="100" step="1" value="0" id="power">
+   <div class="places" role="group" aria-label="Alva im Raum"><button data-room="0" aria-pressed="true">Studio</button><button data-room="1" aria-pressed="false">Leseecke</button><button data-room="2" aria-pressed="false">Morgensonne</button></div>
+   <button class="buy" id="add">Auswahl merken <span>349 €</span></button>
+   <small>Preis im Musterkatalog · Kein Verkauf</small>
+  </div>
+ </section>
+ <section id="masse">
+  <div class="detail"><p class="eyebrow">04 &nbsp; / &nbsp; Datenblatt</p><h2>Passt sie<br>auf den Tisch?</h2>
+   <dl><div><dt>Höhe</dt><dd>38 cm</dd></div><div><dt>Schirm</dt><dd>Ø 34 cm</dd></div>
+   <div><dt>Fuß</dt><dd>Ø 17 cm</dd></div><div><dt>Textilkabel</dt><dd>2,4 m</dd></div>
+   <div><dt>Leuchtmittel</dt><dd>LED · 2.700 K</dd></div></dl>
+   <a class="line" href="#atelier">Zur Farbauswahl ↑</a>
+  </div>
+ </section>
+</main>
+<footer id="studio">
+ <div class="contact"><div><p class="eyebrow">Kipp Lichtbau · Leipzig</p><h2>Bis gleich<br>im Atelier.</h2></div>
+ <div><p>Alte Färberei, Hof 3<br>Mittwoch bis Samstag<br>11 bis 18 Uhr</p>
+ <button class="line" data-show="visit">Besuch planen ↗</button></div></div>
+ <a href="#alva" class="word">Kipp<span>↗</span></a>
+ <div class="legal"><span>© Kipp Lichtbau</span><button data-show="about">Über diese Demo</button><span>CaptainForge · KI-gestützt</span></div>
+</footer>
+<dialog id="basket"><div><button data-close aria-label="Schließen">×</button><h3>Merkliste</h3><div id="picked"></div><p>Deine Auswahl bleibt bis zum Neuladen in dieser Ansicht.</p><button class="buy" data-close>Weiter gestalten</button></div></dialog>
+<dialog id="visit"><div><button data-close aria-label="Schließen">×</button><h3>Im Atelier</h3><p>Wann möchtest du Alva im Raum sehen?</p>
+<form id="visitForm"><label for="day">Wochentag</label><select id="day"><option>Mittwoch</option><option>Donnerstag</option><option>Freitag</option><option>Samstag</option></select>
+<label for="time">Uhrzeit</label><select id="time"><option>11 Uhr</option><option>13 Uhr</option><option>15 Uhr</option><option>17 Uhr</option></select>
+<button class="buy">Termin vormerken</button><p role="status" id="receipt">Lokale Vorschau ohne Terminbuchung.</p></form></div></dialog>
+<dialog id="about"><div><button data-close aria-label="Schließen">×</button><h3>Kipp Lichtbau</h3><p>Fiktives Leuchtenstudio für die Messekollektion von CaptainForge. Die Leuchte ist ein digitales Modell. Alle Angaben sind Beispiele. Es wird nichts bestellt oder versendet.</p><button data-close class="line">Schließen</button></div></dialog>
+<div data-hinweis style="position:relative;z-index:9;background:#101418;color:#f4f1ea;font:500 15px/1.5 system-ui,sans-serif;padding:16px 20px;text-align:center">Vorzeigeseite von CaptainForge, erfundene Firma. Bilder und Filme sind mit KI erstellt.</div></body></html>

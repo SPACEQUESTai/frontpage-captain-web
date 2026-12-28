@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SILBERFELD — Restaurant Freiburg · Küchenchefin Clara Sondermann</title>
+<meta name="description" content="SILBERFELD, Restaurant in Freiburg im Breisgau: ein Menü in sieben Gängen aus Wald, Wiese und den Höfen der Region. 24 Plätze, Küchenchefin Clara Sondermann. (Fiktives Restaurant)">
+<meta name="theme-color" content="#e8ece7">
+<meta property="og:title" content="SILBERFELD — Restaurant Freiburg">
+<meta property="og:description" content="Der Schwarzwald, in sieben Gängen.">
+<meta property="og:image" content="assets/img/hero-dish.webp">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/modules/btn-arrow.css">
+<link rel="stylesheet" href="assets/css/modules/xr-view.css">
+<link rel="stylesheet" href="assets/css/modules/motion-toggle.css">
+<link rel="stylesheet" href="assets/css/modules/footer-cloche.css">
+<link rel="stylesheet" href="assets/css/v2.css">
+<script>document.documentElement.classList.add('js');</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"SILBERFELD (fiktiv)","servesCuisine":"Regionale Fine-Dining-Küche","address":{"@type":"PostalAddress","streetAddress":"Am Silberbach 7","postalCode":"79098","addressLocality":"Freiburg im Breisgau","addressCountry":"DE"},"telephone":"+49 761 000 0000","url":"https://example.com","acceptsReservations":"True","openingHours":["We-Sa 18:30-23:30","Su 12:00-15:00"]}</script>
+<link rel="stylesheet" href="assets/css/indiv.css">
+<link rel="stylesheet" href="assets/css/nacht.css">
+<link rel="stylesheet" href="assets/css/premium.css">
+<link rel="stylesheet" href="assets/css/opening.css">
+
+<link rel="stylesheet" href="assets/css/touch.css">
+<link rel="stylesheet" href="assets/css/hero.css">
+
+<link rel="stylesheet" href="assets/css/typesetting.css">
+<script src="assets/js/exhibition.js"></script><link rel="stylesheet" href="assets/css/composition.css">
+<link rel="stylesheet" href="assets/css/direction.css">
+<link rel="stylesheet" href="film/motion.css"><script>if(new URLSearchParams(location.search).get("film")!=="live"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.setAttribute("data-cf-screen","")</script><style>html[data-cf-screen] :is(#webgl,.stage__fallback){opacity:0!important;visibility:hidden!important;transition:none!important;pointer-events:none!important}</style><link rel="preload" href="film/cover.jpg" as="image"></head>
+<body class="is-loading">
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader__inner">
+    <svg class="preloader__plate" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="1"/><circle class="pl-rim" cx="60" cy="60" r="40" fill="none" stroke="currentColor" stroke-width="1.6" pathLength="1"/></svg>
+    <div class="preloader__word"><span>Silberfeld</span></div>
+    <div class="preloader__sub">Der Tisch wird gedeckt · <span id="loadCount">0</span>&thinsp;%</div>
+  </div>
+</div>
+
+<div class="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__ring"><span>Ansehen</span></div></div>
+
+<header class="nav" id="nav">
+  <a href="index.html" class="nav__logo" aria-label="SILBERFELD Restaurant – Startseite">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="32" cy="32" r="19" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M32 18c-4 6-6.5 10-6.5 14a6.5 6.5 0 0 0 13 0c0-4-2.5-8-6.5-14Z" fill="currentColor"/></svg>
+    <span class="nav__brand">Silberfeld<small>Restaurant · Freiburg</small></span>
+  </a>
+  <nav class="nav__links" aria-label="Hauptnavigation">
+    <a href="#teller" data-magnetic>Der Teller</a>
+    <a href="#menue" data-magnetic>Menü</a>
+    <a href="#menschen" data-magnetic>Menschen</a>
+    <a href="#abend" data-magnetic>Der Abend</a>
+    <a href="#gutscheine" data-magnetic>Gutscheine</a>
+  </nav>
+  <a href="#reservierung" class="nav__cta" data-magnetic>Tisch reservieren</a>
+  <button class="nav__burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <nav aria-label="Mobile Navigation">
+    <a href="#reservierung" class="menu__cta">Tisch reservieren</a><a href="#teller">Der Teller</a><a href="#zutaten">Die Zutaten</a><a href="#menue">Menü</a><a href="#menschen">Menschen</a><a href="#geschichte">Geschichte</a><a href="#abend">Der Abend</a><a href="#gutscheine">Gutscheine</a>
+  </nav>
+  <p>Am Silberbach 7 · 79098 Freiburg im Breisgau · Mi – Sa ab 18:30 Uhr</p>
+</div>
+
+<main id="main">
+
+<!-- ================= STAGE (WebGL) ================= -->
+<section class="stage" id="stage" data-iv-stage aria-label="Ein Teller entsteht – 3D">
+  <div class="stage__sticky">
+    <canvas class="webgl" id="webgl" aria-hidden="true"></canvas>
+    <div class="stage__fallback" aria-hidden="true"><img src="assets/img/hero-dish.webp" alt="" width="2048" height="1152" fetchpriority="high"><span class="kibild" aria-hidden="true">KI-Bild</span></div>
+    <div class="stage__vignette" aria-hidden="true"></div>
+
+    <div class="hero" id="hero">
+      <p class="hero__meta"><span class="hero__open">Mi – Sa ab 18:30 · So mittags</span><span class="hide-m">Am Silberbach 7 · Freiburg im Breisgau</span></p>
+      <div class="hero__bottom">
+        <p class="hero__claim"><span class="line"><span>Der Schwarzwald, in sieben Gängen.</span></span></p>
+        <h1 class="hero__brand"><span class="hero__word" data-fit>Silberfeld</span><span class="sr-only"> – Restaurant in Freiburg im Breisgau</span></h1>
+        <div class="hero__foot">
+          <a class="hero__hosts" href="#menschen"><span class="hero__faces"><img src="assets/img/chef-clara.webp" alt="" width="1080" height="1440"><img src="assets/img/sommelier-jonas.webp" alt="" width="1080" height="1440"></span><span>Ihre Gastgeber <b>Clara Sondermann</b> &amp; <b>Jonas Weißhaar</b> · 24&nbsp;Plätze, ein Menü, ein langer Abend.</span></a>
+          <div class="hero__ctas">
+            <a class="btn ba btn--primary" href="#reservierung" data-magnetic><span>Tisch reservieren</span><i class="ba__arr" aria-hidden="true"></i></a>
+            <a class="btn ba btn--ghost" href="#zutaten" data-magnetic><span>Was auf dem Teller liegt</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapters" id="teller" aria-live="off">
+      <article class="chapter" data-chapter="0">
+        <p class="chapter__num"><b>I</b> Fundament</p>
+        <h2>Erst die Sauce.<br><em>Dann alles andere.</em></h2>
+        <p>Unser Holunder-Jus reduziert drei Tage lang auf dem Herd — aus Wildknochen, Holunderbeeren und einem Schluck Spätburgunder vom Kaiserstuhl.</p>
+        <ul class="spec"><li><b>72&nbsp;h</b>Reduktion</li><li><b>11</b>Zutaten</li></ul>
+      </article>
+      <article class="chapter" data-chapter="1">
+        <p class="chapter__num"><b>II</b> Erde</p>
+        <h2>Was der Boden<br><em>weiß.</em></h2>
+        <p>Rote und Gelbe Bete, zwölf Stunden im Salzteig gegart, hauchdünn geschnitten. Gezogen von Familie Riesterer, elf Kilometer von hier.</p>
+        <ul class="spec"><li><b>14</b>Höfe im Umkreis</li><li><b>40&nbsp;km</b>weitester Weg</li></ul>
+      </article>
+      <article class="chapter" data-chapter="2">
+        <p class="chapter__num"><b>III</b> Feuer</p>
+        <h2>Glut statt<br><em>Flamme.</em></h2>
+        <p>Rehrücken aus der Jagd am Schauinsland, über Buchenglut gegart und lange geruht. Was aufsteigt, ist Rauch, Wacholder und Geduld.</p>
+        <ul class="spec"><li><b>9&nbsp;min</b>Ruhezeit</li><li><b>1</b>Holzfeuer</li></ul>
+      </article>
+      <article class="chapter" data-chapter="3">
+        <p class="chapter__num"><b>IV</b> Wald</p>
+        <h2>Der letzte<br><em>Atemzug.</em></h2>
+        <p>Sauerklee, Haselnuss-Krokant und Tropfen von Holundergel — gesammelt am Morgen, gesetzt mit der Pinzette, Sekunden vor dem Servieren.</p>
+        <ul class="spec"><li><b>23</b>Wildkräuter</li><li><b>4&times;</b>Sammeln pro Woche</li></ul>
+      </article>
+    </div>
+
+    <!-- Signature: Zutaten fächern sich auf, antippbar, vegetarisch umschaltbar -->
+    <div class="zt" id="zutaten" aria-label="Die Zutaten des Tellers">
+      <div class="zt__panel">
+        <p class="chapter__num"><b>V</b> Auf dem Teller</p>
+        <h2 class="zt__title">Tippen Sie eine <em>Zutat an.</em></h2>
+        <div class="zt__card" aria-live="polite">
+          <p class="zt__origin" id="ztOrigin"></p>
+          <h3 id="ztName"></h3>
+          <p id="ztText"></p>
+          <p class="zt__allerg" id="ztAllerg"></p>
+        </div>
+        <div class="zt__row">
+          <button class="zt__veg" type="button" role="switch" aria-checked="false" id="ztVeg"><span class="zt__sw" aria-hidden="true"></span><span>Vegetarisch</span></button>
+          <button class="xr-btn" type="button" data-xr hidden aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h13A2.5 2.5 0 0 1 21 8.5v6a2.5 2.5 0 0 1-2.5 2.5h-3.2l-1.6-2.2a2 2 0 0 0-3.4 0L8.7 17H5.5A2.5 2.5 0 0 1 3 14.5Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="11.5" r="1.8" fill="currentColor"/><circle cx="16" cy="11.5" r="1.8" fill="currentColor"/></svg><span>Teller in VR ansehen</span></button>
+        </div>
+      </div>
+      <div class="zt__dots" role="group" aria-label="Zutaten auswählen">
+        <button class="zt__dot is-on" type="button" data-zt="0" aria-pressed="true"><i></i><span>Holunder-Jus</span></button>
+        <button class="zt__dot" type="button" data-zt="1" aria-pressed="false"><i></i><span>Bete</span></button>
+        <button class="zt__dot" type="button" data-zt="2" aria-pressed="false"><i></i><span data-zt-meat>Rehrücken</span></button>
+        <button class="zt__dot" type="button" data-zt="3" aria-pressed="false"><i></i><span>Waldboden</span></button>
+        <button class="zt__dot" type="button" data-zt="4" aria-pressed="false"><i></i><span>Der Teller</span></button>
+      </div>
+    </div>
+
+    <div class="kerze" aria-hidden="true"><i></i></div>
+    <div class="stage__hud" aria-hidden="true"><div class="stage__chap"><span id="hudNum">I</span> / V</div><div class="stage__progress"><i id="stageBar"></i></div></div>
+  </div>
+</section>
+
+<!-- ================= MANIFEST (light) ================= -->
+<section class="manifest light" id="haltung">
+  <div class="wrap">
+    <p class="eyebrow reveal">Haltung</p>
+    <p class="manifest__text" data-scrub-words>Ich koche nichts, was ich nicht selbst gesammelt, geerntet oder mit Namen bestellt habe. Ein Teller ist für mich eine Landkarte: Wer genau hinschmeckt, findet den Weg zurück in den Wald.</p>
+    <p class="manifest__sign reveal"><img src="assets/img/chef-clara.webp" alt="" width="1080" height="1440" loading="lazy"><span><b>Clara Sondermann</b>Küchenchefin &amp; Gastgeberin</span></p>
+  </div>
+</section>
+
+<!-- ================= GESCHICHTE ================= -->
+<section class="story light" id="geschichte">
+  <div class="wrap story__grid">
+    <div class="story__media">
+      <figure class="story__photo" data-tilt><img src="assets/img/story-oma.webp" alt="Familienfoto aus den 1990ern: Clara als Kind am Holzherd neben ihrer Großmutter Hedwig" width="1440" height="1080" loading="lazy"><span class="kibild" aria-hidden="true">KI-Bild</span><figcaption>Hedwig und Clara, Gasthaus „Zum Silberbach“, 1994</figcaption></figure>
+    </div>
+    <div class="story__body">
+      <p class="eyebrow reveal">Unsere Geschichte</p>
+      <h2 class="h2" data-split>Alles begann<br><em>auf einem Hocker.</em></h2>
+      <p class="lead reveal">Mit acht Jahren durfte Clara zum ersten Mal den Sonntagsbraten ihrer Großmutter rühren — im Gasthaus „Zum Silberbach“, zweihundert Meter bachaufwärts. Dreißig Jahre später kocht sie in der alten Mühle nebenan.</p>
+      <ol class="timeline">
+        <li class="reveal"><span>1994</span><p>Großmutter Hedwig führt das Gasthaus „Zum Silberbach“. Clara steht auf einem Hocker am Holzherd.</p></li>
+        <li class="reveal"><span>2008</span><p>Ausbildung zur Köchin in Freiburg. Erste Sammeltouren mit dem Förster Anton Riesterer.</p></li>
+        <li class="reveal"><span>2012 – 2017</span><p>Kopenhagen, San Sebastián, Straßburg. In Kopenhagen lernt sie den Sommelier Jonas Weißhaar kennen.</p></li>
+        <li class="reveal"><span>2018</span><p>Clara und Jonas kaufen die verfallene Silbermühle von 1847 — und bauen ein Jahr lang selbst mit.</p></li>
+        <li class="reveal"><span>2019</span><p>Eröffnung mit 24 Plätzen. Auf der ersten Karte: Hedwigs Rehragout, neu gedacht.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GASTGEBER ================= -->
+<section class="hosts" id="menschen">
+  <div class="wrap hosts__head">
+    <p class="eyebrow reveal">Die Gastgeber</p>
+    <h2 class="h2" data-split>Zwei Menschen,<br><em>ein Abend.</em></h2>
+  </div>
+  <div class="wrap hosts__grid">
+    <article class="host">
+      <div class="host__img" data-clip><img src="assets/img/chef-clara.webp" alt="Porträt von Küchenchefin Clara Sondermann in dunkler Kochjacke" width="1080" height="1440" loading="lazy" data-parallax="0.1"><span class="kibild" aria-hidden="true">KI-Bild</span></div>
+      <div class="host__body">
+        <p class="host__role">Küchenchefin &amp; Inhaberin</p>
+        <h3 class="host__name">Clara<br>Sondermann</h3>
+        <p>Kocht seit 2019 im SILBERFELD. Sammelt zweimal pro Woche selbst im Wald hinter dem Haus und kennt jeden der 14 Partnerhöfe beim Vornamen.</p>
+        <blockquote>„Ich will, dass man nach dem Essen Lust auf einen Spaziergang hat.“</blockquote>
+      </div>
+    </article>
+    <article class="host host--offset">
+      <div class="host__img" data-clip><img src="assets/img/sommelier-jonas.webp" alt="Porträt von Sommelier Jonas Weißhaar mit einem Glas Rotwein im Gewölbekeller" width="1080" height="1440" loading="lazy" data-parallax="0.1"><span class="kibild" aria-hidden="true">KI-Bild</span></div>
+      <div class="host__body">
+        <p class="host__role">Sommelier &amp; Gastgeber</p>
+        <h3 class="host__name">Jonas<br>Weißhaar</h3>
+        <p>Führt den Service und den Gewölbekeller mit 640 Positionen — Schwerpunkt Baden, Elsass und Jura. Seine alkoholfreie Begleitung entsteht aus Tannenspitzen, Quitte und Tee.</p>
+        <blockquote>„Der beste Wein des Abends ist der, über den Sie am nächsten Tag noch reden.“</blockquote>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= MENÜ (horizontal) ================= -->
+
+<section class="courses light" id="menue" aria-label="Das Menü">
+  <div class="courses__pin">
+    <div class="courses__intro">
+      <p class="eyebrow">Menü · Winter 2026/27</p>
+      <h2 class="h2" data-split>Sieben Gänge.<br><em>Ein Wald.</em></h2>
+      <p class="lead">Das Menü wechselt mit dem, was draußen wächst. Vegetarische Begleitung auf Anfrage.</p>
+      <dl class="prices" data-iv-group><div><dt>Menü in sieben Gängen</dt><dd>245&nbsp;€</dd></div><div><dt>Weinbegleitung</dt><dd>145&nbsp;€</dd></div><div><dt>Alkoholfreie Begleitung</dt><dd>95&nbsp;€</dd></div></dl>
+    </div>
+    <div class="courses__track">
+      <article class="course course--text"><span class="course__n">01</span><h3>Brot &amp; Butter</h3><p>Sauerteig aus Dinkel vom Dreisamtal, Nussbutter, Salz aus dem eigenen Fichtenrauch.</p></article>
+      <article class="course"><div class="course__img"><img src="assets/img/course-trout.webp" alt="Geräucherte Schwarzwaldforelle mit Buttermilch und Fichtenöl" width="1440" height="1080" loading="lazy"><span class="kibild" aria-hidden="true">KI-Bild</span></div><span class="course__n">02</span><h3>Forelle <em>· Fichte · Buttermilch</em></h3><p>Bachforelle aus dem Glottertal, kalt geräuchert.</p></article>
+      <article class="course"><div class="course__img"><img src="assets/img/course-beet.webp" alt="Salzgebackene Rote und Gelbe Bete mit Holunder und Haselnuss" width="1440" height="1080" loading="lazy"><span class="kibild" aria-hidden="true">KI-Bild</span></div><span class="course__n">03</span><h3>Bete <em>· Holunder · Haselnuss</em></h3><p>Zwölf Stunden im Salzteig, hauchdünn geschnitten.</p></article>
+      <article class="course course--text"><span class="course__n">04</span><h3>Kartoffel, Heu &amp; Trüffel</h3><p>Bamberger Hörnchen im Heu gegart, Wintertrüffel aus dem Markgräflerland.</p></article>
+      <article class="course"><div class="course__img"><img src="assets/img/course-venison.webp" alt="Rehrücken mit Wacholderjus, Selleriepüree und gegrilltem Lauch" width="1440" height="1080" loading="lazy"><span class="kibild" aria-hidden="true">KI-Bild</span></div><span class="course__n">05</span><h3>Reh <em>· Wacholder · Sellerie</em></h3><p>Aus der Jagd am Schauinsland, über Buchenglut.</p></article>
+      <article class="course course--text"><span class="course__n">06</span><h3>Käse vom Berg</h3><p>Drei Bergkäse aus dem Münstertal, Birnenbrot, Tannenhonig.</p></article>
+      <article class="course"><div class="course__img"><img src="assets/img/course-dessert.webp" alt="Neu gedachte Schwarzwälder Kirsch: Schokoladenkuppel, Kirschgel und Kirschwassercreme" width="1440" height="1080" loading="lazy"><span class="kibild" aria-hidden="true">KI-Bild</span></div><span class="course__n">07</span><h3>Kirsche <em>· Kakao · Kirschwasser</em></h3><p>Die Schwarzwälder Kirschtorte, neu gedacht.</p></article>
+      <a class="course course--cta" href="#reservierung"><span>Ihren Abend<br>reservieren</span><i class="ba__arr" aria-hidden="true"></i></a>
+    </div>
+  </div>
+  <p class="wrap courses__note">Hinweis zu Allergenen nach LMIV: Informationen zu den 14 Hauptallergenen erhalten Sie jederzeit von unserem Service — schriftlich oder mündlich. Bitte nennen Sie uns Unverträglichkeiten schon bei der Reservierung.</p>
+</section>
+
+<!-- ================= TEAM ================= -->
+<section class="team light" id="team">
+  <div class="team__hero" data-clip>
+    <img src="assets/img/team.webp" alt="Das Küchenteam des SILBERFELD lacht nach dem Service gemeinsam am Holzpass" width="1920" height="1080" loading="lazy" data-parallax="0.1"><span class="kibild" aria-hidden="true">KI-Bild</span>
+    <div class="team__caption"><p class="eyebrow">Das Team</p><h2 class="h2" data-split>Elf Menschen.<br><em>Ein Teller.</em></h2></div>
+  </div>
+  <div class="wrap team__grid">
+    <p class="lead reveal team__intro">Niemand kocht hier allein. Unsere Küche arbeitet ohne Hierarchie-Gebrüll, mit Viertagewoche und gemeinsamem Familienessen um 17 Uhr — für das Team genauso wichtig wie das Menü für Sie.</p>
+    <article class="member reveal"><div class="member__img"><img src="assets/img/souschef-deniz.webp" alt="Porträt von Souschef Deniz Aksoy vor dem Holzofen" width="1080" height="1440" loading="lazy"><span class="kibild" aria-hidden="true">KI-Bild</span></div><h3>Deniz Aksoy</h3><p class="member__role">Souschef · Herr über das Feuer</p><p>Kam 2020 aus Istanbul über Berlin. Verantwortlich für Glut, Rauch und den Rehrücken.</p></article>
+    <article class="member reveal"><div class="member__img"><img src="assets/img/patissiere-lea.webp" alt="Porträt von Patissière Lea Hummel beim Bestäuben eines Desserts mit Kakao" width="1080" height="1440" loading="lazy"><span class="kibild" aria-hidden="true">KI-Bild</span></div><h3>Lea Hummel</h3><p class="member__role">Patissière</p><p>Bäckt jeden Morgen das Dinkelbrot und hat die Schwarzwälder Kirsch neu erfunden.</p></article>
+    <article class="member reveal"><div class="member__img"><img src="assets/img/kitchen-pass.webp" alt="Clara Sondermann setzt am Pass mit der Pinzette ein Kraut auf den Teller" width="1209" height="1612" loading="lazy"><span class="kibild" aria-hidden="true">KI-Bild</span></div><h3>Am Pass</h3><p class="member__role">Jeden Abend ab 19 Uhr</p><p>Jeder Teller geht über Claras Hände. Wer möchte, sitzt direkt daneben — am Tisch am Pass.</p></article>
+  </div>
+</section>
+
+<!-- ================= RAUM ================= -->
+<section class="room" id="raum">
+  <div class="room__media" data-clip><img src="assets/img/dining-room.webp" alt="Gastraum mit gedeckten Tischen, alten Holzbalken, Kamin und Blick in den Tannenwald" width="2048" height="1152" loading="lazy" data-parallax="0.14"><span class="kibild" aria-hidden="true">KI-Bild</span></div>
+  <div class="wrap room__body">
+    <div><p class="eyebrow reveal">Der Raum</p><h2 class="h2" data-split>Ein Haus aus 1847.<br><em>Ein Feuer, das nie ausgeht.</em></h2></div>
+    <p class="lead reveal">Die ehemalige Silbermühle am Bach: alte Eichenbalken, eine Wand aus Schwarzwaldgranit, ein offener Kamin. Sechs Tische, genug Abstand für leise Gespräche.</p>
+  </div>
+  <div class="wrap stats">
+    <div class="stat reveal"><b data-count="24">24</b><span>Plätze</span></div>
+    <div class="stat reveal"><b data-count="7">7</b><span>Gänge</span></div>
+    <div class="stat reveal"><b data-count="14">14</b><span>Partnerhöfe</span></div>
+    <div class="stat reveal"><b data-count="1847">1847</b><span>erbaut als Mühle</span></div>
+  </div>
+</section>
+
+<!-- ================= GÄSTE ================= -->
+<section class="guests" id="gaeste">
+  <div class="wrap guests__grid">
+    <div class="guests__media" data-clip><img src="assets/img/guests.webp" alt="Gäste lachen am Tisch, während Jonas einen Gang serviert; im Hintergrund der Kamin" width="1728" height="1296" loading="lazy" data-parallax="0.1"><span class="kibild" aria-hidden="true">KI-Bild</span></div>
+    <div class="guests__body">
+      <p class="eyebrow reveal">Unsere Gäste</p>
+      <h2 class="h2" data-split>Was bleibt,<br><em>sind Geschichten.</em></h2>
+      <div class="quotes">
+        <figure class="quote is-active"><blockquote>„Wir kamen zum Hochzeitstag und gingen mit dem Rezept für Hedwigs Rehragout. Clara hat es uns einfach aufgeschrieben.“</blockquote><figcaption><b>Martina &amp; Peter K.</b> aus Emmendingen</figcaption></figure>
+        <figure class="quote"><blockquote>„Der Abend am Pass war das Ehrlichste, was ich in einem Sternerestaurant erlebt habe. Man hört die Küche atmen.“</blockquote><figcaption><b>Sophie R.</b> aus Basel</figcaption></figure>
+        <figure class="quote"><blockquote>„Jonas hat uns einen Gutedel eingeschenkt, von dem wir noch nie gehört hatten. Wir fahren jetzt jedes Jahr zum Winzer.“</blockquote><figcaption><b>Thomas &amp; Elif B.</b> aus Karlsruhe</figcaption></figure>
+      </div>
+      <div class="quotes__nav" role="tablist" aria-label="Gästestimmen"><button aria-label="Stimme 1" class="is-active"></button><button aria-label="Stimme 2"></button><button aria-label="Stimme 3"></button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DER ABEND ================= -->
+<section class="process light" id="abend">
+  <div class="wrap process__grid">
+    <div class="process__side">
+      <p class="eyebrow reveal">Der Abend</p>
+      <h2 class="h2" data-split>Vier Stunden,<br><em>die vergehen wie eine.</em></h2>
+      <div class="process__num" aria-hidden="true"><span id="procNum">18:30</span></div>
+    </div>
+    <ol class="steps" data-iv-group>
+      <li class="step" data-time="18:30"><span class="step__n">18:30</span><h3>Ankommen am Kamin</h3><p>Ein Glas Winzersekt aus Ihringen und drei kleine Bissen, während draußen die Dämmerung in den Wald fällt.</p></li>
+      <li class="step" data-time="19:00"><span class="step__n">19:00</span><h3>Das Menü beginnt</h3><p>Sieben Gänge, jeder vom Koch oder der Köchin selbst an den Tisch gebracht und erklärt — so knapp oder ausführlich, wie Sie mögen.</p></li>
+      <li class="step" data-time="21:00"><span class="step__n">21:00</span><h3>Ein Besuch am Pass</h3><p>Zwischen Hauptgang und Käse laden wir Sie in die Küche ein. Wer möchte, setzt das letzte Kraut selbst.</p></li>
+      <li class="step" data-time="22:30"><span class="step__n">22:30</span><h3>Digestif im Gewölbe</h3><p>Brände aus kleinen Brennereien des Schwarzwalds, Pralinen aus der eigenen Patisserie. Das Taxi rufen wir Ihnen gern.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq light" id="fragen">
+  <div class="wrap faq__grid">
+    <div><p class="eyebrow reveal">Gut zu wissen</p><h2 class="h2" data-split>Fragen<br><em>vor dem Abend.</em></h2></div>
+    <div class="faq__list">
+      <details class="reveal"><summary>Gibt es einen Dresscode?</summary><p>Nein. Kommen Sie, wie Sie sich wohlfühlen — viele unserer Gäste kommen direkt vom Wandern.</p></details>
+      <details class="reveal"><summary>Kochen Sie auch vegetarisch?</summary><p>Ja, das gesamte Menü gibt es auf Wunsch vegetarisch. Bitte geben Sie es bei der Reservierung an, damit wir planen können.</p></details>
+      <details class="reveal"><summary>Wie gehen Sie mit Allergien um?</summary><p>Wir passen jeden Gang an, sofern wir es vorher wissen. Informationen zu den 14 Hauptallergenen nach LMIV liegen schriftlich aus; unser Service gibt jederzeit Auskunft.</p></details>
+      <details class="reveal"><summary>Sind Kinder willkommen?</summary><p>Ab 10 Jahren sehr gern, mit einem verkürzten Menü in vier Gängen zum halben Preis.</p></details>
+      <details class="reveal"><summary>Wie komme ich hin?</summary><p>Mit der Straßenbahn Linie 1 bis „Silberbach“ (fiktiv), dann acht Minuten zu Fuß. Vier Parkplätze am Haus, Ladesäule inklusive.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GUTSCHEINE ================= -->
+<section class="voucher" id="gutscheine">
+  <div class="wrap voucher__grid">
+    <div>
+      <p class="eyebrow reveal">Gutscheine</p>
+      <h2 class="h2" data-split>Einen Abend<br><em>verschenken.</em></h2>
+    </div>
+    <div class="voucher__body reveal">
+      <p class="lead">Als Menügutschein für zwei Personen oder als Wertgutschein ab 100&nbsp;€ — auf Büttenpapier gedruckt, versiegelt und drei Jahre gültig.</p>
+      <a class="btn ba btn--ghost-dark" href="#reservierung" data-topic="Gutschein" data-magnetic><span>Gutschein anfragen</span><i class="ba__arr" aria-hidden="true"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESERVIERUNG ================= -->
+<section class="contact light" id="kontakt">
+  <div class="wrap contact__grid">
+    <div>
+      <p class="eyebrow reveal">Reservierung</p>
+      <h2 class="h2" data-split>Tisch<br><em>reservieren.</em></h2>
+      <p class="lead reveal contact__lead">Wählen Sie Ihren Wunschabend. Wir bestätigen Ihre Anfrage innerhalb von 24 Stunden persönlich per E-Mail.</p>
+      <div class="contact__info reveal">
+        <div><h4>Adresse</h4><p>SILBERFELD<br>Am Silberbach 7<br>79098 Freiburg i. Br.</p></div>
+        <div><h4>Öffnungszeiten</h4><p>Mi – Sa ab 18:30 Uhr<br>So Mittagsmenü 12 Uhr<br>Mo &amp; Di Ruhetag</p></div>
+        <div><h4>Direkt</h4><p><a href="#" data-demo>+49 761 000 0000</a><br><a href="#" data-demo>tisch@silberfeld.example</a></p></div>
+      </div>
+    </div>
+    <form class="form reveal" id="reservierung" novalidate aria-label="Reservierungsanfrage (Demo)">
+      <div class="form__row"><label><span>Name</span><input name="name" autocomplete="name" required></label><label><span>E-Mail</span><input name="email" type="email" autocomplete="email" required></label></div>
+      <div class="form__row form__row--3">
+        <label><span>Datum</span><input name="date" type="date" required></label>
+        <label><span>Uhrzeit</span><select name="time"><option>18:30 Uhr</option><option>19:00 Uhr</option><option>19:30 Uhr</option><option>Sonntag 12:00 Uhr</option></select></label>
+        <label><span>Personen</span><select name="guests"><option>2</option><option>1</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7 – 8 (auf Anfrage)</option></select></label>
+      </div>
+      <div class="form__row"><label><span>Telefon (optional)</span><input name="tel" type="tel" autocomplete="tel"></label>
+        <label><span>Anlass</span><select name="topic" id="topic"><option>Abendessen</option><option>Tisch am Pass</option><option>Geburtstag / Jahrestag</option><option>Gutschein</option><option>Geschäftsessen</option></select></label></div>
+      <label><span>Allergien &amp; Unverträglichkeiten</span><textarea name="allergies" rows="3" placeholder="z. B. Nüsse, Laktose, vegetarisch"></textarea></label>
+      <label class="form__check"><input type="checkbox" name="dsgvo" required><span>Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und willige ein, dass meine Angaben – einschließlich freiwilliger Angaben zu Allergien – zur Bearbeitung der Reservierung verarbeitet werden.</span></label>
+      <p class="form__policy">Stornierungen sind bis 72 Stunden vorher kostenfrei. Bei späterer Absage oder Nichterscheinen berechnen wir 120&nbsp;€ pro Person (siehe <a href="agb.html">AGB</a>).</p>
+      <button class="btn ba btn--primary" type="submit" data-magnetic><span>Tisch anfragen</span><i class="ba__arr" aria-hidden="true"></i></button>
+      <p class="form__note" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+
+<footer class="cl" id="abspann" data-cl>
+  <div class="cl__stage">
+    <p class="cl__word" aria-hidden="true"><span>Silberfeld</span></p>
+    <i class="cl__steam" aria-hidden="true"></i><i class="cl__steam" aria-hidden="true"></i><i class="cl__steam" aria-hidden="true"></i>
+    <div class="cl__dome" aria-hidden="true"><i class="cl__shine"></i><i class="cl__knob"></i></div>
+    <button class="cl__lift" type="button" aria-label="Glocke anheben">Glocke anheben</button>
+  </div>
+  <div class="cl__panel">
+    <div class="cl__cta">
+      <p class="cl__claim">Der Tisch ist gedeckt.<br><em>Fehlen nur noch Sie.</em></p>
+      <a class="btn ba btn--primary btn--xl" href="#reservierung" data-magnetic><span>Tisch reservieren</span><i class="ba__arr" aria-hidden="true"></i></a>
+    </div>
+    <nav class="cl__nav" aria-label="Footer">
+      <div><h4>Restaurant</h4><a href="#teller">Der Teller</a><a href="#zutaten">Die Zutaten</a><a href="#menue">Menü</a><a href="#menschen">Menschen</a><a href="#gutscheine">Gutscheine</a></div>
+      <div><h4>Kontakt</h4><a href="#" data-demo>+49 761 000 0000</a><a href="#" data-demo>tisch@silberfeld.example</a><span>Am Silberbach 7<br>79098 Freiburg i. Br.</span></div>
+      <div><h4>Öffnungszeiten</h4><span class="cl__status" id="clStatus">Mi – Sa ab 18:30 Uhr</span><span>So Mittagsmenü 12 Uhr<br>Mo &amp; Di Ruhetag</span></div>
+      <div><h4>Rechtliches</h4><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a><span class="cl__motion" id="motionHost"></span></div>
+    </nav>
+    <div class="cl__bottom"><span>© 2026 SILBERFELD Gastronomie GmbH · fiktives Restaurant, Demo-Website</span><span>Alle Namen, Höfe und Preise sind erfunden.</span></div>
+  </div>
+</footer>
+
+<noscript><style>.preloader{display:none}.stage{height:auto}.stage__sticky{position:relative;height:auto}.stage__fallback{opacity:1;position:relative;height:100svh}.chapters{position:static}.chapter{position:relative!important;opacity:1!important;visibility:visible!important;left:auto!important;right:auto!important;top:auto!important;margin:40px auto}.zt{position:relative;opacity:1;visibility:visible}.cl__dome{display:none}</style></noscript>
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/indiv.js"></script>
+<script src="assets/js/kibild.js" defer></script>
+<script defer src="assets/js/opening.js"></script>
+
+<script defer src="assets/js/touch.js"></script>
+<script defer src="assets/js/continuity.js"></script>
+<script defer src="assets/js/pace.js"></script>
+<script defer src="assets/js/flight.js"></script>
+<script defer src="assets/js/bridge.js"></script>
+<script src="film/motion.js"></script><link rel="stylesheet" href="film/adapt.css"><script src="film/adapt.js"></script><link rel="stylesheet" href="film/reader.css"><script src="film/reader.js"></script></body>
+</html>

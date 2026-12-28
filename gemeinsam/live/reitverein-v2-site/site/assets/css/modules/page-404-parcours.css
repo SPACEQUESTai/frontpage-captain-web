@@ -1,0 +1,11 @@
+/* page-404-parcours v1 — Farben über --pc-* am [data-pc] */
+.pc{position:relative}
+.pc__field{position:relative;width:100%;aspect-ratio:16/8;border-radius:18px;overflow:hidden;background:var(--pc-sky,#3a2c22);cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.pc__field:focus-visible{outline:3px solid var(--pc-pole,#f2ece1);outline-offset:4px}
+.pc__field canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pc__bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-top:14px}
+.pc__go{min-width:160px}
+.pc__go[disabled]{opacity:.5;cursor:default}
+.pc__status{margin-top:8px;min-height:1.5em}
+@media (max-width:560px){.pc__field{aspect-ratio:4/3}.pc__go{flex:1 1 100%}}
+@media (orientation:landscape) and (max-height:500px){.pc__field{aspect-ratio:21/8}}

@@ -1,0 +1,20 @@
+/* physio-v2 | opening */
+#hero .hero__lead{color:#1d1938;text-wrap:pretty}
+#hero .hero__title{text-shadow:0 1px 3px #f2f1f8}
+#hero .hero__brand{color:#1b1930}
+#hero .hero__sub{letter-spacing:.075em}
+@media(max-width:960px),(max-height:640px){#hero .opening-ink{display:none}}
+
+svg.opening-ink{position:absolute;pointer-events:none;display:block;aspect-ratio:3;max-width:100%;height:auto;overflow:visible;color:#353384;top:42%;width:32%;left:34%;opacity:.48;rotate:90deg}
+@media (prefers-reduced-motion:no-preference) {
+ .opening-live .opening-ink path {stroke-dasharray:1;animation:ink-on 1.7s cubic-bezier(.27,.53,.2,1) var(--ink-delay) backwards}
+ @keyframes ink-on {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+}
+@supports (animation-timeline: scroll(root block)) {
+ @media (prefers-reduced-motion:no-preference) {
+  @keyframes opening-0 { from{translate:0 0}to{translate:-1.6vw 0} }
+  .opening-live #hero .hero__title {animation:opening-0 auto linear both;animation-timeline:scroll(root block);animation-range:0px 52svh}
+  @keyframes opening-1 { from{translate:0 0}to{translate:1.6vw 0} }
+  .opening-live #hero .hero__lead {animation:opening-1 auto linear both;animation-timeline:scroll(root block);animation-range:0px 52svh}
+ }
+}

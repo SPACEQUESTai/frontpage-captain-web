@@ -1,0 +1,6 @@
+/* footer-ziernaegel v1 */
+.zn [data-zn-panel]{position:relative;border-radius:22px;overflow:hidden;background:#5a2a12;aspect-ratio:16/6.2;min-height:210px;touch-action:pan-y;cursor:crosshair;box-shadow:0 30px 60px -30px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,220,170,.12)}
+.zn [data-zn-panel]:focus-visible{outline:3px solid var(--zn-focus,#f4efe8);outline-offset:4px}
+.zn canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media (max-width:640px){.zn [data-zn-panel]{aspect-ratio:16/8.4;min-height:170px}}
+.zn [data-zn-panel]{width:100%;max-width:100%;box-sizing:border-box}

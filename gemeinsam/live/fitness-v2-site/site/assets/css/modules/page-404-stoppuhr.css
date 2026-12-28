@@ -1,0 +1,24 @@
+/* page-404-stoppuhr v1 — Variablen: --sw-fg, --sw-bg, --sw-mute, --sw-accent, --sw-mono */
+.sw{--sw-fg:#eceae4;--sw-bg:#09090a;--sw-mute:rgba(236,234,228,.4);--sw-accent:#ff5a1f;color:var(--sw-fg);text-align:center}
+.sw__dial{position:relative;width:min(88%,420px);margin:0 auto;aspect-ratio:1;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.sw__dial svg{width:100%;height:100%;overflow:visible}
+.sw__ring{fill:none;stroke:var(--sw-fg);stroke-width:2.5}
+.sw__crown{fill:var(--sw-fg)}
+.sw__tick{stroke:var(--sw-mute);stroke-width:1.4}
+.sw__tick--big{stroke:var(--sw-fg);stroke-width:2.4}
+.sw__target{stroke:var(--sw-fg);stroke-width:5;stroke-linecap:square}
+.sw__tlabel{font:600 15px var(--sw-mono,'JetBrains Mono',ui-monospace,monospace);fill:var(--sw-fg)}
+.sw__arc{fill:none;stroke:var(--sw-fg);stroke-width:6;opacity:.25}
+.sw__hand{stroke:var(--sw-fg);stroke-width:3;stroke-linecap:round}
+.sw__hub{fill:var(--sw-fg)}
+.sw__digits{position:absolute;left:0;right:0;top:58%;font:600 clamp(40px,9vw,64px)/1 var(--sw-mono,'JetBrains Mono',ui-monospace,monospace);font-variant-numeric:tabular-nums;letter-spacing:-.02em;transition:filter .4s,opacity .4s}
+.sw__digits small{font-size:.4em;margin-left:4px;opacity:.6}
+.sw.is-blind .sw__digits{filter:blur(10px);opacity:.35}
+.sw.is-blind .sw__hand,.sw.is-blind .sw__arc{opacity:0}
+.sw.is-hit .sw__target{stroke:var(--sw-accent)}
+.sw__btn{min-width:180px;min-height:56px;margin-top:18px;padding:0 28px;border-radius:4px;border:1.5px solid var(--sw-fg);background:transparent;color:var(--sw-fg);font:700 18px/1 inherit;font-family:inherit;cursor:pointer;transition:background .25s,color .25s}
+.sw__btn:hover{background:var(--sw-fg);color:var(--sw-bg)}
+.sw.is-run .sw__btn{background:var(--sw-fg);color:var(--sw-bg)}
+.sw__status{min-height:3em;margin:16px auto 0;max-width:30em;font-size:17px;line-height:1.45}
+.sw__best{margin:6px 0 0;font:500 13px/1.4 var(--sw-mono,'JetBrains Mono',ui-monospace,monospace);letter-spacing:.04em;text-transform:uppercase;opacity:.7}
+@media (prefers-reduced-motion:reduce){.sw__digits{transition:none}}

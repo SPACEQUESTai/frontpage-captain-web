@@ -1,0 +1,16 @@
+/* Premium-Pass 13.12. – SALZGANG */
+@media (max-width:640px){
+  .letter,.team,.cellar,.book,.visit{padding-top:72px!important;padding-bottom:72px!important}
+  .letter .notebook{margin-top:72px!important}
+  .stage{height:400vh}
+  .kin{height:170vh}
+  .menu{height:470vh}
+  /* Team: Küchenchef groß, die vier anderen als Zweierreihe */
+  .team__grid{grid-template-columns:1fr 1fr!important;gap:28px 14px!important}
+  .team__grid .person--lead{grid-column:1 / -1}
+  .team__grid .person:not(.person--lead) img{aspect-ratio:4/5!important;height:auto!important;object-fit:cover;object-position:50% 25%}
+  .team__grid .person:not(.person--lead) h3{font-size:20px!important;line-height:1.15!important}
+}
+@media (max-width:359px){ .team__grid{grid-template-columns:1fr!important} }
+@media (prefers-reduced-motion:reduce){ .kin,.menu{height:auto!important} }
+@media (max-width:640px){ .team__grid .person:not(.person--lead) .kibild{top:auto!important;bottom:34px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important} }

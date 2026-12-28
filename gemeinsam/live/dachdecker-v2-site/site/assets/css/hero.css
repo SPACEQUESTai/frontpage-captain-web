@@ -1,0 +1,9 @@
+/* Ridge shadows and a slate-blue plane under the gable. */
+.hero .hero__bg img{filter:contrast(1.075) saturate(1.16)}
+.hero .hero__shade{background:linear-gradient(180deg,#07152ce6 0%,#10193459 23%,transparent 46%)!important}
+.hero .hero__in{background-color:#14263af5;background-image:repeating-linear-gradient(90deg,#d9e7fb09 0 1px,transparent 1px 11%),linear-gradient(155deg,#445672b8,#081b30a8 72%)}
+.hero .hero__word{text-shadow:0 2px #7085a2,0 8px 21px #061426}
+.hero .hero__trade{color:#ffc99d}
+.hero .hero__tag,.hero .hero__who{color:#f5f6fa}
+.hero .hero__face{border-color:#edb08a}
+.hero .hero__in svg.opening-ink{color:#ffce96}

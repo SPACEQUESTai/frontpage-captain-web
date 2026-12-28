@@ -1,0 +1,11 @@
+/* Nachtschicht 13.12. – Feinschliff Scrolllänge & Ablauf */
+@media (max-width:600px){
+  /* Menschen am Handy: Porträt links, Text rechts – statt vier bildschirmhoher Karten */
+  .pp:not(.pp--big){flex-direction:row;align-items:stretch;position:relative}
+  .pp:not(.pp--big) img{width:118px;flex:0 0 118px;aspect-ratio:auto;height:auto;min-height:168px}
+  .pp:not(.pp--big) .pp__t{padding:14px 16px 16px;gap:6px}
+  .pp:not(.pp--big) h3{font-size:24px}
+}
+.pp__f,.board2__free{font-size:17px}
+/* Regel: Termin-CTA im ersten Handy-Bildschirm – Reitbahn-Bild am Handy etwas flacher (3:4 → 5:4) */
+@media (max-width:560px) and (orientation:portrait){.hero__media{aspect-ratio:5/4!important}.hero__media img{object-position:50% 40%}}

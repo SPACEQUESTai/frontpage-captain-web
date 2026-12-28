@@ -1,0 +1,22 @@
+/* blauewelle | opening */
+#top .hero__wm .wm,#top .hero__h,#top .hero__ctas{opacity:1!important;visibility:visible!important}
+#top .hero__pillar{background-color:#deefeb;box-shadow:inset 7px 0 #25888f,inset 10px 0 #74b6b5}
+#top .hero__media{overflow:hidden}
+#top .hero__media img{filter:saturate(.92) contrast(1.08)}
+@media(min-width:901px){#top .hero__h{color:#082c3e;text-shadow:0 0 18px #f2fffc,0 1px 5px #f2fffc} .nav:not(.is-scrolled){background:linear-gradient(#e2f5f2e8,#e2f5f24d)}}
+
+svg.opening-ink{position:absolute;pointer-events:none;display:block;aspect-ratio:3;max-width:100%;height:auto;overflow:visible;color:#b5ffff;bottom:1%;width:44%;left:-6%}
+@media (prefers-reduced-motion:no-preference) {
+ .opening-live .opening-ink path {stroke-dasharray:1;animation:ink-on 1.7s cubic-bezier(.27,.53,.2,1) var(--ink-delay) backwards}
+ @keyframes ink-on {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+}
+@supports (animation-timeline: scroll(root block)) {
+ @media (prefers-reduced-motion:no-preference) {
+  @keyframes opening-0 { from{scale:1;translate:0 0}to{scale:1.09;translate:-2% -2%} }
+  .opening-live #top .hero__media img {animation:opening-0 auto linear both;animation-timeline:scroll(root block);animation-range:0px 90svh}
+  @keyframes opening-1 { from{translate:0 0}to{translate:0 -8svh} }
+  .opening-live #top .hero__wm {animation:opening-1 auto linear both;animation-timeline:scroll(root block);animation-range:0px 85svh}
+  @keyframes opening-2 { from{translate:0 0}to{translate:22% -.35rem} }
+  .opening-live #top .opening-ink {animation:opening-2 auto linear both;animation-timeline:scroll(root block);animation-range:0px 85svh}
+ }
+}

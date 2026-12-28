@@ -1,0 +1,56 @@
+/* Time-based transitions finish even if the finger or wheel stops between two native opacity keys. */
+[data-read-film].cf-show.cf-reading-on [data-read-cue] {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: opacity 90ms ease-out, visibility 0s 90ms !important;
+}
+[data-read-film].cf-show.cf-reading-on [data-read-cue].cf-reading {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transition: opacity 145ms ease-out 90ms, visibility 0s 90ms !important;
+}
+/* Drop only the inline GSAP entry offset. More specific !important art direction still wins. */
+:where([data-read-film].cf-show.cf-reading-on [data-read-cue="plate"]) {
+  transform: none !important;
+}
+:where([data-read-film].cf-show.cf-reading-on [data-read-cue="plate"][style*="-50%"]) {
+  transform: translateY(-50%) !important;
+}
+[data-read-film].cf-show.cf-reading-on[data-read-side] {
+  --chap: 1 !important;
+}
+@media(min-width:761px) and (min-height:501px) {
+  [data-read-film="hotel-v2-site"].cf-show.cf-reading-on[data-read-side="right"]::before {
+    background: linear-gradient(270deg,rgba(8,11,14,.72),rgba(8,11,14,.35) 34%,transparent 58%);
+  }
+  [data-read-film="zahnarzt-v2-site"].cf-show.cf-reading-on[data-read-side="right"]::before {
+    background: linear-gradient(270deg,rgba(241,245,242,.92),rgba(241,245,242,.6) 32%,transparent 52%);
+  }
+}
+[data-read-film].cf-show.cf-reading-on [data-read-cue="match"] {
+  translate: none !important;
+}
+[data-read-film="riposte-v2-site"].cf-show.cf-reading-on[data-read-side="left"] #top .scrim {
+  --sl: .62 !important;
+  --sr: 0 !important;
+}
+[data-read-film="riposte-v2-site"].cf-show.cf-reading-on[data-read-side="right"] #top .scrim {
+  --sl: 0 !important;
+  --sr: .62 !important;
+}
+[data-read-film].cf-show.cf-reading-on [data-read-cue="street"] > * {
+  transform: none !important;
+}
+[data-read-film].cf-show.cf-reading-on [data-read-cue="sentence"] {
+  transform: translateY(-50%) !important;
+}
+[data-read-film].cf-show.cf-reading-on [data-read-cue="sentence"] .ch {
+  transform: none !important;
+  opacity: 1 !important;
+}
+@media(prefers-reduced-motion:reduce) {
+  [data-read-film].cf-show.cf-reading-on [data-read-cue]:is(.cf-reading,[data-read-cue]) {
+    transition: none !important;
+  }
+}

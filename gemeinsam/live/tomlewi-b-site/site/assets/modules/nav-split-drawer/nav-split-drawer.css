@@ -1,0 +1,11 @@
+/* nav-split-drawer v1 — Variablen: --nsd-a-bg --nsd-a-fg --nsd-b-bg --nsd-b-fg --nsd-dur */
+.nsd{position:fixed;inset:0;z-index:90;display:grid;grid-template-rows:auto 1fr;overflow:auto;overscroll-behavior:contain}
+.nsd[hidden]{display:none}
+.nsd__pane{padding:max(88px,calc(env(safe-area-inset-top) + 76px)) clamp(20px,6vw,48px) 28px;transition:transform var(--nsd-dur,.42s) cubic-bezier(.2,.8,.2,1)}
+.nsd__pane--a{background:var(--nsd-a-bg,#0a0a0a);color:var(--nsd-a-fg,#fff);transform:translateY(-100%)}
+.nsd__pane--b{background:var(--nsd-b-bg,#f4f1eb);color:var(--nsd-b-fg,#0a0a0a);transform:translateY(100%);padding-top:28px;padding-bottom:max(28px,env(safe-area-inset-bottom))}
+.nsd.is-open .nsd__pane{transform:none}
+.nsd a,.nsd button{min-height:44px}
+html.nsd-open{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.nsd__pane{transition:none}}
+html.reduce-motion .nsd__pane{transition:none}

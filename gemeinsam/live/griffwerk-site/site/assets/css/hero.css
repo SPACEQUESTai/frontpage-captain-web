@@ -1,0 +1,13 @@
+/* White chalk in the old spinning hall and a route-colored edge. */
+#top .hero__media img{filter:saturate(1.11) contrast(1.05)}
+#top.hero .hero__shade{background:linear-gradient(180deg,#100f1499 0%,transparent 33%),linear-gradient(5deg,#120f13eb,transparent 58%),linear-gradient(101deg,#24181a9c,transparent 69%)}
+#top.hero .hero__wm{color:#fff8e9;text-shadow:1px 2px #4c2732,2px 3px #a4205b88,0 6px 21px #21170d80}
+#top .hero__h1{color:#fff9ee;letter-spacing:-.043em}
+#top .hero__p{color:#f7ecdf}
+#top .hero__tag{color:#fff6e8}
+#top .hero__now{box-shadow:inset 3px 0 #f54696}
+#top .opening-ink{color:#ff95c4;opacity:.94}
+@media (max-width:740px) and (orientation:portrait){
+ #top .hero__wm .wm{scale:.91 1;transform-origin:left center}
+ #top .hero__tag{line-height:1.28}
+}

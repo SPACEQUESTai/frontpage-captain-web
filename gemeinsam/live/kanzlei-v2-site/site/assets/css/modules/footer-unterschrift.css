@@ -1,0 +1,26 @@
+/* footer-unterschrift v1 — Vertragsblatt mit Unterschriftenlinie im Footer. Variablen: --sg-bg, --sg-fg, --sg-mute, --sg-paper, --sg-ink, --sg-line, --sg-pad */
+.sg{--sg-bg:#14182A;--sg-fg:#F4F1EA;--sg-mute:rgba(244,241,234,.64);--sg-paper:#FBFAF6;--sg-ink:#14182A;--sg-line:rgba(20,24,42,.55);--sg-pad:clamp(20px,4.4vw,64px);
+  background:var(--sg-bg);color:var(--sg-fg);padding:clamp(80px,10vw,150px) max(var(--sg-pad),env(safe-area-inset-right,0px)) clamp(56px,7vw,96px) max(var(--sg-pad),env(safe-area-inset-left,0px));overflow:hidden}
+.sg>*{max-width:1180px;margin-left:auto;margin-right:auto}
+.sg__label{margin-bottom:14px;font:500 13px/1.4 var(--f-m,ui-monospace,monospace);letter-spacing:.1em;text-transform:uppercase;color:var(--sg-mute)}
+.sg__h{margin-top:0;margin-bottom:clamp(28px,4vw,52px);font:360 clamp(44px,7vw,120px)/1 var(--f-d,Georgia,serif);letter-spacing:-.03em}
+.sg__sheet{position:relative;background:var(--sg-paper);color:var(--sg-ink);border-radius:3px;padding:clamp(18px,3vw,40px) clamp(18px,3.4vw,48px) clamp(16px,2.4vw,28px);transform:rotate(-.6deg);box-shadow:0 2px 0 rgba(0,0,0,.08),0 50px 90px -40px rgba(0,0,0,.7);
+  background-image:linear-gradient(180deg,rgba(20,24,42,.035),rgba(20,24,42,0) 30%)}
+.sg__pad{position:relative;height:clamp(170px,24vw,290px);cursor:crosshair;touch-action:none;border-radius:2px;outline-offset:6px}
+.sg__pad canvas{position:absolute;inset:0;display:block;z-index:2}
+.sg__line{position:absolute;left:0;right:0;top:72%;height:1.5px;background:var(--sg-line)}
+.sg__x{position:absolute;left:0;top:72%;transform:translateY(-112%);font:400 clamp(28px,3vw,40px)/1 var(--f-d,Georgia,serif);color:rgba(20,24,42,.5)}
+.sg__meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:6px 0 0;font:500 13px/1.5 var(--f-m,ui-monospace,monospace);letter-spacing:.06em;text-transform:uppercase;color:rgba(20,24,42,.62)}
+.sg__seal{position:absolute;right:clamp(14px,3vw,44px);top:clamp(10px,2vw,26px);width:clamp(84px,10vw,124px);aspect-ratio:1;color:rgba(20,24,42,.42);opacity:0;transform:scale(1.35) rotate(-18deg);transition:opacity .5s,transform .7s cubic-bezier(.2,1.4,.3,1);pointer-events:none;filter:drop-shadow(0 1px 0 rgba(255,255,255,.9)) drop-shadow(0 -1px 0 rgba(20,24,42,.18))}
+.sg__seal svg{width:100%;height:100%;display:block}
+.sg.is-signed .sg__seal{opacity:1;transform:scale(1) rotate(-8deg)}
+.sg__row{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin-top:clamp(22px,3vw,36px)}
+.sg__btn{min-height:48px;padding:0 20px;border-radius:3px;border:1.5px solid var(--sg-fg);background:transparent;color:var(--sg-fg);font:600 16px/1 var(--f-b,system-ui);cursor:pointer;transition:background .25s,color .25s}
+.sg__btn:hover{background:var(--sg-fg);color:var(--sg-bg)}
+.sg__btn--ghost{border-color:rgba(244,241,234,.32)}
+.sg__status{margin:0 auto 0 6px;font-size:17px;color:var(--sg-mute);min-width:12em}
+.sg.is-signed .sg__status{color:var(--sg-fg);font-weight:600}
+.sg__cta{flex:none}
+@media (max-width:620px){.sg__sheet{transform:rotate(-.4deg)}.sg__row{display:grid;grid-template-columns:minmax(0,1fr) auto}.sg__status{grid-column:1/-1;grid-row:1;margin:0 0 4px}.sg__cta{grid-column:1/-1;width:100%}.sg__btn{width:100%}}
+@media (prefers-reduced-motion:reduce){.sg__seal{transition:opacity .2s}}
+html.rm .sg__seal{transition:opacity .2s}

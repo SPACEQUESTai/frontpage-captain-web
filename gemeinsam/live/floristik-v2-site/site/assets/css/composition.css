@@ -1,0 +1,24 @@
+/* Each local background ends at its own section's edge. */
+[data-ground]{isolation:isolate}
+[data-ground="static"]{position:relative}
+[data-ground]>.cf-depth{position:absolute!important;inset:0!important;overflow:hidden!important;overflow:clip!important;width:auto!important;height:auto!important;display:block!important;z-index:-1!important;pointer-events:none!important;contain:strict!important;user-select:none;isolation:isolate;box-sizing:border-box;margin:0!important;padding:0!important;border:none!important;background:transparent!important;filter:none!important;transform:none!important}
+[data-ground]>.cf-depth>.cf-depth-art{display:block!important;position:absolute!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:none!important;border-radius:0!important;pointer-events:none!important;box-shadow:none!important;background:transparent!important;opacity:1!important;transition:none!important;transform-origin:center}
+html.rm [data-ground]>.cf-depth,[data-ground]>.cf-depth[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce),print{[data-ground]>.cf-depth{display:none!important}}
+
+/* Let the wedding picture itself carry the heading into the first consultation. */
+#hochzeit.wedding{--photo-h:clamp(470px,74svh,840px);position:relative;padding-top:0;background:linear-gradient(var(--paper) 0%,var(--plum) calc(var(--photo-h) * .5),var(--plum))}
+#hochzeit>.wrap{display:grid;grid-template-columns:minmax(0,1fr);isolation:isolate}
+#hochzeit #hz-h,#hochzeit .wedding__hero{grid-area:1/1}
+#hochzeit #hz-h{z-index:2;align-self:end;color:#fff9ee;max-width:14em;margin:0 0 clamp(82px,8vw,106px);font-size:clamp(40px,5.25vw,90px);line-height:1.04;text-shadow:0 2px 24px #10081290}
+#hochzeit #hz-h em{color:#f5d6c1;display:block}
+#hochzeit .wedding__hero{position:relative;isolation:isolate;overflow:visible;margin:0}
+#hochzeit .wedding__hero img,#hochzeit .wedding__hero::before{display:block;position:relative;width:min(100vw,1980px);max-width:none;left:50%;margin-left:max(-50vw,-990px);height:var(--photo-h);max-height:none;object-fit:cover;object-position:52% 56%;border-radius:0;aspect-ratio:auto}
+#hochzeit .wedding__hero img{mask-image:linear-gradient(transparent 0%,#0002 4%,#000b 14%,#000 26%,#000 76%,transparent 100%)}
+#hochzeit .wedding__hero::before{content:"";position:absolute;top:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent 23%,#1b112159 50%,#1b1121bf 82%,var(--plum)),linear-gradient(90deg,#1409133b,transparent 83%);mask-image:linear-gradient(transparent 8%,#000 42%)}
+#hochzeit .wedding__hero figcaption{position:absolute;z-index:3;inset:auto 0 20px;color:#eddfdc}
+#hochzeit .wedding__grid{grid-area:2/1;padding-top:clamp(34px,6.6vw,90px)}
+@media(min-width:1980px){#hochzeit .wedding__hero{mask-image:linear-gradient(90deg,transparent,#000 17%,#000 83%,transparent);margin-inline:calc((100% - 1980px)/2)}#hochzeit .wedding__hero figcaption{left:18%}}
+@media(max-width:680px){#hochzeit.wedding{--photo-h:clamp(445px,68svh,660px)}#hochzeit #hz-h{font-size:clamp(34px,9.45vw,55px);margin-bottom:96px}#hochzeit .wedding__hero figcaption{font-size:12px;line-height:1.35}}
+
+#hochzeit .wedding__hero{clip-path:none;min-width:0}#hochzeit.wedding{overflow-x:clip}#hochzeit #hz-h{max-width:min(100%,14em);pointer-events:none}

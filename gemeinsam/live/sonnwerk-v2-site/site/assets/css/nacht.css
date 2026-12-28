@@ -1,0 +1,5 @@
+/* Nachtschicht 13.12. – Feinschliff Scrolllänge & Ablauf */
+/* Plasma- und Käfig-Kapitel hielten länger als ihr Inhalt */
+#plasma{--h:220vh!important}
+#kaefig{--h:200vh!important}
+/* KI-Bild-Marken waren ohne Stil (indiv.css war nicht eingebunden) → eingebunden, Marken sitzen wieder als Pille im Bild */

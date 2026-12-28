@@ -1,0 +1,1 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="#162824"><path id="wing" d="M24 24C10 22 5 19 5 12 5 5 10 2 17 2c5 0 7 11 7 22Z"/><use href="#wing" transform="rotate(90 24 24)"/><use href="#wing" transform="rotate(180 24 24)"/><use href="#wing" transform="rotate(270 24 24)"/></svg>

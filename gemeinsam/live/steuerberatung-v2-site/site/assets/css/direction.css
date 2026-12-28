@@ -1,0 +1,83 @@
+@media(min-width:1000px){html:not(.stage-static):not(.no-webgl) .stage .chapter[data-side]{bottom:4.7svh!important}}
+#schuhkarton .chapter__h{hyphens:none;text-wrap:balance;letter-spacing:-.043em}
+#schuhkarton .stage__head .label{background:#fffaf0;color:#163627;line-height:1.45;padding:5px 10px}
+#schuhkarton .stage__count{background:#fffaf0;color:#153a2c;display:flex;align-items:center;gap:6px}
+#schuhkarton .chapter{background:#fffdf4f7}
+#schuhkarton .cfg{background:#fffdf4f5}
+
+#schuhkarton .kasse{display:none}
+@media(min-width:1000px){#schuhkarton .chapter[data-side]{width:min(395px,31vw)}}
+@media(max-width:999px){#schuhkarton .stage__head .label{font-size:clamp(10px,3vw,13px)}}
+
+
+#schuhkarton #paket{scrollbar-color:#9ea699 #f2ede1}
+@media(min-height:740px) and (min-width:1000px){
+ #schuhkarton #paket{padding:16px 21px;max-height:calc(100svh - var(--nav-h) - 25px);top:calc(50% + var(--nav-h)/2)}
+ #schuhkarton #paket .cfg__h{font-size:clamp(23px,2.1vw,34px);margin-bottom:10px}
+ #schuhkarton #paket .cfg__q{margin-bottom:6px}
+ #schuhkarton #paket .cfg__q legend{margin-bottom:2px}
+ #schuhkarton #paket .cfg__out{margin:8px 0}
+ #schuhkarton #paket .cfg__buy{padding-top:8px;gap:8px}
+ #schuhkarton #paket .cfg__buy .btn{min-height:46px}
+ #schuhkarton #paket .cfg__price b{font-size:26px}
+}
+@media(max-height:752px) and (orientation:portrait),(max-height:510px) and (orientation:landscape){
+ #schuhkarton #paket .chapter__no{display:none}
+ #schuhkarton #paket{padding:11px 12px}
+ #schuhkarton #paket h2{font-size:22px;line-height:1.06;margin-bottom:4px}
+ #schuhkarton #paket .cfg__q{margin-bottom:4px}
+ #schuhkarton #paket .cfg__q legend{font-size:13px;margin:0 0 2px}
+ #schuhkarton #paket :is(.seg,.tog){gap:2px;padding:2px}
+ #schuhkarton #paket :is(.seg,.tog) button{font-size:13px;min-height:37px;padding:0 2px}
+ #schuhkarton #paket .cfg__out{margin:6px 0;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #schuhkarton #paket .cfg__out div{grid-column:auto;padding:5px}
+ #schuhkarton #paket .cfg__out :is(dt,dd){font-size:12px;line-height:1.15;letter-spacing:0;text-transform:none;text-wrap:pretty}
+ #schuhkarton #paket .cfg__buy{padding-top:6px;gap:5px}
+ #schuhkarton #paket .cfg__buy b{font-size:24px}
+ #schuhkarton #paket .cfg__buy a{min-height:43px;padding-block:6px}
+ #schuhkarton #paket .cfg__buy small{font-size:12px;line-height:1.25;margin-top:3px}
+ #schuhkarton .chapter[data-side]{padding:14px 16px;bottom:10px}
+ #schuhkarton .chapter[data-side] p{font-size:15px;line-height:1.36;margin-bottom:6px}
+ #schuhkarton .chapter[data-side] h2{font-size:24px;margin-bottom:6px}
+ #schuhkarton .chapter[data-side] .chapter__spec{font-size:13px;line-height:1.25}
+ #schuhkarton .stage__head{display:none}
+}
+@media(orientation:landscape) and (max-height:510px){
+ #schuhkarton .chapter[data-side]{left:2vw!important;width:40vw;right:auto!important;top:auto;bottom:22px}
+ #schuhkarton #paket{right:1.5vw;left:auto;width:44vw}
+}
+
+
+@media(max-height:752px) and (orientation:portrait),(max-height:510px) and (orientation:landscape){
+ #schuhkarton #paket .tog{grid-template-columns:1.26fr .82fr 1.15fr}
+ #schuhkarton #paket .tog button{grid-column:auto;display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;min-height:44px;font-size:13px;text-align:center;padding:2px}
+ #schuhkarton #paket .tog button::before{position:static;flex:none;margin:0;width:12px;height:12px;border-radius:4px}
+ #schuhkarton #paket .seg--5{grid-template-columns:1fr 1.14fr 1fr}
+ #schuhkarton #paket .seg--5 button{grid-column:auto}
+ #schuhkarton #paket .cfg__out dt{font-family:inherit;font-weight:600;white-space:nowrap;hyphens:none}
+ #schuhkarton #paket .cfg__out div{padding:4px 5px!important}
+ #schuhkarton #paket .cfg__buy a{width:100%}
+}
+@media(max-height:752px) and (orientation:portrait){
+ #schuhkarton #paket{max-height:calc(100svh - var(--nav-h) - 87px)}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #schuhkarton #paket{padding:12px 14px}
+ #schuhkarton #paket .cfg__buy{padding-bottom:8px}
+}
+
+@media(min-aspect-ratio:19/10) and (orientation:landscape){
+ #top .hero__media{top:calc(var(--nav-h) - 6px)!important}
+ #top .hero__frame--wide{top:0}
+ #top .hero__media .hero__ki{bottom:8px;top:auto}
+}
+
+/* V7 | Final scene */
+.footer .foot__word{line-height:1.06;font-kerning:normal;color:#fff8e9;white-space:normal;text-wrap:balance}
+.footer .foot__word em{color:#ff9862;font-style:italic}
+.footer .foot__tag{line-height:1.47;color:#dfede6}
+.footer .foot__grid{column-gap:clamp(22px,3vw,54px);row-gap:30px}
+.footer .foot__grid h3{color:#f4d0b4;letter-spacing:.07em}
+.footer .foot__bottom{color:#c3d5ca;line-height:1.58}
+.footer .foot a:hover{text-decoration:underline;text-underline-offset:.2em}
+@media(min-width:1080px){.footer .foot__grid{grid-template-columns:minmax(0,1.85fr) minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr)}}

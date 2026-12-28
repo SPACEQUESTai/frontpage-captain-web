@@ -1,0 +1,6 @@
+/* Studio · dachdecker-v2-site */
+
+#karriere .karriere__img{isolation:isolate}
+#karriere .karriere__img>.ki-tag{left:16px;top:16px;line-height:1.25;font-size:12px;padding:4px 9px}
+@media(max-width:959px){#karriere .karriere__img{position:relative}}
+.roof .roof__legal{line-height:1.55}

@@ -1,0 +1,8 @@
+#top{background:radial-gradient(ellipse at 50% 45%,transparent 23%,#10091755 86%),linear-gradient(112deg,#45180e57 1%,transparent 44%,#2a123e40 85%)}
+#top .hero__wm{color:#fff3dc;line-height:.886;letter-spacing:-.012em}
+#top .hero__line:last-child{color:#ffa25d;text-shadow:0 6px 38px #f473253b}
+#top .hero__tag{color:#ffe1ba;font-variant-numeric:tabular-nums}
+#top .hero__inner .ph{border:0;border-left:2px solid #ec9753;border-radius:0;padding:1px 0 1px 12px;color:#e5cdc1;background:none}
+#top .hero__cta .btn--glass:not(:hover){background:#100912ad;border-color:#d6b7a792}
+@media(min-width:1050px) and (min-height:690px){#top .hero__wm{font-size:clamp(112px,min(15.15vw,22svh),248px)}}
+@media(max-width:520px){#top .hero__inner .ph{font-size:13px;max-width:31ch}#top .hero__wm{font-size:min(24.25vw,13.4svh)}}

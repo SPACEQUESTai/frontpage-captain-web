@@ -1,0 +1,8 @@
+#stage .stage__vignette{background:linear-gradient(90deg,#e1e5d83d 0%,transparent 42%),linear-gradient(0deg,#f9f0d7fa 0%,#f6ead38f 15%,transparent 36%),linear-gradient(180deg,#ffecd87d,transparent 23%)!important}
+#hero .etikett{background-color:#fff6e2!important;box-shadow:0 3px 0 #ead9b5,0 10px 24px -11px #4f171260,0 34px 40px -29px #4d170d66}
+#hero .hero__wordmark{color:#4d1424;text-shadow:0 1px 0 #fffcf0}
+#hero .hero__title{border-top-color:#71183190;color:#2e2618}
+#hero .hero__lead{color:#211d12;text-shadow:0 0 4px #fff9e6,0 0 9px #fff9e6,0 0 19px #fff9e6;text-wrap:balance}
+#hero .hoehen{opacity:.47}
+@media(min-width:1150px) and (min-height:700px){#hero .etikett{width:min(545px,42vw)}}
+@media(max-width:700px){#stage .stage__vignette{background:linear-gradient(0deg,#f6ebd9ed,transparent 33%),linear-gradient(180deg,#ffeed9a3,transparent 31%)!important}}

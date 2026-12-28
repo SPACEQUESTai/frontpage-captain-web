@@ -1,0 +1,12 @@
+/* fx-letter-photo v1 — Variablen: --flp-base (Grundfarbe der Buchstaben), --flp-dur */
+@property --flp-on{syntax:'<number>';inherits:false;initial-value:0}
+.flp{margin:0;white-space:nowrap;line-height:.8;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.flp [data-img]{display:inline-block;--flp-on:0;transition:--flp-on var(--flp-dur,.45s) ease,transform .45s cubic-bezier(.2,.8,.2,1);
+  color:var(--flp-base,#1b1a1e)}
+.flp--js [data-img]{color:transparent;-webkit-background-clip:text;background-clip:text;
+  background-image:linear-gradient(rgb(from var(--flp-base,#1b1a1e) r g b / calc(1 - var(--flp-on))),rgb(from var(--flp-base,#1b1a1e) r g b / calc(1 - var(--flp-on)))),var(--flp-img);
+  background-size:cover;background-position:center}
+.flp [data-img].is-on{--flp-on:1;transform:translateY(-3%)}
+.flp--all [data-img]{--flp-on:.55}
+.flp--lit [data-img]{--flp-on:1}
+@supports not (color:rgb(from red r g b)){.flp--js [data-img]{background-image:var(--flp-img);opacity:calc(.25 + var(--flp-on) * .75)}}

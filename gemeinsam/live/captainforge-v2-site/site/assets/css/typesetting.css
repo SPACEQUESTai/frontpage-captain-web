@@ -1,0 +1,8 @@
+:where(main,footer) :is(p,li,blockquote,figcaption){text-wrap:pretty} :is(a,button,input,summary,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:3px}.wlogo,.world h3{hyphens:auto;overflow-wrap:anywhere} @media(max-width:420px){.world{min-width:0}.world small{overflow-wrap:anywhere}}
+
+/* Exhibition typography */
+@media(max-width:370px){
+  .worlds__grid{grid-template-columns:1fr}
+  .worlds__grid .world{min-height:260px}
+  .worlds__grid .world__body{padding:18px}
+}

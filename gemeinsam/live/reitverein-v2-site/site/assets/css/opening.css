@@ -1,0 +1,15 @@
+/* reitverein-v2 | opening */
+#top .hero__frame img{filter:contrast(1.07) saturate(.94)}
+#top .hero__title{color:#322215}
+#top .hero__lead{color:#49321c;text-wrap:pretty}
+#top .hero__facts{font-variant-numeric:tabular-nums}
+#top .hero__frame::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 52% 85% at 20% 62%,#ffe1912d,transparent 83%)}
+@media(max-width:640px){#top .hero__frame--tall img{object-position:50% 37%}}
+@supports (animation-timeline: scroll(root block)) {
+ @media (prefers-reduced-motion:no-preference) {
+  @keyframes opening-0 { from{scale:1;translate:0 0}to{scale:1.11;translate:-3% 1%} }
+  .opening-live #top .hero__frame img {animation:opening-0 auto linear both;animation-timeline:scroll(root block);animation-range:0px 90svh}
+  @keyframes opening-1 { from{opacity:1}to{opacity:.12} }
+  .opening-live #top .hero__frame::after {animation:opening-1 auto linear both;animation-timeline:scroll(root block);animation-range:0px 68svh}
+ }
+}

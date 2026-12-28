@@ -1,0 +1,11 @@
+/* footer-sandbahn v1 — Farben über --sb-sand / --sb-sand-d / --sb-deep am [data-sb] */
+.sb{--sb-sand:#d6c2a0;--sb-sand-d:#bba07a;--sb-deep:#4b3626}
+.sb__arena{position:relative;width:100%;aspect-ratio:3/1;border-radius:20px;overflow:hidden;background:var(--sb-sand);box-shadow:inset 0 0 0 8px #f2ece1,inset 0 0 0 9px rgba(35,26,21,.25),0 30px 80px -30px rgba(0,0,0,.7);touch-action:pan-y;cursor:crosshair}
+.sb__arena:focus-visible{outline:3px solid #f2ece1;outline-offset:4px}
+.sb__arena canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sb__arena::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 8px #f2ece1,inset 0 14px 30px -10px rgba(35,26,21,.35)}
+.sb__letter{position:absolute;z-index:2;top:50%;transform:translateY(-50%);width:34px;height:34px;display:grid;place-items:center;border-radius:6px;background:#f2ece1;color:#231a15;font:400 20px/1 var(--f-d,serif);box-shadow:0 4px 10px rgba(0,0,0,.25);pointer-events:none}
+.sb__letter--a{left:-2px}.sb__letter--c{right:-2px}
+.sb__btn[disabled]{opacity:.55;cursor:default}
+@media (max-width:760px){.sb__arena{aspect-ratio:2/1;border-radius:16px}.sb__letter{width:28px;height:28px;font-size:17px}}
+@media (orientation:landscape) and (max-height:500px){.sb__arena{aspect-ratio:3.6/1}}

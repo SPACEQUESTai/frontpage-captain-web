@@ -1,0 +1,15 @@
+/* Studio · blauewelle-site */
+
+.footer .atelier-signature{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px clamp(8px,1.15vw,20px);align-items:center;width:fit-content;max-width:100%;padding-block:3px 14px;text-decoration:none;}
+.footer .atelier-signature b{font:800 clamp(30px,5vw,62px)/1.07 var(--fd);font-stretch:125%;letter-spacing:-.04em}
+.footer .atelier-signature svg{width:clamp(30px,4.7vw,68px);height:auto;color:#53dddc;transition:transform .35s ease}
+.footer .atelier-signature small{font-size:12px;line-height:1.42;letter-spacing:.11em;text-transform:uppercase;font-weight:600;opacity:.82}
+@media(max-width:760px){.footer .atelier-signature small{flex-basis:100%}}
+
+@media(prefers-reduced-motion:reduce){.bkn .bkn__run{height:auto}.bkn .bkn__pool{position:relative}}
+html.rm .bkn .bkn__run{height:auto}
+html.rm .bkn .bkn__pool{position:relative}
+html.has-3d .bahn__poster{transition:opacity .28s ease-out}
+.bkn .atelier-signature{color:#ddf9fa}
+@media(max-width:430px){.nav .nav__logo{gap:4px}.nav .nav__mark{width:26px;height:26px}.nav .nav__actions{gap:5px}}
+@media(max-width:360px){.nav .nav__actions .nav__cta{padding-inline:9px}.nav .nav__word{font-size:15px;letter-spacing:-.025em}}

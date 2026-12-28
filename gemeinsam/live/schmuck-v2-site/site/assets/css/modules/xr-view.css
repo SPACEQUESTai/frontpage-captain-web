@@ -1,0 +1,5 @@
+/* xr-view — Button erscheint nur mit WebXR-Unterstützung */
+.xr-btn[hidden]{display:none!important}
+.xr-btn{display:inline-flex;align-items:center;gap:.6em;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+.xr-btn svg{width:22px;height:22px;flex-shrink:0}
+.xr-btn:focus-visible{outline:2.5px solid currentColor;outline-offset:3px}

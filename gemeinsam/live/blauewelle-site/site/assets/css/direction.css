@@ -1,0 +1,11 @@
+
+
+/* Landscape stage */
+@media (orientation:landscape) and (max-height:500px) and (min-width:560px){
+html:not(.menu-open) .nav:not(.is-scrolled){background:linear-gradient(180deg,rgba(233,247,247,.96),rgba(233,247,247,.78));color:#092e40}
+#top.hero .hero__media{top:calc(var(--nav-h) + 0px)}
+#top.hero .hero__media img{object-position:center 36%}
+#top.hero .hero__h{color:#082c3e;text-shadow:0 1px 5px white,0 1px 18px white}
+#top.hero .hero__copy{padding-top:calc(var(--nav-h) + 18px)}
+#top .hero__wm{font-size:min(5.2vw,9.5svh)!important;bottom:2svh}
+}

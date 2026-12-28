@@ -1,0 +1,17 @@
+/* handball-v2 | opening */
+#top .hero__title .line:last-child{color:#ffd941}
+#top .hero__media{overflow:hidden}
+#top .hero__wordmark{text-shadow:3px 4px #0a2335,7px 8px #0a233577}
+#top .hero__lead{color:#f3f6f9}
+#top .bug{box-shadow:0 10px 28px -16px #0d142ddb}
+@media(max-width:680px){#top .hero__lead{font-size:clamp(16px,4vw,18px);line-height:1.38}}
+@supports (animation-timeline: scroll(root block)) {
+ @media (prefers-reduced-motion:no-preference) {
+  @keyframes opening-0 { from{scale:1;translate:0 0}to{scale:1.12;translate:-4% 2%} }
+  .opening-live #top .hero__frame img {animation:opening-0 auto linear both;animation-timeline:scroll(root block);animation-range:0px 90svh}
+  @keyframes opening-1 { from{translate:0 0}to{translate:6vw -1vw} }
+  .opening-live #top .hero__wordmark {animation:opening-1 auto linear both;animation-timeline:scroll(root block);animation-range:0px 85svh}
+  @keyframes opening-2 { from{rotate:0deg}to{rotate:6deg;translate:0 -8px} }
+  .opening-live #top .bug {animation:opening-2 auto linear both;animation-timeline:scroll(root block);animation-range:0px 64svh}
+ }
+}

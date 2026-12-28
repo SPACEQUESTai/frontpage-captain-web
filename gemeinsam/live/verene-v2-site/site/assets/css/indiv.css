@@ -1,0 +1,75 @@
+/* indiv.css – VERÈNE · „Duftpyramide“ (Individualisierung 12.12.)
+   Hero-Spalte bleibt. Rhythmus als Duftpyramide: Kopfnote schmal/zentriert → Herznote mittel → Basisnote breit.
+   Karten als Duftstreifen (spitz zulaufend); Reveal „Duft steigt auf“ (Unschärfe → klar, sehr langsam);
+   3D: Duftstreifen rechts + Flakon füllt sich als Fortschritt; Footer-Kopf ohne „Zum Schluss“. */
+:root{--gold:#c9a65a}
+/* Nav: Links ohne Pille, feine Punkte dazwischen; Buttons als Etikett (eckig, Doppelrand) */
+.nav__links{background:transparent!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;gap:0!important}
+.nav__links a{border-radius:0!important;font-style:italic;font-family:var(--f-d);font-size:17px!important}
+.nav__links a+a::before{content:"·";margin-right:12px;margin-left:-10px;opacity:.6;font-style:normal}
+.nav__links a:hover{background:transparent!important;color:var(--red)}
+.btn{border-radius:1px!important;box-shadow:inset 0 0 0 1px currentColor;outline:1px solid transparent}
+.btn--cta{box-shadow:inset 0 0 0 1px rgba(31,43,37,.55),inset 0 0 0 4px var(--red),inset 0 0 0 5px rgba(31,43,37,.35)!important}
+.btn--line{box-shadow:none}
+.nav__burger{border-radius:2px!important}
+.menu .menu__cta{border-radius:2px!important}
+
+/* Duftpyramide: Abschnittsbreiten von schmal (Kopf) nach breit (Basis) */
+.pyr{display:block;font:400 34px/1 var(--f-h);color:var(--gold);margin:0 0 6px;letter-spacing:.01em}
+#duefte .wrap,#hausregeln .wrap{max-width:900px}
+#duefte .sec__head,#hausregeln .sec__head{text-align:center;margin-left:auto;margin-right:auto}
+#duefte .sec__head .lead{margin-left:auto;margin-right:auto}
+#finder .wrap,#salon .wrap,#chronik .wrap{max-width:1120px}
+#brief .wrap,#team .wrap,#besuch .wrap,#faq .wrap,#termin .wrap{max-width:1360px}
+#duefte .svc{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+@media (max-width:640px){#duefte .svc{grid-template-columns:1fr!important}}
+.sec{padding-top:clamp(72px,9vw,128px)!important;padding-bottom:clamp(72px,9vw,128px)!important}
+.sec+.sec::before{content:"";position:absolute;left:50%;top:0;width:1px;height:clamp(36px,5vw,64px);background:linear-gradient(var(--gold),transparent);opacity:.7}
+
+/* Karten: Duftstreifen – schlank, unten spitz */
+.svc li{border-radius:2px!important;clip-path:polygon(0 0,100% 0,100% calc(100% - 26px),50% 100%,0 calc(100% - 26px));padding-bottom:44px!important}
+.svc li::after{display:none!important}
+.steps{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:14px!important;align-items:start}
+.steps li{border-radius:2px!important;border:0!important;background:#fbf9f3!important;box-shadow:inset 0 0 0 1px rgba(31,43,37,.14);clip-path:polygon(0 0,100% 0,100% calc(100% - 30px),50% 100%,0 calc(100% - 30px));padding:22px 18px 52px!important}
+.steps li:nth-child(even){margin-top:46px}
+.steps li::after,.steps li+li::before{display:none!important}
+.steps__n{font-family:var(--f-h)!important;font-size:40px!important;color:var(--gold)!important;opacity:1!important}
+@media (max-width:1180px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))!important}.steps li:nth-child(even){margin-top:0}.steps li:nth-child(3n+2){margin-top:40px}}
+@media (max-width:700px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}.steps li:nth-child(3n+2){margin-top:0}.steps li:nth-child(even){margin-top:34px}}
+@media (max-width:420px){.steps{grid-template-columns:1fr!important}.steps li:nth-child(even){margin-top:0;margin-left:22px}}
+.crew li{border-radius:2px!important}
+
+/* Reveal „Duft steigt auf“: weich aus der Unschärfe nach oben, langsam */
+.iv [data-iv]{filter:blur(1.8px);opacity:.65;translate:0 16px;transition:filter 0.92s cubic-bezier(.33,0,.2,1) calc(var(--iv-i,0) * .062s),opacity 0.92s cubic-bezier(.33,0,.2,1) calc(var(--iv-i,0) * .062s),translate 0.92s cubic-bezier(.33,0,.2,1) calc(var(--iv-i,0) * .062s)}
+.iv [data-iv].iv-in{filter:none;opacity:1;translate:0 0}
+.iv-rm [data-iv]{filter:none!important;opacity:1!important;translate:none!important;transition:none!important}
+
+/* 3D: Duftstreifen rechts statt Glaskarte links; Flakon als Fortschritt */
+.stage__dots{display:none!important}
+@media (min-width:761px) and (min-aspect-ratio:9/10) and (min-height:501px){
+  .chapter{left:auto!important;right:max(110px,calc(var(--safe-r) + 110px))!important;top:calc(var(--nav-h) + var(--safe-t) + 40px)!important;width:min(330px,28vw)!important;transform:translateY(calc((1 - var(--o,0)) * -30px))!important;padding:28px 26px 70px!important}
+}
+.chapter{background:linear-gradient(180deg,#fbf8f1,#f1ebdd)!important;color:var(--t-l)!important;border:0!important;border-radius:2px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 30px 60px rgba(0,0,0,.4)!important;clip-path:polygon(0 0,100% 0,100% calc(100% - 44px),50% 100%,0 calc(100% - 44px))}
+.chapter p,.chapter__h{color:var(--t-l)!important}
+.chapter p:not(.chapter__no){color:var(--t-l2)!important}
+.chapter__no{font:400 30px/1 var(--f-h)!important;letter-spacing:0!important;text-transform:none!important;color:#8a6d2b!important}
+.chapter .btn--line{color:var(--ink)}
+.flakon{position:absolute;z-index:3;right:max(40px,calc(var(--safe-r) + 40px));bottom:max(36px,calc(var(--safe-b) + 36px));width:40px;height:64px;border:1.5px solid rgba(245,241,232,.75);border-radius:9px 9px 12px 12px;overflow:hidden;background:rgba(245,241,232,.06)}
+.flakon::before{content:"";position:absolute;left:12px;right:12px;top:-1px;height:8px;border-bottom:1.5px solid rgba(245,241,232,.75)}
+.flakon i{position:absolute;left:0;right:0;bottom:0;height:calc(var(--ivp,0) * 86%);background:linear-gradient(#f4d777,#c9a65a)}
+@media (max-width:760px),(max-aspect-ratio:9/10),(max-height:500px){
+  .chapter{clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),50% 100%,0 calc(100% - 18px));padding-bottom:34px!important;left:max(16px,var(--safe-l))!important;right:max(16px,var(--safe-r))!important}
+  .flakon{bottom:auto;top:calc(var(--nav-h) + var(--safe-t) + 56px);right:max(18px,var(--safe-r));width:30px;height:48px}
+}
+.fs__h{max-width:20ch}
+.steps__n{text-transform:none!important;letter-spacing:0!important;font-size:36px!important;line-height:1!important;white-space:nowrap}
+.steps{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px 22px!important}
+.steps li:nth-child(n){margin-top:0}
+.steps li:nth-child(3n+2){margin-top:48px}
+.steps li:nth-child(3n){margin-top:96px}
+@media (max-width:700px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}.steps li:nth-child(n){margin-top:0}.steps li:nth-child(even){margin-top:34px}}
+@media (max-width:420px){.steps{grid-template-columns:1fr!important}.steps li:nth-child(n){margin-top:0;margin-left:0}.steps li:nth-child(even){margin-left:22px}}
+
+/* audit-b 12.12. KI-Bild-Marke an jedem generierten Foto */
+.kibild{position:absolute;z-index:6;left:0;top:0;visibility:hidden;pointer-events:none;margin:0;padding:6px 9px;border-radius:1px;font-size:13px;font-weight:600;line-height:1;font-family:inherit;font-style:normal;text-transform:none;letter-spacing:.05em;white-space:nowrap;background:rgba(31,43,37,.68);color:rgb(245,241,232);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.kibild.is-on{visibility:visible}

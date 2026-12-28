@@ -1,0 +1,13 @@
+:where(main,footer) :is(p,li,blockquote,figcaption){text-wrap:pretty} :is(a,button,input,summary,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:3px}.pp__role{hyphens:auto;overflow-wrap:anywhere} @media(max-width:420px){.pp__role{letter-spacing:.025em;line-height:1.48}}
+
+html.stage-static .stage .stage__sticky .chapter[data-side]{position:relative!important;inset:auto!important;transform:none!important;rotate:0deg!important;width:100%!important;max-width:680px!important;margin:0 auto!important;max-height:none;overflow:visible}html.stage-static .stage .stage__sticky{row-gap:28px}
+
+/* v7 | reitverein-v2-site */
+@media(min-width:960px) {
+ #kontakt .sb__arena {aspect-ratio:auto;height:clamp(192px,32svh,395px)}
+ #kontakt .foot {row-gap:22px;padding-top:24px;margin-top:clamp(32px,4.4vh,55px)}
+}
+#kontakt .sb__tag {color:#fbebc9}
+#parcours .chapter h2 {text-wrap:balance}
+#parcours .chapter p {text-wrap:pretty}
+/* end v7 | reitverein-v2-site */

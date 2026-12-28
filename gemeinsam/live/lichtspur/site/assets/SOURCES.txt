@@ -1,0 +1,5 @@
+The N 35 is a fictional camera. The gallery scenes are locally rendered views from the original CaptainForge Kaldera, Pelagos and Polhöhe demonstrations.
+Moon albedo and elevation derived from NASA Scientific Visualization Studio, CGI Moon Kit, Ernie Wright. LROC WAC / LOLA.
+https://svs.gsfc.nasa.gov/4720/
+Star map from NASA/Goddard Space Flight Center Scientific Visualization Studio Deep Star Maps 2020, Gaia DR2: ESA/Gaia/DPAC.
+https://svs.gsfc.nasa.gov/4851/

@@ -1,0 +1,18 @@
+/* Premium-Pass 13.12. – SILBERFELD */
+@media (max-width:640px){
+  .story{padding-top:72px!important;padding-bottom:84px!important}
+  .hosts{padding-top:84px!important;padding-bottom:72px!important}
+  .process,.contact{padding-top:84px!important;padding-bottom:84px!important}
+  .team{padding-bottom:84px!important}
+  .team .team__hero img{max-height:46vh;object-fit:cover}
+  .stage{height:380vh}
+  /* Team: Küchenbrigade als Zweierreihe, die Dritte quer darunter */
+  .team__grid{grid-template-columns:1fr 1fr!important;gap:26px 14px!important}
+  .team__grid > .lead{grid-column:1 / -1}
+  .team__grid .member img{aspect-ratio:3/4!important;height:auto!important;object-fit:cover;object-position:50% 25%}
+  .team__grid .member h3{font-size:20px!important;line-height:1.15!important}
+  .team__grid .member:nth-of-type(3):last-child{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;column-gap:14px;align-items:start}
+  .team__grid .member:nth-of-type(3):last-child > :first-child{grid-row:1 / span 6}
+  .hosts .host--offset{margin-top:12px!important}
+}
+@media (max-width:359px){ .team__grid{grid-template-columns:1fr!important} }

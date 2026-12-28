@@ -1,0 +1,22 @@
+/* page-404-leitwerk · Leitungsrätsel. Kacheln >= 48px, Labels >= 13px. */
+.lw{--lw-ink:#F6EFE2;--lw-dim:#4A4E57;--lw-tile:#14161B;--lw-line:rgba(241,236,228,.12);--lw-gap:6px;
+  display:grid;gap:var(--lw-gap);justify-content:center;user-select:none;-webkit-user-select:none}
+.lw__row{display:grid;grid-template-columns:minmax(34px,auto) repeat(var(--lw-cols),minmax(48px,84px)) minmax(34px,auto);gap:var(--lw-gap);align-items:center}
+.lw__t{appearance:none;aspect-ratio:1;width:100%;padding:0;border:1px solid var(--lw-line);border-radius:12px;background:radial-gradient(90% 90% at 30% 20%,#1D2027,var(--lw-tile));cursor:pointer;touch-action:manipulation;transition:border-color .5s,box-shadow .6s}
+.lw__t:hover{border-color:rgba(241,236,228,.3)}
+.lw__rot{display:block;width:100%;height:100%;transition:transform .42s cubic-bezier(.3,.7,.2,1.15)}
+.lw__rot svg{width:100%;height:100%}
+.lw__wire line{stroke:var(--lw-dim);stroke-width:13;stroke-linecap:round;transition:stroke .5s}
+.lw__hub{fill:var(--lw-dim);transition:fill .5s}
+.lw__t.is-live{border-color:rgba(246,239,226,.35);box-shadow:inset 0 0 22px rgba(246,239,226,.08)}
+.lw__t.is-live .lw__wire line{stroke:var(--lw-ink);filter:drop-shadow(0 0 4px rgba(246,239,226,.7))}
+.lw__t.is-live .lw__hub{fill:var(--lw-ink)}
+.lw__t.is-hint{border-color:var(--lw-ink)}
+.lw__end{font:500 13px/1.1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.04em;color:#8E8880;writing-mode:vertical-rl;transform:rotate(180deg);justify-self:center;padding:6px 0;transition:color .6s,text-shadow .6s}
+.lw__end--to{transform:none}
+.lw__end.is-on{border-inline:2px solid var(--lw-dim);padding-inline:6px;border-radius:2px}
+.lw__end.is-live{color:var(--lw-ink);text-shadow:0 0 12px rgba(246,239,226,.6);border-color:var(--lw-ink)}
+.is-won .lw__t.is-live{animation:lwPulse 1.4s ease-out 1}
+@keyframes lwPulse{40%{box-shadow:inset 0 0 34px rgba(246,239,226,.3)}}
+@media (prefers-reduced-motion:reduce){.lw__rot{transition:none}.is-won .lw__t.is-live{animation:none}}
+@media(max-width:380px){.lw{--lw-gap:4px}.lw__row{grid-template-columns:28px repeat(var(--lw-cols),minmax(44px,1fr)) 28px}}

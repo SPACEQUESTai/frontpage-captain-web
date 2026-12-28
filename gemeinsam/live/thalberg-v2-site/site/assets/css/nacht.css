@@ -1,0 +1,17 @@
+/* Nachtschicht 13.12. – Feinschliff Scrolllänge & Ablauf */
+@media (max-width:460px){
+  /* Team am Handy als ruhige Liste (Porträt links, Text rechts) statt bildschirmhoher Karten */
+  .crew li{display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:16px;row-gap:4px;align-items:start;position:relative}
+  .crew li .crew__img{grid-column:1;grid-row:1 / span 3;margin:0;aspect-ratio:4/5}
+  .crew li>:not(.crew__img):not(.kibild){grid-column:2}
+}
+/* BUGFIX: Leistungs-Karten blieben unsichtbar (GSAP-Einflug startete nie) – sie öffnen sich jetzt nur noch über den ruhigen Mitte-nach-außen-Reveal */
+.svc li{opacity:1!important;transform:none!important}
+/* ≤360px: seitliches Überstehen → kein Wackeln mehr */
+html,body{overflow-x:clip}
+/* KI-Bild-Etikett wurde vom Oval angeschnitten → unten mittig ins Oval; Oval am Handy etwas schmaler, damit der Termin-Knopf in den ersten Bildschirm passt */
+.hero__media .kibild{left:50%!important;right:auto!important;top:7%!important;bottom:auto!important;transform:translateX(-50%)!important}
+@media (max-width:560px) and (orientation:portrait){.hero__media .kibild{top:auto!important;bottom:9%!important}}
+.hero__ki{left:50%!important;right:auto!important;transform:translateX(-50%)!important;white-space:nowrap}
+@media (max-width:560px) and (orientation:portrait){.hero__media{width:min(62vw,236px)!important;height:auto!important;aspect-ratio:262/374;margin-left:auto;margin-right:auto}}
+@media (max-width:1100px){.hero__ki{bottom:9%!important}}

@@ -1,0 +1,6 @@
+/* fx-water-word v1: Host .fxw (position:relative) enthält Wort + <canvas class="fxw__c">. */
+.fxw{position:relative}
+.fxw__c{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.fxw-on{color:transparent!important;-webkit-text-fill-color:transparent}
+.fxw-fallback{position:relative}
+.fxw-fallback>span{-webkit-box-reflect:below -.08em linear-gradient(transparent 45%,rgba(255,255,255,.32))}

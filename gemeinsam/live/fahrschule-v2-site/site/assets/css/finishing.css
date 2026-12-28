@@ -1,0 +1,11 @@
+/* Studio · fahrschule-v2-site */
+
+.footer .atelier-signature{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px clamp(8px,1.15vw,20px);align-items:center;width:fit-content;max-width:100%;padding-block:3px 14px;text-decoration:none;}
+.footer .atelier-signature b{font:800 clamp(33px,5vw,70px)/1 var(--f-d);letter-spacing:-.04em}
+.footer .atelier-signature svg{width:clamp(30px,4.7vw,68px);height:auto;color:#ffe032;transition:transform .35s ease}
+.footer .atelier-signature small{font-size:12px;line-height:1.42;letter-spacing:.11em;text-transform:uppercase;font-weight:600;opacity:.82}
+@media(max-width:760px){.footer .atelier-signature small{flex-basis:100%}}
+
+.fm .atelier-signature{color:#f9f8ee}
+.fm .atelier-signature svg{color:#ffdc2f}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.fm .atelier-signature:hover svg{transform:translateX(4px)}}

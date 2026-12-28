@@ -1,0 +1,57 @@
+
+@media (orientation:landscape) and (max-height:500px){
+html:not(.rm) #stage .chapter{right:12px!important;left:auto!important;max-width:40vw;padding:33px 16px 14px!important}
+ #stage .chapter p{font-size:15px;line-height:1.38}
+ #stage .chapter h2{font-size:23px}
+ #konfigurator .cfg__group{margin-bottom:5px}
+ #konfigurator .cfg__opts button{font-size:14px;min-height:44px;padding:3px 2px}
+ #konfigurator .cfg__k{margin-bottom:3px}
+ #konfigurator .cfg__nums{margin:6px 0}
+ #konfigurator .cfg__nums div{padding-block:3px}
+ #konfigurator .cfg__nums dd{font-size:19px}
+}
+
+@media(max-width:425px){
+ #handwerk .stats div{grid-template-columns:minmax(6.125rem,max-content) minmax(0,1fr)}
+ #handwerk .stats dt{white-space:nowrap}
+}
+@media (orientation:landscape) and (max-height:500px){
+ html:not(.rm) #konfigurator{padding:7px 12px}
+ #konfigurator .cfg__opts button{flex-direction:row;gap:4px;line-height:1.04}
+ #konfigurator .cfg__opts span{overflow-wrap:anywhere;letter-spacing:0}
+ #konfigurator .cfg__opts i{width:12px;height:12px;flex-shrink:0}
+ #konfigurator .cfg__group{margin-bottom:3px}
+ #konfigurator .cfg__k{line-height:1.1;margin-bottom:1px}
+ #konfigurator .cfg__nums{margin:3px 0}
+ #konfigurator .cfg__nums div{padding:2px 6px 2px 0}
+ #konfigurator .cfg__nums dd{margin:0;line-height:1.05}
+ #konfigurator .cfg__act .btn{min-height:44px;padding-block:6px}
+}
+
+/* The studio photograph leads into the booking text on a solid paper surface. */
+#kontakt.showroom{display:block;min-height:0;background:#f1ece2;color:#25382f}
+#kontakt .showroom__media{position:relative;inset:auto;width:100%;height:clamp(245px,44svh,520px);overflow:hidden}
+#kontakt .showroom__media img{display:block;filter:brightness(.93);object-position:50% 56%}
+#kontakt .showroom__media::after{background:linear-gradient(to bottom,transparent 62%,#21180830)}
+#kontakt .showroom__media>.ki-tag{top:18px;left:auto;bottom:auto;right:var(--pad)}
+#kontakt .showroom__inner{padding-block:clamp(40px,6vw,82px) clamp(56px,8vw,116px)}
+#kontakt .showroom__title{margin-bottom:clamp(22px,3vw,48px)}
+#kontakt .showroom__info p,#kontakt .form label>span,#kontakt .form__note{color:#34453b}
+#kontakt .form :is(input:not([type=checkbox]),select,textarea){background-color:#fcfaf5;color:#18291e;border-bottom-color:#988f7d}
+#kontakt .form :is(textarea,input)::placeholder{color:#5d645e}
+#kontakt .form :is(select,input,textarea):focus-visible{outline:2px solid #214f40;outline-offset:2px}
+@media(min-width:970px){
+ #kontakt .showroom__inner{display:grid;grid-template-columns:1fr 1.4fr;grid-template-rows:auto auto 1fr;gap:12px clamp(35px,6vw,104px);max-width:1750px;margin:auto}
+ #kontakt .showroom__grid{display:contents}
+ #kontakt .showroom__inner>.eyebrow,#kontakt .showroom__title,#kontakt .showroom__info{grid-column:1}
+ #kontakt .form{grid-column:2;grid-row:1/4;align-content:start}
+ #kontakt .showroom__title{font-size:clamp(45px,5.4vw,82px)}
+}
+@media(max-width:620px){
+ #kontakt .showroom__media{height:clamp(204px,62vw,295px)}
+ #kontakt .showroom__title{font-size:clamp(38px,10.5vw,56px)}
+ #kontakt .showroom__grid{padding-top:22px;gap:12px}
+ #kontakt .showroom__info p{margin-bottom:14px}
+ #kontakt .form__row{grid-template-columns:minmax(0,1fr)}
+ #kontakt .form .btn{font-size:clamp(14px,4vw,17px)}
+}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#161619">
+<title>Lichtspur — N 35 · Kamerawerkstatt Wetzlar</title>
+<link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="assets/common.css"><link rel="stylesheet" href="assets/studio.css"><script defer src="assets/site.js"></script>
+<link rel="stylesheet" href="assets/scope.css">
+</head>
+<body>
+<a class="skip" href="#sucher">Zum Sucher</a>
+<div class="fallback"></div><canvas id="film" aria-hidden="true"></canvas>
+<header>
+ <a href="#n35" class="brand"><svg width="42" height="32" viewBox="0 0 42 32" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 2H2v10m0 8v10h10m17 0h11V20m0-8V2H29"/><circle cx="21" cy="16" r="8" fill="#ff5529" stroke="none"/></svg>LICHTSPUR</a>
+ <nav id="links"><a href="#rolle">Film</a><a href="#optik">Optik</a><a href="#sucher">Sucher</a><a href="#abzug">Dunkelkammer</a></nav>
+ <div class="tools"><button data-motion></button><button class="btn trial" data-show="termin">N 35 testen ↗</button><button data-menu aria-controls="links" aria-expanded="false" aria-label="Menü"></button></div>
+</header>
+<main>
+ <section class="frame" id="n35"><div class="copy">
+  <p class="meta">Wetzlar &nbsp; / &nbsp; Messsucherkamera N 35</p>
+  <h1>36 Bilder.<br>Ein Film<span>.</span></h1>
+  <a class="start" href="#rolle">Film einlegen <span>↓</span></a>
+ </div><div class="index"><span>24 × 36 mm</span><div class="rail"></div><span>ISO 400</span></div></section>
+ <section class="track" id="rolle"><div class="lock">
+  <div class="copy right"><p class="meta">01 &nbsp; / &nbsp; Filmtransport</p>
+   <h2>Der erste<br>Widerstand<span>.</span></h2>
+   <p>Die Lasche des Films greift in die Spule. Ein Zug am Hebel, und die kleinen Zähne des Transports fassen in die Löcher am Rand.</p>
+   <div class="scale"><span>Patrone</span><i></i><span id="feeding">Eingelegt</span></div>
+   <button id="advance" class="start">Film vorspulen <span>↗</span></button>
+  </div>
+ </div></section>
+ <section class="frame" id="optik"><div class="copy">
+  <p class="meta">02 &nbsp; / &nbsp; Festbrennweite 35 mm</p>
+  <h2>Ein Auge<br>fürs Licht<span>.</span></h2>
+  <p>Im Inneren gleiten acht Lamellen übereinander. Schließ die Blende langsam und sieh zu, wie sich die Öffnung verengt.</p>
+  <label for="iris">Blendenring <output id="stop">ƒ/2</output></label>
+  <input type="range" min="0" max="6" step="1" value="0" id="iris">
+  <div class="ticks" aria-hidden="true"><span>2</span><span>2.8</span><span>4</span><span>5.6</span><span>8</span><span>11</span><span>16</span></div>
+ </div></section>
+ <section id="sucher" class="finder">
+  <div class="view">
+   <div class="window"><img src="assets/ring.jpg" id="image" alt="Rennwagen im Abendlicht"><div class="lines"></div><span class="meter" id="counter">01 / 36</span><span id="fNumber">ƒ/2</span><div class="curtain"></div></div>
+   <div class="subjects" role="group" aria-label="Motiv wählen"><button data-subject="0" aria-pressed="true">01 Kurve</button><button data-subject="1" aria-pressed="false">02 Meer</button><button data-subject="2" aria-pressed="false">03 Mond</button></div>
+  </div>
+  <div class="copy"><p class="meta">03 &nbsp; / &nbsp; Durch den Sucher</p>
+   <h2>Dein Bild<span>.</span></h2>
+   <p>Drei Motive aus unserer Werkstatt. Wähle ein Motiv, justiere die Helligkeit und drück ab.</p>
+   <label for="ev">Belichtung <output id="brightness">±0 EV</output></label>
+   <input type="range" min="-2" max="2" step=".5" value="0" id="ev">
+   <div class="act"><button class="btn fire" id="release"><i></i> Auslösen</button><a id="lablink" href="#abzug">Zum Abzug ↓</a></div>
+   <button id="contact" aria-haspopup="dialog" aria-controls="roll">Kontaktbogen <output id="taken">00</output> ↗</button>
+   <p id="shotNote" role="status">Die letzte Aufnahme erscheint im Labor.</p>
+  </div>
+ </section>
+ <section class="track" id="abzug"><div class="lock">
+  <div class="copy"><p class="meta">04 &nbsp; / &nbsp; Unter Rotlicht</p>
+   <h2>Das Bild<br>taucht auf<span>.</span></h2>
+   <p>Im Entwickler werden die ersten Schatten sichtbar. Beim Weiterscrollen bilden sich die Mitteltöne. Zuletzt kommt das tiefe Schwarz.</p>
+   <div class="scale"><span>Entwicklung</span><i></i><span id="develop">0 %</span></div>
+   <button class="start" id="finish">Abzug ansehen <span>↗</span></button>
+  </div>
+  <div class="tray"><div class="paper"><img id="proof" src="assets/ring.jpg" alt="Entwickelter Abzug"><span id="printMeta">N 35 &nbsp; / &nbsp; 01</span></div></div>
+ </div></section>
+ <section id="probe" class="frame">
+  <div class="copy right"><p class="meta">05 &nbsp; / &nbsp; Kamerawerkstatt</p>
+   <h2>Ein Tag mit<br>der N 35<span>.</span></h2>
+   <p>Hol dir morgens die Kamera mit einem frischen Film. Abends vergrößern wir zusammen deine Lieblingsaufnahme auf Barytpapier.</p>
+   <dl><div><dt>Wetzlar</dt><dd>Samstags ab 10 Uhr</dd></div><div><dt>Kamera, Film und Labor</dt><dd>89 €</dd></div></dl>
+   <button class="btn" data-show="termin">Probetag planen ↗</button>
+  </div>
+ </section>
+</main>
+<footer><a href="#n35">Lichtspur<span>↑</span></a><div><span>Kamerawerkstatt Wetzlar</span><button data-show="info">Über die Motive</button><span>CaptainForge · KI-gestützte Demo</span></div></footer>
+<dialog id="roll" aria-labelledby="rollee"><div><button data-close aria-label="Schließen">×</button>
+<p class="meta">Lichtspur &nbsp; / &nbsp; ISO 400</p>
+<h3 id="rollee">Kontaktbogen</h3>
+<p id="selection" aria-live="polite">Löse im Sucher aus, um hier Bilder für einen Abzug auszuwählen.</p>
+<div id="prints"></div>
+<button data-close class="start">Zurück zum Sucher</button>
+</div></dialog>
+<dialog id="termin"><div><button data-close aria-label="Schließen">×</button><p class="meta">Lichtspur &nbsp; / &nbsp; Probetag</p>
+<h3>Dein Samstag.</h3>
+<form id="request"><label for="session">Start um 10 Uhr</label><select id="session"><option>8. Mai 2027</option><option>15. Mai 2027</option><option>22. Mai 2027</option></select>
+<label for="guests">Personen</label><select id="guests"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+<button class="btn" id="plan">Vorschau · 89 €</button><p id="summary" role="status">Fiktive Termine. Die Vorschau bleibt auf diesem Gerät.</p></form></div></dialog>
+<dialog id="info"><div><button data-close aria-label="Schließen">×</button><h3>Im Sucher.</h3><p>Die Motive sind Renderings aus den CaptainForge-Demos Kaldera, Pelagos und Polhöhe. Oberflächendaten des Mondes aus dem CGI Moon Kit von Ernie Wright, NASA Scientific Visualization Studio.</p><p>Lichtspur ist eine fiktive Kamerawerkstatt. Die Simulation zeigt ein vereinfachtes Modell der Kamera und der Dunkelkammer. Aufnahmen und Termine werden lokal verarbeitet.</p></div></dialog>
+</body></html>

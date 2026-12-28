@@ -1,0 +1,14 @@
+:where(main,footer) :is(p,li,blockquote,figcaption){text-wrap:pretty} :is(a,button,input,summary,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:3px}.cfg__note{hyphens:auto;overflow-wrap:anywhere} @media(max-width:420px){#hemNote{line-height:1.5}}
+
+/* v7 | mode-v2-site */
+html.rm .nav {background:#f7eee8f5;color:#4f1725;box-shadow:0 1px 0 #4f17252c}
+@media(max-width:700px) and (orientation:portrait) {
+ #top.hero {height:auto;min-height:100svh}
+ #top .hero__media {height:clamp(258px,38svh,110vw)}
+ #top .hero__frame--tall {top:calc(-.228 * 100vw * 16 / 9)}
+ #top .hero__body {padding-bottom:calc(78px + var(--safe-b))}
+ #top .hero__title {font-size:clamp(35px,8.6vw,62px)}
+ #top .hero__lead {margin-block:14px;line-height:1.45}
+}
+#footer .naht__hint {text-wrap:balance}
+/* end v7 | mode-v2-site */

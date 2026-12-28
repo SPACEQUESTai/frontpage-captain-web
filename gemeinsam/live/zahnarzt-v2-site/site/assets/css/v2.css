@@ -1,0 +1,141 @@
+/* LINDHOLM v2 (11.12.2026) — „Jade-Nebel & Mitternacht“: Jade-Nebel · Mitternachtsblau · Babyrosa (CTA).
+   Inspiration n05 (Aquajade / Mitternachtsblau / Babyrosa). Schriften: Familjen Grotesk (Marke, Headlines) + Atkinson Hyperlegible Next (Text – gebaut für Lesbarkeit). */
+:root{
+  --bg:#dce8e6;--bg2:#cfdedb;--paper:#e9f1ef;--ink:#151f44;--ink2:#2c3760;--muted:#4f5a7c;
+  --sage:#151f44;--sage2:#2c3760;--mint:#1ae9b8;--mint2:#c7e2dc;--line:rgba(21,31,68,.15);
+  --rosa:#ffb3d1;--rosa2:#ff96c0;--jade:#1ae9b8;--night:#151f44;
+  --serif:"Familjen Grotesk",system-ui,sans-serif;--sans:"Atkinson Next",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+html{font-synthesis:none}
+body{font-weight:400}
+h1,h2,h3,.h2,.hero__word,.hero__claim,.fv2__claim,.calm__h,.nav__word{font-family:var(--serif)}
+.h2,h2{font-weight:600;letter-spacing:-.025em}
+em{font-style:normal;color:var(--ink);background:linear-gradient(transparent 62%,rgba(255,179,209,.85) 62%,rgba(255,179,209,.85) 92%,transparent 92%)}
+.manifest__sign span{font-family:var(--serif);font-style:normal}
+::selection{background:var(--rosa);color:var(--ink)}
+:focus-visible{outline:2.5px solid var(--ink);outline-offset:3px}
+.eyebrow{color:var(--muted);font-weight:600}
+.eyebrow::before{background:var(--ink);box-shadow:0 0 0 4px var(--rosa)}
+/* Buttons: Babyrosa mit Mitternacht – nur hier das Rosa */
+.btn--primary,.nav__cta,.menu a.menu__cta,.booking .btn,.form .btn{background:var(--rosa)!important;border-color:var(--rosa)!important;color:var(--ink)!important;box-shadow:0 14px 34px -16px rgba(21,31,68,.45)!important;font-weight:700}
+.btn--primary:hover,.nav__cta:hover,.menu a.menu__cta:hover{background:var(--rosa2)!important}
+.btn--ghost{background:rgba(233,241,239,.6);color:var(--ink)}
+.nav__cta{min-height:44px;display:inline-flex!important;align-items:center;gap:.5em;white-space:nowrap}
+.ba[hidden]{display:none!important}
+.nav{color:var(--ink);transition:transform .6s var(--ease),background .4s,padding .4s,color .4s}
+.nav.is-scrolled{background:rgba(220,232,230,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.nav--dark{color:#eef3f6}
+.nav--dark .nav__logo svg{color:#eef3f6}
+.nav--dark .nav__logo svg path{stroke:#151f44}
+.nav--dark .nav__tel{color:#c9d2e6}
+.nav--dark.is-scrolled{background:rgba(21,31,68,.88)}
+.nav__word{font-weight:700;font-size:1.5rem;letter-spacing:-.02em}
+.nav__links a{min-height:44px;display:inline-flex;align-items:center}
+.nav__burger{flex:none}
+.menu{background:var(--bg)}
+/* Hero */
+.hero__word{font-family:var(--serif);font-weight:700;letter-spacing:-.045em;color:var(--ink)}
+.hero__sub{display:flex;flex-wrap:wrap;gap:.3rem 0;margin:.9rem 0 0;font-size:.8125rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.hero__sub span+span::before{content:"·";margin:0 .7rem;color:var(--ink)}
+.hero__claim{font-weight:500;letter-spacing:-.02em}
+.hero__doc{background:rgba(233,241,239,.8)}
+.chapter__num span{background:var(--ink);color:var(--rosa)}
+.part i{border-color:var(--ink)}
+/* Angst = das eine dunkle Mitternachts-Band, ruhig */
+.angst{background:var(--night)!important;color:#eef3f6;--ink:#eef3f6;--ink2:#c9d2e6;--muted:#a7b1cc;--line:rgba(238,243,246,.16)}
+.angst em{color:#eef3f6;background:linear-gradient(transparent 62%,rgba(26,233,184,.45) 62%,rgba(26,233,184,.45) 92%,transparent 92%)}
+.angst .eyebrow::before{background:var(--jade);box-shadow:0 0 0 4px rgba(26,233,184,.25)}
+.angst .rating,.angst .voice blockquote{color:#eef3f6}
+.calm{display:grid;grid-template-columns:auto 1fr;gap:clamp(32px,6vw,110px);align-items:center;padding:clamp(70px,12vh,140px) var(--pad);margin:0 auto;max-width:1400px;border-top:1px solid rgba(238,243,246,.14);border-bottom:1px solid rgba(238,243,246,.14)}
+.br{--br-c:#1ae9b8;--br-ring:rgba(26,233,184,.35);--br-size:min(62vw,300px)}
+.br__label{color:var(--night);font-family:var(--serif)}
+.br:not(.is-on) .br__label:empty::before{content:""}
+.br__btn{background:transparent;color:#eef3f6;border:1.5px solid rgba(238,243,246,.4)}
+.br__btn:hover{border-color:var(--jade)}
+.calm__k{margin:0 0 .6rem;font-size:.8125rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#a7b1cc}
+.calm__h{font-size:clamp(2rem,3.6vw,3.4rem);line-height:1.02;margin:0 0 1rem;font-weight:600;letter-spacing:-.025em}
+.calm__text p{color:#c9d2e6;max-width:34rem;margin:0 0 1.6rem}
+/* Rechtliches */
+.legal a{color:var(--ink);text-decoration-color:var(--rosa)}
+.legal-nav a,.legal-footer a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
+
+/* ===== Footer-Finale „Beschlagener Spiegel“ (footer-fog-mirror) ===== */
+.footer.fz{padding:0;border:0;background:var(--bg2)}
+.fm{--fm-bg:var(--bg2);--fm-word:var(--ink);--fm-sharp:#151f44;--fm-h:clamp(240px,34vw,520px)}
+.fm__word{font-family:var(--serif);font-weight:700;letter-spacing:-.045em}
+.fm__hint{position:absolute;left:0;right:0;bottom:14px;margin:0;text-align:center;font-size:.8125rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);pointer-events:none;z-index:2}
+.fz__panel{margin:0 clamp(10px,2vw,28px) clamp(10px,2vw,28px);padding:clamp(28px,5vh,56px) clamp(20px,4vw,64px) calc(22px + env(safe-area-inset-bottom));border-radius:28px;background:rgba(233,241,239,.55);-webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);border:1px solid rgba(255,255,255,.6);box-shadow:0 30px 60px -40px rgba(21,31,68,.5)}
+.fv2__lead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;padding-bottom:clamp(28px,5vh,48px)}
+.fv2__claim{font-size:clamp(2rem,4.2vw,3.8rem);line-height:1.02;margin:0;font-weight:600;letter-spacing:-.03em;max-width:15ch}
+.fz .btn{min-height:56px}
+.fv2__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;padding:28px 0;border-top:1px solid var(--line)}
+.fv2__col{display:grid;align-content:start;gap:2px;font-style:normal;color:var(--ink2)}
+.fv2__col p{margin:0}.fv2__col b{color:var(--ink)}
+.fv2__h{font-size:.8125rem!important;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)!important;margin-bottom:10px!important}
+.fv2__col a{display:flex;align-items:center;min-height:44px;color:var(--ink);word-break:break-word}
+.fv2__col a:hover{text-decoration:underline;text-decoration-color:var(--rosa);text-decoration-thickness:3px}
+.fv2__live{display:inline-flex;align-items:center;gap:8px;margin-top:8px;color:var(--ink)}
+.fv2__live::before{content:"";width:9px;height:9px;border-radius:50%;background:#0fbf93}
+.fv2__live.is-closed::before{background:#8b93ad}
+.fv2__legal{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink2)}
+.fv2__legal nav{display:flex;gap:26px;flex-wrap:wrap}
+.fv2__legal nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
+.fv2__legal p{margin:0;flex-basis:100%}
+@media (max-width:1100px){.fv2__grid{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){
+  .fv2__grid{grid-template-columns:1fr;gap:20px}
+  .calm{grid-template-columns:1fr;justify-items:center;text-align:left}
+  .calm__text{justify-self:stretch}
+  .fz__panel{border-radius:22px}
+  .fm{--fm-h:clamp(180px,48vw,300px)}
+  .nav__word{font-size:1.3rem}
+}
+.angst__list li{background:rgba(238,243,246,.07)!important;border:1px solid rgba(238,243,246,.14);color:#c9d2e6!important}
+.angst__list li b{color:#eef3f6}
+.angst .voice,.angst .rating{color:#eef3f6}
+@media (max-width:760px){.hero__sub span:first-child{display:none}.hero__sub span+span::before{display:none}}
+.fv2__claim{color:var(--ink)}
+/* Mindestgrößen & Tap-Ziele */
+.rating small,.form__demo{font-size:1.0625rem!important}
+.nav__logo{min-height:44px}
+.link-arrow{min-height:44px}
+.nav__links a{padding-left:2px;padding-right:2px;min-width:44px;justify-content:center}
+.form a,.form__check a,label a{display:inline-block;padding:12px 0;margin:-12px 0}
+.footer__bottom a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
+.legal address a,.legal p a,.legal li a{display:inline-block;padding:13px 0;margin:-13px 0}
+.angst .btn--primary,.angst .btn--primary *{color:#151f44!important}
+.booking{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)}
+/* Polish: Patientenstimmen – Zitate waren weiß auf heller Karte (unsichtbar). Karten jetzt als dunkles Glas im Nacht-Band */
+.angst .voice{background:rgba(238,243,246,.06);border:1px solid rgba(238,243,246,.14);box-shadow:0 30px 60px -40px rgba(0,0,0,.6)}
+.angst .voice blockquote p{color:#eef3f6}
+.angst .voice footer{color:#8fe9d0}
+
+/* ===== POLISH 11.12. – Raster-Sicherheit ===== */
+main,body>footer,.footer{overflow-x:clip}
+.stats>div{min-width:0}
+.form,.form__row>*,.form label,[class*="__grid"]>*,[class*="__inner"]>*{min-width:0}
+.form input:not([type=checkbox]):not([type=radio]),.form select,.form textarea{min-width:0;max-width:100%;box-sizing:border-box}
+.legal p a,.legal li a,.legal address a{display:inline-block;padding:11px 0;margin:-11px 0}
+/* Polish: Foldable hochkant (561–760) – Ablauf zweispaltig statt endloser Einzelkarten */
+@media (min-width:561px) and (max-width:760px){ .steps__list{grid-template-columns:1fr 1fr} }
+/* Polish: Tablet/Foldable hochkant – Implantat oben, Marke + Text unten (vorher lag LINDHOLM quer über dem Implantat) */
+@media (min-width:761px) and (max-aspect-ratio:9/10){
+  .hero{justify-content:flex-end;padding:0 var(--pad) clamp(40px,6vh,70px)}
+  .hero::before{content:"";position:absolute;inset:44% 0 0 0;background:linear-gradient(transparent,rgba(233,241,239,.94) 30%);z-index:-1}
+  .scrollhint{display:none}
+}
+/* Polish: Handy quer – kompakter Hero, nichts überlappt Logo oder Buttons */
+@media (orientation:landscape) and (max-height:500px){
+  .hero{justify-content:flex-end;padding:0 var(--pad) 18px;max-width:62%}
+  .hero__word{font-size:clamp(2.6rem,9vh + 2vw,4.2rem)!important}
+  .hero__sub{margin-top:.5rem}
+  .hero__claim{font-size:1.3rem;margin-top:.5rem}
+  .hero__lead,.hero__facts,.scrollhint,.hero__doc{display:none}
+  .hero__ctas{margin-top:.9rem;flex-wrap:nowrap}
+  .hero__ctas .btn{padding:12px 18px}
+}
+/* Polish: kürzere Implantat-Story (620/600 → 540/520 vh), Fortschrittslinie nicht schon im Hero */
+.stage{height:540vh}
+@media (max-width:760px){.stage{height:520vh}}
+.stage__progress{opacity:0;transition:opacity .5s}
+.stage__sticky.is-chap .stage__progress{opacity:1}

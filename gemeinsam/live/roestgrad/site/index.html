@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffa027"><title>Bruch · Sparkling Espresso aus Bremen</title>
+<meta name="description" content="Eine kleine Rösterei an der Weser, eine Dose voller Espresso und drei fruchtige Sorten. Stelle deine eigene Kiste zusammen.">
+<link rel="icon" href="assets/bean.svg"><link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/brew.css"><script src="assets/site.js" defer></script>
+<link rel="stylesheet" href="assets/scope.css">
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+ <symbol id="bolt" viewBox="0 0 42 46"><path fill="currentColor" d="M32 2Q49 12 35 33Q24 48 9 44L25 20H15ZM10 42Q-7 32 7 11Q18 -4 33 0L17 24H27Z" fill-rule="evenodd"/></symbol>
+ <symbol id="arrow" viewBox="0 0 28 28"><path d="M3 14h21m-9-9 9 9-9 9" fill="none" stroke="currentColor" stroke-width="2.3"/></symbol>
+ <symbol id="box" viewBox="0 0 26 26"><path d="m3 8 10-5 10 5v11l-10 5-10-5Zm0 0 10 5 10-5M13 13v11m-5-19 10 5v5" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7"/></symbol>
+</svg>
+<a class="skip" href="#kiste">Zur Auswahl</a>
+<div class="movie" aria-hidden="true"><div id="still"></div><canvas id="film"></canvas>
+ <div class="detail" id="cooler"><img src="assets/blend.jpg" alt="" decoding="async" fetchpriority="low"></div>
+ <div class="detail" id="spout"><img src="assets/bar.jpg" alt="" decoding="async" fetchpriority="low"></div>
+</div>
+<header>
+ <a href="#sorten" class="brand" aria-label="Bruch, Anfang"><svg><use href="#bolt"/></svg>Bruch</a>
+ <nav id="links"><a href="#sorten">Sorten</a><a href="#trommel">Rösterei</a><a href="#bezug">Espresso</a><a href="#kiste">Mixbox</a></nav>
+ <div class="tools">
+  <button id="bag"><svg><use href="#box"/></svg>Box <span id="amount">0</span></button>
+  <button id="menu" aria-label="Menü öffnen" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
+ </div>
+</header>
+<main>
+ <section id="sorten">
+  <div class="hero">
+   <div id="swipe" aria-hidden="true"></div>
+   <div class="copy">
+    <p class="kicker"><i></i> Sparkling Espresso</p>
+    <div id="flavor" aria-live="polite">
+     <h1><span id="fruit">Orange</span> <em>Espresso</em></h1>
+     <p id="taste">Spritzige Blutorange trifft auf kräftigen Espresso. Zum Schluss bleibt eine kleine Spur von Kakao.</p>
+    </div>
+    <button id="pick" class="buy"><span>Orange einpacken</span><strong>+</strong></button>
+   </div>
+   <div class="navline">
+    <div class="directions">
+     <button id="prev" aria-label="Vorige Sorte"><svg><use href="#arrow"/></svg></button>
+     <span id="number">01</span><span class="slash">/</span>03
+     <button id="next" aria-label="Nächste Sorte"><svg><use href="#arrow"/></svg></button>
+    </div>
+    <div class="tags" role="group" aria-label="Sorte">
+     <button data-flavor="0" aria-pressed="true"><i></i>Orange</button>
+     <button data-flavor="1" aria-pressed="false"><i></i>Kirsche</button>
+     <button data-flavor="2" aria-pressed="false"><i></i>Limette</button>
+    </div>
+    <a class="scroll" href="#trommel">Zur Rösterei <svg><use href="#arrow"/></svg></a>
+   </div>
+   <span id="feedback" aria-live="polite"></span>
+  </div>
+ </section>
+ <section id="trommel" class="scene">
+  <div class="frame"><div class="orbit" aria-hidden="true"></div><div class="copy">
+   <p class="kicker">01 &nbsp; / &nbsp; Rösterei an der Weser</p>
+   <h2>In der<br><em>Trommel.</em></h2>
+   <p>Wir rösten in kleinen Chargen. Erst duftet es nach frischem Brot, dann nach Haselnüssen. Bevor die Bohnen zu dunkel werden, öffnen wir die Klappe zum Kühlsieb.</p>
+   <div class="machine"><button id="release" class="pull">Bohnen kühlen</button><button id="drum" class="line" aria-pressed="false">Trommel anhalten</button></div>
+  </div></div>
+ </section>
+ <section id="bezug" class="scene">
+  <div class="frame"><div class="orbit" aria-hidden="true"></div><div class="copy">
+   <p class="kicker">02 &nbsp; / &nbsp; Die Basis</p>
+   <h2>Doppelt<br><em>gezogen.</em></h2>
+   <p>Zwei dünne Strahlen, eine Tasse. Wir kühlen den Espresso direkt nach dem Bezug ab. Erst dann kommen Saft und sprudelndes Wasser dazu.</p>
+   <div class="machine"><button id="brew" class="pull">Espresso ziehen</button><a class="line" href="#kiste">Mischen <svg><use href="#arrow"/></svg></a></div>
+  </div></div>
+ </section>
+ <section id="kiste">
+  <div class="frame"><div class="copy">
+    <p class="kicker">03 &nbsp; / &nbsp; Sechs Dosen à 250 ml</p>
+    <h2>Deine <em>Mixbox.</em></h2>
+    <div id="counts"></div>
+    <div class="quantity"><span id="status" role="status">Noch 6 Plätze frei</span><button id="fill">Bunt auffüllen</button></div>
+    <button id="check" class="buy" disabled>Box ansehen <svg><use href="#arrow"/></svg></button>
+  </div></div>
+ </section>
+</main>
+<footer>
+ <div class="footline"><p>Bruch Rösterei<br>Speicher 9 · Bremen</p><p>Probierbar am Kai<br>Freitags von 14 bis 18 Uhr</p><a href="#sorten">Nach oben <svg><use href="#arrow"/></svg></a></div>
+ <div class="word" aria-hidden="true">Bruch<svg><use href="#bolt"/></svg></div>
+ <div class="footline"><button id="info">Über die Rösterei</button><span>CaptainForge · KI-gestützte Demo</span></div>
+</footer>
+<dialog id="crate" aria-labelledby="boxTitle">
+ <div><button class="close" aria-label="Schließen">×</button><p class="kicker">Bruch &nbsp; / &nbsp; Mixbox</p>
+ <h2 id="boxTitle">Deine <em>Box.</em></h2><p id="summary"></p>
+ <button id="edit" class="line">Auswahl ändern</button>
+ <form id="form"><label for="pickup">Abholung im Speicher</label><select id="pickup"><option>Freitag, 14 Uhr</option><option>Freitag, 15 Uhr</option><option>Freitag, 16 Uhr</option><option>Freitag, 17 Uhr</option></select>
+ <button class="buy">Vorschau öffnen <svg><use href="#arrow"/></svg></button></form>
+ <p hidden id="ticket" role="status"></p><p class="note">Lokale Messe-Demo. Es wird keine Bestellung übermittelt.</p></div>
+</dialog>
+<dialog id="about"><div><button class="close" aria-label="Schließen">×</button><h2>Bruch <em>Bremen.</em></h2><p>Die Rösterei ist eine Erfindung für die Messekollektion von CaptainForge. Die drei Sorten, die Verpackungen und alle Preise sind fiktiv. Die Auswahl bleibt nur bis zum nächsten Laden der Seite bestehen.</p></div></dialog>
+</body></html>

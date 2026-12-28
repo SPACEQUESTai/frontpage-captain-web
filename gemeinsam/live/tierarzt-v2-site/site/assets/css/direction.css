@@ -1,0 +1,22 @@
+@media (orientation:landscape) and (max-height:500px){
+ html:not(.stage-static) #herz .chapter[data-side]{height:auto!important;bottom:auto!important;max-height:calc(100svh - var(--nav-h) - 30px);padding:16px 21px 19px!important}
+ html:not(.stage-static) #herz .chapter[data-at="0.86"]{left:var(--pad)!important;right:auto!important;width:40vw!important}
+ #herz .chapter .chapter__h{font-size:24px}
+ #herz .chapter p:not(.chapter__no){font-size:15px;line-height:1.39}
+ #herz .chapter .btn{margin-top:12px}
+ #top .hero__facts{font-size:14px;line-height:1.32;margin-top:8px}
+}
+
+/* V7 | Final scene */
+.pp .pp__role{white-space:normal;overflow-wrap:anywhere;letter-spacing:.047em;min-width:0;hyphens:auto}
+@media(max-width:355px){.pp .pp__role{letter-spacing:.012em}}
+.way3 .way3__k{max-width:calc(100% + 2px);padding-inline:10px;letter-spacing:.05em}
+@media(max-width:1080px){
+ .ways3 .way3{border-radius:14px!important}
+ .ways3 .way3 .way3__k{position:static;white-space:normal;padding:0;max-width:100%;margin-bottom:4px;line-height:1.43;letter-spacing:.06em;text-wrap:balance;border:0;background:transparent}
+}
+#kontakt .hm__tag{line-height:1.46;color:#dfead7}
+#kontakt .hm__tag .mark{display:block;color:#fff7e8;text-transform:none;font:400 clamp(36px,3.65vw,66px)/1.13 var(--f-d);letter-spacing:-.03em;margin-bottom:.18em}
+#kontakt .hm__brand{align-items:center;gap:24px;padding-top:clamp(20px,3.5svh,48px)}
+#kontakt .foot__col h3{color:#f5dc9a}
+#kontakt .foot__fine{line-height:1.53}

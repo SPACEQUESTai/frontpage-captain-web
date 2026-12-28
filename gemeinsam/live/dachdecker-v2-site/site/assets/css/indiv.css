@@ -1,0 +1,82 @@
+/* Individualisierung 12.12. — LINDEMEYER „Giebel“: Inhalte stehen in einem Haus-Paneel (Wortmarke auf dem First), Giebel-Oberkanten der Sektionen, Leiter-Fortschritt in 3D, Ziegel legen sich von unten */
+.hero__in{position:relative;background:rgba(31,42,68,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-align:center;--ridge:64px;clip-path:polygon(50% 0,100% var(--ridge),100% 100%,0 100%,0 var(--ridge))}
+.hero__in::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(var(--ridge) + 6px);background:linear-gradient(to bottom right,transparent calc(50% - 3px),var(--sig) calc(50% - 3px) calc(50% + 2px),transparent calc(50% + 2px)) left/50% 100% no-repeat,linear-gradient(to bottom left,transparent calc(50% - 3px),var(--sig) calc(50% - 3px) calc(50% + 2px),transparent calc(50% + 2px)) right/50% 100% no-repeat;pointer-events:none}
+.hero__name{display:flex;flex-direction:column;align-items:center;row-gap:6px}
+.hero__mark{width:56px!important;margin:0}
+.hero__tag{margin-left:auto;margin-right:auto}
+.hero__cta{justify-content:center}
+.hero__who{margin-left:auto;margin-right:auto;text-align:left}
+.hero__shade{background:linear-gradient(180deg,rgba(31,42,68,.55) 0%,rgba(31,42,68,0) 26%)!important}
+@media (min-width:900px) and (min-height:501px){
+  .hero{align-items:flex-end;justify-content:flex-start}
+  .hero__in{width:min(50vw,760px);max-width:none;margin:0 0 0 var(--pad);--ridge:clamp(90px,10vw,150px);padding:calc(var(--ridge) - 8px) 44px 40px}
+  .hero__word{font-size:calc((min(50vw,760px) - 88px) / 5.1)!important}
+  .hero__trade{font-size:clamp(17px,1.4vw,24px)}
+  .hero__tag{font-size:17px;margin:14px auto 20px}
+  .hero__cta .btn{flex:0 0 auto}
+  .hero__bg img{object-position:62% 50%}
+}
+@media (max-width:899px){
+  .hero{align-items:flex-end}
+  .hero__in{--ridge:clamp(50px,13vw,90px);padding:calc(var(--ridge) - 4px) var(--pad) 26px}
+  .hero__mark{width:46px!important}
+  .hero__word{font-size:calc((100vw - 2 * var(--pad)) / 5.15)!important}
+  .hero__tag span{display:none}
+}
+@media (max-height:500px) and (orientation:landscape){
+  .hero__in{width:min(58vw,560px);margin:0 0 0 var(--pad);--ridge:44px;padding:40px 22px 14px}
+  .hero__mark{display:none}
+  .hero__word{font-size:calc((min(58vw,560px) - 44px) / 5.2)!important}
+}
+/* 3D: Karte rechts, Fortschritt als Leiter links */
+@media (min-width:900px){
+  .build__steps{left:auto!important;right:var(--pad)!important;width:min(460px,36%)!important}
+  .build__bar{right:auto;left:var(--pad);top:auto;bottom:clamp(40px,8svh,90px);gap:0;padding:0 10px;border-left:3px solid var(--copper);border-right:3px solid var(--copper)}
+  .build__dot{width:34px;height:22px;border:0;border-radius:0;background:none;position:relative}
+  .build__dot::after{content:"";position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;background:var(--copper)}
+  .build__dot.is-done::after{background:var(--sig)}
+  .build__dot.is-cur{transform:none}.build__dot.is-cur::after{height:5px;margin-top:-2.5px;background:var(--sig)}
+  .build__head{max-width:40%}
+}
+/* Sektionen: Giebel-Oberkante */
+.refs,.team,.gebiet{position:relative;clip-path:polygon(0 clamp(24px,4vw,70px),50% 0,100% clamp(24px,4vw,70px),100% 100%,0 100%);margin-top:calc(-1 * clamp(24px,4vw,70px));padding-top:calc(clamp(24px,4vw,70px) + var(--ix-pt,0px))}
+.rm .ix-tile,.ix-tile{will-change:transform}
+html.rm .ix-tile{transform:none!important;opacity:1!important}
+@media (max-width:899px) and (orientation:portrait){.hero__who{display:none}}
+/* Prüfung 12.12.: Signalorange nur auf Buttons – alles andere in Stahlblau/Grau der eigenen Palette */
+:root{--sec-d:#3b5b85}
+.pitch{background:linear-gradient(to top right,transparent calc(50% - 1.5px),var(--patina) calc(50% - 1.5px) calc(50% + 1.5px),transparent calc(50% + 1.5px)) left/50% 100% no-repeat,linear-gradient(to bottom right,transparent calc(50% - 1.5px),var(--patina) calc(50% - 1.5px) calc(50% + 1.5px),transparent calc(50% + 1.5px)) right/50% 100% no-repeat}
+.hand{color:var(--sec-d)}
+.sosbar{background:var(--paper);color:var(--ink)}
+.kicker .sosbar__dot{background:var(--sec-d)}
+.nav__links a::after{background:var(--chalk)}
+.menu nav i{color:var(--copper)}
+.menu__sos svg{color:var(--copper)}
+.hero__face{border-color:var(--chalk)}
+.facts li:first-child b,.serv__no,.ref__txt .kicker,.rung__time,.years b,.person__since,.map__km{color:var(--sec-d)}
+.serv--sos{background:var(--night);color:var(--chalk)}
+.serv--sos .serv__no,.serv--sos .serv__tag{color:var(--copper)}
+.serv--sos p{color:rgba(243,240,234,.86)}
+.step__no{color:var(--copper)}
+@media (max-width:999px){.build__dot.is-done{background:var(--chalk);border-color:var(--chalk)}}
+.sos__list li::before{background:var(--copper);color:var(--night)}
+.vn__knob{background:var(--chalk)}
+.vn__lbl--b{background:var(--chalk);color:var(--night)}
+.ref blockquote{border-left-color:var(--patina)}
+.jobs em{color:var(--copper)}
+.map__ring--3{border-color:var(--patina)}
+.termin__card a{color:var(--chalk)}
+.roof__grid p a:hover,.roof__nav a:hover{color:var(--chalk)}
+.hero__in::before{background:linear-gradient(to bottom right,transparent calc(50% - 3px),var(--chalk) calc(50% - 3px) calc(50% + 2px),transparent calc(50% + 2px)) left/50% 100% no-repeat,linear-gradient(to bottom left,transparent calc(50% - 3px),var(--chalk) calc(50% - 3px) calc(50% + 2px),transparent calc(50% + 2px)) right/50% 100% no-repeat}
+@media (min-width:1000px){.build__dot.is-done,.build__dot.is-cur{background:none;border:0}.build__dot.is-done::after,.build__dot.is-cur::after{background:var(--chalk)}}
+.ladder__fill{background:linear-gradient(90deg,var(--patina) 0 4px,transparent 4px 32px,var(--patina) 32px 36px)}
+/* Nacht 13.12.: Porträts auf dem Handy flacher – Team-Abschnitt deutlich kürzer, Gesichter bleiben im Bild */
+@media (max-width:600px){.person__img{aspect-ratio:4/3}}
+/* Nacht 13.12.: Team auf dem Handy als Wisch-Reihe – sechs Leute nebeneinander statt sechs Bildschirme untereinander */
+.people__hint{display:none}
+@media (max-width:600px){
+  .people--rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad) * -1);padding:4px var(--pad) 10px;scroll-padding-inline:var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .people--rail::-webkit-scrollbar{display:none}
+  .people--rail>*{flex:0 0 84%;scroll-snap-align:start}
+  .people__hint{display:block;margin-top:6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+}

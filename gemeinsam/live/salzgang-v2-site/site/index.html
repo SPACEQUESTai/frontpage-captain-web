@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="de" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SALZGANG · Restaurant im Gang, Lübeck · Küchenchef Jasper Ohlsen (fiktiv)</title>
+<meta name="description" content="Sieben Gänge in einem Lübecker Gang: das Restaurant von Jasper und Fenna Ohlsen im Hof hinter der Untertrave. Wintermenü 2026/27, Chef's Table, Weinkeller mit Rotspon. Fiktive Demo-Website.">
+<meta name="theme-color" content="#0b1220">
+<meta name="color-scheme" content="dark light">
+<meta name="view-transition" content="same-origin">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/modules/footer-finale.css">
+<link rel="stylesheet" href="assets/css/modules/fx-water-word.css">
+<link rel="stylesheet" href="assets/css/modules/btn-arrow.css">
+<link rel="stylesheet" href="assets/css/modules/motion-toggle.css">
+<link rel="stylesheet" href="assets/css/v2.css">
+<script>document.documentElement.classList.replace('no-js','js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"SALZGANG (fiktiv)","servesCuisine":"Norddeutsch, saisonal","priceRange":"€€€€","address":{"@type":"PostalAddress","streetAddress":"Salzgang 3","postalCode":"23552","addressLocality":"Lübeck","addressCountry":"DE"},"openingHours":"We-Sa 18:30-24:00","founder":[{"@type":"Person","name":"Jasper Ohlsen"},{"@type":"Person","name":"Fenna Ohlsen"}]}</script>
+<link rel="stylesheet" href="assets/css/indiv.css">
+<link rel="stylesheet" href="assets/css/nacht.css">
+<link rel="stylesheet" href="assets/css/premium.css">
+<link rel="stylesheet" href="assets/css/opening.css">
+
+<link rel="stylesheet" href="assets/css/touch.css">
+<link rel="stylesheet" href="assets/css/hero.css">
+
+<link rel="stylesheet" href="assets/css/typesetting.css">
+<script src="assets/js/exhibition.js"></script><link rel="stylesheet" href="assets/css/composition.css">
+<link rel="stylesheet" href="assets/css/direction.css">
+<link rel="stylesheet" href="film/motion.css"><script>if(new URLSearchParams(location.search).get("film")!=="live"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.setAttribute("data-cf-screen","")</script><style>html[data-cf-screen] :is(#gl,.stage__fallback){opacity:0!important;visibility:hidden!important;transition:none!important;pointer-events:none!important}</style><link rel="preload" href="film/cover.jpg" as="image"></head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<!-- Preloader: die Silhouette der sieben Türme zeichnet sich -->
+<div id="preloader" aria-hidden="true">
+  <div class="pre__inner">
+    <svg class="pre__sky" viewBox="0 0 640 140" preserveAspectRatio="xMidYMax meet"><path id="preSky" d=""/></svg>
+    <p class="pre__brand">SALZGANG</p>
+    <p class="pre__meta"><span id="preNum">00</span><span class="pre__sep">/</span>Lübeck · 53° 52′ N · 10° 41′ O</p>
+  </div>
+</div>
+
+<!-- Ein WebGL-Canvas für die ganze Seite (3D-Bühne + alle Fotos) -->
+<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<div class="cursor" aria-hidden="true"><div class="cursor__ring"><span class="cursor__label"></span></div><div class="cursor__dot"></div></div>
+
+<header class="nav" id="nav">
+  <a class="nav__logo" href="#start" aria-label="Salzgang, Restaurant in Lübeck – zum Anfang">
+    <span class="nav__wm" aria-hidden="true">SALZGANG</span>
+    <span class="nav__sub" aria-hidden="true">Restaurant · Lübeck</span>
+  </a>
+  <nav class="nav__links" aria-label="Hauptnavigation">
+    <a href="#menue" data-roll>Menü</a><a href="#kueche" data-roll>Küche</a><a href="#abend" data-roll>Ein Abend</a><a href="#team" data-roll>Team</a><a href="#keller" data-roll>Keller</a><a href="#besuch" data-roll>Besuch</a>
+  </nav>
+  <div class="nav__right">
+    <p class="status" id="status" aria-live="polite"><i aria-hidden="true"></i><span>Mi–Sa ab 18:30</span></p>
+    <a class="btn btn--brass nav__cta" href="#termin" data-magnetic><span class="btn__roll" data-text="Tisch anfragen">Tisch anfragen</span></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="mmenu" aria-label="Menü öffnen"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu" hidden>
+  <nav aria-label="Mobile Navigation">
+    <ul>
+      <li><a class="mmenu__cta" href="#termin">Tisch anfragen <span aria-hidden="true">→</span></a></li>
+      <li><a href="#menue"><small>01</small>Das Menü</a></li>
+      <li><a href="#kueche"><small>02</small>Küche &amp; Brief</a></li>
+      <li><a href="#abend"><small>03</small>Ein Abend</a></li>
+      <li><a href="#team"><small>04</small>Team</a></li>
+      <li><a href="#keller"><small>05</small>Weinkeller</a></li>
+      <li><a href="#besuch"><small>06</small>Besuch &amp; Anfahrt</a></li>
+    </ul>
+    <a class="mmenu__sec" href="#termin" data-book="tisch">Tisch anfragen</a>
+    <p class="mmenu__addr">Salzgang 3 · 23552 Lübeck<br><a href="#" data-demo>0451 619 47 30</a></p>
+  </nav>
+</div>
+
+<main id="inhalt">
+
+<!-- ============ BÜHNE: eine Kamerafahrt in fünf Kapiteln ============ -->
+<section class="stage" id="start" data-iv-stage data-theme="night" aria-label="Eine Kamerafahrt durch Lübeck bis zu unserer Tür">
+  <div class="stage__pin" id="stagePin">
+    <div class="stage__fallback" aria-hidden="true">
+      <img src="assets/img/stage-0.webp" alt="" class="is-on"><span class="kibild" aria-hidden="true">KI-Bild</span><img src="assets/img/stage-1.webp" alt=""><span class="kibild" aria-hidden="true">KI-Bild</span><img src="assets/img/stage-2.webp" alt=""><span class="kibild" aria-hidden="true">KI-Bild</span><img src="assets/img/stage-3.webp" alt=""><span class="kibild" aria-hidden="true">KI-Bild</span><img src="assets/img/stage-4.webp" alt=""><span class="kibild" aria-hidden="true">KI-Bild</span>
+    </div>
+    <div class="stage__scrim" aria-hidden="true"></div>
+    <div class="laternen" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+    <div class="hero" id="hero">
+      <h1 class="wm wm--hero" id="heroWm" aria-label="Salzgang">SALZGANG</h1>
+      <div class="hero__row">
+        <p class="hero__tag">Sieben Gänge in einem Lübecker Gang.<br><span>Restaurant in der Altstadt seit 2019 · Küche: Jasper Ohlsen · Gastgeberin: Fenna Ohlsen</span></p>
+        <div class="hero__cta">
+          <a class="btn btn--brass btn--lg" href="#termin" data-magnetic><span class="btn__roll" data-text="Tisch anfragen">Tisch anfragen</span></a>
+          <a class="btn btn--ghost btn--lg" href="#menue" data-magnetic><span class="btn__roll" data-text="Das Menü ansehen">Das Menü ansehen</span></a>
+          <button class="btn btn--ghost btn--lg btn--xr" type="button" id="xrBtn" data-xr hidden aria-describedby="xrHint"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M3 4.5C3 3.1 4.1 2 5.5 2h21C27.9 2 29 3.1 29 4.5v8.2c0 1.6-1.3 2.8-2.9 2.8h-4.2c-1 0-1.9-.6-2.4-1.5l-1.2-2.3c-.5-.9-1.8-.9-2.3 0l-1.2 2.3c-.5.9-1.4 1.5-2.4 1.5H5.9C4.3 15.5 3 14.3 3 12.7z"/></svg><span class="btn__roll" data-text="In VR ansehen">In VR ansehen</span></button>
+          <span class="sr-only" id="xrHint">Startet einen Rundgang in sechs Stationen durch den Gang. Auswählen führt weiter, an der Tür endet der Rundgang.</span>
+        </div>
+      </div>
+      <p class="hero__scroll" aria-hidden="true"><i></i>Scrollen Sie durch den Gang</p>
+    </div>
+
+    <article class="panel panel--left" data-from=".09" data-in=".15" data-out=".26" data-to=".31">
+      <p class="panel__k"><span>01</span>Die Trave</p>
+      <h2 class="panel__h">Lübeck ist mit <em>Salz</em> reich geworden.</h2>
+      <p class="panel__t">Fünfhundert Jahre lang kam das weiße Gold aus Lüneburg über die Alte Salzstraße an diesen Fluss und ging von hier aus in die ganze Ostsee. Gegenüber den alten Speichern beginnt unser Abend.</p>
+    </article>
+    <article class="panel panel--right" data-from=".31" data-in=".36" data-out=".45" data-to=".5">
+      <p class="panel__k"><span>02</span>Der Durchgang</p>
+      <h2 class="panel__h">Hinter den Giebeln liegt eine <em>zweite Stadt.</em></h2>
+      <p class="panel__t">Mehr als achtzig Gänge führen in Lübeck durch die Vorderhäuser in die Höfe dahinter. Man muss nur wissen, welche Tür offen steht. Unsere hat einen Rundbogen und eine Laterne.</p>
+    </article>
+    <article class="panel panel--left" data-from=".51" data-in=".56" data-out=".67" data-to=".72">
+      <p class="panel__k"><span>03</span>Der Gang</p>
+      <h2 class="panel__h">Zwei Meter breit. <em>Vierzehn</em> Haustüren.</h2>
+      <p class="panel__t">Hier wohnen Nachbarn, die uns ihre Fensterbänke für Thymian leihen. Bitte leise gehen: Der Gang ist kein Restaurant, er ist nur der Weg dorthin.</p>
+      <p class="panel__hand">„Frau Lüders aus Nr. 9 bekommt jeden Freitag einen Teller Suppe.“ – J.</p>
+    </article>
+    <article class="panel panel--right" data-from=".73" data-in=".78" data-out=".88" data-to=".92">
+      <p class="panel__k"><span>04</span>Der Hof</p>
+      <h2 class="panel__h">Sieben Tische. Eine <em>offene</em> Küche.</h2>
+      <p class="panel__t">Im letzten Haus des Hofs kochen wir seit 2019. Sie sehen uns zu, wir sehen Ihnen zu. Um halb sieben schließt Fenna die Tür auf.</p>
+    </article>
+    <p class="stage__end" data-from=".93" data-in=".965" data-out="1.1" data-to="1.2" aria-hidden="true">Bitte eintreten.</p>
+
+    <div class="hud" aria-hidden="true">
+      <div class="hud__clock"><span id="hudClock">16:52</span><small>Lübeck · −2 °C · Schneefall</small></div>
+      <ol class="hud__steps"><li class="is-on">Ufer</li><li>Durchgang</li><li>Gang</li><li>Hof</li><li>Tür</li></ol>
+      <div class="hud__bar"><i id="hudBar"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KINETISCHES STATEMENT ============ -->
+<section class="kin" id="kin" data-theme="paper" aria-label="Was ein Gang ist">
+  <div class="kin__pin">
+    <p class="kin__label">Ein Wort, zwei Bedeutungen</p>
+    <div class="kin__stack">
+      <p class="kin__line" data-k="0">Ein Gang ist eine <em>Gasse.</em></p>
+      <p class="kin__line" data-k="1">Ein Gang ist ein <em>Teller.</em></p>
+      <p class="kin__line" data-k="2">Bei uns sind es <em>sieben</em> –</p>
+      <p class="kin__line" data-k="3">in <em>einem.</em></p>
+    </div>
+    <p class="kin__foot">Salzgang 3 · hinter der Untertrave</p>
+  </div>
+</section>
+
+<!-- ============ MENÜ: sieben Gänge als WebGL-Slider ============ -->
+<section class="menu" id="menue" data-theme="night" aria-labelledby="menuH">
+  <div class="menu__pin" id="menuPin">
+    <div class="menu__media" id="menuMedia" aria-hidden="true">
+      <img src="assets/img/g1-auster.webp" alt="" class="is-on" width="1800" height="1208">
+      <img src="assets/img/g2-hering.webp" alt="" loading="lazy" width="1800" height="1208">
+      <img src="assets/img/g3-steckruebe.webp" alt="" loading="lazy" width="1800" height="1208">
+      <img src="assets/img/g4-zander.webp" alt="" loading="lazy" width="1800" height="1208">
+      <img src="assets/img/g5-lamm.webp" alt="" loading="lazy" width="1800" height="1208">
+      <img src="assets/img/g6-rotspon.webp" alt="" loading="lazy" width="1800" height="1208">
+      <img src="assets/img/g7-marzipan.webp" alt="" loading="lazy" width="1800" height="1208">
+      <div class="plate-tags" id="plateTags" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
+    <header class="menu__head">
+      <p class="eyebrow">Das Wintermenü 2026/27</p>
+      <h2 id="menuH" class="menu__h">Sieben Gänge</h2>
+      <p class="menu__price">189 € · Weinbegleitung 98 € · alkoholfrei 64 €<br><span>Vegetarisch auf Wunsch, bitte bei der Buchung angeben.</span></p>
+    </header>
+    <div class="menu__num" aria-hidden="true"><span class="menu__roll" id="menuRoll"><span>I</span><span>II</span><span>III</span><span>IV</span><span>V</span><span>VI</span><span>VII</span></span><span class="menu__of">/ VII</span></div>
+    <ol class="menu__list" id="menuList">
+      <li class="course is-on">
+        <h3 class="course__name">Auster</h3>
+        <p class="course__sub">Gurke · Dillasche · Meersalz</p>
+        <p class="course__desc">Eine Auster aus dem Limfjord auf grobem Salz, darauf Würfel von der eingelegten Gurke, Dillöl und die Asche vom verbrannten Dill.</p>
+        <p class="course__wine"><span>Im Glas</span>Riesling-Sekt, Brut Nature, Rheingau</p>
+        <p class="course__note">Salz kommt vom Stein, nie aus dem Streuer!</p>
+      </li>
+      <li class="course">
+        <h3 class="course__name">Hering</h3>
+        <p class="course__sub">Buttermilch · Rauch · Kapuzinerkresse</p>
+        <p class="course__desc">Ostseehering, über Buchenholz kalt geräuchert und gerollt, im Sud aus Buttermilch mit Rauchöl, roten Zwiebeln und Krume vom Roggenbrot.</p>
+        <p class="course__wine"><span>Im Glas</span>Grüner Silvaner, Franken, im Holz gereift</p>
+        <p class="course__note">Opas Frühstück. Jeden Morgen, 51 Jahre lang.</p>
+      </li>
+      <li class="course">
+        <h3 class="course__name">Steckrübe</h3>
+        <p class="course__sub">Salzkruste · braune Butter · Haselnuss</p>
+        <p class="course__desc">Eine Holsteiner Steckrübe, vier Stunden im Salzteig gebacken und am Tisch aufgebrochen. Dazu Nussbutter, geröstete Haselnuss und Thymian aus dem Gang.</p>
+        <p class="course__wine"><span>Im Glas</span>Chenin Blanc, Loire, Savennières</p>
+        <p class="course__note">Am Tisch brechen. Das Geräusch gehört zum Gang.</p>
+      </li>
+      <li class="course">
+        <h3 class="course__name">Zander</h3>
+        <p class="course__sub">Sauerkraut · Beurre blanc · Forellenkaviar</p>
+        <p class="course__desc">Zander aus dem Ratzeburger See auf der Haut gebraten, Sauerkraut aus unserem eigenen Fass, eine Beurre blanc und ein Löffel Kaviar von der Forelle.</p>
+        <p class="course__wine"><span>Im Glas</span>Weißburgunder, Pfalz, Lage Kalkmergel</p>
+        <p class="course__note">Seit der Dorsch fehlt, kommt der Fisch aus dem See. Lasse filetiert.</p>
+      </li>
+      <li class="course">
+        <h3 class="course__name">Salzwiesenlamm</h3>
+        <p class="course__sub">Grünkohl · Senf · Schalotte</p>
+        <p class="course__desc">Lammrücken von den Salzwiesen der Westküste, rosa gebraten, glasierter Grünkohl, grober Senf, verkohlte Schalotte und ein dunkler Jus.</p>
+        <p class="course__wine"><span>Im Glas</span>Rotspon aus Inkas Fass, Bordeaux, in Lübeck gereift</p>
+        <p class="course__note">Der Grünkohl muss Frost gesehen haben. Sonst nicht.</p>
+      </li>
+      <li class="course">
+        <h3 class="course__name">Rotspon</h3>
+        <p class="course__sub">Birne · Rohmilchkäse · Pfeffer</p>
+        <p class="course__desc">Eine kleine Birne, in Rotspon pochiert, dazu zwei Jahre gereifter Rohmilchkäse vom Hof Dannau, Sauerrahm und schwarzer Pfeffer.</p>
+        <p class="course__wine"><span>Im Glas</span>Rivesaltes Ambré, Roussillon</p>
+        <p class="course__note">Inka sagt, der Wein war zuerst da. Sie hat recht.</p>
+      </li>
+      <li class="course">
+        <h3 class="course__name">Marzipan</h3>
+        <p class="course__sub">Sanddorn · Buttermilcheis · Salzflocken</p>
+        <p class="course__desc">Marzipan aus eigenem Mandelteig, abgeflämmt, Sanddorn von der Ostseeküste, Eis von der Buttermilch und ein paar Flocken Meersalz.</p>
+        <p class="course__wine"><span>Im Glas</span>Riesling Auslese, Mosel, 2011</p>
+        <p class="course__note">Merves Rezept. Ich darf nur zugucken.</p>
+      </li>
+    </ol>
+    <svg class="menu__arrow" viewBox="0 0 160 90" aria-hidden="true"><path d="M6 12 C 46 6, 96 18, 120 52 S 146 78, 150 84" /><path d="M136 80 L150 84 L148 70" /></svg>
+    <div class="menu__foot">
+      <ol class="menu__ticks" id="menuTicks" aria-hidden="true"><li class="is-on"></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+      <a class="btn btn--brass" href="#termin" data-magnetic><span class="btn__roll" data-text="Tisch anfragen">Tisch anfragen</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BRIEF DES KÜCHENCHEFS ============ -->
+<section class="letter" id="kueche" data-theme="paper" aria-labelledby="letterH">
+  <div class="wrap letter__grid">
+    <div class="letter__media">
+      <figure class="ph ph--tall"><img data-gl src="assets/img/jasper.webp" alt="Küchenchef Jasper Ohlsen in seiner Küche, dunkelblaue Jacke, Lederschürze" width="1200" height="1490" loading="lazy"><span class="kibild" aria-hidden="true">KI-Bild</span><figcaption>Jasper Ohlsen, Küchenchef und Inhaber <span class="ai">KI-Bild</span></figcaption></figure>
+      <figure class="print"><img src="assets/img/hinnerk-1971.webp" alt="Schwarz-Weiß-Foto von 1971: Fischer Hinnerk Ohlsen im Boot mit einem großen Dorsch, Gothmund" width="1100" height="1366" loading="lazy"><span class="kibild" aria-hidden="true">KI-Bild</span><figcaption>Opa Hinnerk, Gothmund 1971</figcaption></figure>
+    </div>
+    <div class="letter__text">
+      <p class="eyebrow">Ein Brief aus der Küche</p>
+      <h2 id="letterH" class="h2" data-split>Ich habe als Kind <em>Hering</em> zum Frühstück gegessen.</h2>
+      <p class="letter__salut">Liebe Gäste,</p>
+      <p>mein Großvater Hinnerk war Fischer in Gothmund, dem kleinen Dorf mit den Reetdachkaten an der Trave. Jeden Morgen um fünf hat er den Hering geräuchert, und ich durfte die Späne halten. Der Geruch von Buchenrauch ist bis heute der Geruch meiner Kindheit.</p>
+      <p>Zwölf Jahre habe ich in fremden Küchen gestanden, in Hamburg, Kopenhagen und San Sebastián. 2019 sind Fenna und ich zurückgekommen und haben das letzte Haus in einem Gang gefunden, den man von der Untertrave aus fast übersieht. Sieben Tische, eine offene Küche, ein Keller von 1487.</p>
+      <p>Wir kochen, was die Trave, die Höfe in Ostholstein und der Winter hergeben. Seit es in der westlichen Ostsee kaum noch Dorsch gibt, kommt unser Fisch aus den Seen. Das Salz kommt, wie früher, aus Lüneburg.</p>
+      <p>Kommen Sie durch den Bogen. Wir lassen das Licht an.</p>
+      <div class="signature" aria-label="Unterschrift: Jasper Ohlsen">
+        <svg viewBox="0 0 520 150" aria-hidden="true"><text x="12" y="104" class="sig">Jasper Ohlsen</text></svg>
+      </div>
+      <p class="letter__ps"><span>PS</span> Der Dorsch auf dem Foto wog 14 Kilo. Sagt Opa. Gewogen hat ihn keiner.</p>
+    </div>
+  </div>
+
+  <div class="wrap notebook">
+    <figure class="ph ph--wide notebook__img"><img data-gl src="assets/img/notizbuch.webp" alt="Jaspers aufgeschlagenes Notizbuch mit Bleistiftskizzen von Tellern, Salzkörnern und einem Dillzweig" width="1800" height="1208" loading="lazy"><span class="kibild" aria-hidden="true">KI-Bild</span></figure>
+    <p class="notebook__n n1">Steckrübe: 4 h bei 160 °C,<br>Salzteig 1 : 1 mit Mehl, 2 Eiweiß</p>
+    <p class="notebook__n n2">Hering nur von Ralf.<br>Wenn Ralf nicht rausfährt: kein Hering.</p>
+    <p class="notebook__n n3">Teller von Ida aus Travemünde – dunkle Glasur, rauer Rand!</p>
+    <p class="notebook__cap">Aus dem Notizbuch · jeder Gang beginnt als Kreis mit Bleistift</p>
+  </div>
+</section>
+
+<!-- ============ EIN ABEND: horizontale Fahrt ============ -->
+
+<section class="evening" id="abend" data-theme="night" aria-labelledby="eveH">
+  <div class="evening__pin" id="evePin">
+    <header class="evening__head wrap">
+      <p class="eyebrow">Ein Abend im Salzgang</p>
+      <h2 id="eveH" class="h2" data-split>Von halb sieben bis nach <em>Mitternacht.</em></h2>
+    </header>
+    <div class="evening__track" id="eveTrack" tabindex="0" aria-label="Ein Abend im Salzgang, horizontale Bildstrecke">
+      <article class="ev">
+        <figure class="ph"><img data-gl src="assets/img/gang.webp" alt="Der verschneite Gang zur blauen Stunde, eine Laterne, am Ende leuchtet die Küche" width="1300" height="1614" loading="lazy"><span class="kibild" aria-hidden="true">KI-Bild</span></figure>
+        <p class="ev__t">18:30</p><h3>Ankommen</h3><p>Fenna öffnet die Tür, nimmt die Mäntel und kennt Ihren Namen schon. Ein Glas Sekt im Flur, solange die Hände warm werden.</p>
+      </article>
+      <article class="ev ev--wide">
+        <figure class="ph"><img data-gl src="assets/img/salzkruste.webp" alt="Jasper bricht am Tisch die Salzkruste der Steckrübe mit einem Löffel auf, Salzsplitter fliegen" width="1800" height="1208" loading="lazy"><span class="kibild" aria-hidden="true">KI-Bild</span></figure>
+        <p class="ev__t">19:20</p><h3>Die Kruste bricht</h3><p>Der dritte Gang wird am Tisch geöffnet. Der Löffel, das Knacken, der Dampf: Das ist der Moment, an dem es im Raum still wird.</p>
+      </article>
+      <article class="ev">
+        <figure class="ph"><img data-gl src="assets/img/pass.webp" alt="Jasper legt am Pass mit einer Pinzette ein Kräuterblatt auf einen Teller" width="1800" height="1208" loading="lazy"><span class="kibild" aria-hidden="true">KI-Bild</span></figure>
+        <p class="ev__t">20:05</p><h3>Am Pass</h3><p>Jeder Teller geht durch Jaspers Hände. Kein Teller verlässt die Küche, den er nicht selbst essen würde.</p>
+      </article>
+      <article class="ev ev--wide">
+        <figure class="ph"><img data-gl src="assets/img/chefstable.webp" alt="Vier Gäste lachen am Chef's Table an der Küchentheke, Jasper erklärt einen Gang" width="1800" height="1208" loading="lazy"><span class="kibild" aria-hidden="true">KI-Bild</span></figure>
+        <p class="ev__t">20:40</p><h3>Chef's Table</h3><p>Vier Plätze an der Eichentheke, direkt an der Küche. Freitags und samstags, mit zwei Gängen, die es nur dort gibt.</p>
+      </article>
+      <article class="ev">
+        <figure class="ph"><img data-gl src="assets/img/keller.webp" alt="Gewölbekeller aus Backstein mit Fässern und Flaschen, Kerzenlicht auf einem Probiertisch" width="1600" height="1074" loading="lazy"><span class="kibild" aria-hidden="true">KI-Bild</span></figure>
+        <p class="ev__t">22:00</p><h3>Hinunter in den Keller</h3><p>Wer möchte, geht nach dem Käse mit Inka hinunter. Der Rotspon wird direkt aus dem Fass gezogen.</p>
+      </article>
+      <article class="ev ev--wide">
+        <figure class="ph"><img data-gl src="assets/img/gastraum.webp" alt="Der Gastraum mit sieben Tischen, Backstein, Eichenbalken und Kerzen, draußen Schnee" width="2000" height="1116" loading="lazy"><span class="kibild" aria-hidden="true">KI-Bild</span></figure>
+        <p class="ev__t">23:45</p><h3>Die letzte Kerze</h3><p>Niemand muss gehen. Fenna löscht die Kerzen erst, wenn der letzte Gast den Mantel anhat.</p>
+      </article>
+    </div>
+    <div class="evening__progress wrap" aria-hidden="true"><span id="eveClock">18:30</span><div class="evening__bar"><i id="eveBar"></i></div><span>00:00</span></div>
+  </div>
+</section>
+
+<!-- ============ TEAM ============ -->
+<section class="team" id="team" data-theme="paper" aria-labelledby="teamH">
+  <div class="wrap">
+    <header class="team__head">
+      <p class="eyebrow">Wer hier kocht und einschenkt</p>
+      <h2 id="teamH" class="h2" data-split>Fünf Menschen, <em>sieben</em> Tische.</h2>
+    </header>
+    <div class="team__grid" data-iv-group>
+      <article class="person person--lead">
+        <figure class="ph"><img data-gl src="assets/img/lieferung.webp" alt="Jasper nimmt im Morgennebel am Steg in Gothmund eine Kiste Fisch von einem Fischer entgegen" width="1800" height="1208" loading="lazy"><span class="kibild" aria-hidden="true">KI-Bild</span><figcaption>6:10 Uhr, Gothmund: der Hering kommt an <span class="ai">KI-Bild</span></figcaption></figure>
+        <div class="person__txt"><h3>Jasper Ohlsen</h3><p class="person__r">Küchenchef &amp; Inhaber</p><blockquote>„Ich koche nur mit Dingen, deren Herkunft ich zu Fuß erreichen könnte. Fast.“</blockquote></div>
+      </article>
+      <article class="person">
+        <figure class="ph"><img data-gl src="assets/img/fenna.webp" alt="Fenna Ohlsen in der Tür des Gastraums mit einem Messingschlüssel" width="1000" height="1241" loading="lazy"><span class="kibild" aria-hidden="true">KI-Bild</span></figure>
+        <h3>Fenna Ohlsen</h3><p class="person__r">Gastgeberin &amp; Inhaberin</p><blockquote>„Ich kenne Ihren Namen, bevor Sie sitzen. Und Ihren Hochzeitstag.“</blockquote>
+      </article>
+      <article class="person">
+        <figure class="ph"><img data-gl src="assets/img/inka.webp" alt="Sommelière Inka Westphal hält ein Glas Rotwein ins Kerzenlicht" width="1000" height="1241" loading="lazy"><span class="kibild" aria-hidden="true">KI-Bild</span></figure>
+        <h3>Inka Westphal</h3><p class="person__r">Sommelière</p><blockquote>„Rotspon ist kein Wein. Er ist eine Lübecker Geduldsprobe.“</blockquote>
+      </article>
+      <article class="person">
+        <figure class="ph"><img data-gl src="assets/img/lasse.webp" alt="Sous-Chef Lasse Brodersen mit einem ganzen Zander auf einem Holzbrett" width="1000" height="1241" loading="lazy"><span class="kibild" aria-hidden="true">KI-Bild</span></figure>
+        <h3>Lasse Brodersen</h3><p class="person__r">Sous-Chef</p><blockquote>„Der Zander kommt um sechs. Ich auch.“</blockquote>
+      </article>
+      <article class="person">
+        <figure class="ph"><img data-gl src="assets/img/merve.webp" alt="Pâtissière Merve Aydın mit einem Stück Marzipan" width="1000" height="1241" loading="lazy"><span class="kibild" aria-hidden="true">KI-Bild</span></figure>
+        <h3>Merve Aydın</h3><p class="person__r">Pâtisserie</p><blockquote>„Meine Oma in İzmir machte Badem ezmesi. Hier heißt es Marzipan. Es ist dasselbe Glück.“</blockquote>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KELLER ============ -->
+<section class="cellar" id="keller" data-theme="wine" aria-labelledby="kellerH">
+  <div class="wrap cellar__grid">
+    <div class="cellar__text">
+      <p class="eyebrow">Der Keller</p>
+      <h2 id="kellerH" class="h2" data-split>Unser Keller ist <em>älter</em> als Amerika.</h2>
+      <p>Unter dem Vorderhaus liegt ein Gewölbe von 1487. Dort reift, wie seit dem 18. Jahrhundert in Lübeck üblich, Bordeaux im Fass zu Rotspon: Das feuchte, kühle Ostseeklima macht ihn weicher als in Frankreich. Inka zieht ihn für die Weinbegleitung direkt aus dem Fass.</p>
+      <dl class="facts">
+        <div><dt data-count="1487">1487</dt><dd>Gewölbekeller</dd></div>
+        <div><dt data-count="214">214</dt><dd>Positionen auf der Karte</dd></div>
+        <div><dt data-count="11">11</dt><dd>°C das ganze Jahr</dd></div>
+      </dl>
+      <blockquote class="quote">„Ich empfehle selten das Teuerste. Ich empfehle das, worüber Sie morgen noch reden.“<cite>Inka Westphal</cite></blockquote>
+    </div>
+    <figure class="ph ph--tall cellar__img"><img data-gl src="assets/img/inka-keller.webp" alt="Inka Westphal zieht im Gewölbekeller Rotspon mit einem Weinheber aus dem Fass" width="1000" height="1241" loading="lazy"><span class="kibild" aria-hidden="true">KI-Bild</span><figcaption>Inka am Fass, Gewölbe von 1487 <span class="ai">KI-Bild</span></figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ TERMIN VEREINBAREN ============ -->
+<section class="book" id="termin" data-theme="paper" aria-labelledby="terminH">
+  <div class="wrap book__grid">
+    <div class="book__intro">
+      <p class="eyebrow">Termin vereinbaren</p>
+      <h2 id="terminH" class="h2" data-split>Wann dürfen wir für Sie <em>decken?</em></h2>
+      <p>Wählen Sie Art, Tag und Uhrzeit. Fenna bestätigt jede Anfrage persönlich innerhalb von 24 Stunden. Kurzfristig? Rufen Sie an: <a href="#" data-demo>0451 619 47 30</a>.</p>
+      <ul class="book__facts">
+        <li><b>Mi–Sa</b> ab 18:30 Uhr, letzter Menüstart 20:30</li>
+        <li><b>Chef's Table</b> Fr &amp; Sa um 19:00, vier Plätze</li>
+        <li><b>Feiern</b> ab 10 Gästen: Beratung mit Fenna, Di–Fr</li>
+      </ul>
+      <p class="book__demo">Demo-Website: Es werden keine Daten gesendet oder gespeichert.</p>
+    </div>
+    <form class="book__form" id="bookingForm" novalidate>
+      <fieldset class="book__types">
+        <legend><span>1</span> Was möchten Sie?</legend>
+        <label><input type="radio" name="art" value="tisch" checked><span><b>Tisch im Gastraum</b><small>2–6 Personen · 7 Gänge</small></span></label>
+        <label><input type="radio" name="art" value="chefs"><span><b>Chef's Table</b><small>an der Küche · 9 Gänge</small></span></label>
+        <label><input type="radio" name="art" value="feier"><span><b>Feier &amp; Private Dining</b><small>Beratungstermin mit Fenna</small></span></label>
+      </fieldset>
+      <fieldset>
+        <legend><span>2</span> Tag</legend>
+        <div class="cal" id="cal" role="group" aria-label="Verfügbare Tage"></div>
+      </fieldset>
+      <fieldset>
+        <legend><span>3</span> Uhrzeit &amp; Personen</legend>
+        <div class="slots" id="slots" role="group" aria-label="Verfügbare Uhrzeiten"><p class="slots__empty">Bitte zuerst einen Tag wählen.</p></div>
+        <div class="guests" id="guestsField">
+          <span class="guests__l" id="guestsL">Personen</span>
+          <div class="guests__ctl" role="group" aria-labelledby="guestsL">
+            <button type="button" class="guests__b" data-d="-1" aria-label="Eine Person weniger">−</button>
+            <output class="guests__n" id="guestsN" aria-live="polite"><span>2</span></output>
+            <button type="button" class="guests__b" data-d="1" aria-label="Eine Person mehr">+</button>
+          </div>
+          <div class="guests__seats" id="seats" aria-hidden="true"></div>
+        </div>
+      </fieldset>
+      <fieldset class="book__fields">
+        <legend><span>4</span> Ihre Angaben</legend>
+        <label class="field"><span>Name</span><input name="name" autocomplete="name" required></label>
+        <label class="field"><span>E-Mail</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="field"><span>Telefon (optional)</span><input name="tel" type="tel" autocomplete="tel"></label>
+        <label class="field field--wide"><span>Anlass, Allergien, Wünsche (optional)</span><textarea name="nachricht" rows="3" placeholder="z. B. Hochzeitstag, keine Schalentiere, vegetarisch"></textarea></label>
+        <label class="check"><input type="checkbox" name="ok" required><span>Ich habe die <a href="datenschutz.html" data-transition>Datenschutzhinweise</a> und die <a href="agb.html" data-transition>Stornobedingungen</a> gelesen.</span></label>
+      </fieldset>
+      <div class="book__submit">
+        <p class="book__summary" id="summary" aria-live="polite">Noch kein Termin gewählt.</p>
+        <button class="btn btn--brass btn--lg" type="submit" data-magnetic><span class="btn__roll" data-text="Termin vereinbaren">Termin vereinbaren</span></button>
+      </div>
+      <p class="book__error" id="bookingError" role="alert"></p>
+    </form>
+    <div class="book__done" id="bookingDone" hidden tabindex="-1">
+      <p class="eyebrow">Angefragt</p>
+      <h3 class="h3">Danke, <span id="doneName"></span>.</h3>
+      <p id="doneText"></p>
+      <p class="hand">Wir lassen das Licht an. – Fenna</p>
+      <div class="book__doneactions"><a class="btn btn--brass" id="icsLink" download="salzgang-termin.ics" href="#">In den Kalender (.ics)</a><button class="btn btn--line" type="button" id="bookAgain">Weiteren Termin wählen</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STIMMEN ============ -->
+<section class="voices" data-theme="night" aria-labelledby="voicesH">
+  <div class="wrap">
+    <p class="eyebrow" id="voicesH">Was Gäste uns schreiben</p>
+    <div class="voices__grid">
+      <blockquote><p>„Wir haben den Eingang zweimal verpasst und das am Ende für den schönsten Teil des Abends gehalten.“</p><cite>Anke &amp; Robert, Hamburg</cite></blockquote>
+      <blockquote><p>„Die Steckrübe in der Salzkruste. Ich hätte nie gedacht, dass mich eine Steckrübe einmal sprachlos macht.“</p><cite>Malte K., Lübeck-St. Jürgen</cite></blockquote>
+      <blockquote><p>„Fenna wusste noch, dass wir im letzten Winter unseren Hochzeitstag hier gefeiert haben. Wir hatten es nicht erwähnt.“</p><cite>Familie Sørensen, Kopenhagen</cite></blockquote>
+    </div>
+  </div>
+  <div class="marquee" aria-label="Unsere Lieferanten">
+    <div class="marquee__track" id="marquee">
+      <span>Fischerei Hinz, Gothmund</span><span>Hof Dannau, Ostholstein</span><span>Schäferei Rickers, Dithmarschen</span><span>Salz aus Lüneburg</span><span>Imkerei am Wakenitzufer</span><span>Mühle Rosenhagen</span><span>Töpferei Ida Kroll, Travemünde</span><span>Zander aus dem Ratzeburger See</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BESUCH ============ -->
+<section class="visit" id="besuch" data-theme="paper" aria-labelledby="besuchH">
+  <div class="wrap visit__grid">
+    <div class="visit__text">
+      <p class="eyebrow">Besuch &amp; Anfahrt</p>
+      <h2 id="besuchH" class="h2" data-split>Suchen Sie den <em>Rundbogen</em> mit der Laterne.</h2>
+      <p>Der Salzgang beginnt mit einem schmalen Bogen an der Untertrave, zwischen einem roten und einem weißen Giebel. Gehen Sie durch, bis zum Ende des Hofs. Wo es nach Buchenrauch riecht, sind Sie richtig.</p>
+      <dl class="visit__dl">
+        <div><dt>Adresse</dt><dd>Salzgang 3<br>23552 Lübeck</dd></div>
+        <div><dt>Geöffnet</dt><dd>Mittwoch bis Samstag<br>ab 18:30 Uhr</dd></div>
+        <div><dt>Telefon</dt><dd><a href="#" data-demo>0451 619 47 30</a><br><small>Di–Sa ab 14 Uhr</small></dd></div>
+        <div><dt>Anreise</dt><dd>8 Minuten zu Fuß vom Hauptbahnhof. Parkhaus an der Untertrave.</dd></div>
+      </dl>
+      <p class="visit__live" id="visitLive">Heute ist geöffnet ab 18:30 Uhr.</p>
+    </div>
+    <figure class="map" aria-label="Schematischer Lageplan der Lübecker Altstadtinsel mit dem Salzgang">
+      <svg viewBox="0 0 600 640" role="img" aria-labelledby="mapT">
+        <title id="mapT">Lageplan: Altstadtinsel zwischen Trave und Wakenitz, der Salzgang liegt im Nordwesten an der Untertrave</title>
+        <path class="map__water" d="M120 20 C 60 160, 40 300, 70 430 C 95 540, 170 610, 260 628 L 210 640 L 0 640 L 0 0 L 140 0 Z"/>
+        <path class="map__water" d="M470 0 C 540 120, 580 260, 560 400 C 545 500, 480 590, 400 630 L 600 640 L 600 0 Z"/>
+        <path class="map__island" d="M150 30 C 250 10, 400 15, 455 40 C 520 150, 545 290, 525 410 C 505 510, 430 590, 330 610 C 230 615, 150 560, 115 450 C 85 330, 100 160, 150 30 Z"/>
+        <g class="map__streets"><path d="M170 120 L 470 150"/><path d="M150 240 L 510 250"/><path d="M140 360 L 520 350"/><path d="M160 480 L 470 470"/><path d="M300 40 L 290 600"/><path d="M220 60 L 200 580"/><path d="M390 50 L 400 580"/></g>
+        <g class="map__churches"><circle cx="300" cy="300" r="6"/><circle cx="312" cy="300" r="6"/><circle cx="240" cy="380" r="5"/><circle cx="300" cy="520" r="6"/><circle cx="312" cy="520" r="6"/><circle cx="350" cy="190" r="5"/><circle cx="430" cy="330" r="5"/></g>
+        <g class="map__labels"><text x="38" y="330">Trave</text><text x="540" y="210">Wakenitz</text><text x="322" y="296">Marien</text><text x="322" y="530">Dom</text><text x="90" y="560">Holstentor</text></g>
+        <path class="map__route" d="M60 600 C 120 560, 150 500, 140 430 C 135 360, 150 300, 168 236"/>
+        <g class="map__pin" transform="translate(168 228)"><circle r="22" class="map__pulse"/><circle r="9"/></g>
+        <text class="map__here" x="186" y="212">Salzgang</text>
+        <text class="map__hb" x="20" y="626">Hauptbahnhof</text>
+      </svg>
+      <figcaption>Schematisch · nicht maßstabsgetreu</figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap faq" aria-labelledby="faqH">
+    <h2 id="faqH" class="h3">Gut zu wissen</h2>
+    <details><summary>Gibt es eine vegetarische Variante?</summary><p>Ja, das ganze Menü gibt es vegetarisch, ohne dass es sich wie ein Ersatz anfühlt. Bitte geben Sie es bei der Buchung an, damit Lasse rechtzeitig einkaufen kann.</p></details>
+    <details><summary>Wie barrierefrei ist der Salzgang?</summary><p>Ehrlich gesagt: nur eingeschränkt. Der Gang ist gepflastert und an der engsten Stelle 1,10 m breit, vor der Tür liegt eine Stufe von 14 cm. Eine mobile Rampe legen wir gern aus, unser WC ist leider nicht rollstuhlgerecht. Rufen Sie uns an, wir finden eine Lösung.</p></details>
+    <details><summary>Was passiert, wenn ich absagen muss?</summary><p>Bis 72 Stunden vorher ist die Absage kostenlos. Danach berechnen wir 60 € pro Person, weil wir für jeden Gast einkaufen. Die Einzelheiten stehen in den <a href="agb.html" data-transition>AGB</a>.</p></details>
+    <details><summary>Gibt es einen Dresscode?</summary><p>Nein. Nur einen Rat: Ziehen Sie feste Schuhe an. Das Pflaster im Gang ist alt und im Winter glatt.</p></details>
+    <details><summary>Dürfen Kinder mitkommen?</summary><p>Gern ab zehn Jahren. Merve macht für junge Gäste ein kleines Menü mit vier Gängen, und das Dessert gibt es in voller Größe.</p></details>
+  </div>
+</section>
+
+</main>
+
+
+<footer class="footer" id="fuss" data-theme="night" data-ff-mode="curtain">
+  <div class="ff__bg" aria-hidden="true"></div>
+  <div class="footer__top wrap" data-ff-rise>
+    <div><p class="footer__hand">Wir lassen das Licht an. – J.</p><p class="footer__lead">Mittwoch bis Samstag ab 18:30 Uhr<br>Salzgang 3 · 23552 Lübeck</p></div>
+    <a class="btn btn--brass btn--lg" href="#termin" data-magnetic><span class="btn__roll" data-text="Tisch anfragen">Tisch anfragen</span></a>
+  </div>
+  <div class="footer__water fxw">
+    <p class="wm wm--foot" id="footWm" aria-hidden="true">SALZGANG</p>
+    <canvas class="fxw__c" aria-hidden="true"></canvas>
+    <p class="footer__hint" aria-hidden="true">Tippen Sie aufs Wasser</p>
+  </div>
+  <div class="footer__bottom wrap">
+    <nav aria-label="Rechtliches"><a href="impressum.html" data-transition>Impressum</a><a href="datenschutz.html" data-transition>Datenschutz</a><a href="agb.html" data-transition>AGB</a></nav>
+    <div id="motionHost"></div>
+    <ul class="footer__fine"><li>© 2026 Salzgang Gastronomie GmbH (fiktiv)</li><li>Alle Fotos KI-generiert</li><li>3D-Szene in Echtzeit gerendert</li><li>Keine Cookies, keine externen Anfragen</li></ul>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/indiv.js"></script>
+<script src="assets/js/kibild.js" defer></script>
+<script defer src="assets/js/opening.js"></script>
+
+<script defer src="assets/js/touch.js"></script>
+<script defer src="assets/js/continuity.js"></script>
+<script defer src="assets/js/pace.js"></script>
+<script defer src="assets/js/flight.js"></script>
+<script defer src="assets/js/bridge.js"></script>
+<script src="film/motion.js"></script><link rel="stylesheet" href="film/adapt.css"><script src="film/adapt.js"></script><link rel="stylesheet" href="film/reader.css"><script src="film/reader.js"></script></body>
+</html>

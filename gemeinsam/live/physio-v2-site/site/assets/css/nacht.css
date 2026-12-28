@@ -1,0 +1,8 @@
+/* Nachtschicht 13.12. – Feinschliff Scrolllänge & Ablauf */
+.stage{height:440vh}
+/* Die feine Achsen-Linie lief am Handy mitten durch den Fließtext – dort an den linken Rand gelegt */
+@media (max-width:700px){main>.section::before{left:10px}}
+/* Tap-Ziel: Team-Links („… anrufen / anfragen") auf volle 44px Höhe */
+.link{min-height:44px;align-items:center}
+/* KI-Bild-Etikett saß in der Rundung (oben rechts) und war angeschnitten/unsichtbar → oben mittig */
+.founder__img .kibild,.member__img .kibild{left:50%!important;right:auto!important;top:12px!important;transform:translateX(-50%)!important}

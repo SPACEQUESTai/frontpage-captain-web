@@ -1,0 +1,7 @@
+:where(main,footer) :is(p,li,blockquote,figcaption){text-wrap:pretty} :is(a,button,input,summary,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:3px}.chapter__h{hyphens:auto;overflow-wrap:anywhere} @media(max-width:420px){.looks__note{line-height:1.55}}html.stage-static .stage .chapter[data-side],html.stage-static .stage .chapter{position:static!important;inset:auto!important;transform:none!important;width:auto!important;max-width:100%!important}
+
+/* Exhibition typography */
+#top .hero__frame--tall .hero__hot[data-look="bob"]{top:32%;left:18%}
+@media(min-width:361px){
+  #top .hero__frame--tall .hero__hot[data-look="balayage"]{top:56%;left:61%}
+}

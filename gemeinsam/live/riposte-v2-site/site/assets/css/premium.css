@@ -1,0 +1,7 @@
+/* Premium-Pass 13.12. – RIPOSTE */
+@media (max-width:640px){
+  .sec{padding-top:66px!important;padding-bottom:66px!important}
+  #top.stage{height:540vh!important}
+  .letter-photo img{aspect-ratio:4/3!important;height:auto!important;object-fit:cover;object-position:50% 25%}
+  .notebook img{aspect-ratio:16/9!important;height:auto!important;object-fit:cover}
+}

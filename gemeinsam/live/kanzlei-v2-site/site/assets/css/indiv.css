@@ -1,0 +1,57 @@
+/* Individualisierung 12.12. — VOSSBERG & LANG „Briefkopf“: Wortmarke zentriert in Kapitälchen mit Linie, H1 als Satz im Briefkörper, Porträt schmal hochkant rechts, CTA auf der Unterschriftenlinie, Falzmarken, §-Absätze, Tinten-Unterstreichung, 3D als Fußnotenzeile */
+.hero__brand{order:0;margin:0!important;align-items:center!important;text-align:center;padding:calc(var(--nav-h) + var(--safe-t) + clamp(10px,2vh,24px)) max(var(--pad),var(--safe-r)) 0 max(var(--pad),var(--safe-l))!important;position:relative}
+.hero__wordmark{font-variant:small-caps;letter-spacing:.04em!important;margin:0 auto}
+.hero__wordmark em{font-variant:normal}
+.hero__tag{order:2;margin:12px 0 0!important;padding-top:10px;border-top:1px solid var(--ink);width:min(100%,980px);text-align:center;letter-spacing:.2em!important}
+.hero__media{position:absolute;z-index:1}
+.hero__media::before{background:none!important}
+.hero__ki{background:var(--paper)!important}
+.hero::after{content:"";position:absolute;left:0;top:33%;width:14px;height:1px;background:var(--ink);opacity:.45;box-shadow:0 calc(100svh * .34) 0 var(--ink)}
+.hero__body{position:relative;z-index:3}
+.hero__body::before{content:"Düsseldorf, im Dezember 2026";display:block;align-self:flex-end;font:500 13px/1.4 var(--f-m);letter-spacing:.08em;color:var(--mute);margin-bottom:clamp(14px,3vh,30px)}
+.hero__title .line{display:inline!important;overflow:visible!important;padding:0!important;margin:0!important}
+.hero__ctas{position:relative;padding-bottom:12px;border-bottom:1px solid var(--ink);margin-bottom:30px}
+.hero__ctas::after{content:"Ort, Datum · Unterschrift";position:absolute;left:0;top:calc(100% + 6px);font:500 13px/1.3 var(--f-m);letter-spacing:.08em;color:var(--mute)}
+.next{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important;border-radius:0!important}
+.next img{display:none}
+.next{grid-template-columns:1fr!important}
+@media (min-width:901px),(orientation:landscape){
+  .hero{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,clamp(240px,24vw,400px));grid-template-rows:auto minmax(0,1fr);column-gap:clamp(40px,6vw,110px);padding:0 max(var(--pad),var(--safe-r)) 0 max(var(--pad),var(--safe-l))}
+  .hero__brand{grid-column:1/-1;grid-row:1;padding-left:0!important;padding-right:0!important}
+  .hero__body{grid-column:1;grid-row:2;width:auto!important;max-width:760px;padding:clamp(24px,5vh,60px) 0 clamp(30px,5vh,60px)!important;align-self:start}
+  .hero__body::before{align-self:flex-start}
+  .hero__title{font-size:clamp(40px,3.8vw,70px)!important;line-height:1.08!important}
+  .hero__media{position:relative!important;inset:auto!important;grid-column:2;grid-row:2;align-self:start;height:clamp(300px,52vh,620px);margin-top:clamp(28px,5vh,60px);outline:1px solid var(--ink);outline-offset:8px}
+  .hero__ki{top:auto;bottom:10px;right:10px;left:10px;white-space:normal}
+  .next{position:relative!important;inset:auto!important;grid-column:2;grid-row:2;align-self:end;width:auto!important;margin-bottom:clamp(30px,5vh,60px);border-top:1px solid var(--ink)!important;padding-top:10px!important}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .hero__body{padding-top:14px!important}.hero__body::before{display:none}
+  .hero__title{font-size:clamp(28px,7vh,40px)!important}
+  .hero__tag{display:none}
+  .hero__media{height:calc(100svh - var(--nav-h) - var(--wm,60px) - 40px);margin-top:16px}
+  .next{display:none!important}
+  .hero__ctas::after{display:none}
+}
+@media (max-width:900px) and (orientation:portrait){
+  .hero__brand{order:0}
+  .hero__wordmark .wm__b{padding-left:0!important}
+  .hero__media{position:relative!important;order:1;width:auto!important;height:min(58svh,124vw)!important;margin:26px max(var(--pad),var(--safe-r)) 0 max(var(--pad),var(--safe-l));outline:1px solid var(--ink);outline-offset:6px}
+  .hero__body{order:2;padding-top:28px!important}
+  .hero::after{display:none}
+}
+/* §-Absätze und Tinte */
+main{counter-reset:ixpar}
+.sec-head .label::before{counter-increment:ixpar;content:"§ " counter(ixpar) "  ";font-family:var(--f-d)}
+.h2 em,.sec-head .h2{background-image:linear-gradient(var(--ink),var(--ink));background-repeat:no-repeat;background-position:0 100%;background-size:var(--ink-w,0%) 1px}
+/* 3D: Fußnotenzeile unten */
+@media (min-width:761px) and (min-height:501px){
+  .stage .chapter,.stage .chapter[data-side="l"],.stage .chapter[data-side="r"]{left:max(var(--pad),var(--safe-l))!important;right:max(var(--pad),var(--safe-r))!important;width:auto!important;top:auto;bottom:clamp(30px,6vh,60px);transform:translateY(calc((1 - var(--o)) * 20px));display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.3fr);column-gap:28px;align-items:baseline;background:rgba(244,241,234,.92)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;border-top:1px solid var(--ink)!important;border-radius:0!important;box-shadow:none!important;padding:16px 4px 6px!important}
+  .stage .chapter__no{margin:0!important}
+  .stage .chapter__h{font-size:clamp(22px,1.8vw,30px)!important;margin:0!important}
+  .stage .chapter > :nth-child(n+4){grid-column:1/-1}
+}
+.stage__dots{display:none!important}
+@media (max-width:900px) and (orientation:portrait){.hero__ki{top:auto!important;bottom:10px}.hero__tag{letter-spacing:.1em!important}}@media (min-width:761px) and (min-height:501px){.stage .chapter{bottom:clamp(84px,12vh,120px)!important}}
+/* Nacht 13.12.: Porträts auf dem Handy flacher – Team-Abschnitt kürzer, Gesichter bleiben im Bild */
+@media (max-width:600px){.people .person img{aspect-ratio:4/3;height:auto;width:100%;object-fit:cover;object-position:50% 20%}}

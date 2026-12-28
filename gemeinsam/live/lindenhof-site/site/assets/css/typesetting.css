@@ -1,0 +1,10 @@
+:where(main,footer) :is(p,li,blockquote,figcaption){text-wrap:pretty} :is(a,button,input,summary,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:3px}summary{hyphens:auto;overflow-wrap:anywhere} @media(max-width:420px){summary{padding-inline:12px}}
+
+/* v7 | lindenhof-site */
+html.rm .nav {background:#143728f2;color:#fff8df;box-shadow:0 1px 0 #f6f0e630}
+@media(min-width:761px){#top .hero__media::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(180deg,#071d13a8,transparent 22%)}}
+#ballflug .beat__card {box-shadow:0 7px 18px -8px #311c10ab,inset 0 0 0 1px #fffbea55}
+#ballflug .call__btns .btn {min-height:46px}
+#kontakt .foot::before {content:'Lindenhof';grid-column:1/-1;font:italic 400 clamp(34px,4.6vw,78px)/1.04 var(--serif,Georgia,serif);color:#f9f3da}
+@media(min-width:950px){#kontakt .foot {padding-block:30px;row-gap:19px}}
+/* end v7 | lindenhof-site */

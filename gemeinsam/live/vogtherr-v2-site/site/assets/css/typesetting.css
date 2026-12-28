@@ -1,0 +1,1 @@
+:where(main,footer) :is(p,li,blockquote,figcaption){text-wrap:pretty} :is(a,button,input,summary,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:3px}.cine__wordmark{hyphens:auto;overflow-wrap:anywhere} @media(max-width:420px){.cine__wordmark{letter-spacing:.02em;white-space:nowrap;hyphens:none;overflow-wrap:normal}}

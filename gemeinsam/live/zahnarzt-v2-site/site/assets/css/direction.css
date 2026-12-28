@@ -1,0 +1,61 @@
+@media(max-width:835px) and (orientation:portrait){
+html:not(.rm) #stage .chapter:nth-child(n){bottom:max(50px,7svh)!important;padding:18px 18px 16px!important}
+#stage .chapter .chapter__num{gap:10px;letter-spacing:.11em;font-size:12px;margin:0 0 8px;line-height:1.35}
+#stage .chapter .chapter__num span{width:28px;height:28px}
+#stage .chapter h2{font-size:clamp(23px,3.13svh,30px)!important;line-height:1.08;letter-spacing:-.03em;margin:0 0 9px!important}
+#stage .chapter p:not(.chapter__num){font-size:clamp(15px,1.95svh,16px)!important;line-height:1.42}
+#stage .chapter .spec{margin-top:13px;font-size:12px}
+#stage .chapter .spec b{font-size:20px}
+}
+@media(max-height:700px) and (orientation:portrait){html:not(.rm) #stage .chapter .spec{display:none}}
+
+@media (orientation:landscape) and (max-height:500px){
+ #stage #hero{max-width:none;width:100%;--D:min(64svh,32vw);--top:calc(68px + 4svh);padding-inline:var(--pad)!important}
+ #stage #hero .hero__claim{font-size:clamp(19px,2.7vw,25px)!important;max-width:23vw;text-wrap:balance;justify-self:start;text-align:left}
+ #stage #hero .hero__ctas{justify-self:end}
+ html:not(.rm) #stage .chapter[data-side]{top:47%!important;bottom:auto!important;max-width:37vw!important;width:37vw;padding:18px 19px!important;transform:translateY(-50%)!important}
+ html:not(.rm) #stage .chapter[data-side=right]{left:auto!important;right:15px!important}
+ html:not(.rm) #stage .chapter[data-side=left]{right:auto!important;left:15px!important}
+ #stage .chapter[data-side] h2{font-size:26px!important;line-height:1.03;margin-bottom:10px}
+ #stage .chapter .chapter__num{margin-bottom:9px!important;padding-bottom:7px!important;font-size:12px;line-height:1.3}
+ #stage .chapter .chapter__num span{width:28px;height:28px}
+ #stage .chapter p:not(.chapter__num){font-size:15px;line-height:1.37}
+ #stage .part span{font-size:12px;padding-left:34px}
+ #stage .part b{font-size:15px}
+}
+
+@media (orientation:landscape) and (max-height:500px){
+ #stage #hero .hero__brand{left:var(--pad)!important;translate:0 -50%!important;top:calc(50% - 24px)!important;width:max-content!important}
+ #stage #hero .hero__word{font-size:min(4.5vw,39px)!important}
+ #stage #hero .hero__claim{margin-top:57px!important;text-align:left!important}
+}
+
+@media(max-width:549px){
+ #behandlungen .card dl{grid-template-columns:1fr;gap:6px;padding-top:13px}
+ #behandlungen .card dl div{display:grid;grid-template-columns:5.25rem minmax(0,1fr);align-items:baseline;gap:8px}
+ #behandlungen .card dt{font-size:14px;line-height:1.28}
+ #behandlungen .card dd{font-size:15px;line-height:1.32;hyphens:manual;text-wrap:pretty}
+ #behandlungen .card--type dt{color:inherit}
+}
+
+/* V7 | Final scene */
+@media(min-width:761px) and (min-height:620px){
+ #stage #hero .hero__brand{top:calc(var(--top) + var(--D)*.824)!important}
+ #stage #hero .hero__word{font-size:calc(var(--D)*.168)!important}
+ #stage #hero .hero__sub{top:calc(var(--top) + var(--D)*.94)!important;color:#3a465d;line-height:1.46;letter-spacing:.115em}
+}
+#footer .fz__panel .fv2__col b{display:block;font:750 clamp(20px,1.69vw,35px)/1.16 var(--sans);letter-spacing:-.045em;margin-bottom:10px;color:#101f3e}
+#footer .fz__panel .fv2__col b+br{display:none}
+#footer .fv2__lead{gap:18px 28px}
+#footer .fv2__claim{line-height:1.1;text-wrap:balance}
+#footer .fv2__h{color:#344560}
+#footer .fv2__legal{color:#31405b;line-height:1.55}
+
+/* V7 | Reading room */
+#praxis .stat span{overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto;text-wrap:pretty;line-height:1.41}
+@media(max-width:410px){
+ #praxis .stats{grid-template-columns:1fr;gap:19px}
+ #praxis .stat{display:grid;grid-template-columns:33% 1fr;align-items:start;gap:14px;padding-top:17px}
+ #praxis .stat b{font-size:clamp(28px,8.35vw,37px);letter-spacing:-.045em;line-height:1.12}
+ #praxis .stat span{font-size:16px}
+}

@@ -1,0 +1,8 @@
+/* Studio · captainforge-v2-site */
+
+.fc .fc__bot:not(.is-off):is(.is-talk,:focus-visible) .fc__face{filter:drop-shadow(0 5px 18px color-mix(in srgb,var(--eye) 33%,transparent))}
+.fc .fc__bot.is-talk:not(.is-off) .fc__n{color:var(--eye)}
+@media(max-width:650px){#top .cine__shade{background:linear-gradient(180deg,#05080836,transparent 37%,#040608b5 63%,#07090cf5 94%)}#top .hero__line{text-shadow:0 4px 25px #08080ad9}}
+#nav.is-scrolled{background:rgba(9,11,15,.92)}
+#nav.is-scrolled .nav__links a{color:#e3ddcf}
+#nav.is-scrolled .nav__links a.is-active{color:#fff3dc;background:#ca91572e}

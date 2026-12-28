@@ -1,0 +1,26 @@
+/* page-404-foehn (v1) — Variablen: --tone (Haar), --foehn-ink (Föhn/Linien), --foehn-font (Schrift der 404) */
+.foehn{--tone:#2a1c15;--foehn-ink:#1E1915;--dry:0;position:relative;display:grid;gap:10px;justify-items:center}
+.foehn__art{position:relative;width:100%;touch-action:none;cursor:pointer;-webkit-user-select:none;user-select:none}
+.foehn__svg{display:block;width:100%;height:auto;overflow:visible}
+.foehn__ghost{fill:rgba(30,25,21,.05)}
+.foehn__strands path,.foehn__fly path{fill:none;stroke:var(--tone);stroke-width:2.6;stroke-linecap:round}
+.foehn__fly path{stroke-width:1.7}
+.foehn.is-done .foehn__strands{animation:foehn-shine 1.2s cubic-bezier(.2,.8,.2,1)}
+@keyframes foehn-shine{40%{filter:brightness(1.6)}}
+.foehn__dryer{position:absolute;left:-9%;bottom:-16%;width:26%;max-width:150px;color:var(--foehn-ink);transform-origin:70% 40%;transform:rotate(-24deg);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.foehn.is-blowing .foehn__dryer{transform:rotate(-24deg) translate(2px,-1px);animation:foehn-buzz .08s linear infinite alternate}
+@keyframes foehn-buzz{to{transform:rotate(-23.4deg) translate(3px,-2px)}}
+.foehn__air{position:absolute;left:18%;bottom:8%;width:46%;opacity:0;transition:opacity .3s;pointer-events:none}
+.foehn__air path{fill:none;stroke:var(--foehn-ink);stroke-width:2;stroke-linecap:round;stroke-dasharray:10 14;opacity:.4}
+.foehn.is-blowing .foehn__air{opacity:1}
+.foehn.is-blowing .foehn__air path{animation:foehn-air .5s linear infinite}
+@keyframes foehn-air{to{stroke-dashoffset:-48}}
+.foehn__meter{margin-top:16px;width:min(320px,80%);height:4px;border-radius:2px;background:rgba(30,25,21,.12);overflow:hidden}
+.foehn__meter i{display:block;height:100%;width:calc(var(--dry) * 100%);background:var(--foehn-ink)}
+.foehn__btn{min-height:52px;padding:0 24px;border-radius:999px;border:1.5px solid var(--foehn-ink);background:transparent;color:var(--foehn-ink);font:inherit;font-size:17px;font-weight:500;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none}
+.foehn.is-blowing .foehn__btn{background:var(--foehn-ink);color:#EFE7DC}
+.foehn.is-done .foehn__btn{opacity:.4;pointer-events:none}
+.foehn__status{min-height:1.6em;margin:0;text-align:center;color:var(--foehn-ink)}
+.foehn__again{min-height:44px;padding:0 4px;border:0;background:none;font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer;color:inherit}
+.foehn__again[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.foehn.is-blowing .foehn__dryer,.foehn.is-blowing .foehn__air path,.foehn.is-done .foehn__strands{animation:none}}

@@ -1,0 +1,18 @@
+/* Studio · handball-v2-site */
+
+.footer .atelier-signature{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px clamp(8px,1.15vw,20px);align-items:center;width:fit-content;max-width:100%;padding-block:3px 14px;text-decoration:none;}
+.footer .atelier-signature b{font:italic 900 clamp(24px,5vw,72px)/1 var(--f-d);text-transform:uppercase;}
+.footer .atelier-signature svg{width:clamp(30px,4.7vw,68px);height:auto;color:#ffcf32;transition:transform .35s ease}
+.footer .atelier-signature small{font-size:12px;line-height:1.42;letter-spacing:.11em;text-transform:uppercase;font-weight:600;opacity:.82}
+@media(max-width:760px){.footer .atelier-signature small{flex-basis:100%}}
+
+#top .hero__wordmark{overflow:visible;line-height:.98}
+#top .hero__wordmark .wm{padding-right:.08em}
+@media(min-width:761px) and (min-aspect-ratio:9/10) and (min-height:501px){
+ #top .hero__wordmark{font-size:min(var(--wm),12vw,18svh);transform:rotate(-2.8deg)}
+ #top .hero__body{padding:clamp(16px,3.8vh,35px) 0 30px}
+ #top .hero__brand{padding-bottom:max(20px,var(--safe-b))}
+ #top .hero__title{font-size:clamp(44px,min(5vw,8.2vh),91px)}
+}
+@media(max-width:760px){#top .hero__wordmark{transform:rotate(-3deg)}#top .hero__brand{padding-top:14px}#top .hero__title{text-wrap:balance}}
+@media(max-width:600px){#heimspiel .match__team b{font-size:clamp(21px,5.3vw,26px);max-width:100%;line-height:1.05;overflow-wrap:anywhere;letter-spacing:-.005em}#heimspiel .match__team small{text-wrap:balance}}

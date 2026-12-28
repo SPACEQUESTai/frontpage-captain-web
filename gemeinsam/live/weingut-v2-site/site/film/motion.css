@@ -1,0 +1,104 @@
+.cf-motion{position:absolute;inset:0;pointer-events:none;overflow:hidden;isolation:isolate;opacity:0;transition:none;background:#161514}
+.cf-motion video{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;max-width:none;transform:none;opacity:1}
+.cf-show>.cf-motion{opacity:1}
+
+.cf-motion::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#100d0b32,transparent 19%,transparent 86%,#100d0b23)}
+.cf-motion[data-stage="floristik-v2-site"]{background:#211623}
+.cf-motion[data-stage="floristik-v2-site"]::after{background:linear-gradient(90deg,rgba(24,11,26,.29),transparent 46%)}
+html.cf-bloom:not(.stage-static) #aufbluehen{height:910vh;height:910svh}
+.cf-varieties{position:absolute;z-index:3;top:51%;left:max(5.5vw,24px);width:29%;font-weight:500;pointer-events:none;opacity:0;transform:translateY(-42%);transition:opacity .25s,transform .28s}
+.cf-varieties.cf-on{opacity:1;transform:translateY(-50%)}
+.cf-varieties button{display:inline-block;font:inherit;font-weight:600;line-height:1.35;font-size:clamp(14px,1vw,18px);padding:11px 0 7px;border:0;border-bottom:1px solid currentColor;background:transparent;color:inherit;margin-top:8px;cursor:pointer}
+.cf-varieties.cf-on button{pointer-events:auto}
+.cf-varieties button:is(:hover,:focus-visible){color:var(--lime,#d5e863)}
+.cf-varieties span,.cf-varieties strong,.cf-varieties small{display:block}
+.cf-varieties strong{font:inherit;font-weight:600;letter-spacing:-.055em;font-size:clamp(34px,4.2vw,80px);margin:.12em 0;line-height:1.04}
+.cf-varieties span{font-size:.77rem;letter-spacing:.12em;text-transform:uppercase}
+.cf-varieties small{font-size:clamp(14px,1.35vw,22px);line-height:1.32}
+#top .counter .cf-motion{background:transparent}
+#top .counter .cf-motion video{object-fit:contain;mask-image:linear-gradient(to bottom,transparent 0,#000 10%,#000 89%,transparent 100%)}
+@media(min-width:901px) and (orientation:landscape){
+ #top .counter .cf-motion video{height:auto;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:100%;max-width:164svh;mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 82%,transparent)}
+ #top .counter .cf-motion::after{display:none}
+}
+html.cf-burger .cf-burger-wrap.cf-playing #top.pass{position:sticky;top:0}
+.cf-burger-wrap.cf-playing{height:345vh;height:345svh;isolation:isolate;background:var(--cinder,#140e09)}
+html:not(.cf-burger) .cf-burger-wrap{height:auto}
+@media (orientation:portrait){
+.cf-motion{background:var(--plum,#121416)}
+.cf-motion video{height:72%;width:100%;object-fit:cover;object-position:center;mask-image:linear-gradient(black 80%,transparent)}
+.cf-motion[data-stage="floristik-v2-site"] video{top:7%;height:58%;mask-image:linear-gradient(transparent,black 10%,black 83%,transparent);object-fit:cover}
+.cf-varieties{top:auto;bottom:8%;width:90%;left:5%;text-align:center;transform:translateY(7px)}
+.cf-varieties.cf-on{transform:none}
+#top .counter .cf-motion video{height:100%;object-fit:cover}
+}
+@media(prefers-reduced-motion:reduce){.cf-motion,.cf-varieties,.cf-burger-wrap .cf-motion{display:none!important}.cf-burger-wrap{height:auto!important}html.cf-bloom:not(.stage-static) #aufbluehen{height:auto}}
+
+@media(orientation:portrait) and (max-height:700px){.cf-varieties{bottom:4%}.cf-varieties button{margin-top:0}.cf-varieties strong{font-size:26px}}
+@media(orientation:portrait) and (max-width:760px) and (max-height:700px){
+ html.cf-bloom:not(.stage-static) #vorbestellen{max-height:59svh;bottom:max(5px,var(--safe-b));padding:9px 13px}
+ #aufbluehen #vorbestellen .chapter__no{font-size:10px;letter-spacing:.02em;margin:0 0 3px;line-height:1.15}
+ #aufbluehen #vorbestellen .cfg__h{margin:0;font-size:20px}
+ #aufbluehen #vorbestellen .cfg__sw{margin:0}
+ #aufbluehen #vorbestellen .cfg__open{margin:0}
+ #aufbluehen #vorbestellen .cfg__open input{height:30px;margin:0}
+ #aufbluehen #vorbestellen .cfg__count{margin:0;padding:2px}
+ #aufbluehen #vorbestellen .cfg__count button{min-height:39px}
+ #aufbluehen #vorbestellen .cfg__buy{padding:3px 0 0;margin-top:3px;gap:4px}
+ #aufbluehen #vorbestellen .cfg__price{width:100%;display:flex;flex-direction:row;align-items:baseline;gap:9px}
+ #aufbluehen #vorbestellen .cfg__price b{font-size:22px}
+ #aufbluehen #vorbestellen [data-cfg-book]{width:100%;min-height:42px;padding-block:6px;justify-content:center}
+ #aufbluehen .cf-motion[data-stage] video{top:14%;height:52%}
+}
+.cf-holding #vorbestellen{visibility:hidden!important}
+#aufbluehen .cf-show>article.chapter[data-at]{
+ --o:1!important;opacity:0!important;visibility:hidden!important;transition:opacity .13s ease,visibility 0s .13s!important
+}
+#aufbluehen .cf-show>article.chapter[data-at].cf-note-on{
+ opacity:1!important;visibility:visible!important;transition:opacity .19s ease .13s,visibility 0s .13s!important
+}
+@media(min-width:761px){.cf-varieties strong{font-variant-numeric:tabular-nums}}
+
+/* Halm, short portrait player. Keep the four notes clear of the cut stems. */
+@media (orientation:portrait) and (max-width:390px) and (max-height:620px) and (prefers-reduced-motion:no-preference) {
+  html.cf-bloom #aufbluehen .cf-show {
+    --halm-head:calc(var(--nav-h) + var(--safe-t) + 29px);
+    --halm-room:calc(100% - var(--halm-head) - var(--safe-b));
+  }
+  #aufbluehen .cf-show > .stage__head {top:calc(var(--halm-head) - 23px);align-items:center}
+  #aufbluehen .cf-show .stage__head :is(.label,.stage__count) {font-size:11px;line-height:1.2;padding:3px 8px}
+  #aufbluehen :is(.cf-show,.cf-still) > .cf-motion[data-stage="floristik-v2-site"] video {
+    top:var(--halm-head);
+    height:max(146px,calc(var(--halm-room) - 221px));
+    mask-image:linear-gradient(transparent,#000 6%,#000 92%,transparent);
+    transition:height .32s cubic-bezier(.22,.61,.36,1);
+  }
+  #aufbluehen .cf-show:has(> .cf-varieties.cf-on) > .cf-motion[data-stage="floristik-v2-site"] video {
+    height:min(52%,calc(var(--halm-room) - 147px));
+  }
+  html.cf-bloom #aufbluehen .cf-show > .chapter {bottom:calc(10px + var(--safe-b));padding:11px 13px}
+  #aufbluehen .cf-show > .chapter::before {width:74px;height:14px;top:-7px;margin-left:-37px}
+  html.cf-bloom #aufbluehen .cf-show > .chapter p {font-size:15px;line-height:1.3;margin:0 0 7px;text-wrap:pretty}
+  html.cf-bloom #aufbluehen .cf-show > .chapter .chapter__no {font-size:11px;line-height:1.2;margin-bottom:4px}
+  html.cf-bloom #aufbluehen .cf-show > .chapter .chapter__h {font-size:20px;line-height:1.07;margin-bottom:6px}
+  #aufbluehen .cf-show > .chapter .chapter__h em {display:block}
+  html.cf-bloom #aufbluehen .cf-show > .chapter .chapter__spec {font-size:13px;letter-spacing:-.01em;line-height:1.2;margin:0;gap:2px 5px}
+  #aufbluehen .cf-show > .chapter .chapter__spec b {font-size:17px}
+}
+
+/* Exactly one image source per frame, even while the next seek is pending. */
+html .cf-projection > .cf-motion{transition:none!important}
+html[data-cf-screen] .cf-still>.cf-motion{opacity:1!important;visibility:visible!important}
+html:not([data-cf-screen]) .cf-projection>.cf-motion{visibility:hidden!important;opacity:0!important}
+html[data-cf-preview] .cf-projection>.cf-original{transition:none!important;visibility:visible!important;opacity:1!important}
+html[data-cf-screen] .cf-projection>.cf-original{opacity:0!important;visibility:hidden!important;transition:none!important}
+html[data-cf-screen] #stage [data-cf-adapt="zahnarzt"] .parts{visibility:hidden!important}
+@media(orientation:portrait){#aufbluehen .cf-still>.cf-motion[data-stage] video{top:9%;height:min(40svh,78vw);mask-image:linear-gradient(transparent,#000 6%,#000 85%,transparent)}}
+
+/* Continuity: weingut */
+
+ @media(max-width:760px) and (orientation:portrait){
+   #agenote.agenote{top:calc(var(--nav-h,58px) + env(safe-area-inset-top,0px))!important;left:0;right:0;border-radius:0 0 14px 14px;background:#152f21;max-width:none;gap:12px}
+   #agenote #agenoteClose{height:44px;width:44px}
+ }
+ 

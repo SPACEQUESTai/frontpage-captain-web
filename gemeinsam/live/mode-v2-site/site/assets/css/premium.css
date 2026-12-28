@@ -1,0 +1,16 @@
+/* Premium-Pass 13.12. – SAUM */
+@media (max-width:640px){
+  .team__grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:28px 14px!important}
+  .team__grid .person__img{aspect-ratio:4/5!important}
+  .team__grid .person__img img{aspect-ratio:4/5!important;height:auto!important;object-fit:cover;object-position:50% 22%}
+  .team__grid .person h3{font-size:19px!important;line-height:1.2!important;margin-top:12px!important}
+  .team__grid .person__role{font-size:13px!important}
+  .team__grid .person__quote{font-size:17px!important;line-height:1.42!important}
+  .team__grid .person__cta{min-height:44px;display:inline-flex;align-items:center}
+}
+@media (max-width:359px){ .team__grid{grid-template-columns:1fr!important} }
+
+/* premium-2: Hero-CTA im ersten Bildschirm auf kleinen Handys (320x640) */
+@media (max-width:480px) and (max-height:700px) and (orientation:portrait){
+  .hero .hero__media{height:236px!important}.hero .hero__media img{height:100%!important;object-fit:cover}
+}

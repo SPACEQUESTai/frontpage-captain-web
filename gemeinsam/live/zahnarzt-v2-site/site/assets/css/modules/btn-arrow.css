@@ -1,0 +1,18 @@
+/* btn-arrow v1 — Premium-Button-Hover: Pfeil gleitet raus, neuer gleitet rein (Toms Video v13). Touch: Pfeil statisch sichtbar. */
+.ba{display:inline-flex;align-items:center;gap:.55em}
+.ba__arr{position:relative;display:inline-block;flex:none;width:1.05em;height:1em;overflow:hidden}
+.ba__arr::before,.ba__arr::after{content:"";position:absolute;inset:0;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10h12.5M10.5 4.5 16 10l-5.5 5.5' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10h12.5M10.5 4.5 16 10l-5.5 5.5' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+  transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.ba__arr::after{transform:translateX(-130%)}
+.ba--down .ba__arr::before,.ba--down .ba__arr::after{rotate:90deg}
+.ba--down .ba__arr::after{transform:translateY(-130%)}
+@media (hover:hover) and (pointer:fine){
+  .ba:hover .ba__arr::before,.ba:focus-visible .ba__arr::before{transform:translateX(130%)}
+  .ba:hover .ba__arr::after,.ba:focus-visible .ba__arr::after{transform:translateX(0)}
+  .ba--down:hover .ba__arr::before{transform:translateY(130%)}.ba--down:hover .ba__arr::after{transform:translateY(0)}
+}
+.ba{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.ba:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){.ba__arr::before,.ba__arr::after{transition:none}}

@@ -1,0 +1,5 @@
+:where(main,footer) :is(p,li,blockquote,figcaption){text-wrap:pretty} :is(a,button,input,summary,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:3px}.serv h3,.serv p,.serv__tag{hyphens:auto;overflow-wrap:anywhere} @media(max-width:420px){.serv-grid{grid-template-columns:1fr!important}.serv h3{font-size:27px}}@media(max-width:600px) and (orientation:portrait){.hero .hero__bg{bottom:28%}.hero .hero__bg img{object-position:50% 63%}}
+body body .serv p{-webkit-line-clamp:unset;display:block;overflow:visible}
+body body .serv--sos p{-webkit-line-clamp:unset;display:block;overflow:visible}
+body .serv p{-webkit-line-clamp:unset;display:block;overflow:visible}
+body .serv--sos p{-webkit-line-clamp:unset;display:block;overflow:visible}

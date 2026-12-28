@@ -1,0 +1,27 @@
+@media(max-width:760px),(orientation:portrait) and (max-width:1000px){
+ html:not(.stage-static) #parcours .chapter[data-side]{bottom:max(15px,env(safe-area-inset-bottom))!important;padding:13px 17px!important;max-height:39svh!important;overflow-y:auto}
+ #parcours .chapter[data-side] .chapter__h{font-size:clamp(23px,6vw,32px);line-height:1.04;margin-bottom:8px}
+ #parcours .chapter[data-side] p{font-size:clamp(14px,3.87vw,17px);line-height:1.37;margin-bottom:8px}
+}
+@media(max-width:1000px),(orientation:portrait),(max-height:560px){
+ #parcours .stangen{display:none!important}
+}
+@media(max-width:760px){
+ #parcours .chapter[data-side] .chapter__no{font-size:clamp(17px,4.9vw,22px)!important;letter-spacing:.012em!important;margin:6px 0 8px;line-height:1.04!important}
+}
+
+@media (orientation:landscape) and (max-height:560px){
+ html:not(.stage-static) #parcours .chapter[data-side]{left:auto!important;right:max(12px,var(--safe-r))!important;top:calc(var(--nav-h) + 10px)!important;bottom:auto!important;width:clamp(265px,41vw,370px)!important;height:auto!important;max-height:calc(100svh - var(--nav-h) - 21px)!important;padding:20px 16px 12px!important;transform:none!important;overflow:auto}
+ #parcours .chapter[data-side] .chapter__no{font-size:clamp(15px,2.4vw,20px)!important;margin:0 0 7px;line-height:1.04}
+ #parcours .chapter[data-side] .chapter__h{font-size:clamp(19px,2.96vw,26px);margin:5px 0 8px;line-height:1.02}
+ #parcours .chapter[data-side] p:not(.chapter__no){font-size:clamp(14px,1.94vw,16px);line-height:1.35;margin-bottom:0}
+ #parcours .chapter .btn{margin-top:10px;height:42px}
+}
+@media (max-width:760px),(max-aspect-ratio:9/10),(max-height:560px){
+ #parcours .chapter:before,#parcours .chapter:after{display:none}
+}
+@media (max-height:355px) and (orientation:landscape){
+ #parcours .chapter[data-side] .chapter__h{font-size:18px}
+ #parcours .chapter[data-side] p:not(.chapter__no){font-size:14px;line-height:1.28}
+}
+@media(min-width:641px){.people .pp--big img{aspect-ratio:3/4;height:auto;align-self:stretch;object-fit:cover}}

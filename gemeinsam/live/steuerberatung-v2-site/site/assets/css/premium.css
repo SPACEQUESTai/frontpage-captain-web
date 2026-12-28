@@ -1,0 +1,62 @@
+/* Premium-Pass 13.12. – Ostendorf & Kaya */
+.pp-hid{display:none!important}
+.pp-more{display:flex;justify-content:flex-start;margin-top:18px}
+.pp-more button{min-height:48px;padding:0 22px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;font:inherit;font-size:17px;cursor:pointer}
+.pp-more button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+@media (max-width:640px){
+  .section{padding-top:64px!important;padding-bottom:64px!important}
+  .stage{height:400vh}
+  /* Leistungen: Akte zum Aufklappen – Titel, Untertitel und Gesprächs-Link sofort, Details auf Wunsch */
+  .svc{gap:10px!important}
+  .svc > .svc__item{padding-top:18px!important;padding-bottom:18px!important}
+  .svc > .svc__item.pp-acc > ul{display:none}
+  .svc > .svc__item.pp-acc.pp-open > ul{display:block}
+  .svc .pp-tg{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;width:100%;font:inherit;color:inherit}
+  .svc .pp-tg::after{content:"+";font-size:28px;font-weight:300;line-height:1;transition:transform .5s ease;flex:none}
+  .svc .pp-open .pp-tg::after{transform:rotate(45deg)}
+  .svc .pp-tg:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+  /* Digital-Schritte: Stempelzeilen statt Karten */
+  .digital .steps > li{padding-top:18px!important;padding-bottom:18px!important}
+}
+@media (prefers-reduced-motion:reduce){ .svc .pp-tg::after{transition:none} }
+
+/* premium-2: eigenes Querformat-Hero (bisher nur bis 500px Höhe) auch für 501–600px (717x512, Foldables quer) */
+/* aus assets/css/ok.css */
+@media (max-width:760px),(orientation:landscape) and (min-height:501px) and (max-height:600px) and (max-width:1000px){.nav__sub{display:none}.nav__word{font-size:28px}}
+/* aus assets/css/ok.css */
+@media (orientation:landscape) and (min-height:501px) and (max-height:600px) and (max-width:1000px){
+  .hero{min-height:100svh}
+  .hero__body{width:min(66%,640px);padding-top:calc(var(--nav-h) + var(--safe-t) + 6px)}
+  .hero__title{font-size:clamp(34px,8vh,56px);margin-bottom:14px}
+  .hero__ctas .btn--lg{min-height:48px;padding:0 20px;font-size:16px}
+  .hero__brand{padding-top:8px}
+  .hero__lead{display:none}
+  .next,.hero__ki{display:none}
+}
+/* aus assets/css/ok.css */
+@media (orientation:landscape) and (min-height:501px) and (max-height:600px) and (max-width:1000px){
+  .chapter{top:auto;bottom:calc(14px + var(--safe-b));transform:translateY(calc((1 - var(--o)) * 26px));width:min(420px,46vw);padding:16px 18px}
+  .chapter__h{font-size:28px}.chapter p{font-size:17px;line-height:1.45;margin-bottom:6px}
+  .chapter .chapter__spec{display:none}
+  .cfg{top:calc(var(--nav-h) + 6px + var(--safe-t));bottom:calc(8px + var(--safe-b));transform:translateY(calc((1 - var(--o)) * 30px));max-height:none;width:min(460px,54vw);padding:14px 16px}
+  .cfg__h{font-size:26px}
+  .hud,.stage__dots{display:none}
+}
+/* aus assets/css/indiv.css */
+@media (orientation:landscape) and (min-height:501px) and (max-height:600px) and (max-width:1000px){
+  .hero{grid-template-columns:minmax(0,1fr) min(420px,52vw)}
+  .hero__lead,.next{display:none!important}
+  .hero__brand{padding-top:18px!important}
+  .hero__title{font-size:24px!important}
+  .hero__body{-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 14px repeat-x,linear-gradient(#000,#000) 0 -7px/100% 100% no-repeat;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 14px repeat-x,linear-gradient(#000,#000) 0 -7px/100% 100% no-repeat;padding-bottom:24px!important;align-self:start}
+  .hero__ctas{grid-template-columns:1fr 1fr}
+}
+/* aus assets/css/indiv.css */
+@media (orientation:landscape) and (min-height:501px) and (max-height:600px) and (max-width:1000px){
+  .hero__brand{padding:16px 22px 8px!important}
+  .hero__wordmark{font-size:clamp(34px,6.4vh + 12px,46px)!important}
+  .hero__tag{margin-top:6px!important;padding-top:6px}
+  .hero__body{padding:10px 22px 22px!important}
+  .hero__title{font-size:22px!important;margin-bottom:10px!important}
+}

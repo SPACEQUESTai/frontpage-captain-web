@@ -1,0 +1,131 @@
+/* =====================================================================
+   KIELWASSER v2 – Restyle 9.12.2026 (Overrides über style.css)
+   Palette „Sturm, Himmel, Sonne“ (Toms Video v08): Basis Sturm-Navy #14222E · Primär Himmelblau #CFE3F2 / Himmel hell #EAF1F6 ·
+   Disruptor Sonnengelb #FFD23F (nur CTAs, Ruderblätter, aktive Zustände). Korallrot und Burgunder sind raus.
+   Schriften: nur noch Archivo (variable, wdth 62–125 %) + Geist Mono + Handschrift; Fraunces/Kursiv-Akzent raus.
+   ===================================================================== */
+:root{
+  --ink:#14222E;--ink2:#1B2C3A;--ink3:#243847;--paper:#EAF1F6;--paper2:#D9E8F3;--cream:#F4F8FB;
+  --line:rgba(20,34,46,.16);--line-d:rgba(234,241,246,.18);
+  --blade:#2F5D80;--cta:#FFD23F;--cta-d:#F2BE12;--muted:#55636f;--muted-d:#a9bccb;--sky:#CFE3F2;--storm:#5B6670;
+  --f-s:'Archivo',system-ui,sans-serif;
+}
+body{overflow-x:clip}
+/* Akzent in Überschriften: kein Kursiv-Serif mehr, sondern breit + leicht (Gewichts-/Breitenkontrast wie Bootsbeschriftung) */
+em,.h-xl em,.h-l em{font-family:var(--f-d);font-style:normal;font-weight:300;font-stretch:118%;font-variation-settings:normal;letter-spacing:-.01em;font-size:1em}
+.sec--ink em,.panel em,.stage em{color:var(--sky)}
+.sec--paper em,.sec--paper2 em{color:var(--blade)}
+.letter__salut,.person blockquote{font-family:var(--f-d);font-style:normal;font-variation-settings:normal}
+.person blockquote{font-weight:350;font-stretch:96%}
+.kicker b{color:var(--cta)}
+.sec--paper .kicker b,.sec--paper2 .kicker b{color:var(--blade)}
+/* Sonnengelb-CTA mit dunkler Schrift (Kontrast 12:1) */
+.btn--cta{background:var(--cta);color:var(--ink)}
+.btn--cta::before{background:radial-gradient(circle at var(--mx) 120%,#fff6c9 0,#ffe27a 40%,transparent 70%)}
+.btn--ghost:hover span{color:var(--ink)}
+.menu__cta{color:var(--ink)}
+.hud__steps li.is-on{color:var(--cta)}
+/* Toms Labelregel: keine 0-px-Texte mehr in der Kapitelleiste */
+.hud__steps li:not(.is-on){font-size:13px;width:10px;overflow:hidden;white-space:nowrap;color:transparent}
+.hud__steps li:not(.is-on)::before{content:"·";font-size:16px;color:var(--cream);display:inline-block;width:10px}
+/* Mindestgrößen: Fließtext ≥ 17 px */
+.letter__role,.cal__hint,.ticker span{font-size:17px}
+/* Startampel in Sonnengelb/Grün */
+#preloader{background:var(--ink)}
+/* =================== Footer-Finale „Regatta-Treppe“ =================== */
+.regatta{position:relative;isolation:isolate;overflow:clip;color:var(--ink);background:linear-gradient(180deg,#EAF1F6 0%,#D6E7F3 38%,#BBD5E8 100%);padding:clamp(70px,10vw,130px) 0 max(18px,env(safe-area-inset-bottom));border:0;touch-action:pan-y}
+.regatta__water{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.regatta__lanes{position:relative;z-index:1;max-width:1500px;margin:0 auto;padding:0 var(--pad);pointer-events:none}
+.regatta__lanes a,.regatta__lanes button,.regatta__lanes address,.regatta__lanes p{pointer-events:auto}
+.lane{--q:1;position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;padding:clamp(20px,3vw,34px) 0 clamp(20px,3vw,34px) clamp(46px,5vw,70px);
+  transform:translateX(calc((1 - var(--q)) * 70% * var(--dir,1)));opacity:calc(.15 + var(--q) * .85)}
+.lane[data-dir="-1"]{--dir:-1}
+/* Bojenkette zwischen den Bahnen */
+.lane::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:radial-gradient(circle,#fff 2.4px,rgba(255,255,255,0) 3px) 0 50%/22px 8px repeat-x;opacity:.9}
+.lane:nth-child(2n)::after{background-image:radial-gradient(circle,#FFD23F 2.6px,rgba(255,210,63,0) 3.2px)}
+.lane--wm::after,.lane--legal::after{display:none}
+.lane__no{position:absolute;left:0;top:50%;translate:0 -50%;width:clamp(32px,3.4vw,46px);height:clamp(32px,3.4vw,46px);border-radius:50%;display:grid;place-items:center;font:700 15px/1 var(--f-m);background:var(--ink);color:var(--cream)}
+.lane--cta .lane__no{background:var(--cta);color:var(--ink)}
+.lane__claim{margin:0;font-weight:820;font-stretch:112%;font-size:clamp(34px,6.4vw,92px);line-height:.95;letter-spacing:-.02em}
+.lane__claim span{display:block;font-weight:300;font-stretch:120%;color:var(--blade)}
+.lane__ctas{display:flex;flex-wrap:wrap;gap:12px}
+.lane__note{margin:0;font-size:17px;color:var(--muted)}
+.lane--info{align-items:flex-start;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.lane--info b{display:block;font:600 13px/1.2 var(--f-m);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.lane--info address,.lane__times{font-style:normal;margin:0;font-size:17px;line-height:1.55;display:grid}
+.lane__nav{display:grid}
+.lane__nav a{display:flex;align-items:center;min-height:44px;font-size:17px;text-decoration:none;width:max-content;background:linear-gradient(var(--ink),var(--ink)) 0 calc(100% - 9px)/0 2px no-repeat;transition:background-size .4s var(--ease)}
+.lane__nav a:hover{background-size:100% 2px}
+.lane--wm{padding:0;display:block}
+.regatta__wm{font-family:var(--f-d);font-weight:900;font-stretch:125%;color:var(--ink);letter-spacing:-.02em;line-height:.8;margin:clamp(10px,2vw,30px) 0 0}
+.lane--legal{padding-left:0;justify-content:space-between;border-top:1px solid var(--line);margin-top:clamp(14px,2vw,24px);padding-top:6px;padding-bottom:4px}
+.lane--legal nav{display:flex;flex-wrap:wrap;gap:0 22px}
+.lane--legal a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.lane__small{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;font:13px/1.4 var(--f-m);color:var(--muted)}
+.regatta__hud{position:relative;z-index:1;display:flex;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;max-width:1500px;margin:10px auto 0;padding:0 var(--pad);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.regatta__hud b{display:inline-block;min-width:3ch;font-weight:700;color:var(--blade)}
+.regatta__hint{display:inline-flex;align-items:center;gap:10px}
+.regatta__hint i{width:12px;height:12px;border-radius:50%;background:var(--cta);box-shadow:0 0 0 0 rgba(255,210,63,.7);animation:rgPulse 2s infinite}
+@keyframes rgPulse{70%{box-shadow:0 0 0 12px rgba(255,210,63,0)}100%{box-shadow:0 0 0 0 rgba(255,210,63,0)}}
+.t-mouse{display:none}
+@media (hover:hover) and (pointer:fine){.t-mouse{display:inline}.t-touch{display:none}}
+@media (max-width:820px){
+  .lane--info{grid-template-columns:1fr 1fr}.lane__nav{grid-column:1/-1;grid-template-columns:1fr 1fr;column-gap:16px}
+  .lane__claim{font-size:clamp(32px,9.6vw,64px)}
+}
+@media (max-width:480px){
+  .lane{padding-left:44px}
+  .lane__ctas{width:100%}.lane__ctas .btn{flex:1 1 100%}
+  .lane--info{grid-template-columns:1fr;gap:18px}
+  .lane--legal{padding-left:0}
+}
+@media (prefers-reduced-motion:reduce){.lane{transform:none!important;opacity:1!important}.regatta__hint i{animation:none}}
+.regatta .lane.lane--wm,.regatta .lane.lane--legal{padding-left:0}
+.lane__nav b{grid-column:1/-1}
+.visit a[href^="tel"],.visit a[href^="mailto"]{display:inline-flex;align-items:center;min-height:44px}
+.nav__links a{min-height:44px;display:inline-flex;align-items:center}
+.nav__right .btn--cta,.sound{min-height:44px}
+
+.ba[hidden]{display:none!important}
+
+.brand{min-height:44px}
+@media (max-width:420px){.cal__dow,.cal__grid{gap:2px}}
+
+/* v2.1: Regattabahn – eigener Wasserstreifen, in dem man den Achter steuert (Links bleiben frei) */
+.regatta__pool{position:relative;pointer-events:auto;touch-action:pan-y;width:100vw;margin:clamp(18px,3vw,34px) 0 clamp(14px,2vw,24px) calc(50% - 50vw);height:clamp(240px,38svh,380px);overflow:hidden;
+  background:radial-gradient(120% 60% at 72% 0%,rgba(255,236,190,.45),rgba(255,236,190,0) 60%),linear-gradient(180deg,#8FB8D6 0%,#5E90B8 55%,#3F6F99 100%)}
+.regatta__pool::before,.regatta__pool::after{content:"";position:absolute;left:0;right:0;height:10px;z-index:1;background:radial-gradient(circle,#FFD23F 3px,rgba(255,210,63,0) 3.6px) 0 50%/26px 10px repeat-x;pointer-events:none}
+.regatta__pool::before{top:10px}.regatta__pool::after{bottom:10px;background-image:radial-gradient(circle,#fff 3px,rgba(255,255,255,0) 3.6px)}
+.regatta__pool .regatta__water{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.regatta__pool .regatta__hud{position:absolute;left:0;right:0;bottom:30px;margin:0 auto;max-width:1500px;color:#fff;z-index:2;pointer-events:none;text-shadow:0 1px 2px rgba(20,34,46,.45)}
+.regatta__pool .regatta__hud b{color:#FFD23F}
+/* v2.1: Kalendertage auf Handys ≥ 44 px breit (ab 390 px), darunter mind. 33 px bei 44 px Höhe */
+@media (max-width:440px){.cal__dow,.cal__grid{gap:3px}}
+@media (max-width:440px){.cal{padding:8px 6px}.cal__dow,.cal__grid{gap:2px}}
+/* Rechtsseiten: Hinweistext ≥ 17 px, Links mit 44-px-Trefferfläche */
+body:has(.lnav) .note{font-size:17px}
+body:has(.lnav) footer a,.lnav a{display:inline-flex;align-items:center;min-height:44px}
+/* ===== POLISH 11.12. ===== */
+/* Desktop-Kapitel: Milchglas-Karte – lesbar auch über hellem Gegenlicht und Bewegungsunschärfe */
+@media (min-width:901px) and (min-height:561px){
+  .panel{padding:28px 32px 30px;border-radius:20px;background:rgba(10,16,26,.44);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);border:1px solid rgba(243,237,226,.12);box-shadow:0 30px 80px rgba(0,0,0,.25)}
+  .panel--left,.panel--right{width:min(540px,42vw)}
+  .panel--right{right:calc(var(--pad) + 0px)}
+}
+.stage{height:720vh}
+main,body>footer,.footer{overflow-x:clip}
+/* Rechte Kapitel-Karten enden über der Fahrt-Anzeige (HUD unten rechts) */
+@media (min-width:901px) and (min-height:561px){
+  .panel--right{top:auto;bottom:196px;transform:none}
+  .panel--right .panel__ctas{margin-top:16px}
+}
+@media (min-width:901px) and (min-height:561px) and (max-height:820px){
+  .panel--right .hand{display:none}
+  .panel--right h2{font-size:clamp(34px,3.6vw,52px)}
+}
+@media (min-width:901px) and (min-height:561px){.panel--end h2{font-size:clamp(36px,3.4vw,54px)}}
+@media (min-width:901px) and (min-height:561px) and (max-height:820px){.panel--end .panel__ctas{flex-wrap:nowrap}.panel--end{bottom:180px}.panel--end h2{font-size:clamp(32px,3vw,44px)}}
+@media (max-width:400px){.cal__dow,.cal__grid{gap:4px 1px}.cal{margin-inline:-10px}}
+@media (max-width:340px){.cal{margin-inline:-22px}.cal__dow,.cal__grid{gap:4px 0}}
+/* Prüfung 12.12.: Kalendertage bei 344 px (Foldable-Cover) waren 43 px breit → ≥44 px */
+@media (min-width:341px) and (max-width:400px){.cal{margin-inline:-16px}}

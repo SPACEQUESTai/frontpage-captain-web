@@ -1,0 +1,8 @@
+/* page-404-gurtflechten v1 */
+.gf{--gf-line:rgba(244,239,232,.2);--gf-text:#f4efe8}
+.gf [data-gf-board]{position:relative;width:min(100%,520px);aspect-ratio:1/1;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.gf canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gf [data-gf-grid]{position:absolute;inset:8%;display:block}
+.gf__x{position:absolute;left:calc((var(--c) + .5) * 25%);top:calc((var(--r) + .5) * 25%);width:max(44px,12%);height:max(44px,12%);transform:translate(-50%,-50%);border:0;border-radius:10px;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gf__x:hover{box-shadow:inset 0 0 0 2px rgba(244,239,232,.55)}
+.gf__x:focus-visible{outline:3px solid var(--gf-text);outline-offset:2px}

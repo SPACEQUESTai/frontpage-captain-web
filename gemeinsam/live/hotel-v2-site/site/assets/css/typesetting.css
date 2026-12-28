@@ -1,0 +1,15 @@
+:where(main,footer) :is(p,li,blockquote,figcaption){text-wrap:pretty} :is(a,button,input,summary,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:3px}.hero__lead{hyphens:auto;overflow-wrap:anywhere} @media(max-width:420px){.form__row:has(input[type=date]){grid-template-columns:1fr!important;flex-direction:column}.form__row label:has(input[type=date]){display:grid;min-width:0;width:100%;grid-column:1}input[type=date]{max-width:100%;min-width:0}}@media(max-width:600px){.hero .hero__lead{display:block;-webkit-line-clamp:unset;overflow:visible;font-size:16px;line-height:1.4}}
+
+/* v7 | hotel-v2-site */
+#stage .chapters .chapter {isolation:isolate;text-shadow:0 1px 5px #0f1822ab}
+#stage .chapters .chapter::after {content:"";position:absolute;inset:-29% -23%;pointer-events:none;z-index:-1;background:radial-gradient(ellipse,#0417259e 7%,#0b1c2a85 41%,transparent 71%)}
+#stage .chapter p {color:#fff7e9;line-height:1.55}
+#stage .chapter h2 {text-wrap:balance}
+@media(max-width:680px) and (orientation:portrait){
+ #hero .hero__claim {line-height:1.24;font-size:clamp(16px,4.7vw,21px)!important;text-wrap:balance;padding-inline:12px}
+ #hero .hero__lead {font-size:clamp(15px,3.8vw,17px);line-height:1.42}
+ #hero .hero__foot {gap:14px}
+}
+html.rm #hero .hero__claim{margin-block:14px!important}
+html.rm #stage .chapters .chapter::after {display:none}
+/* end v7 | hotel-v2-site */

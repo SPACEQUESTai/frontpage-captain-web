@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#181714">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/style.css">
+<meta name="description" content="Begleite den GT 27 auf seiner Abendrunde. Entdecke die drei Sektoren des Kaldera Motorparks in der Vulkaneifel und plane deinen Tag an der Strecke.">
+<title>Kaldera — Motorpark Eifel</title>
+<script>
+(() => {
+  const root=document.documentElement
+  const select=mode=>{
+    if(!['3d','film','unreal'].includes(mode))return
+    root.dataset.render=mode
+    root.toggleAttribute('data-cover',mode!=='3d')
+  }
+  select(new URLSearchParams(location.search).get('mode') || '3d')
+  const receive=e=>{
+    if(e.source===parent&&e.data?.channel==='cf-kaldera'&&e.data.type==='choose')select(e.data.mode)
+  }
+  addEventListener('message',receive)
+  document.addEventListener('kaldera:init',()=>removeEventListener('message',receive),{once:true})
+})()
+</script>
+<link rel="stylesheet" href="assets/edition.css">
+</head>
+<body id="top">
+<a class="skip" href="#streckenbuch">Zur Strecke</a>
+<header class="bar" id="bar">
+ <a class="word" href="#top" aria-label="Kaldera Motorpark Eifel, Startseite"><svg viewBox="0 0 64 42" aria-hidden="true" class="mark"><path d="M1 39 15 3H28L14 39Zm19 0 5-13L48 3h16L43 24l9 15H36l-6-10-4 10z" fill="currentColor"/></svg><span>Kaldera</span></a>
+ <nav aria-label="Hauptmenü" id="links">
+  <a href="#runde">Die Runde</a><a href="#streckenbuch">Streckenbuch</a><a href="#erlebnisse">Erlebnisse</a><a href="#besuch">Besuch</a>
+ </nav>
+ <a class="button book" href="ausfahrt.html">Termine <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17M13 4l8 8-8 8" stroke="currentColor" fill="none" stroke-width="2"/></svg></a>
+ <button id="menu" aria-label="Menü öffnen" aria-controls="links" aria-expanded="false"><i></i><i></i></button>
+</header>
+<main>
+<section class="reel" id="runde" aria-labelledby="headline">
+ <div class="screen">
+   <picture class="fallback"><source class="wide" media="(orientation:portrait) and (min-aspect-ratio:3/5)" srcset="assets/tablet-0.jpg"><source class="tall" media="(orientation:portrait)" srcset="assets/vertical-0.jpg"><img src="assets/film-0.jpg" alt="Roter GT mit der Startnummer 27 bei Sonnenuntergang auf der Startgeraden"></picture>
+   <canvas id="race" aria-hidden="true"></canvas>
+   <div class="scrim"></div>
+   <div class="intro">
+     <p class="kicker"><i></i> Motorpark Eifel</p>
+     <h1 id="headline">Die Eifel<br><em>glüht<span>.</span></em></h1>
+     <p class="deck">3,6 Kilometer durch die Vulkaneifel.<br>Danach geht’s zum Radwechsel.</p>
+     <button class="button start" data-run><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 1L18 10 4 19Z"/></svg><span>Runde abspielen</span></button>
+   </div>
+   <div class="ticker">
+     <span id="number">Sektor 01</span><strong id="stage">Die Senke</strong>
+   </div>
+   <button id="view" aria-pressed="false" hidden>Überblick</button>
+   <button id="garage">Garage 04 <span>↘</span></button>
+   <div class="rail">
+     <button class="play" id="play" data-run aria-label="Runde abspielen">
+       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3l15 9L6 21Z" class="triangle"/><path class="pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+     </button>
+     <div class="reading"><span id="metres">0,000</span><span class="unit"> km</span></div>
+     <div class="seek">
+      <input id="position" type="range" min="0" max="10000" step="10" value="0" aria-label="Position auf der Rennstrecke">
+      <div class="line"><i></i><b></b><u></u><s></s></div>
+     </div>
+     <span class="finish" aria-hidden="true"></span>
+     <a class="jump" href="#streckenbuch">Zur Strecke <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17M13 4l8 8-8 8" stroke="currentColor" fill="none" stroke-width="2"/></svg></a>
+   </div>
+ </div>
+</section>
+<section class="track wrap" id="streckenbuch">
+ <div class="eyebrow"><span class="kicker"><i></i> Streckenbuch</span><span>Kaldera &nbsp;/&nbsp; Eifel</span></div>
+ <div class="lead">
+   <h2>Einmal um den Krater<span>.</span></h2>
+   <p>Knapp 54 Meter liegen zwischen Talsohle und Kamm. Wähle einen Abschnitt und steig genau dort in die Runde ein.</p>
+ </div>
+ <div class="plan">
+   <div class="diagram">
+     <svg id="map" viewBox="0 0 680 616" role="img" aria-label="Grundriss des Kurses. Der gewählte Sektor ist rot hervorgehoben."></svg>
+     <div class="direction" aria-hidden="true"><svg width="26" height="42" viewBox="0 0 26 42"><path d="M13 2l12 29-12-5-12 5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 2v24L1 31z" fill="currentColor"/></svg>N</div>
+     <div class="scale" aria-hidden="true">200 m<i></i></div>
+   </div>
+   <div class="sector-details">
+    <div class="sector-switch" role="group" aria-label="Sektor auswählen">
+      <button data-sector="0" aria-pressed="true">Sektor 01</button><button data-sector="1" aria-pressed="false">Sektor 02</button><button data-sector="2" aria-pressed="false">Sektor 03</button>
+    </div>
+    <div id="sector-copy" aria-live="polite">
+      <h3 id="sector">Die Senke</h3>
+      <p id="sector-text">Hinter der Geraden verschwindet der Asphalt unter der Haube. Unten im Tal zieht die erste lange Rechtskurve an einer alten Basaltwand vorbei.</p>
+      <div class="stats">
+       <div><small>Abschnitt</small><span id="sector-length">1.062 m</span></div>
+       <div><small id="elevation-label">Talsohle</small><span id="elevation">− 25 m</span></div>
+      </div>
+    </div>
+    <button class="button dark" id="enter">Hier einsteigen <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17M13 4l8 8-8 8" stroke="currentColor" fill="none" stroke-width="2"/></svg></button>
+   </div>
+ </div>
+</section>
+<section class="events wrap" id="erlebnisse">
+ <div class="eyebrow"><span class="kicker"><i></i> Erlebnisse</span><span>Saison 2027</span></div>
+ <h2>Wo sitzt du<span>?</span></h2>
+ <div class="offering">
+   <div class="program">
+    <details open name="drive">
+     <summary><span>01</span> Im GT <i></i></summary>
+     <div><p>Auf dem Beifahrersitz hörst du den Kies gegen den Unterboden schlagen. Drei Runden mit einer Rennfahrerin oder einem Rennfahrer aus unserem Team.</p>
+      <a href="ausfahrt.html?fahrt=gt">GT-Taxi wählen · 149 € <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17M13 4l8 8-8 8" stroke="currentColor" fill="none" stroke-width="2"/></svg></a>
+     </div>
+    </details>
+    <details name="drive">
+     <summary><span>02</span> Am Steuer <i></i></summary>
+     <div><p>Du bringst dein eigenes Auto mit. Nach der gemeinsamen Streckenbesprechung folgen zwei geführte Turns à 20 Minuten im Abendlicht.</p>
+      <a href="ausfahrt.html?fahrt=turn">Abendturn wählen · 229 € <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17M13 4l8 8-8 8" stroke="currentColor" fill="none" stroke-width="2"/></svg></a></div>
+    </details>
+    <details name="drive">
+     <summary><span>03</span> Auf der Tribüne <i></i></summary>
+     <div><p>Vom Boxendach siehst du die Wagen aus der Zielkehre kommen. Vor dem Start öffnet das Team die Garagen für einen Blick hinter die Kulissen.</p>
+      <a href="ausfahrt.html?fahrt=deck">Boxendach wählen · 29 € <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17M13 4l8 8-8 8" stroke="currentColor" fill="none" stroke-width="2"/></svg></a></div>
+    </details>
+   </div>
+   <figure>
+    <div class="event-shot"><img id="scene-photo" decoding="async" loading="lazy" src="media/gt27-rim.jpg" alt="Der rote GT kurz vor dem Kraterrand" width="1920" height="1080"><button hidden id="shot-toggle" type="button" aria-label="Aufnahme abspielen"></button></div>
+    <figcaption><span id="still-series">Kaldera / GT 27</span><span id="still-label">Kraterrand</span></figcaption>
+   </figure>
+ </div>
+</section>
+<section class="visit wrap" id="besuch">
+ <div class="eyebrow"><span class="kicker"><i></i> Dein Besuch</span><span>Tor 01</span></div>
+ <div class="visit-body">
+  <div><h2>Vor dem Start<span>.</span></h2><p>Das Fahrerlager öffnet an Fahrtagen um 16 Uhr. Der Treffpunkt für alle drei Erlebnisse ist die rote Halle am Nordtor.</p>
+  <a class="button dark" href="ausfahrt.html">Termine ansehen <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17M13 4l8 8-8 8" stroke="currentColor" fill="none" stroke-width="2"/></svg></a></div>
+  <div class="faqs">
+   <details><summary>Wann sollte ich da sein?<i></i></summary><p>Deine Einlasszeit steht auf deinem Tagespass. Plane für den Fußweg vom Parkplatz zur Halle zehn Minuten ein.</p></details>
+   <details><summary>Wo treffen wir uns danach?<i></i></summary><p>Auf der Terrasse über Garage 4. Von dort aus kannst du den Teams zusehen, bis die Boxen schließen.</p></details>
+   <details><summary>Ist das Boxendach stufenlos erreichbar?<i></i></summary><p>Ja. Am Eingang der roten Halle führt ein Aufzug direkt auf die Plattform. Begleitpersonen können ihn mitbenutzen.</p></details>
+   <details><summary>Kann ich den Termin noch ändern?<i></i></summary><p>In dieser Vorschau kannst du den Termin und das Erlebnis beliebig oft wechseln. Ein echter Platz wird dabei nicht reserviert.</p></details>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="wrap finish-block">
+ <div class="footline"><span>Motorpark Eifel</span><a href="#top">Zurück zum Start <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17M13 4l8 8-8 8" stroke="currentColor" fill="none" stroke-width="2"/></svg></a></div>
+ <div class="signature" aria-hidden="true"><svg viewBox="0 0 1200 216"><text x="0" y="188" textLength="1195" lengthAdjust="spacingAndGlyphs">KALDERA</text></svg></div>
+ <div class="footline footcredit"><p class="credit"><b>CaptainForge</b> <span>Fiktiver Motorpark · KI-unterstützte Gestaltung und 3D-Szenen</span></p><button id="info">Impressum &amp; Datenschutz</button></div>
+</footer>
+<dialog id="legal" aria-labelledby="notice">
+ <form method="dialog"><button class="close" aria-label="Schließen">×</button></form>
+ <p class="kicker">CaptainForge</p>
+ <h2 id="notice">Impressum<span>.</span></h2>
+ <p>Kaldera ist ein fiktiver Motorpark. Alle Erlebnisse, Preise und Termine dienen der Demonstration. Es gibt keinen Verkauf und keine verbindliche Reservierung.</p>
+ <h3>Datenschutz</h3>
+ <p>Die Vorschau läuft lokal. Sie benötigt weder ein Konto noch personenbezogene Angaben. Deine Auswahl wird nur auf dieser Seite verarbeitet.</p>
+</dialog>
+<script src="../unreal-config.js"></script>
+<script src="assets/site.js"></script>
+</body></html>

@@ -1,0 +1,7 @@
+/* Premium-Pass 13.12.: Solutions am Handy als ruhige Zeilen statt hoher Bildkarten */
+@media (max-width:640px){
+  .sol{grid-template-rows:none;grid-template-columns:112px minmax(0,1fr);align-items:stretch}
+  .sol__img img{height:100%;aspect-ratio:auto;object-fit:cover}
+  .sol__body{padding:14px 16px;gap:6px}
+  .sol__name{font-size:20px}
+}

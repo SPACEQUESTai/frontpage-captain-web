@@ -1,0 +1,23 @@
+/* streetwear-v2 | opening */
+#top .hero__media{box-shadow:0 0 0 8px #f4f1eb,0 6px 6px 5px #0d09094d,0 28px 50px -15px #161419db}
+#top .hero__media img{filter:saturate(.91) contrast(1.09)}
+#top .hero__body .hero__title{letter-spacing:-.04em;text-wrap:balance}
+#top .hero__body .hero__title em{color:#94331e}
+#top .hero__body{z-index:6}
+#top .hero__title .line>span{transform:none!important;opacity:1!important;visibility:visible!important}
+@media(min-width:1090px) and (min-height:650px){#top .hero__wordmark{font-size:14.4cqi!important}}
+#top .cd-chip{font-variant-numeric:tabular-nums}
+#top .hero__eyebrow{letter-spacing:.08em}
+@media(min-width:1100px){#top .hero__body{box-shadow:2px 5px 10px #140f0f59}}
+@supports (animation-timeline: scroll(root block)) {
+ @media (prefers-reduced-motion:no-preference) {
+  @keyframes opening-0 { from{translate:0 0}to{translate:0 -13svh} }
+  .opening-live #top .plakat:nth-child(1) {animation:opening-0 auto linear both;animation-timeline:scroll(root block);animation-range:0px 85svh}
+  @keyframes opening-1 { from{translate:0 0}to{translate:0 -4svh} }
+  .opening-live #top .plakat:nth-child(2) {animation:opening-1 auto linear both;animation-timeline:scroll(root block);animation-range:0px 85svh}
+  @keyframes opening-2 { from{translate:0 0}to{translate:0 -8svh} }
+  .opening-live #top .plakat:nth-child(3) {animation:opening-2 auto linear both;animation-timeline:scroll(root block);animation-range:0px 85svh}
+  @keyframes opening-3 { from{rotate:0deg}to{rotate:1.8deg} }
+  .opening-live #top .hero__media {animation:opening-3 auto linear both;animation-timeline:scroll(root block);animation-range:0px 80svh}
+ }
+}

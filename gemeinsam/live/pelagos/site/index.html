@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#011c2b">
+<title>Pelagos — Aquarium an der Außenmole</title>
+<link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="assets/common.css"><link rel="stylesheet" href="assets/sea.css">
+<script defer src="assets/site.js"></script><link rel="stylesheet" href="assets/scope.css">
+</head>
+<body>
+<a href="#eintritt" class="skip">Zum Besuch</a>
+<div class="fallback"></div><canvas id="film" aria-hidden="true"></canvas>
+<header><a class="brand" href="#eintauchen"><svg width="48" height="42" viewBox="0 0 52 42" fill="none" stroke="currentColor" stroke-width="3.3"><path d="M3 16C6 1 36-4 47 15S36 45 21 29 4 25 3 28M4 23C10 1 35 8 40 20S33 34 25 24 6 22 3 36M14 15Q30 10 34 23"/></svg>pelagos</a>
+ <nav id="links"><a href="#quallen">Quallen</a><a href="#schwarm">Schwarm</a><a href="#strom">Manta</a><a href="#kalender">Erlebnisse</a><a href="#eintritt">Besuch</a></nav>
+ <div class="topgroup"><button data-motion></button><button class="ticket" data-visit="0"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4Z"/><path d="M15 5v3m0 2v4m0 2v3"/></svg>Tickets</button><button data-menu aria-controls="links" aria-expanded="false" aria-label="Menü"></button></div>
+</header>
+<main>
+ <section id="eintauchen">
+  <div class="headline"><p class="kicker">Aquarium an der Außenmole</p>
+  <h1>Ein Meer<br><em>über dir.</em></h1>
+  <a class="dive" href="#quallen"><span>↓</span> Abtauchen</a></div>
+  <div class="status"><span>Bremerhaven &nbsp;·&nbsp; Täglich 10–18 Uhr</span><button id="pulse">Strömung ändern <svg width="26" height="24" viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 9h15a3 3 0 1 0-3-3M1 13h20a3 3 0 1 1-3 3M5 17h5a2 2 0 1 1-2 2"/></svg></button></div>
+ </section>
+ <section id="quallen" class="water"><div class="bio">
+  <p class="kicker">01 &nbsp; Das Kreiselbecken</p>
+  <h2>Ein Schirm<br><em>auf Reisen.</em></h2>
+  <p>Die Pazifische Seenessel zieht ihren Schirm zusammen und drückt Wasser nach hinten. Ein kleiner Rückstoß trägt sie vorwärts. Dahinter treiben vier gekräuselte Mundarme und lange, feine Tentakel.</p>
+  <div class="species"><i>Chrysaora fuscescens</i><span>Nordpazifik</span></div>
+  <button class="open" data-show="field">Beobachtungstipp <span>+</span></button>
+ </div></section>
+ <section id="schwarm" class="water"><div class="bio">
+  <p class="kicker">02 &nbsp; Das Panoramafenster</p>
+  <h2>Wie aus<br><em>einem Guss.</em></h2>
+  <p>Ein Fisch dreht ab. Einen Augenblick später blitzt der ganze Schwarm silbern auf. Stell dich direkt an die Scheibe und folge nur einem Tier.</p>
+  <button class="route" id="turn">Schwarm wenden <span>↝</span></button>
+ </div></section>
+ <section class="water" id="strom">
+ <div class="surface"><div class="bio">
+  <p class="kicker">03 &nbsp; Das digitale Riff</p>
+  <h2>Flug <em>im Blau.</em></h2>
+  <div class="species"><i>Mobula birostris</i><span id="rayIndex"></span></div>
+  <h3 id="rayName">Im Anflug</h3><p id="rayInfo"></p>
+  <div class="sides" aria-label="Ansicht des Riesenmantas" role="group"><button data-view="1">Kopf</button><button data-view="3">Bauch</button><button data-view="4">Rücken</button></div>
+ </div></div></section>
+ <section id="kalender">
+  <div class="paper"><p class="kicker">Am Beckenrand</p><h2>Ein Tag <em>am Meer.</em></h2>
+   <div class="diary">
+    <article><time>10:30</time><h3>Das erste Futter</h3><p>Was passt in das Maul einer Qualle? Im Planktonlabor schauen wir uns das Frühstück unter dem Mikroskop an.</p><span>Labor · 20 Minuten</span></article>
+    <article><time>13:00</time><h3>Mit dem Schwarm</h3><p>Am großen Fenster beobachten wir gemeinsam den Moment, in dem Hunderte Fische die Richtung wechseln.</p><span>Hochsee · 15 Minuten</span></article>
+    <article><time>16:30</time><h3>Hinter dem Glas</h3><p>Ein Rundgang entlang der Rohre und Filter. Das Aquarienteam zeigt, wie ein Stück Meer an Land funktioniert.</p><span>Technikdeck · 30 Minuten</span></article>
+   </div>
+   <p class="hint">Alle drei Termine sind im Tagesticket enthalten.</p>
+  </div>
+ </section>
+ <section id="eintritt">
+  <div class="bio"><p class="kicker">Dein Besuch</p><h2>Die Küste<br><em>ruft.</em></h2>
+   <p>Täglich von 10 bis 18 Uhr. Der Rundgang dauert etwa zwei Stunden. Letzter Einlass um 16:30 Uhr.</p>
+   <dl><div><dt>Erwachsene</dt><dd>19 €</dd></div><div><dt>Kinder von 4 bis 15 Jahren</dt><dd>9 €</dd></div><div><dt>Bis 3 Jahre</dt><dd>frei</dd></div></dl>
+   <button class="ticket" data-visit="0">Besuch planen <span>↗</span></button>
+  </div>
+ </section>
+</main>
+<footer><div class="end"><p>Pelagos Aquarium<br>Außenmole 6 · Bremerhaven</p><a href="#eintauchen">Zur Oberfläche ↑</a></div>
+ <a href="#eintauchen" class="name">pelagos</a>
+ <div class="end"><button data-show="about">Über diese Demo</button><span>CaptainForge · KI-gestützte Gestaltung</span></div></footer>
+<dialog id="about"><div><button data-close aria-label="Schließen">×</button><h3>Pelagos</h3><p>Ein fiktives Aquarium von CaptainForge. Tiere, Beleuchtung und Umgebung sind in 3D gestaltet. Die dargestellten Arten und Größen sind stilisiert.</p><p>Fachliche Anregung zur Seenessel aus dem Tierlexikon des Monterey Bay Aquarium. Alle Besuchszeiten und Preise sind Beispiele.</p></div></dialog>
+<dialog id="field"><div><button data-close aria-label="Schließen">×</button><h3>Schau auf den Saum.</h3>
+ <button id="lens" aria-pressed="false" aria-label="Quallenfoto vergrößern"><img loading="lazy" src="assets/nettle.jpg" alt="Orangene Qualle mit erleuchtetem Schirm vor dunklem Wasser"><span>Lupe 2,6 ×</span></button>
+ <p>Wo der Schirm endet, beginnt ein feiner heller Rand. Beobachte, wie er sich bei jedem Puls nach innen rollt und wieder öffnet. Die langen Fäden folgen erst einen Moment später.</p>
+ <button data-close class="route">Zurück ans Becken</button></div></dialog>
+<dialog id="booking"><div><button data-close aria-label="Schließen">×</button><p class="kicker">Pelagos · Tageskarte</p><h3>Wer kommt mit?</h3>
+ <form id="plan"><div class="visitors"></div>
+ <label for="arrival">Ankunft</label><select id="arrival"><option>10 Uhr</option><option>11 Uhr</option><option>12 Uhr</option><option>13 Uhr</option><option>14 Uhr</option><option>15 Uhr</option><option>16 Uhr</option></select>
+ <p id="sum" role="status"></p><button class="ticket" id="issue">Vorschau öffnen</button></form>
+ <div id="pass" hidden><p></p><button class="open" id="change">Auswahl ändern</button></div>
+ <p class="hint">Messe-Demo · Kein Verkauf, keine Reservierung.</p></div></dialog>
+</body></html>

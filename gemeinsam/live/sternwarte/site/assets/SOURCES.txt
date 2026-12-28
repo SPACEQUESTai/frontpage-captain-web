@@ -1,0 +1,28 @@
+Moon albedo and elevation derived from the NASA Scientific Visualization Studio CGI Moon Kit.
+Ernie Wright. NASA's Scientific Visualization Studio. LROC WAC / LOLA.
+https://svs.gsfc.nasa.gov/4720/
+Star map from Deep Star Maps 2020. NASA/Goddard Space Flight Center Scientific Visualization Studio. Gaia DR2: ESA/Gaia/DPAC.
+https://svs.gsfc.nasa.gov/4851/
+No NASA endorsement is implied. Local rendering uses an exaggerated elevation scale for visibility. Sky orientation and event calendar are illustrative.
+
+Moon atlas — IAU/USGS Gazetteer of Planetary Nomenclature. Centres and diameters.
+Tycho https://planetarynames.wr.usgs.gov/Feature/6163
+Copernicus https://planetarynames.wr.usgs.gov/Feature/1296
+Mare Crisium https://planetarynames.wr.usgs.gov/Feature/3671
+Tsiolkovskiy https://planetarynames.wr.usgs.gov/Feature/6108
+
+Solar eclipse simulation. The angular scale and timing have been adjusted for presentation.
+NASA eclipse phenomena reference https://science.nasa.gov/wp-content/uploads/2024/02/welcomeandpart1-eclipse-essentials.pdf
+
+Albedo updated to NASA SVS 2025 color TIFF (sRGB, 8192 x 4096), locally encoded as 4096 and 8192 WebP. Brightness adjusted for simulated lighting.
+https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_16bit_srgb_8k.tif
+Mare Orientale https://planetarynames.wr.usgs.gov/Feature/3685
+Vavilov https://planetarynames.wr.usgs.gov/Feature/6336
+Aristarchus https://planetarynames.wr.usgs.gov/Feature/380
+Flyby photos by Artemis II crew, 6 April 2026, credit NASA. These are separate from the LRO globe.
+https://www.nasa.gov/gallery/lunar-flyby/
+https://images-assets.nasa.gov/image/art002e021278/art002e021278~large.jpg
+https://images-assets.nasa.gov/image/art002e012216/art002e012216~large.jpg
+https://images-assets.nasa.gov/image/art002e012090/art002e012090~large.jpg
+https://images-assets.nasa.gov/image/art002e010327/art002e010327~large.jpg
+https://images-assets.nasa.gov/image/art002e024520/art002e024520~large.jpg

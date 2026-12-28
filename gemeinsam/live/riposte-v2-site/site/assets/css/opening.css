@@ -1,0 +1,15 @@
+/* riposte-v2 | opening */
+.hero .hero-logo{color:#f8f6ed}
+.hero .hero-logo .hl-b{color:#e1e4ea}
+.hero .hero-claim{color:#f7ecdb}
+.hero .hero-lead{color:#fffdf6;text-shadow:0 1px 6px #10141f}
+.hero .hero-foot{text-shadow:0 1px 6px #10141f}
+.hero .hero-ctas .btn{text-shadow:none}
+@supports (animation-timeline: scroll(root block)) {
+ @media (prefers-reduced-motion:no-preference) {
+  @keyframes opening-0 { from{translate:0 0}to{translate:-1.4vw -.8svh} }
+  .opening-live .hero-logo .hl-a {animation:opening-0 auto linear both;animation-timeline:scroll(root block);animation-range:0px 59svh}
+  @keyframes opening-1 { from{translate:0 0}to{translate:1.4vw .8svh} }
+  .opening-live .hero-logo .hl-b {animation:opening-1 auto linear both;animation-timeline:scroll(root block);animation-range:0px 59svh}
+ }
+}

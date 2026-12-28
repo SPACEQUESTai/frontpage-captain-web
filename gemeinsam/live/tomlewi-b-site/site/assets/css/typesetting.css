@@ -1,0 +1,8 @@
+:where(main,footer) :is(p,li,blockquote,figcaption){text-wrap:pretty} :is(a,button,input,summary,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:3px}.hero__tag{hyphens:auto;overflow-wrap:anywhere} @media(max-width:420px){.hero__tag{line-height:1.48}}
+
+/* Exhibition typography */
+footer .ff__word.wm .flp__in{width:max-content;max-width:none}
+footer .ff__word.wm{line-height:.98;--flp-base:#fde7c6}
+@media(max-width:520px){
+  footer .ff__word.wm{font-size:25.8vw!important}
+}

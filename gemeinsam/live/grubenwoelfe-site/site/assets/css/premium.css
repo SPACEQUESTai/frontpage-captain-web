@@ -1,0 +1,19 @@
+/* Premium-Pass 13.12. – Grubenwölfe */
+/* Querformat flach (Phone quer, 717x512): Hero = genau ein Screen, Bande mit Einladung sichtbar */
+@media (orientation:landscape) and (max-height:600px){
+  .hero{min-height:0}
+  .hero__board-in{flex-direction:row!important;align-items:center!important;padding:10px var(--pad) 12px!important;gap:18px}
+  .hero__h{font-size:17px;line-height:1.3;max-width:34em}
+  .hero__ctas{flex:none}
+  .hero__top{width:min(26vw,300px)!important}
+}
+/* Phone: Teams als Spielplan-Zeilen – Alter + Name links, Anfrage rechts, Text zweizeilig */
+@media (max-width:640px){
+  .tm{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"age go" "name go" "ice ice" "t t"!important;gap:2px 14px!important;padding:16px 0!important}
+  .tm__age{font-size:24px!important}
+  .tm h3{font-size:22px}
+  .tm__t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px}
+  .tm__go{margin:0!important;align-self:center;justify-self:end!important;min-height:44px;padding:8px 14px;font-size:15px;max-width:9.5em;white-space:normal;text-align:center;line-height:1.2}
+  .film .ch{min-height:80svh}
+  .sz__sp{height:70svh!important;min-height:0!important}
+}

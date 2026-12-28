@@ -1,0 +1,17 @@
+/* autohaus-v2 | opening */
+#top .hero__title{border-top-color:#bd2d21}
+#top .hero__spec dd{font-variant-numeric:tabular-nums}
+#top .hero__media{box-shadow:inset -12px 0 40px #0911224a}
+#top .hero__media img{filter:saturate(.88) contrast(1.1)}
+#top .hero__media::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 30%,#ccedff23 48%,#ddffff29 49%,transparent 51%);background-size:230% 100%;background-position:82% 50%}
+@media(max-width:760px) and (orientation:portrait){#top .hero__title{border-top:0;padding-top:0}#top .hero__spec dt{color:#d2dde9}#top .hero__spec dd{color:#fff}}
+@supports (animation-timeline: scroll(root block)) {
+ @media (prefers-reduced-motion:no-preference) {
+  @keyframes opening-0 { from{scale:1;translate:0 0}to{scale:1.115;translate:-1% -3%} }
+  .opening-live #top .hero__frame img {animation:opening-0 auto linear both;animation-timeline:scroll(root block);animation-range:0px 90svh}
+  @keyframes opening-1 { to{background-position:10% 50%} }
+  .opening-live #top .hero__media::after {animation:opening-1 auto linear both;animation-timeline:scroll(root block);animation-range:0px 62svh}
+  @keyframes opening-2 { from{translate:0 0}to{translate:0 -1.6rem} }
+  .opening-live #top .hero__brand {animation:opening-2 auto linear both;animation-timeline:scroll(root block);animation-range:0px 85svh}
+ }
+}

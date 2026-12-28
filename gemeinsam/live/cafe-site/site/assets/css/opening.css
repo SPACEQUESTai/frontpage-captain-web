@@ -1,0 +1,23 @@
+/* cafe | opening */
+#top .hero__korb{filter:drop-shadow(2px 14px 14px #71270024)}
+#top .hero__mark{color:#33401e}
+#top .hero__lead{max-width:31ch;text-wrap:pretty}
+#top .hero__band{border-top:1px solid #49361142}
+#top .korb__bild img{filter:saturate(.91) contrast(1.07)}
+@media(max-width:620px){#top .hero__lead{margin-inline:auto}#top svg.opening-ink{width:26%;top:12%;right:2%;rotate:65deg}}
+
+svg.opening-ink{position:absolute;pointer-events:none;display:block;aspect-ratio:3;max-width:100%;height:auto;overflow:visible;color:#9e6d31;right:7%;top:21%;width:19%;rotate:-18deg}
+@media (prefers-reduced-motion:no-preference) {
+ .opening-live .opening-ink path {stroke-dasharray:1;animation:ink-on 1.7s cubic-bezier(.27,.53,.2,1) var(--ink-delay) backwards}
+ @keyframes ink-on {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+}
+@supports (animation-timeline: scroll(root block)) {
+ @media (prefers-reduced-motion:no-preference) {
+  @keyframes opening-0 { from{scale:1;translate:0 0}to{scale:1.135;translate:1% -1%} }
+  .opening-live #top .korb__bild img {animation:opening-0 auto linear both;animation-timeline:scroll(root block);animation-range:0px 90svh}
+  @keyframes opening-1 { from{rotate:0deg}to{rotate:-18deg} }
+  .opening-live #top .opening-ink {animation:opening-1 auto linear both;animation-timeline:scroll(root block);animation-range:0px 80svh}
+  @keyframes opening-2 { from{translate:0 0}to{translate:0 -.8em} }
+  .opening-live #top .hero__mark {animation:opening-2 auto linear both;animation-timeline:scroll(root block);animation-range:0px 85svh}
+ }
+}

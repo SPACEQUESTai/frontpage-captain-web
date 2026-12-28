@@ -1,0 +1,31 @@
+#aufstieg .asc__hud{isolation:isolate}
+#aufstieg .asc__hud::before{content:"";position:absolute;inset:auto -105vw min(-9svh,-60px) -30vw;height:clamp(195px,36svh,360px);z-index:-1;background:linear-gradient(to top,#080f22ef 2%,#090f23c5 31%,#0811254d 64%,transparent 99%);pointer-events:none}
+#aufstieg .asc__caps{z-index:1}
+#aufstieg .asc__meta{opacity:1;font-size:clamp(13px,1.08vw,17px)}
+#aufstieg .asc__alt small{opacity:1}
+@media(max-width:365px){#aufstieg .asc__hud{gap:9px}#aufstieg .asc__alt{font-size:clamp(37px,12vw,44px)}}
+
+@media (orientation:landscape) and (max-height:500px){
+ html:not(.rm) #aufstieg .asc__caps{width:37vw;left:auto;right:max(12px,2.1vw);max-width:37vw;bottom:15svh}
+ #aufstieg .asc__caps li{padding:10px 13px;font-size:15px;line-height:1.32}
+}
+
+/* V7 | Final scene */
+.log .log__word{font-size:clamp(54px,20.15vw,276px);letter-spacing:-.028em;line-height:1.03;margin:clamp(23px,5svh,60px) 0 max(.34em,32px);font-kerning:normal}
+.log .log__cols{position:relative;line-height:1.64;border-top:1px solid #ffeed63b;padding-top:clamp(19px,3.8svh,42px)}
+.log .log__entry{color:#fff8ee;text-shadow:0 1px 6px #180f2e99}
+.log .log__ai,.log .log__fin{color:#dfdce9}
+.log .log__cols a:hover{color:#ffba8d;text-underline-offset:.21em}
+#aufstieg .asc__caps{isolation:isolate}
+#aufstieg .asc__caps p{line-height:1.52}
+
+html.rm #aufstieg .asc__top {
+  position:relative;
+  inset:auto;
+  padding:calc(var(--bar) + 32px) var(--pad) 0;
+  opacity:1!important;
+}
+html.rm #aufstieg .asc__caps {margin-top:clamp(28px,5svh,64px)}
+@media (min-width:900px){
+  html.rm #aufstieg .asc__top,html.rm #aufstieg .asc__caps{padding-inline:0;margin-inline:8vw}
+}

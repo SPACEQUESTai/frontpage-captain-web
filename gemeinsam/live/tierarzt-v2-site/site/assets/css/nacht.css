@@ -1,0 +1,22 @@
+/* Nachtschicht 13.12. – Feinschliff Scrolllänge & Ablauf */
+@media (max-width:600px){
+  /* Team am Handy: Porträt links, Text rechts – statt bildschirmhoher Karten */
+  .pp:not(.pp--big){flex-direction:row;align-items:stretch;position:relative}
+  .pp:not(.pp--big) img{width:118px;flex:0 0 118px;aspect-ratio:auto;height:auto;min-height:168px}
+  .pp:not(.pp--big) .pp__t{padding:14px 16px 16px;gap:6px}
+  .pp:not(.pp--big) h3{font-size:24px}
+}
+@media (max-width:600px){
+  .pp:not(.pp--big) img{width:96px!important;flex:0 0 96px;height:96px!important;min-height:0;aspect-ratio:1!important;margin:18px 0 0 16px}
+  .pp:not(.pp--big){align-items:flex-start}
+}
+@media (max-width:600px){.pp:not(.pp--big) img{width:112px!important;flex-basis:112px;height:112px!important}}
+/* KI-Bild-Etikett lag im Hero-Kreis außerhalb der Rundung (unsichtbar) → unten mittig; Kreis am Handy etwas kleiner → Termin-CTA im ersten Bildschirm */
+@media (max-width:1000px){.hero__media .kibild{left:50%!important;right:auto!important;top:auto!important;bottom:7%!important;transform:translateX(-50%)!important}}
+@media (max-width:560px) and (orientation:portrait){.hero__media{width:min(62vw,244px)!important;height:auto!important;aspect-ratio:1/1;margin-left:auto!important;margin-right:auto!important}}
+/* Tablet: Etikett nicht über die Bildunterschrift legen → oben mittig */
+@media (min-width:561px) and (max-width:1000px){.hero__media .kibild{top:6%!important;bottom:auto!important}}
+@media (max-width:560px) and (orientation:landscape){.hero__media .kibild{top:6%!important;bottom:auto!important}}
+/* Desktop: Hero-Bild ist gespiegelt – das KI-Etikett stand dadurch spiegelverkehrt („bliB-IK") → zurückgespiegelt */
+@media (min-width:1001px){.hero__frame--wide .kibild{transform:scaleX(-1)!important}}
+@media (min-width:561px) and (max-width:1000px){.hero__media .kibild{top:30%!important;right:5%!important;left:auto!important;transform:none!important}}

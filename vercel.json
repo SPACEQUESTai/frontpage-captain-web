@@ -1,0 +1,161 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*\\.html)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        },
+        {
+          "key": "CDN-Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        },
+        {
+          "key": "CDN-Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "accelerometer=(), bluetooth=(), browsing-topics=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), hid=(), magnetometer=(), microphone=(), midi=(), payment=(), serial=(), usb=(), xr-spatial-tracking=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://frontpage-captain-app-production.up.railway.app; font-src 'self'; media-src 'self' https://frontpage-captain-app-production.up.railway.app; connect-src 'self' blob: https://frontpage-captain-app-production.up.railway.app; frame-src https://frontpage-captain-app-production.up.railway.app https://challenges.cloudflare.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/agb",
+      "destination": "/agb.html"
+    },
+    {
+      "source": "/barrierefreiheit",
+      "destination": "/barrierefreiheit.html"
+    },
+    {
+      "source": "/datenschutz",
+      "destination": "/datenschutz.html"
+    },
+    {
+      "source": "/impressum",
+      "destination": "/impressum.html"
+    },
+    {
+      "source": "/kontakt",
+      "destination": "/kontakt.html"
+    },
+    {
+      "source": "/so-online",
+      "destination": "/so-online.html"
+    },
+    {
+      "source": "/vor-ort",
+      "destination": "/vor-ort.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/vorschau",
+      "destination": "/#anfrage",
+      "permanent": false
+    },
+    {
+      "source": "/vorschau.html",
+      "destination": "/#anfrage",
+      "permanent": false
+    },
+    {
+      "source": "/kundenseite",
+      "destination": "/#anfrage",
+      "permanent": false
+    },
+    {
+      "source": "/kundenseite.html",
+      "destination": "/#anfrage",
+      "permanent": false
+    },
+    {
+      "source": "/preise",
+      "destination": "/#preise",
+      "permanent": false
+    },
+    {
+      "source": "/preise.html",
+      "destination": "/#preise",
+      "permanent": false
+    },
+    {
+      "source": "/so-laeufts",
+      "destination": "/#ablauf",
+      "permanent": false
+    },
+    {
+      "source": "/so-laeufts.html",
+      "destination": "/#ablauf",
+      "permanent": false
+    },
+    {
+      "source": "/warum-cinematic",
+      "destination": "/#warum",
+      "permanent": false
+    },
+    {
+      "source": "/warum-cinematic.html",
+      "destination": "/#warum",
+      "permanent": false
+    },
+    {
+      "source": "/live-gehen",
+      "destination": "/so-online",
+      "permanent": false
+    },
+    {
+      "source": "/live-gehen.html",
+      "destination": "/so-online",
+      "permanent": false
+    }
+  ]
+}

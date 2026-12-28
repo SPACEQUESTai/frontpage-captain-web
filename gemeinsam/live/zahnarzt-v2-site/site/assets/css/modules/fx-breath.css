@@ -1,0 +1,10 @@
+/* fx-breath v1 — Variablen: --br-c (Kreis), --br-ring, --br-size */
+.br{--br-s:0;display:grid;justify-items:center;gap:22px}
+.br__circle{position:relative;width:var(--br-size,min(56vw,260px));aspect-ratio:1;display:grid;place-items:center}
+.br__circle::before,.br__circle::after{content:"";position:absolute;inset:0;border-radius:50%}
+.br__circle::after{border:1px solid var(--br-ring,rgba(255,255,255,.3))}
+.br__circle::before{background:radial-gradient(circle at 40% 35%,color-mix(in srgb,var(--br-c,#1ae9b8) 85%,#fff),var(--br-c,#1ae9b8));transform:scale(calc(.42 + var(--br-s) * .58));transition:transform 4s cubic-bezier(.45,0,.55,1);transition-duration:inherit;opacity:.9}
+.br__circle{transition-duration:4s}
+.br__label{position:relative;font-size:1.25rem;font-weight:600;min-height:1.4em}
+.br__btn{min-height:48px;padding:0 24px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.br__circle::before{transition:none}}

@@ -1,0 +1,13 @@
+/* Premium-Pass 13.12. – GRIFFWERK */
+@media (max-width:760px){
+  /* Route: Züge enger getaktet */
+  .route .move{min-height:76svh;padding-bottom:12vh}
+  /* Team als Kletterlinie: versetzt links/rechts wie Griffe an der Wand */
+  .team__grid{gap:34px}
+  .climber{width:84%}
+  .climber:nth-child(odd){justify-self:start}
+  .climber:nth-child(even){justify-self:end}
+  .climber:nth-child(2),.climber:nth-child(3){margin-top:0}
+  .climber__img{aspect-ratio:4/3}
+  .climber h3{font-size:23px;margin:2px 0 6px}
+}

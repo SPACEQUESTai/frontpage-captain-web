@@ -1,0 +1,7 @@
+/* Studio · fitness-v2-site */
+
+html:not(.menu-open) .nav.is-scrolled{background:#0b0b0beb;color:#f8f6f1}
+html.on-light:not(.menu-open) .nav.is-scrolled{background:#faf8f3ee;color:#171614}
+#eisen .rushes video{backface-visibility:hidden}
+#eisen .chapter__no{font-variant-numeric:tabular-nums}
+@media(min-height:560px) and (prefers-reduced-motion:no-preference){html:not(.rm):not(.stage-static) #eisen{height:745svh}}

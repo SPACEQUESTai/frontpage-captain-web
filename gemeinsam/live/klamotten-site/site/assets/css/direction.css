@@ -1,0 +1,11 @@
+
+@media (orientation:landscape) and (max-height:500px){
+#top .hero__mark .bg{animation:none!important;opacity:1!important;transform:none!important}
+ #stoffprobe.stoff{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:18px;padding:30px var(--pad)}
+ #stoffprobe #stoff-h{font-size:clamp(24px,3.6vw,32px);line-height:1.02;max-width:23ch;margin:6px 0 10px;hyphens:none}
+ #stoffprobe .stoff__stage{height:72svh;min-height:225px;margin:0}
+ #stoffprobe .stoff__lead{min-height:0;margin:6px 0;font-size:15px;line-height:1.3}
+ #stoffprobe .stoff__pick{margin-top:7px;gap:5px}
+ #stoffprobe .stoff__pick button{font-size:15px;min-height:44px;padding-inline:9px}
+ #stoffprobe .stoff__how{margin-top:7px;font-size:14px;line-height:1.25}
+}

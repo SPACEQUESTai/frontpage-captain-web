@@ -1,0 +1,7 @@
+/* page-404-rapport v1 */
+.rp{--rp-text:#f2eee6}
+.rp [data-rp-board]{position:relative;width:min(100%,520px);aspect-ratio:1/1.08;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);touch-action:none;cursor:ns-resize}
+.rp [data-rp-board]:focus-visible{outline:3px solid var(--rp-text);outline-offset:4px}
+.rp canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.rp__ctrl{display:flex;flex-wrap:wrap;gap:10px}
+.rp__ctrl button{min-height:48px;min-width:48px}

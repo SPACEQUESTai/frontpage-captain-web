@@ -1,0 +1,3 @@
+:where(main,footer) :is(p,li,blockquote,figcaption){text-wrap:pretty} :is(a,button,input,summary,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:3px}.tm__t{hyphens:auto;overflow-wrap:anywhere} @media(max-width:420px){.tm__t{line-height:1.42}}
+body body .tm__t{-webkit-line-clamp:unset;display:block;overflow:visible}
+body .tm__t{-webkit-line-clamp:unset;display:block;overflow:visible}

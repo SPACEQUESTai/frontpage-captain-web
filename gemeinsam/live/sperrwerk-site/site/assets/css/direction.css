@@ -1,0 +1,36 @@
+@media (min-width:1000px) and (min-height:561px){#film .sig-log{gap:clamp(7px,1.3svh,15px)}#film .sig-log li:not(.on) p{max-height:1.55em}#film .sig-log li:not(.on) b{font-size:clamp(15px,1.18vw,18px);white-space:normal}#film .sig-log li:not(.on){opacity:.5}#film .sig-log li.past{opacity:.68}}@media(min-width:1000px) and (max-height:720px){#film .sig-log li:not(.on){display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center}#film .sig-log li.on p{line-height:1.38}}
+@media (orientation:landscape) and (max-height:500px){
+ #film .nl{font-size:12px;padding:4px 5px}
+ #film .sig-labels,#film .sig-canvas{scale:.91;transform-origin:53% 55%}
+ #film .sig-hud{max-width:35vw}
+ #film .sig-log{width:39vw}
+ #film .sig-log p{font-size:15px;line-height:1.39}
+ #film .sig-log b{font-size:18px}
+}
+
+/* V7 | Final scene */
+#abspann .cr-fine{color:#b4c8d6}
+#abspann .cr-duty{color:#f4f9fa}
+#abspann .cr-legal{margin-top:6px}
+#abspann .cr-legal a:hover{color:#ffda4c;text-decoration:underline;text-underline-offset:.2em}
+#abspann .cr-legal a:focus-visible{outline:2px solid #ffda4c;outline-offset:3px}
+#abspann .cr-roll dd{line-height:1.28}
+@media(prefers-reduced-motion:reduce),(max-width:800px),(max-height:750px){
+ #abspann .cr-roll dl{animation:none}
+ #abspann .cr-roll{-webkit-mask-image:none;mask-image:none;height:auto}
+ #abspann .cr-word{grid-row:auto;order:0}
+ #abspann .cr-roll{order:-1}
+ #abspann .cr-stamp{order:-2}
+ #abspann .cr-word{font-size:min(9.4vw,112px);margin-top:32px;color:#ffdb58}
+}
+html.rm #abspann .cr-roll{order:-1}
+html.rm #abspann .cr-stamp{order:-2}
+html.rm #abspann .cr-word{font-size:min(9.4vw,112px);margin-top:32px;color:#ffdb58}
+
+/* V7 | Reading room */
+@media(min-width:1000px) and (min-height:561px){
+ #film .sig-log li:not(.on) p{max-height:none;line-height:0;font-size:0}
+ #film .sig-log li:not(.on) b{display:block;max-width:100%;font-size:clamp(16px,1.38vw,19px);line-height:1.3}
+ #film .sig-log li:not(.on){opacity:.58}
+ #film .sig-log li.past:not(.on){opacity:.73}
+}

@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SPERRWERK Cyberabwehr, Bremen (fiktiv): 24/7 Incident Response, Pentests, SOC, NIS2</title>
+<meta name="description" content="SPERRWERK ist eine fiktive Cyberabwehr für den Mittelstand in Bremen: Incident Response rund um die Uhr, Penetrationstests, Security Monitoring und NIS2-Begleitung. Demo-Webseite.">
+<meta name="theme-color" content="#0d1a24">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.className='js';</script>
+<link rel="stylesheet" href="assets/css/opening.css">
+
+<link rel="stylesheet" href="assets/css/touch.css">
+<link rel="stylesheet" href="assets/css/hero.css">
+
+<link rel="stylesheet" href="assets/css/typesetting.css">
+<script src="assets/js/exhibition.js"></script><link rel="stylesheet" href="assets/css/direction.css">
+<link rel="stylesheet" href="assets/css/composition.css">
+<link rel="stylesheet" href="film/motion.css"><script>if(new URLSearchParams(location.search).get("film")!=="live"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.setAttribute("data-cf-screen","")</script><style>html[data-cf-screen] :is(#net){opacity:0!important;visibility:hidden!important;transition:none!important;pointer-events:none!important}</style><link rel="preload" href="film/cover.jpg" as="image"></head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="nav" id="nav">
+  <a class="nav-brand" href="#top" aria-label="SPERRWERK, zum Anfang">
+    <svg class="gate-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27h26M6 27V8h4v19M14 27V8h4v19M22 27V8h4v19M4 8h24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><path d="M6 20h4M14 16h4M22 20h4" stroke="currentColor" stroke-width="2.2"/></svg>
+    <span class="nav-word">SPERRWERK</span>
+  </a>
+  <nav class="nav-links" aria-label="Szenen">
+    <a href="#akt1">Der Angriff</a><a href="#film">38 Minuten</a><a href="#leitstelle">Leitstelle</a><a href="#leistungen">Leistungen</a><a href="#nis2">NIS2</a>
+  </nav>
+  <p class="nav-scene" aria-hidden="true"><span class="ns-tc" id="nsTc">02:47</span><span class="ns-name" id="nsName">Leitstelle Bremen</span></p>
+  <div class="nav-actions">
+    <a class="btn btn-line nav-sos" href="#" data-demo aria-label="Notfall-Hotline rund um die Uhr anrufen: 0421 0 247-247 (fiktiv)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5l2.6 4.2-1.9 1.9a12 12 0 0 0 7.1 7.1l1.9-1.9 4.2 2.6-1.5 3.1c-.4.8-1.2 1.2-2 1A17.5 17.5 0 0 1 2.5 7c-.2-.8.2-1.6 1-2z" fill="currentColor"/></svg>
+      <span class="sos-l">Notfall 24/7</span>
+    </a>
+    <a class="btn btn-cta nav-cta" href="#erstgespraech"><span class="l-long">Erstgespräch vereinbaren</span><span class="l-short">Erstgespräch</span></a>
+    <button class="nav-menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><span class="mb-lines" aria-hidden="true"><i></i><i></i></span><span class="sr">Menü öffnen</span></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menü" hidden>
+  <div class="menu-in">
+    <a class="btn btn-cta menu-cta" href="#erstgespraech">Erstgespräch vereinbaren</a>
+    <a class="btn btn-line menu-sos" href="#" data-demo>Notfall-Hotline 0421 0 247-247 <small>(fiktiv)</small></a>
+    <p class="menu-k">Die Szenen dieses Films</p>
+    <ol class="menu-list">
+      <li><a href="#akt1"><span class="tc">16:12</span>Die Mail</a></li>
+      <li><a href="#film"><span class="tc">02:47</span>38 Minuten</a></li>
+      <li><a href="#danach"><span class="tc">03:25</span>Danach</a></li>
+      <li><a href="#leitstelle"><span class="tc">24/7</span>Die Leitstelle</a></li>
+      <li><a href="#leistungen"><span class="tc">vorher</span>Vier Pegel</a></li>
+      <li><a href="#nis2"><span class="tc">§</span>NIS2 in drei Fragen</a></li>
+      <li><a href="#ki"><span class="tc">KI</span>Wo KI arbeitet</a></li>
+      <li><a href="#erstgespraech"><span class="tc">Sie</span>Ihr erster Anruf</a></li>
+    </ol>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top" aria-labelledby="heroH">
+  <div class="hero-fog" aria-hidden="true"></div>
+  <p class="hero-tc"><span class="dot" aria-hidden="true"></span>Freitag · <time id="clock">02:47:12</time> · Leitstelle Bremen</p>
+  <p class="wordmark" aria-label="SPERRWERK"><span aria-hidden="true">SPERR</span><span aria-hidden="true">WERK</span></p>
+  <figure class="hero-fig">
+    <picture><img src="assets/img/mareike-864.webp" srcset="assets/img/mareike-480.webp 480w, assets/img/mareike-864.webp 864w" sizes="(min-width: 900px) 40vw, 100vw" width="864" height="1152" alt="Mareike Hollmann, Leiterin Incident Response, mit Kaffeebecher in der Leitstelle im Morgengrauen; sie schaut ruhig in die Kamera." fetchpriority="high"></picture>
+    <span class="ki">KI-Bild</span>
+    <figcaption><strong>Mareike Hollmann</strong> Leiterin Incident Response</figcaption>
+  </figure>
+  <div class="hero-copy">
+    <h1 id="heroH">Wenn es nachts klingelt, sind wir schon wach.</h1>
+    <p class="tagline">Cyberabwehr für den Mittelstand · Bremen</p>
+    <div class="hero-cta">
+      <a class="btn btn-cta" href="#erstgespraech">Erstgespräch vereinbaren</a>
+      <a class="btn btn-line" href="#" data-demo><span class="pulse" aria-hidden="true"></span>Akuter Vorfall: 0421 0 247-247</a>
+    </div>
+    <p class="hero-note">Mensch am Telefon, 24/7 · Eindämmung im Mittel nach 41&nbsp;Minuten <span class="fx">fiktive Beispielwerte</span></p>
+  </div>
+  <a class="hero-next" href="#akt1"><span>Film ab: So beginnt ein Angriff wirklich</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+</section>
+
+<!-- ============ AKT I : DIE MAIL ============ -->
+<section class="act act-mail" id="akt1" aria-labelledby="a1h" data-tc="16:12" data-scene="Die Mail">
+  <header class="act-head" data-reveal>
+    <p class="tc">Akt I · Donnerstag, 16:12</p>
+    <h2 id="a1h">Es beginnt fast immer mit etwas Harmlosem.</h2>
+    <p class="lede">Elf Stunden vor dem Alarm öffnet Petra aus der Buchhaltung der Weserwerk Maschinenbau GmbH diese Mail. Der Fall ist erfunden, das Muster echt. Vier Stellen hätten sie warnen können.</p>
+  </header>
+  <div class="mail-wrap">
+    <article class="mail" aria-label="Beispiel einer Phishing-Mail" data-reveal>
+      <div class="mail-bar" aria-hidden="true"><i></i><i></i><i></i><span>Posteingang · Weserwerk</span></div>
+      <dl class="mail-meta">
+        <div><dt>Von</dt><dd>Hoffmann Stahlhandel &lt;rechnung@hoffmann-stahl.de<mark class="mk" data-n="1">.co</mark>&gt;</dd></div>
+        <div><dt>Betreff</dt><dd><mark class="mk" data-n="2">Dringend, heute bis 17&nbsp;Uhr:</mark> geänderte Bankverbindung</dd></div>
+      </dl>
+      <div class="mail-body">
+        <p>Guten Tag Frau Kruse,</p>
+        <p>bitte bestätigen Sie Rechnung 4471 heute noch im Lieferantenportal, sonst müssen wir die Lieferung am Montag zurückstellen.</p>
+        <p><span class="fake-btn"><mark class="mk" data-n="3">Rechnung im Portal öffnen</mark></span></p>
+        <p class="mail-login" aria-label="Anmeldeseite"><span>Microsoft 365 · Anmelden</span><span class="field">p.kruse@weserwerk.de</span><span class="field">••••••••••</span><mark class="mk" data-n="4">Ohne zweiten Faktor angemeldet</mark></p>
+      </div>
+    </article>
+    <ol class="mail-notes">
+      <li data-reveal><b>1</b><div><h3>Die Adresse endet auf „.de.co“</h3><p>Der echte Lieferant schreibt von hoffmann-stahl.de. Das Auge liest über die Endung hinweg.</p></div></li>
+      <li data-reveal><b>2</b><div><h3>Zeitdruck kurz vor Feierabend</h3><p>„Heute bis 17 Uhr“ soll verhindern, dass jemand kurz nachfragt.</p></div></li>
+      <li data-reveal><b>3</b><div><h3>Der Knopf führt auf eine Kopie</h3><p>Die Anmeldeseite sieht aus wie Microsoft 365 und speichert alles, was Petra eintippt.</p></div></li>
+      <li data-reveal><b>4</b><div><h3>Kein zweiter Faktor</h3><p>Mit Bestätigung per App wäre das Passwort allein wertlos gewesen.</p></div></li>
+    </ol>
+  </div>
+  <p class="bridge" data-reveal>Das Passwort liegt jetzt bei den Angreifern. <span>Sie warten, bis es still ist. Um 02:47 Uhr benutzen sie es.</span></p>
+</section>
+
+<!-- ============ AKT II : 38 MINUTEN (SIGNATURE) ============ -->
+<section class="sig" id="film" aria-labelledby="a2h" data-tc="02:47" data-scene="38 Minuten">
+  <div class="sig-stick">
+    <canvas class="sig-canvas" id="net" aria-hidden="true"></canvas>
+    <div class="sig-labels" id="labels" aria-hidden="true"></div>
+    <div class="sig-shade" aria-hidden="true"></div>
+    <header class="sig-head">
+      <p class="tc">Akt II · Freitag, ab 02:47</p>
+      <h2 id="a2h">38 Minuten <span>vom ersten Login bis zur Eindämmung</span></h2>
+      <p class="sig-cue">Scrollen Sie weiter, die Uhr läuft mit.</p>
+    </header>
+    <div class="sig-hud" aria-hidden="true">
+      <p class="hud-t"><span class="hud-k">T+</span><span id="hudT">00:00</span></p>
+      <p class="hud-c">Uhrzeit <span id="hudC">02:47</span></p>
+      <div class="hud-bar"><i id="hudBar"></i></div>
+    </div>
+    <ol class="sig-log" id="log" aria-label="Einsatzprotokoll, Minute für Minute">
+      <li data-t="0"><time>02:47</time><p><b>Login über den Fernzugang</b> mit Petras Passwort. Über einen Server im Ausland, mitten in der Nacht.</p></li>
+      <li data-t="4"><time>02:51</time><p><b>Der Sensor schlägt an.</b> Unmögliche Reise: Petra war vor sechs Stunden noch in Achim.</p></li>
+      <li data-t="7"><time>02:54</time><p><b>Die Angreifer erkunden das Netz.</b> Sie suchen Dateiserver und Admin-Konten, von Petras Rechner aus.</p></li>
+      <li data-t="11"><time>02:58</time><p><b>Deniz bestätigt den Angriff.</b> Kein Fehlalarm. Die Bereitschaft wird geweckt, der Kunde angerufen.</p></li>
+      <li data-t="16"><time>03:03</time><p><b>Mareike übernimmt.</b> Konto gesperrt, alle offenen Sitzungen beendet, Passwörter der Admins gedreht.</p></li>
+      <li data-t="24"><time>03:11</time><p><b>Die Tore schließen.</b> Büro und Verwaltung werden per Endpoint-Schutz vom Netz getrennt. Die Fertigung läuft weiter.</p></li>
+      <li data-t="31"><time>03:18</time><p><b>Letzter Versuch auf das Backup.</b> Er prallt am getrennten Segment ab. Die Sicherungen bleiben unberührt.</p></li>
+      <li data-t="38"><time>03:25</time><p><b>Eingedämmt.</b> Kein Byte verschlüsselt. Die Frühwarnung an das BSI ist vorbereitet.</p></li>
+    </ol>
+    <button class="btn btn-line sig-xr" id="xrBtn" type="button" hidden>In VR ansehen</button>
+  </div>
+</section>
+
+<!-- ============ AKT III : DANACH ============ -->
+<section class="act act-after" id="danach" aria-labelledby="a3h" data-tc="03:25" data-scene="Danach">
+  <header class="act-head" data-reveal>
+    <p class="tc">Akt III · Freitag, 03:25 bis 08:00</p>
+    <h2 id="a3h">Eingedämmt heißt noch nicht erledigt.</h2>
+  </header>
+  <figure class="after-fig" data-reveal>
+    <img src="assets/img/vorort-1280.webp" srcset="assets/img/vorort-720.webp 720w, assets/img/vorort-1280.webp 1280w" sizes="(min-width: 1000px) 62vw, 100vw" width="1280" height="720" loading="lazy" alt="Mareike Hollmann kniet im Serverraum des Kunden an einem offenen Netzwerkschrank und trennt ein Kabel, der IT-Leiter steht daneben.">
+    <span class="ki">KI-Bild</span>
+    <figcaption><time>06:10</time> Mareike ist vor Ort in Achim. Der Netzschrank der Verwaltung wird Stück für Stück sauber neu verbunden.</figcaption>
+  </figure>
+  <ol class="after-steps">
+    <li data-reveal><time>04:00</time><h3>Spuren sichern</h3><p>Arbeitsspeicher und Protokolle sichern, bevor etwas neu aufgesetzt wird. Sonst weiß niemand, was die Angreifer gesehen haben.</p></li>
+    <li data-reveal><time>06:00</time><h3>Sauber zurück</h3><p>Wiederherstellen aus geprüften Sicherungen statt einfach neu starten. Jedes Konto bekommt einen zweiten Faktor.</p></li>
+    <li data-reveal><time>08:00</time><h3>Die Geschäftsführung am Tisch</h3><p>Ein Lagebild auf einer Seite: was passiert ist, was nicht und was heute zu tun ist.</p></li>
+  </ol>
+  <div class="clock-law" data-reveal>
+    <h3>Parallel läuft die Uhr der Behörde</h3>
+    <p>Wer unter NIS2 fällt, muss erhebliche Vorfälle in drei Stufen an das BSI melden. Wir schreiben die Meldungen mit Ihnen.</p>
+    <ol class="law-line">
+      <li><b>24 h</b><span>Früh&shy;warnung</span></li>
+      <li><b>72 h</b><span>Meldung mit erster Bewertung</span></li>
+      <li><b>1 Monat</b><span>Abschluss&shy;bericht</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ AKT IV : LEITSTELLE ============ -->
+
+<section class="act act-ops" id="leitstelle" aria-labelledby="a4h" data-tc="24/7" data-scene="Die Leitstelle">
+  <header class="act-head" data-reveal>
+    <p class="tc">Akt IV · Jede Stunde des Jahres</p>
+    <h2 id="a4h">Die Leitstelle hat keinen Feierabend.</h2>
+    <p class="lede">Rund um die Uhr heißt: drei Schichten im Monitoring und eine Einsatzleitung in Bereitschaft, die nachts in Minuten am Rechner sitzt.</p>
+  </header>
+  <div class="ops-grid">
+    <figure class="dial" data-reveal>
+      <svg viewBox="0 0 320 320" role="img" aria-labelledby="dialT">
+        <title id="dialT">24-Stunden-Schichtplan: Frühschicht 6 bis 14 Uhr, Spätschicht 14 bis 22 Uhr, Nachtschicht 22 bis 6 Uhr, dazu Bereitschaft der Einsatzleitung rund um die Uhr.</title>
+        <g id="dialTicks"></g>
+        <path id="arcEarly" class="arc a1"/><path id="arcLate" class="arc a2"/><path id="arcNight" class="arc a3"/>
+        <circle class="arc-ir" cx="160" cy="160" r="92"/>
+        <g id="dialLabels"></g>
+        <line id="dialHand" x1="160" y1="160" x2="160" y2="40" class="hand"/>
+        <circle cx="160" cy="160" r="5" class="hub"/>
+      </svg>
+      <figcaption id="onDuty">Jetzt im Dienst: …</figcaption>
+    </figure>
+    <div class="promises" data-reveal>
+      <h3>Unsere Zusagen, schwarz auf weiß</h3>
+      <dl>
+        <div><dt>Notfall-Hotline</dt><dd>Ein Mensch nimmt ab, keine Bandansage</dd></div>
+        <div><dt>Rückruf durch Analyst</dt><dd>höchstens 15&nbsp;Minuten</dd></div>
+        <div><dt>Eingriff aus der Ferne</dt><dd>höchstens 60&nbsp;Minuten</dd></div>
+        <div><dt>Vor Ort in Norddeutschland</dt><dd>höchstens 4&nbsp;Stunden</dd></div>
+        <div><dt>Vor Ort bundesweit</dt><dd>höchstens 8&nbsp;Stunden</dd></div>
+      </dl>
+      <p class="fx-note">Alle Zeiten und Zahlen auf dieser Seite sind fiktive Beispielwerte einer Demo-Firma.</p>
+    </div>
+  </div>
+  <ul class="team">
+    <li data-reveal><figure><img src="assets/img/mareike-sq-640.webp" srcset="assets/img/mareike-sq-360.webp 360w, assets/img/mareike-sq-640.webp 640w" sizes="(min-width: 900px) 22vw, 46vw" width="640" height="640" loading="lazy" alt="Porträt Mareike Hollmann"><span class="ki">KI-Bild</span></figure><h3>Mareike Hollmann</h3><p class="role">Leiterin Incident Response</p><p class="q">„Nachts zählt Ruhe. Tempo kommt von der Übung.“</p></li>
+    <li data-reveal><figure><img src="assets/img/deniz-640.webp" srcset="assets/img/deniz-360.webp 360w, assets/img/deniz-640.webp 640w" sizes="(min-width: 900px) 22vw, 46vw" width="640" height="640" loading="lazy" alt="Porträt Deniz Aksoy im abgedunkelten Leitstand"><span class="ki">KI-Bild</span></figure><h3>Deniz Aksoy</h3><p class="role">Schichtleiter Monitoring</p><p class="q">„Jeder Alarm wird von einem Menschen angesehen. Jeder.“</p></li>
+    <li data-reveal><figure><img src="assets/img/janole-640.webp" srcset="assets/img/janole-360.webp 360w, assets/img/janole-640.webp 640w" sizes="(min-width: 900px) 22vw, 46vw" width="640" height="640" loading="lazy" alt="Porträt Jan-Ole Brandt an einer Betonwand"><span class="ki">KI-Bild</span></figure><h3>Jan-Ole Brandt</h3><p class="role">Gründer, Leiter Penetrationstests</p><p class="q">„Wir brechen ein, damit es sonst niemand schafft.“</p></li>
+    <li data-reveal><figure><img src="assets/img/svea-640.webp" srcset="assets/img/svea-360.webp 360w, assets/img/svea-640.webp 640w" sizes="(min-width: 900px) 22vw, 46vw" width="640" height="640" loading="lazy" alt="Porträt Svea Petersen mit Ordner vor dem Hafenfenster"><span class="ki">KI-Bild</span></figure><h3>Svea Petersen</h3><p class="role">NIS2 und Informationssicherheit</p><p class="q">„Ein Gesetz wird einfach, wenn es auf Ihre Firma passt.“</p></li>
+  </ul>
+</section>
+
+<!-- ============ ÜBERGANG : SPERRWERK ============ -->
+<figure class="barrier" id="sperrwerk" data-tc="vorher" data-scene="Das Sperrwerk">
+  <img src="assets/img/sperrwerk-1280.webp" srcset="assets/img/sperrwerk-720.webp 720w, assets/img/sperrwerk-1280.webp 1280w" sizes="100vw" width="1280" height="720" loading="lazy" alt="Ein Sturmflut-Sperrwerk aus Beton an einem Fluss in der blauen Stunde, die Tore halb abgesenkt, Nebel über dem Marschland.">
+  <span class="ki">KI-Bild</span>
+  <figcaption data-reveal><span class="q">Ein Sperrwerk schließt man nicht erst, wenn das Wasser im Ort steht.</span><span class="s">Darum steckt der größte Teil unserer Arbeit im Vorher.</span></figcaption>
+</figure>
+
+<!-- ============ AKT V : PEGEL ============ -->
+<section class="act act-levels" id="leistungen" aria-labelledby="a5h" data-tc="vorher" data-scene="Vier Pegel">
+  <header class="act-head" data-reveal>
+    <p class="tc">Akt V · Vorher</p>
+    <h2 id="a5h">Vier Pegel, damit es gar nicht erst 02:47 wird.</h2>
+  </header>
+  <div class="levels">
+    <div class="gauge" aria-hidden="true"><div class="gauge-water" id="water"></div><div class="gauge-marks"><i>4</i><i>3</i><i>2</i><i>1</i></div></div>
+    <ol class="level-list">
+      <li data-reveal>
+        <p class="lv">Pegel 1</p><h3>Penetrationstest</h3>
+        <p>Wir greifen Ihre Firma an, mit Erlaubnis und festem Rahmen: Webportal, Fernzugang, WLAN, auf Wunsch eine Phishing-Probe. Danach wissen Sie, welche Tür offen stand. Nachtest inklusive.</p>
+        <dl><div><dt>Dauer</dt><dd>5 bis 15 Arbeitstage</dd></div><div><dt>Ab</dt><dd>6.900 € <small>Beispielpreis</small></dd></div></dl>
+      </li>
+      <li data-reveal>
+        <p class="lv">Pegel 2</p><h3>Security Monitoring (SOC)</h3>
+        <p>Sensoren auf Rechnern, Servern und Cloud melden Auffälliges in unsere Leitstelle. Dort sieht ein Mensch jeden Alarm an, Tag und Nacht, wie um 02:47.</p>
+        <dl><div><dt>Start</dt><dd>in 10 Arbeitstagen betriebsbereit</dd></div><div><dt>Ab</dt><dd>1.450 € im Monat <small>Beispielpreis</small></dd></div></dl>
+      </li>
+      <li data-reveal>
+        <p class="lv">Pegel 3</p><h3>NIS2-Begleitung</h3>
+        <p>Betroffenheit prüfen, beim BSI registrieren, Risikomanagement aufbauen, Geschäftsleitung schulen. Svea bleibt dabei bis zum ersten ruhigen Audit.</p>
+        <dl><div><dt>Dauer</dt><dd>3 bis 6 Monate</dd></div><div><dt>Ab</dt><dd>9.800 € <small>Beispielpreis</small></dd></div></dl>
+      </li>
+      <li data-reveal>
+        <p class="lv">Pegel 4</p><h3>Notfallvertrag Incident Response</h3>
+        <p>Wir kennen Ihr Netz, bevor es brennt. Im Ernstfall gelten die Zusagen aus Akt IV zu festen Preisen, eine Übung pro Jahr inklusive.</p>
+        <dl><div><dt>Bereitschaft</dt><dd>365 Tage, rund um die Uhr</dd></div><div><dt>Ab</dt><dd>390 € im Monat <small>Beispielpreis</small></dd></div></dl>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ AKT VI : NIS2 ============ -->
+<section class="act act-nis2" id="nis2" aria-labelledby="a6h" data-tc="§" data-scene="NIS2">
+  <header class="act-head" data-reveal>
+    <p class="tc">Akt VI · Das Gesetz</p>
+    <h2 id="a6h">NIS2 in drei Fragen.</h2>
+    <p class="lede">Seit das NIS-2-Umsetzungsgesetz gilt, sind in Deutschland viele mittelständische Firmen neu in der Pflicht. Finden Sie in 20 Sekunden heraus, ob Sie dazugehören.</p>
+  </header>
+  <form class="check" id="nisForm" data-reveal>
+    <div class="q">
+      <label for="nisSector"><span class="qn">1</span> In welchem Bereich ist Ihre Firma tätig?</label>
+      <select id="nisSector" name="sector">
+        <option value="">Bitte wählen</option>
+        <optgroup label="Sektoren mit hoher Kritikalität">
+          <option value="1">Energie</option><option value="1">Transport und Verkehr</option><option value="1">Banken und Finanzmarkt</option><option value="1">Gesundheit</option><option value="1">Trink- und Abwasser</option><option value="1">Digitale Infrastruktur und IT-Dienste für Firmen</option>
+        </optgroup>
+        <optgroup label="Sonstige kritische Sektoren">
+          <option value="2">Verarbeitendes Gewerbe: Maschinenbau, Elektro, Fahrzeuge, Medizinprodukte</option><option value="2">Lebensmittel: Herstellung und Großhandel</option><option value="2">Chemie</option><option value="2">Abfallwirtschaft</option><option value="2">Post und Kurierdienste</option><option value="2">Online-Marktplätze, Suchmaschinen, soziale Netzwerke</option><option value="2">Forschung</option>
+        </optgroup>
+        <option value="0">Keiner davon (zum Beispiel Handwerk, Einzelhandel, Beratung)</option>
+      </select>
+    </div>
+    <fieldset class="q"><legend><span class="qn">2</span> Wie viele Beschäftigte hat die Firma, mit verbundenen Unternehmen?</legend>
+      <div class="chips"><label><input type="radio" name="emp" value="0"><span>unter 50</span></label><label><input type="radio" name="emp" value="1"><span>50 bis 249</span></label><label><input type="radio" name="emp" value="2"><span>250 oder mehr</span></label></div>
+    </fieldset>
+    <fieldset class="q"><legend><span class="qn">3</span> Wie hoch ist der Jahresumsatz?</legend>
+      <div class="chips"><label><input type="radio" name="rev" value="0"><span>bis 10 Mio. €</span></label><label><input type="radio" name="rev" value="1"><span>10 bis 50 Mio. €</span></label><label><input type="radio" name="rev" value="2"><span>über 50 Mio. €</span></label></div>
+    </fieldset>
+    <output class="verdict" id="nisOut" for="nisSector" aria-live="polite"><span class="v-k">Ihr Ergebnis</span><span class="v-t">Beantworten Sie die drei Fragen.</span></output>
+    <p class="fx-note">Vereinfachte Orientierung, keine Rechtsberatung. Sonderfälle, etwa Vertrauensdienste oder DNS-Anbieter, sind unabhängig von der Größe betroffen.</p>
+  </form>
+  <div class="duties" data-reveal>
+    <h3>Was dann auf Sie zukommt</h3>
+    <ol>
+      <li><b>Registrieren</b><span>Betroffene Firmen melden sich selbst beim BSI an. Vorfälle melden sie in drei Stufen, wie in Akt III.</span></li>
+      <li><b>Risiken managen</b><span>Zugänge, Backups, Lieferkette, Notfallpläne, nachweisbar.</span></li>
+      <li><b>Chefsache</b><span>Die Geschäftsleitung billigt, überwacht und lässt sich schulen.</span></li>
+      <li><b>Bußgelder</b><span>Bis 10 Mio. € oder 2 % des Umsatzes (besonders wichtige), bis 7 Mio. € oder 1,4 % (wichtige Einrichtungen).</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ AKT VII : KI ============ -->
+<section class="act act-ai" id="ki" aria-labelledby="a7h" data-tc="KI" data-scene="Wo KI arbeitet">
+  <header class="act-head" data-reveal>
+    <p class="tc">Akt VII · Offen gesagt</p>
+    <h2 id="a7h">Wo bei uns KI arbeitet, und wo nie.</h2>
+  </header>
+  <div class="ai-cols">
+    <div class="ai-yes" data-reveal>
+      <h3>KI darf vorsortieren</h3>
+      <ul><li>Tausende Alarme pro Nacht nach Dringlichkeit ordnen</li><li>Lange Protokolle zusammenfassen</li><li>Berichtsentwürfe schreiben, die ein Mensch prüft</li></ul>
+    </div>
+    <div class="ai-no" data-reveal>
+      <h3>KI entscheidet nie</h3>
+      <ul><li>ob ein Rechner vom Netz geht</li><li>was an Behörden, Kunden oder Presse geht</li><li>Ihre Daten trainieren kein Modell, niemals</li></ul>
+    </div>
+  </div>
+  <p class="ai-foot" data-reveal>Auch auf dieser Seite sind alle Fotos KI-Bilder und so gekennzeichnet. Die Menschen sind erfunden, die Arbeitsweise nicht.</p>
+</section>
+
+<!-- ============ AKT VIII : ERSTGESPRÄCH ============ -->
+<section class="act act-call" id="erstgespraech" aria-labelledby="a8h" data-tc="Sie" data-scene="Ihr erster Anruf">
+  <header class="act-head" data-reveal>
+    <p class="tc">Akt VIII · Ihr Einsatz</p>
+    <h2 id="a8h">Dreißig Minuten, die Ihnen eine Nacht ersparen.</h2>
+  </header>
+  <ol class="call-steps" data-reveal>
+    <li><b>Tag 1</b><span>Erstgespräch, 30 Minuten, kostenlos. Sie erzählen, wir hören zu.</span></li>
+    <li><b>Tag 10</b><span>Lagebild: Ihre fünf größten Risiken auf einer Seite.</span></li>
+    <li><b>Tag 20</b><span>Plan mit Preisen. Sie entscheiden, was wir übernehmen.</span></li>
+    <li><b>Danach</b><span>Ein fester Ansprechpartner, der Ihr Netz kennt.</span></li>
+  </ol>
+  <div class="call-grid">
+    <form class="book" id="bookForm" data-reveal novalidate>
+      <h3>Erstgespräch vereinbaren</h3>
+      <div class="f"><label for="bName">Ihr Name</label><input id="bName" name="name" autocomplete="name" required></div>
+      <div class="f"><label for="bFirm">Firma</label><input id="bFirm" name="firma" autocomplete="organization"></div>
+      <div class="f"><label for="bMail">E-Mail oder Telefon</label><input id="bMail" name="kontakt" autocomplete="email" required></div>
+      <div class="f"><label for="bTopic">Worum geht es?</label><select id="bTopic" name="thema"><option>Notfallvertrag Incident Response</option><option>Penetrationstest</option><option>Security Monitoring (SOC)</option><option>NIS2-Begleitung</option><option>Ich weiß es noch nicht</option></select></div>
+            <button class="btn btn-cta" type="submit">Erstgespräch anfragen</button>
+      <p class="form-note" id="bookNote" aria-live="polite">Kein Server, keine Cookies: Der Knopf öffnet Ihr Mailprogramm mit einer fertigen Nachricht an kontakt@sperrwerk.example.</p>
+    </form>
+    <aside class="sos" data-reveal aria-labelledby="sosH">
+      <p class="sos-k"><span class="pulse" aria-hidden="true"></span>Akuter Vorfall?</p>
+      <h3 id="sosH">Nicht schreiben. Anrufen.</h3>
+      <p>Nichts ausschalten, nichts löschen. Betroffene Rechner nur vom Netzwerk trennen, dann anrufen.</p>
+      <a class="btn btn-line sos-btn" href="#" data-demo>0421 0 247-247</a>
+      <p class="fx-note">Fiktive Nummer einer Demo-Firma.</p>
+    </aside>
+  </div>
+</section>
+</main>
+
+<!-- ============ ABSPANN ============ -->
+
+<footer class="credits" id="abspann" data-tc="ENDE" data-scene="Abspann">
+  <div class="cr-stamp" aria-hidden="true"><span>Fall SW-0147</span><b>geschlossen</b><span>T+38:00</span></div>
+  <p class="cr-word">SPERRWERK</p>
+  <p class="cr-sub">Cyberabwehr für den Mittelstand · Am Speicher 7 · 28217 Bremen <span class="fx">fiktive Firma</span></p>
+  <div class="cr-roll" aria-label="Abspann">
+    <dl>
+      <div><dt>Einsatzleitung</dt><dd>Mareike Hollmann</dd></div>
+      <div><dt>Nachtschicht Monitoring</dt><dd>Deniz Aksoy</dd></div>
+      <div><dt>Penetrationstests</dt><dd>Jan-Ole Brandt</dd></div>
+      <div><dt>NIS2 und Recht</dt><dd>Svea Petersen</dd></div>
+      <div><dt>Früh- und Spätschicht</dt><dd>Lena Voss, Tobias Meyer</dd></div>
+      <div><dt>Gerettet</dt><dd>Weserwerk Maschinenbau, alle Daten</dd></div>
+      <div><dt>Bilder</dt><dd>KI-Bilder, gekennzeichnet</dd></div>
+    </dl>
+  </div>
+  <p class="cr-duty"><span class="dot" aria-hidden="true"></span><span id="footDuty">Leitstelle besetzt</span></p>
+  <div class="cr-cta">
+    <a class="btn btn-cta" href="#erstgespraech">Erstgespräch vereinbaren</a>
+    <a class="btn btn-line" href="#" data-demo>Notfall 0421 0 247-247</a>
+  </div>
+  <nav class="cr-legal" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a><a href="404.html">Das Spiel zum Sperrwerk</a></nav>
+  <p class="cr-fine">Demo-Webseite. SPERRWERK, alle Personen, Fälle, Zahlen, Preise und Zusagen sind erfunden. © 2027</p>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+<script defer src="assets/js/opening.js"></script>
+
+<script defer src="assets/js/touch.js"></script>
+<script defer src="assets/js/scene-extra.js"></script><script defer src="assets/js/continuity.js"></script>
+<script defer src="assets/js/pace.js"></script>
+<script defer src="assets/js/flight.js"></script>
+<script defer src="assets/js/bridge.js"></script>
+<script src="film/motion.js"></script><link rel="stylesheet" href="film/adapt.css"><script src="film/adapt.js"></script></body>
+</html>

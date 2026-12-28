@@ -1,0 +1,19 @@
+#hero.hero{isolation:isolate}
+#hero .hero__eyebrow{font-weight:550;color:#1b3529}
+#hero .hero__title em{color:#60482a}
+#hero .hero__body .btn--primary{background:#83401f;color:#fffbf6}
+#hero .hero__body .btn--primary:hover{background:#502818}
+#hero .hero__body .btn--ghost{background-color:#f8f2e8de;color:#1c3426}
+@supports (animation-timeline:scroll(root block)){
+ @media(prefers-reduced-motion:no-preference) and (min-height:530px){
+  #hero.hero::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(180deg,#efe8ddec 0%,#efe8ddd6 19%,transparent 42% 65%,#efe8ddc4 93%),linear-gradient(270deg,#efe8dda1,transparent 54%),url('../img/project-alpine.webp') center 53% /cover;animation:hb-dissolve auto linear both;animation-timeline:scroll(root block);animation-range:0 56vh}
+  @keyframes hb-dissolve{from{opacity:1}to{opacity:0}}
+ }
+ @media(max-width:760px) and (orientation:portrait){
+  #hero.hero::before{background-position:center,center,41% center}
+  #hero .hero__body{padding:10px 0 0}
+  #hero .hero__title{color:#15271f;text-shadow:0 0 7px #fff,0 0 18px #f3eadc}
+ }
+}
+
+@media(max-width:960px){#hero .hero__wordmark{font-size:clamp(23px,10.8vw,156px)!important;letter-spacing:-.03em}}

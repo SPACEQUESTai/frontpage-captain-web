@@ -1,0 +1,10 @@
+@media(min-width:761px) and (min-aspect-ratio:9/10) and (min-height:501px){html:not(.stage-static) #spielzug .chapter[data-side]{left:auto!important;right:max(var(--safe-r),3vw)!important;width:min(32vw,420px);top:55%;transform:translateY(calc(-50% + (1 - var(--o,0)) * 22px));text-align:left;padding:22px}}
+
+/* Landscape stage */
+@media (orientation:landscape) and (max-height:500px) and (min-width:560px){
+html:not(.stage-static) #spielzug .chapter[data-side]{inset:calc(var(--nav-h) + 17px) max(16px,var(--safe-r)) auto auto!important;transform:none!important;width:min(35vw,352px);padding:16px;max-height:calc(100svh - var(--nav-h) - 28px)}
+#spielzug .chapter .chapter__h{margin:6px 0 8px;font-size:25px}
+#spielzug .chapter p:not(.chapter__no){font-size:16px;line-height:1.35}
+#spielzug .chapter .btn{margin-top:10px;padding-block:8px;min-height:44px}
+#spielzug .stage__gl{inset:9% 0 auto;height:91%}
+}

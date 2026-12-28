@@ -1,0 +1,21 @@
+/* dachdecker-v2 | opening */
+.hero .hero__in{background:#192941ed;backdrop-filter:none}
+.hero .hero__word{text-shadow:0 2px 0 #345375,0 7px 16px #0d1b32b3}
+.hero .hero__bg{overflow:hidden}
+.hero .hero__shade{background:linear-gradient(180deg,#0b1528b8,transparent 37%)!important}
+.hero .hero__bg img{filter:saturate(.89) contrast(1.09)}
+@media(max-width:900px){.hero .hero__in svg.opening-ink{width:35%;top:0}}
+
+svg.opening-ink{position:absolute;pointer-events:none;display:block;aspect-ratio:3;max-width:100%;height:auto;overflow:visible;color:#d4e0ea;top:1%;width:55%;left:50%;margin-left:-27.5%}
+@media (prefers-reduced-motion:no-preference) {
+ .opening-live .opening-ink path {stroke-dasharray:1;animation:ink-on 1.7s cubic-bezier(.27,.53,.2,1) var(--ink-delay) backwards}
+ @keyframes ink-on {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+}
+@supports (animation-timeline: scroll(root block)) {
+ @media (prefers-reduced-motion:no-preference) {
+  @keyframes opening-0 { from{scale:1;translate:0 0}to{scale:1.11;translate:-2% -3%} }
+  .opening-live .hero .hero__bg img {animation:opening-0 auto linear both;animation-timeline:scroll(root block);animation-range:0px 90svh}
+  @keyframes opening-1 { from{translate:0 0}to{translate:0 -1rem} }
+  .opening-live .hero .opening-ink {animation:opening-1 auto linear both;animation-timeline:scroll(root block);animation-range:0px 85svh}
+ }
+}

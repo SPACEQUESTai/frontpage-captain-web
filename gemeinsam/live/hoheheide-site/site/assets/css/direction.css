@@ -1,0 +1,5 @@
+@media(prefers-reduced-motion:no-preference){
+html.has-3d .flug .step__t{transition:opacity .28s ease-out;transform:none;will-change:opacity}
+html.has-3d .flug .step__t p{line-height:1.45}
+html.has-3d .flug .step__t h3{text-shadow:0 2px 14px #f4eddd}
+}

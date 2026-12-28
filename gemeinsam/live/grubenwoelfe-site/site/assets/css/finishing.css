@@ -1,0 +1,18 @@
+/* Studio · grubenwoelfe-site */
+
+.footer .atelier-signature{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px clamp(8px,1.15vw,20px);align-items:center;width:fit-content;max-width:100%;padding-block:3px 14px;text-decoration:none;}
+.footer .atelier-signature b{font:900 clamp(27px,6.6vw,84px)/1 var(--fd);letter-spacing:-.012em;font-style:italic;text-transform:uppercase;}
+.footer .atelier-signature svg{width:clamp(30px,4.7vw,68px);height:auto;color:#6ec5fd;transition:transform .35s ease}
+.footer .atelier-signature small{font-size:12px;line-height:1.42;letter-spacing:.11em;text-transform:uppercase;font-weight:600;opacity:.82}
+@media(max-width:760px){.footer .atelier-signature small{flex-basis:100%}}
+
+html.has-3d .sz__poster{transition:opacity .31s ease-out}
+.tl .atelier-signature{color:#e0f6ff}
+.tl .atelier-signature b{text-shadow:.035em .035em 0 #305f87}
+@media(max-aspect-ratio:4/5),(max-width:900px) and (orientation:portrait){
+ #top .hero__top{left:max(19px,3.8vw)}
+}
+@media(max-aspect-ratio:4/5),(max-width:900px) and (orientation:portrait){
+ #top .hero__wm .wm{white-space:nowrap;line-height:1}
+ #top .hero__wm .wm__a,#top .hero__wm .wm__b{font-size:min(21vw,calc((100svh - var(--board-h,230px) - var(--nav-h) - 48px) * .156))!important}
+}

@@ -1,0 +1,73 @@
+
+@media(max-width:760px) and (orientation:portrait){
+html:not(.rm) #raeder.cfg{max-height:53svh;padding:14px 16px;overscroll-behavior:contain;overflow-y:auto}
+#raeder .cfg__q{margin:7px 0 3px}#raeder .cfg__h{margin-bottom:8px}#raeder .cfg__opt{margin-block:10px}
+#raeder .seg button{min-height:38px}#raeder .cfg__buy{padding-top:8px;margin-top:8px}}
+
+
+@media(max-width:760px) and (orientation:portrait){
+html:not(.rm) #raeder.cfg{max-height:55svh;padding:11px 13px 10px}
+#raeder .chapter__no{display:none}
+#raeder .cfg__h{margin:0 0 7px;font-size:23px;line-height:1.04}
+#raeder .cfg__q{margin:4px 0}
+#raeder .cfg__q legend{line-height:1.14;font-size:13px;margin:0 0 2px}
+#raeder .seg{gap:2px;padding:2px}
+#raeder .seg button{min-height:36px;font-size:14px;padding-inline:2px}
+#raeder .cfg__opt{min-height:32px;margin:3px 0;font-size:13px;line-height:1.22}
+#raeder .cfg__out{margin:5px 0 7px;gap:4px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#raeder .cfg__out div,#raeder .cfg__out div:last-child{padding:5px 4px;grid-column:auto}
+#raeder .cfg__out dt{font-size:11px;line-height:1.16;letter-spacing:0}
+#raeder .cfg__out dd{font-size:13px;line-height:1.15;margin-top:2px}
+#raeder .cfg__buy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,45%);align-items:center;gap:8px;position:static;margin:0;padding:7px 0 0;box-shadow:none;background:transparent}
+#raeder .cfg__price b{font-size:23px;line-height:1.02}
+#raeder .cfg__price small{font-size:11px;line-height:1.22;margin-top:2px}
+#raeder [data-cfg-book]{width:100%;padding:10px 7px;line-height:1.22;font-size:14px;text-align:center;text-wrap:balance;min-height:44px}
+#raeder [data-cfg-book]::after{display:none}
+}
+@media(max-width:420px) and (max-height:746px) and (orientation:portrait){
+html:not(.rm) #raeder.cfg{max-height:59svh}
+#raeder .cfg__price small{display:none}
+#raeder .seg button{min-height:34px}
+}
+
+@media(min-width:901px) and (min-height:501px){
+html:not(.stage-static) #raeder.cfg{top:calc(50% + var(--nav-h)*.5);max-height:calc(100svh - var(--nav-h) - 30px)}
+#raeder .cfg__buy{display:grid;grid-template-columns:1fr minmax(0,47%);gap:10px;padding-top:12px}
+#raeder .cfg__price b{font-size:32px}
+#raeder .cfg__price small{line-height:1.26}
+#raeder [data-cfg-book]{padding-inline:11px;font-size:15px;line-height:1.25;text-align:center;justify-content:center;text-wrap:balance}
+}
+@media(min-width:901px) and (min-height:501px) and (max-height:780px){
+html:not(.stage-static) #raeder.cfg{padding:14px 18px}
+#raeder .cfg__q{margin-bottom:5px}
+#raeder .cfg__q legend{margin-bottom:3px;line-height:1.25}
+#raeder .cfg__out{margin:8px 0}
+#raeder .cfg__out div{padding:7px}
+#raeder .cfg__opt{min-height:34px}
+}
+
+/* Landscape stage */
+@media (orientation:landscape) and (max-height:500px) and (min-width:560px){
+html:not(.stage-static) #rad .chapter[data-side]{inset:auto max(14px,var(--safe-r)) 7svh auto!important;width:min(43vw,392px);padding:14px 18px;transform:none}
+#rad .chapter .chapter__h{font-size:26px;margin-block:6px}
+#rad .chapter p{line-height:1.32;font-size:16px}
+#rad .stage__dots{left:29%}
+#rad .stage__gl{inset:10% auto auto 0;width:100%;height:90%}
+html:not(.stage-static) #raeder.cfg{inset:calc(var(--nav-h) + 7px) max(12px,var(--safe-r)) auto auto;max-height:calc(100svh - var(--nav-h) - 14px);width:min(48vw,456px);padding:9px 12px;transform:none;overscroll-behavior:contain}
+#raeder .chapter__no{display:none}
+#raeder .cfg__h{margin:0 0 6px;font-size:21px;line-height:1}
+#raeder .cfg__q{margin:0 0 3px}
+#raeder .cfg__q legend{float:left;width:23%;font-size:13px;line-height:38px;margin:0}
+#raeder .seg{gap:2px;padding:2px}
+#raeder .seg button{min-height:34px;padding-inline:1px;font-size:13px;line-height:1.15}
+#raeder .cfg__opt{min-height:32px;font-size:13px;margin:0;line-height:1.15}
+#raeder .cfg__opt input{height:32px;margin-top:-16px}
+#raeder .cfg__out{margin:2px 0 6px;gap:4px}
+#raeder .cfg__out div{padding:4px}
+#raeder .cfg__out dt{font-size:11px;line-height:1}
+#raeder .cfg__out dd{font-size:13px;line-height:1.1}
+#raeder .cfg__buy{padding:5px 0 0;margin:0;box-shadow:none;background:none;position:static}
+#raeder .cfg__price b{font-size:24px}
+#raeder [data-cfg-book]{min-height:41px;padding:8px 13px;font-size:15px}
+#top .hero__media{margin-top:calc(var(--nav-h) - 7px)}
+}

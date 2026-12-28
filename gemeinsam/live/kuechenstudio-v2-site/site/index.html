@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HALDENBERG — Küchenatelier München · Maßküchen aus Stein, Eiche &amp; Messing</title>
+<meta name="description" content="HALDENBERG Küchenatelier München: maßgefertigte Luxusküchen aus Naturstein, Räuchereiche und gebürstetem Messing. Planung, Manufaktur und Montage aus einer Hand.">
+<meta name="theme-color" content="#ECE6DA">
+<meta property="og:title" content="HALDENBERG — Küchenatelier München">
+<meta property="og:description" content="Räume, die nach Stille schmecken. Maßküchen aus Stein, Eiche und Messing.">
+<meta property="og:image" content="assets/img/kitchen-poster.webp">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/modules/btn-arrow.css">
+<link rel="stylesheet" href="assets/css/modules/motion-toggle.css">
+<link rel="stylesheet" href="assets/css/modules/progressive-scene.css">
+<link rel="stylesheet" href="assets/css/modules/xr-view.css">
+<link rel="stylesheet" href="assets/css/modules/footer-drawer.css">
+<link rel="stylesheet" href="assets/css/v2.css">
+<link rel="stylesheet" href="assets/css/indiv.css">
+<link rel="stylesheet" href="assets/css/premium.css">
+<script>document.documentElement.classList.add('js');</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeGoodsStore","name":"HALDENBERG Küchenatelier (fiktiv)","address":{"@type":"PostalAddress","streetAddress":"Lehelwerk 12","postalCode":"80538","addressLocality":"München","addressCountry":"DE"},"telephone":"+49 89 0000 0000","url":"https://example.com"}</script>
+<link rel="stylesheet" href="assets/css/opening.css">
+
+<link rel="stylesheet" href="assets/css/touch.css">
+<link rel="stylesheet" href="assets/css/hero.css">
+
+<link rel="stylesheet" href="assets/css/typesetting.css">
+<script src="assets/js/exhibition.js"></script><link rel="stylesheet" href="assets/css/composition.css">
+<link rel="stylesheet" href="assets/css/direction.css">
+<link rel="stylesheet" href="film/motion.css"><script>if(new URLSearchParams(location.search).get("film")!=="live"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.setAttribute("data-cf-screen","")</script><style>html[data-cf-screen] :is(#webgl,.stage__fallback){opacity:0!important;visibility:hidden!important;transition:none!important;pointer-events:none!important}</style><link rel="preload" href="film/cover.jpg" as="image"></head>
+<body class="is-loading">
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader__inner">
+    <div class="preloader__mark">H</div>
+    <div class="preloader__word"><span>HALDENBERG</span></div>
+    <div class="preloader__bar"><i></i></div>
+    <div class="preloader__count"><span id="loadCount">0</span>%</div>
+  </div>
+  <div class="preloader__curtain"></div>
+</div>
+
+<div class="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__ring"><span>Ansehen</span></div></div>
+
+<header class="nav" id="nav">
+  <a href="index.html" class="nav__logo" aria-label="HALDENBERG Startseite">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1"/><path d="M12 9v22M28 9v22M12 20h16" stroke="currentColor" stroke-width="1.4"/></svg>
+    <span class="nav__word">HALDENBERG<small>Küchenatelier · München</small></span>
+  </a>
+  <nav class="nav__links" aria-label="Hauptnavigation">
+    <a href="#monolith" data-magnetic>Monolith</a>
+    <a href="#materialien" data-magnetic>Materialien</a>
+    <a href="#geschichte" data-magnetic>Über uns</a>
+    <a href="#projekte" data-magnetic>Projekte</a>
+    <a href="#konfigurator">Ihre Küche</a>
+  </nav>
+  <a href="#kontakt" class="nav__cta"><span>Atelier besuchen</span></a>
+  <button class="nav__burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <nav aria-label="Mobile Navigation">
+    <a href="#kontakt" class="menu__cta">Atelier besuchen</a>
+    <a href="#konfigurator">Ihre Küche konfigurieren</a><a href="#monolith">Monolith</a><a href="#materialien">Materialien</a><a href="#geschichte">Über uns</a><a href="#team">Team</a><a href="#projekte">Projekte</a><a href="#prozess">Prozess</a>
+  </nav>
+  <p>Lehelwerk 12 · 80538 München</p>
+</div>
+
+<main id="main">
+
+<!-- ================= STAGE: Hero + Monolith (WebGL) ================= -->
+<section class="stage" id="stage" aria-label="Der Monolith in 3D">
+  <div class="stage__sticky">
+    <canvas class="webgl" id="webgl" aria-hidden="true"></canvas>
+    <div class="stage__fallback" aria-hidden="true"><img src="assets/img/kitchen-poster.webp" alt="" width="1600" height="1000" fetchpriority="high"></div>
+    <div class="stage__vignette" aria-hidden="true"></div>
+
+    <div class="hero" id="hero">
+      <p class="eyebrow hero__eyebrow"><span>Küchenatelier München</span><span>Manufaktur seit 1987</span></p>
+      <p class="hero__wordmark" aria-label="Haldenberg">HALDENBERG</p>
+      <div class="hero__body">
+        <h1 class="hero__title"><span class="line"><span>Räume, die nach</span></span> <span class="line"><span><em>Stille</em> schmecken.</span></span></h1>
+        <p class="hero__lead">Maßküchen aus Naturstein, Eiche und Metall – entworfen, gefertigt und montiert von einer Manufaktur im Lehel.</p>
+        <div class="hero__ctas">
+          <a href="#kontakt" class="btn btn--primary" data-magnetic><span>Termin im Atelier</span></a>
+          <a href="#konfigurator" class="btn btn--ghost" data-magnetic><span>Ihre Küche konfigurieren</span></a>
+        </div>
+      </div>
+      <div class="hero__meta"><span>Lehelwerk 12 · 80538 München</span><span>Insel MONOLITH · 148 Lamellen</span><div class="scrollhint" aria-hidden="true"><span>Scrollen</span><i></i></div></div>
+    </div>
+
+    <div class="chapters" id="monolith" aria-live="off">
+      <article class="chapter" data-at="0.16">
+        <p class="chapter__num">01 — Der Monolith</p>
+        <h2>Ein Block.<br><em>Eine Haltung.</em></h2>
+        <p>Unsere Kücheninsel MONOLITH ist aus einem einzigen Gedanken entstanden: nichts hinzufügen, was nicht trägt.</p>
+      </article>
+      <article class="chapter" data-at="0.32">
+        <p class="chapter__num">02 — Stein</p>
+        <h2>Quarzit Nero&nbsp;Aurum.<br><em>12&nbsp;mm Gehrung.</em></h2>
+        <p>Jede Platte wird im Steinbruch ausgewählt, bookmatched aufgeteilt und auf 0,2&nbsp;mm genau auf Gehrung geschnitten — die Maserung fließt über jede Kante.</p>
+        <ul class="spec"><li><b>3,2&nbsp;t</b>Rohblock</li><li><b>0,2&nbsp;mm</b>Toleranz</li></ul>
+      </article>
+      <article class="chapter" data-at="0.48">
+        <p class="chapter__num">03 — Eiche</p>
+        <h2>Räuchereiche,<br><em>handverlesen.</em></h2>
+        <p>148 Lamellen aus massiver Eiche, 72 Stunden in Ammoniak geräuchert und von Hand geölt. Grifflos, mit gedämpftem Vollauszug.</p>
+        <ul class="spec"><li><b>148</b>Lamellen</li><li><b>72&nbsp;h</b>geräuchert</li></ul>
+      </article>
+      <article class="chapter" data-at="0.64">
+        <p class="chapter__num">04 — Armatur</p>
+        <h2>Gebürstet.<br><em>Lebendig.</em></h2>
+        <p>Armatur und Leuchten aus massivem Messing, Kupfer oder schwarz – unlackiert. Mit den Jahren entsteht eine Patina, die nur Ihre Küche trägt.</p>
+        <ul class="spec"><li><b>CuZn39</b>Massivmessing</li><li><b>∞</b>Patina</li></ul>
+      </article>
+    </div>
+
+    <div class="cfg" id="konfigurator" aria-labelledby="cfgTitle">
+      <p class="chapter__num">05 — Ihre Küche</p>
+      <h2 id="cfgTitle">Ihre Insel.<br><em>Live gedreht.</em></h2>
+      <div class="cfg__group"><p class="cfg__k" id="cfgFr">Front · <span id="cfgFrontName">Räuchereiche</span></p>
+        <div class="cfg__opts cfg__opts--sw" role="radiogroup" aria-labelledby="cfgFr"><button type="button" role="radio" data-front="0" aria-checked="true" aria-label="Räuchereiche"><i style="--sw:#5a4230"></i><span>Räucher&shy;eiche</span></button><button type="button" role="radio" data-front="1" aria-checked="false" aria-label="Eiche natur"><i style="--sw:#cfae82"></i><span>Eiche</span></button><button type="button" role="radio" data-front="2" aria-checked="false" aria-label="Lodengrün"><i style="--sw:#2b4639"></i><span>Loden</span></button><button type="button" role="radio" data-front="3" aria-checked="false" aria-label="Kalkweiß"><i style="--sw:#e8e2d6"></i><span>Kalk&shy;weiß</span></button></div></div>
+      <div class="cfg__group"><p class="cfg__k" id="cfgTp">Arbeitsplatte · <span id="cfgTopName">Quarzit Taj Mahal</span></p>
+        <div class="cfg__opts cfg__opts--sw" role="radiogroup" aria-labelledby="cfgTp"><button type="button" role="radio" data-top="0" aria-checked="true" aria-label="Quarzit Taj Mahal"><i style="--sw:#ece3d3"></i><span>Taj Mahal</span></button><button type="button" role="radio" data-top="1" aria-checked="false" aria-label="Quarzit Nero Aurum"><i style="--sw:#1d1c1b"></i><span>Nero</span></button><button type="button" role="radio" data-top="2" aria-checked="false" aria-label="Muschelkalk"><i style="--sw:#d6c8ad"></i><span>Muschel&shy;kalk</span></button><button type="button" role="radio" data-top="3" aria-checked="false" aria-label="Edelstahl"><i style="--sw:#c3c6c7"></i><span>Edel&shy;stahl</span></button></div></div>
+      <div class="cfg__group"><p class="cfg__k" id="cfgMt">Armatur &amp; Leuchten · <span id="cfgMetalName">Messing</span></p>
+        <div class="cfg__opts cfg__opts--sw" role="radiogroup" aria-labelledby="cfgMt"><button type="button" role="radio" data-metal="0" aria-checked="true" aria-label="Messing"><i style="--sw:#c9a25e"></i><span>Messing</span></button><button type="button" role="radio" data-metal="1" aria-checked="false" aria-label="Kupfer"><i style="--sw:#c4784f"></i><span>Kupfer</span></button><button type="button" role="radio" data-metal="2" aria-checked="false" aria-label="Schwarz"><i style="--sw:#222322"></i><span>Schwarz</span></button></div></div>
+      <dl class="cfg__nums" aria-live="polite"><div><dt>Insel 2,9 × 1,1 m, montiert</dt><dd id="cfgSum">–</dd></div><div><dt>Fertigung</dt><dd id="cfgWeeks">–</dd></div></dl>
+      <div class="cfg__act"><button type="button" class="btn btn--primary" id="cfgOrder"><span>Diese Küche anfragen</span></button><button type="button" class="xr-btn" data-xr hidden>In VR an der Insel stehen</button></div>
+      <small class="cfg__hint">Richtpreis inkl. Korpus, Montage und MwSt., ohne Geräte. Unverbindlich.</small>
+    </div>
+
+    <div class="stage__progress" aria-hidden="true"><i id="stageBar"></i></div>
+    <div class="stage__dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<!-- ================= MANIFEST ================= -->
+<section class="manifest" id="atelier">
+  <p class="eyebrow">Das Atelier</p>
+  <p class="manifest__text" data-scrub-words>Wir bauen keine Küchen von der Stange. Wir bauen den Raum, in dem Ihr Tag beginnt — aus Materialien, die älter sind als wir, und mit Händen, die wissen, wann eine Fuge stimmt.</p>
+  <div class="manifest__sign"><img class="manifest__avatar" src="assets/img/founders.webp" alt="" width="1200" height="900" loading="lazy"><div><span>Johanna &amp; Lukas Haldenberg</span><small>Inhaberin und Inhaber in zweiter Generation</small></div></div>
+</section>
+
+<!-- ================= MATERIALIEN (horizontal) ================= -->
+
+<!-- ================= GESCHICHTE ================= -->
+<section class="story" id="geschichte" aria-label="Unsere Geschichte">
+  <div class="story__media">
+    <div class="story__frame" data-frame>
+      <img src="assets/img/founders.webp" alt="Johanna Haldenberg im schwarzen Rollkragen und Lukas Haldenberg im anthrazitfarbenen Hemd stehen in ihrem Münchner Atelier an der Steininsel" width="1200" height="900" data-parallax="0.1"><span class="ki-tag">KI-Bild</span>
+    </div>
+    <figure class="story__polaroid">
+      <img src="assets/img/story-1987.webp" alt="Schreinermeister Anton Haldenberg 1987 an der Werkbank, neben ihm sein Sohn Lukas als Junge" loading="lazy" width="800" height="600"><span class="ki-tag">KI-Bild</span>
+      <figcaption>Wolfratshausen, 1987 — Anton mit seinem Sohn Lukas.</figcaption>
+    </figure>
+  </div>
+  <div class="story__body">
+    <p class="eyebrow">Seit 1987 in zweiter Generation</p>
+    <h2 class="h2" data-split>Ein Vater.<br><em>Eine Werkbank.</em></h2>
+    <blockquote class="story__quote reveal">„Mein Schwiegervater Anton hat uns beigebracht, erst mit den Händen zu denken. Eine Fuge, die stimmt, braucht keine Erklärung.“</blockquote>
+    <p class="story__sig reveal">Johanna Haldenberg <small>Inhaberin, Planung</small></p>
+    <p class="lead">1987 eröffnete Schreinermeister Anton Haldenberg in einem Hinterhof in Wolfratshausen seine Werkstatt. Sein Sohn Lukas lernte dort das Handwerk, Johanna kam als Innenarchitektin dazu. Heute führen sie das Atelier gemeinsam — mit derselben Werkbank, an der alles begann.</p>
+    <ol class="timeline reveal">
+      <li><b>1987</b><span>Anton gründet die Schreinerei in Wolfratshausen</span></li>
+      <li><b>2004</b><span>Erstes Küchenatelier in München-Lehel</span></li>
+      <li><b>2015</b><span>Johanna und Lukas übernehmen in zweiter Generation</span></li>
+      <li><b>2026</b><span>24 Handwerker, ein Ansprechpartner</span></li>
+    </ol>
+  </div>
+</section>
+
+
+<section class="materials" id="materialien" aria-label="Materialien">
+  <div class="materials__pin">
+    <div class="materials__track">
+      <header class="materials__head mat-intro">
+        <p class="eyebrow">Materialbibliothek</p>
+        <h2 class="h2" data-split>Drei Materialien.<br><em>Kein Kompromiss.</em></h2>
+        <p class="lead">Wir verarbeiten nur, was wir selbst geprüft haben: Stein aus ausgewählten Brüchen, Holz aus nachhaltiger Forstwirtschaft, Metall in Vollmaterial.</p>
+      </header>
+      <figure class="mat">
+        <div class="mat__img"><img src="assets/img/material-stone.webp" alt="Kante einer polierten Quarzitplatte mit goldenen Adern" loading="lazy" width="864" height="1152"><span class="ki-tag">KI-Bild</span></div>
+        <figcaption><span>I</span><h3>Naturstein</h3><p>Quarzit, Marmor, Travertin. Aus zwölf Steinbrüchen in Italien, Brasilien und dem Fichtelgebirge.</p></figcaption>
+      </figure>
+      <figure class="mat">
+        <div class="mat__img"><img src="assets/img/material-oak.webp" alt="Grifflose Fronten aus Räuchereiche mit Griffmulde" loading="lazy" width="864" height="1152"><span class="ki-tag">KI-Bild</span></div>
+        <figcaption><span>II</span><h3>Holz</h3><p>Räuchereiche, Nussbaum, Ulme. FSC-zertifiziert, luftgetrocknet, in der eigenen Werkstatt furniert.</p></figcaption>
+      </figure>
+      <figure class="mat">
+        <div class="mat__img"><img src="assets/img/material-brass.webp" alt="Gebürstete Messingarmatur mit Wasserstrahl über Steinspüle" loading="lazy" width="864" height="1152"><span class="ki-tag">KI-Bild</span></div>
+        <figcaption><span>III</span><h3>Metall</h3><p>Massivmessing, Edelstahl gebürstet, Bronze patiniert. Gegossen und gefräst in Süddeutschland.</p></figcaption>
+      </figure>
+      <div class="mat mat--end">
+        <p class="mat__quote">„Ein gutes Material braucht keine Dekoration. Es braucht Zeit.“</p>
+        <a href="#kontakt" class="link-arrow" data-magnetic>Muster anfragen <span>→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HANDWERK ================= -->
+<section class="craft" id="handwerk">
+  <div class="craft__media" data-clip><img src="assets/img/craft-workshop.webp" alt="Hände eines Schreinermeisters prüfen ein Eichenpaneel mit einem Winkel" loading="lazy" width="1152" height="864" data-parallax="0.15"><span class="ki-tag">KI-Bild</span></div>
+  <div class="craft__body">
+    <p class="eyebrow">Manufaktur Wolfratshausen</p>
+    <h2 class="h2" data-split>Gefertigt, <em>nicht</em><br>geliefert.</h2>
+    <p class="lead">In unserer Werkstatt vor den Toren Münchens arbeitet Schreinermeister Matthias Reiter mit 24 Schreinern, Steinmetzen und Metallbauern unter einem Dach. Jede Küche durchläuft 1.400 Arbeitsstunden, bevor sie Ihr Haus erreicht.</p>
+    <dl class="stats">
+      <div><dt><span data-count="38">0</span></dt><dd>Jahre Familienbetrieb</dd></div>
+      <div><dt><span data-count="1400">0</span></dt><dd>Stunden pro Küche</dd></div>
+      <div><dt><span data-count="24">0</span></dt><dd>Meister &amp; Gesellen</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ================= PROJEKTE ================= -->
+
+<!-- ================= TEAM ================= -->
+<section class="team" id="team" aria-label="Unser Team">
+  <header class="team__head">
+    <div>
+      <p class="eyebrow">Die Menschen hinter HALDENBERG</p>
+      <h2 class="h2" data-split>Ein Ansprechpartner.<br><em>Von Anfang an.</em></h2>
+    </div>
+    <p class="lead">Bei uns sitzen Sie nicht einem Verkaufsteam gegenüber, sondern den Inhabern und der Planerin, die Ihre Küche später auch zur Montage begleiten. Wählen Sie bei der Terminanfrage, mit wem Sie sprechen möchten.</p>
+  </header>
+  <div class="team__grid">
+    <article class="person" data-depth="0.05">
+      <div class="person__img"><img src="assets/img/team-johanna.webp" alt="Porträt von Johanna Haldenberg, Inhaberin und Planerin, im schwarzen Rollkragen" loading="lazy" width="600" height="800"><span class="ki-tag">KI-Bild</span></div>
+      <h3>Johanna Haldenberg</h3>
+      <p class="person__role">Inhaberin · Planung</p>
+      <p class="person__quote">„Ich plane nicht die Küche. Ich plane, wie Sie den ersten Kaffee des Tages trinken.“</p>
+      <a href="#kontakt" class="link-arrow person__cta" data-planner="Johanna">Termin bei Johanna <span>→</span></a>
+    </article>
+    <article class="person" data-depth="0.11">
+      <div class="person__img"><img src="assets/img/team-lukas.webp" alt="Porträt von Lukas Haldenberg, Inhaber und Leiter der Fertigung" loading="lazy" width="600" height="800"><span class="ki-tag">KI-Bild</span></div>
+      <h3>Lukas Haldenberg</h3>
+      <p class="person__role">Inhaber · Fertigung</p>
+      <p class="person__quote">„Was wir zeichnen, bauen wir selbst. Deshalb verspreche ich nur, was die Werkstatt halten kann.“</p>
+      <a href="#kontakt" class="link-arrow person__cta" data-planner="Lukas">Termin bei Lukas <span>→</span></a>
+    </article>
+    <article class="person" data-depth="0.04">
+      <div class="person__img"><img src="assets/img/team-clara.webp" alt="Porträt der Küchenplanerin Clara Drexler in taupefarbener Seidenbluse" loading="lazy" width="600" height="800"><span class="ki-tag">KI-Bild</span></div>
+      <h3>Clara Drexler</h3>
+      <p class="person__role">Planerin · seit 2019</p>
+      <p class="person__quote">„Bevor ich eine Linie ziehe, stehe ich in Ihrem Raum — am besten morgens, wenn das Licht ehrlich ist.“</p>
+      <a href="#kontakt" class="link-arrow person__cta" data-planner="Clara">Termin bei Clara <span>→</span></a>
+    </article>
+    <article class="person" data-depth="0.09">
+      <div class="person__img"><img src="assets/img/team-matthias.webp" alt="Schreinermeister Matthias Reiter prüft in der Werkstatt ein Räuchereichen-Paneel mit dem Winkel" loading="lazy" width="600" height="800"><span class="ki-tag">KI-Bild</span></div>
+      <h3>Matthias Reiter</h3>
+      <p class="person__role">Schreinermeister · leitet die Werkstatt</p>
+      <p class="person__quote">„Seit 1998 arbeite ich an Antons Bank. Eine Tür, die schwer fällt, ist noch nicht fertig.“</p>
+      <a href="#handwerk" class="link-arrow person__cta">Zur Werkstatt <span>→</span></a>
+    </article>
+  </div>
+</section>
+
+<section class="projects" id="projekte">
+  <header class="section-head">
+    <p class="eyebrow">Ausgewählte Projekte</p>
+    <h2 class="h2" data-split>Jede Küche<br><em>ein Unikat.</em></h2>
+  </header>
+
+  <article class="project project--wide">
+    <div class="project__img" data-clip><img src="assets/img/project-alpine.webp" alt="Chalet-Küche mit Travertin-Insel und Blick auf verschneite Berge" loading="lazy" width="1280" height="720" data-parallax="0.12"><span class="ki-tag">KI-Bild</span></div>
+    <div class="project__meta"><span>01</span><h3>Haus am Wallberg</h3><p>Tegernsee · Travertin Silver, helle Eiche · 2025</p></div>
+  </article>
+  <div class="projects__row">
+    <article class="project">
+      <div class="project__img" data-clip><img src="assets/img/project-loft.webp" alt="Altbau-Küche in Berlin mit schwarzen Riffelfronten und grüner Marmorinsel" loading="lazy" width="1152" height="864" data-parallax="0.12"><span class="ki-tag">KI-Bild</span></div>
+      <div class="project__meta"><span>02</span><h3>Altbau Charlottenburg</h3><p>Berlin · Verde Guatemala, Esche schwarz gebeizt · 2024</p></div>
+    </article>
+    <article class="project project--offset">
+      <div class="project__img" data-clip><img src="assets/img/project-lake.webp" alt="Seevilla-Küche mit Edelstahlinsel und Nussbaumschränken bei Sonnenuntergang" loading="lazy" width="1152" height="864" data-parallax="0.12"><span class="ki-tag">KI-Bild</span></div>
+      <div class="project__meta"><span>03</span><h3>Villa am Starnberger See</h3><p>Berg · Edelstahl gebürstet, Nussbaum · 2026</p></div>
+    </article>
+  </div>
+</section>
+
+
+<!-- ================= KUNDENGESCHICHTE ================= -->
+<section class="client" id="kunden" aria-label="Kundengeschichte Haus am Wallberg">
+  <div class="client__media" data-frame>
+    <img src="assets/img/clients-wallberg.webp" alt="Lena und Markus Berger an ihrer Travertin-Insel, im Hintergrund verschneite Alpen" loading="lazy" width="1280" height="720" data-parallax="0.1"><span class="ki-tag">KI-Bild</span>
+  </div>
+  <div class="client__body">
+    <div class="client__copy">
+      <p class="eyebrow">Haus am Wallberg · 2025</p>
+      <p class="lead">Lena und Markus Berger wohnen oberhalb von Tegernsee. Ihre Küche aus Travertin und heller Eiche hat Johanna geplant — seit der Übergabe beginnt ihr Tag an der Insel.</p>
+      <a href="#kontakt" class="link-arrow" data-magnetic>Ihre Küche beginnen <span>→</span></a>
+    </div>
+    <div>
+      <h2 class="h2" data-split>„Morgens sitzen wir<br><em>zuerst hier.“</em></h2>
+      <p class="client__sig">Lena &amp; Markus Berger <small>Bauherren, Tegernsee</small></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROZESS ================= -->
+<section class="process" id="prozess">
+  <div class="process__sticky">
+    <p class="eyebrow">Der Weg zu Ihrer Küche</p>
+    <h2 class="h2" data-split>Vier Schritte.<br><em>Ein Ansprechpartner.</em></h2>
+    <div class="process__counter" aria-hidden="true"><span id="procNum">01</span>/04</div>
+  </div>
+  <ol class="process__list">
+    <li class="step"><span>01</span><h3>Gespräch</h3><p>Wir lernen Sie kennen — wie Sie kochen, wer mitkocht, wann das Licht in Ihre Küche fällt. Im Atelier oder bei Ihnen vor Ort.</p><small>ca. 2 Stunden · kostenfrei</small></li>
+    <li class="step"><span>02</span><h3>Entwurf</h3><p>Handskizzen, dann ein fotorealistisches 3D-Modell Ihres Raums. Materialien wählen Sie bei uns am Original — nicht am Bildschirm.</p><small>3–5 Wochen</small></li>
+    <li class="step"><span>03</span><h3>Manufaktur</h3><p>Stein, Holz und Metall werden in Wolfratshausen gefertigt und vor der Auslieferung einmal vollständig vormontiert.</p><small>12–16 Wochen</small></li>
+    <li class="step"><span>04</span><h3>Montage</h3><p>Unser eigenes Montageteam baut Ihre Küche ein — ohne Subunternehmer. Danach begleiten wir sie ein Leben lang.</p><small>5–8 Arbeitstage · 10 Jahre Garantie</small></li>
+  </ol>
+</section>
+
+<!-- ================= SHOWROOM / KONTAKT ================= -->
+<section class="showroom" id="kontakt">
+  <div class="showroom__media"><img src="assets/img/showroom.webp" alt="Atelier HALDENBERG bei Nacht mit beleuchteter Steininsel" loading="lazy" width="1280" height="720"><span class="ki-tag">KI-Bild</span></div>
+  <div class="showroom__inner">
+    <p class="eyebrow">Atelier München</p>
+    <h2 class="h2 showroom__title" data-split>Besuchen Sie<br><em>den Stein.</em></h2>
+    <div class="showroom__grid">
+      <div class="showroom__info reveal">
+        <p><b>HALDENBERG Küchenatelier</b><br>Lehelwerk 12<br>80538 München</p>
+        <p>Di – Fr 10 – 19 Uhr<br>Sa 10 – 16 Uhr<br>und nach Vereinbarung</p>
+        <p><a href="#" data-demo>+49 89 0000 0000</a><br><a href="#" data-demo>atelier@haldenberg.example</a></p>
+      </div>
+      <form class="form reveal" id="contactForm" novalidate>
+        <div class="form__row">
+          <label><span>Name</span><input name="name" autocomplete="name" required></label>
+          <label><span>E-Mail</span><input name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <div class="form__row">
+          <label><span>Ihr Projekt</span>
+            <select name="projekt"><option>Neubau</option><option>Umbau / Sanierung</option><option>Zweitwohnsitz</option><option>Objekt / Gewerbe</option></select>
+          </label>
+          <label><span>Beraten von</span>
+            <select name="planer"><option value="">Egal — wer frei ist</option><option value="Johanna">Johanna (Planung)</option><option value="Lukas">Lukas (Fertigung)</option><option value="Clara">Clara (Planerin)</option></select>
+          </label>
+        </div>
+        <label><span>Nachricht</span><textarea name="msg" rows="3" placeholder="Raumgröße, Zeitrahmen, Wünsche …"></textarea></label>
+        <label class="form__check"><input type="checkbox" name="dsgvo" required><span>Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung meiner Angaben zur Bearbeitung der Anfrage einverstanden.</span></label>
+        <button class="btn btn--primary" type="submit" data-magnetic><span>Beratungstermin anfragen</span></button>
+        <p class="form__note" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+
+<footer class="footer" id="footer">
+  <section class="dw" data-drawer aria-label="Schublade">
+    <p class="eyebrow">Letzte Schublade</p>
+    <div class="dw__stage"><div class="dw__cab"><div class="dw__top"></div>
+      <div class="dw__slot"><div class="dw__box">
+        <div class="dw__inside"><div class="dw__tray">
+          <div class="dw__cell dw__cell--wide"><p class="dw__name">HALDENBERG</p><p class="dw__claim">Küchen für ein Leben.<br><em>Und das nächste.</em></p></div>
+          <div class="dw__cell"><svg viewBox="0 0 40 220" aria-hidden="true"><path d="M20 6c-9 0-12 18-12 32s5 22 9 24v148a3 3 0 0 0 6 0V62c4-2 9-10 9-24S29 6 20 6Z" fill="#c9a25e"/><path d="M20 10c-5 2-7 14-7 26" stroke="#e9d3a0" stroke-width="2" fill="none"/></svg></div>
+          <div class="dw__cell dw__cell--knife"><svg viewBox="0 0 40 220" aria-hidden="true"><path d="M12 6v54c0 4 4 6 6 6v144a3 3 0 0 0 6 0V66c2 0 6-2 6-6V6h-3v40h-3V6h-3v40h-3V6h-3v40h-3V6Z" fill="#c9a25e"/></svg></div>
+          <div class="dw__cell dw__cell--cta"><p class="dw__q">Ihre Küche beginnt mit einem Gespräch.</p><a href="#kontakt" class="btn btn--primary"><span>Termin im Atelier</span></a></div>
+        </div></div>
+        <div class="dw__front"></div>
+      </div></div></div></div>
+    <div class="dw__act"><button type="button" class="dw__tip" data-drawer-tip aria-pressed="false" data-open="Schublade schließen" data-closed="Schublade öffnen"><span>Schublade schließen</span></button><p class="dw__msg" data-drawer-msg data-closed="Tip-On, Soft-Close – und leise ist sie zu." data-open="Vollauszug, 70 kg Tragkraft, Räuchereiche." role="status" aria-live="polite"></p></div>
+  </section>
+  <div class="footer__top">
+    <div class="footer__brand"><p class="footer__claim">Gestaltet &amp; gefertigt<br><em>in München.</em></p><div id="motionHost"></div></div>
+    <nav class="footer__nav" aria-label="Footer">
+      <div><h4>Atelier</h4><a href="#monolith">Monolith</a><a href="#materialien">Materialien</a><a href="#geschichte">Über uns</a><a href="#team">Team</a><a href="#projekte">Projekte</a><a href="#prozess">Prozess</a></div>
+      <div><h4>Kontakt</h4><a href="#" data-demo>+49 89 0000 0000</a><a href="#" data-demo>atelier@haldenberg.example</a><span>Lehelwerk 12, 80538 München</span></div>
+      <div><h4>Rechtliches</h4><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a></div>
+    </nav>
+  </div>
+  <div class="footer__bottom"><span>© 2026 HALDENBERG Küchenatelier GmbH — fiktives Unternehmen, Demo-Website</span><span>Bilder KI-generiert</span></div>
+</footer>
+
+<noscript><style>.preloader{display:none}.stage{height:auto}.stage__fallback{opacity:1}.chapters{position:static}</style></noscript>
+<script src="assets/js/main.js" defer></script>
+<script defer src="assets/js/opening.js"></script>
+
+<script defer src="assets/js/touch.js"></script>
+<script defer src="assets/js/continuity.js"></script>
+<script defer src="assets/js/pace.js"></script>
+<script defer src="assets/js/flight.js"></script>
+<script defer src="assets/js/bridge.js"></script>
+<script src="film/motion.js"></script><link rel="stylesheet" href="film/adapt.css"><script src="film/adapt.js"></script></body>
+</html>

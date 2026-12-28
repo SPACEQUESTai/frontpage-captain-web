@@ -1,0 +1,36 @@
+/* Premium-Pass 13.12. – Vossberg & Lang */
+/* Phone: Briefkopf → Passbild-Ausschnitt → Satz mit Unterschriftszeile im ersten Screen */
+@media (max-width:900px) and (orientation:portrait){
+  .hero__media{height:min(30svh,80vw)!important;margin-top:16px!important}
+  .hero__frame img{object-position:50% 22%!important}
+  .hero__body{padding-top:12px!important}
+  .hero__body::before{margin-bottom:6px!important}
+  .hero__title{margin-bottom:14px!important}
+  .hero__ki{font-size:13px!important;padding:3px 8px!important}
+}
+@media (max-width:900px) and (orientation:portrait) and (max-height:960px){.hero__lead{display:none}}
+@media (max-width:900px) and (orientation:portrait) and (max-height:700px){.hero__media{height:22svh!important;margin-top:12px!important}.hero__body::before{display:none}.hero__title{font-size:32px!important;margin-bottom:10px!important}.hero__tag{margin-top:8px!important;padding-top:6px!important}}
+@media (max-width:640px){
+  .stage{height:430vh}
+  /* Rechtsgebiete: Gliederung wie ein Schriftsatz – römische Ziffer, Titel, drei Zeilen */
+  .area{grid-template-columns:44px minmax(0,1fr)!important;gap:6px 12px!important;padding:20px 0!important}
+  .area__no{font-size:26px!important}
+  .area .area__tags{display:none}
+  .area p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .area .btn{grid-column:2}
+  /* Partner: Gründerin groß, die beiden Partner als Briefkopf-Paar */
+  .people{display:grid!important;grid-template-columns:1fr 1fr!important;gap:26px 14px!important}
+  .people .person:first-child{grid-column:1/-1}
+  .people .person:not(:first-child) img{aspect-ratio:1/1!important}
+  .people .person:not(:first-child) p{display:none}
+  .people .person:not(:first-child) h3{font-size:21px}
+  .people .person:not(:first-child) .person__role{font-size:13px}
+}
+@media (orientation:landscape) and (min-height:501px) and (max-height:560px){
+  .hero__body{padding-top:14px!important}.hero__body::before{display:none}
+  .hero__title{font-size:36px!important;margin-bottom:14px!important}
+  .hero__lead{display:none}
+  .hero__media{height:calc(100svh - var(--nav-h) - var(--wm,60px) - 40px);margin-top:16px}
+  .next{display:none!important}
+  .hero__ctas::after{display:none}
+}

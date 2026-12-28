@@ -1,0 +1,19 @@
+#top .hero-fog{background:radial-gradient(ellipse 52% 43% at 73% 48%,#4469796e,transparent 72%),radial-gradient(ellipse 55% 40% at 12% 35%,#16404f6e,transparent 82%)}
+#top .wordmark span+span{color:#93bbca}
+#top .hero-fig{box-shadow:0 0 0 1px #adc5cd57,0 32px 64px -24px #020e1a}
+#top .hero-fig img{filter:saturate(.79) contrast(1.09)}
+#top .hero-fig figcaption{padding:60px 5% 5%;background:linear-gradient(transparent,#071828eb);border-bottom:3px solid #efb735}
+#top .hero-tc{letter-spacing:.065em;color:#cbe1eb}
+#top .hero-copy h1{letter-spacing:-.03em;line-height:1.015}
+#top .hero-note .fx{margin-inline-start:.55em;opacity:.94}
+@media(min-width:1000px){#top .hero-fig{margin-top:.6vw}#top .hero-copy{align-self:center;gap:clamp(10px,1.5vh,19px)}}
+@media(max-width:480px){#top .hero-note .fx{display:inline-block;margin:0 .25em}#top .hero-tc{letter-spacing:0}}
+
+
+#film .sig-shade:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 42% 46%,transparent 35%,rgba(1,10,19,.23) 72%,rgba(0,7,13,.67))}
+#film .sig-log time{font-variant-numeric:tabular-nums;letter-spacing:.065em}
+#film .sig-log li.on time{color:#94eadb}
+#film .sig-log li.on{border-left-color:#94eadb;text-shadow:0 2px 6px #051423,0 1px 18px #051423}
+#film .sig-log b{letter-spacing:-.012em}
+#film .sig-hud{font-variant-numeric:tabular-nums;text-shadow:0 1px 5px #051423}
+@media(max-width:780px){#film .sig-shade:after{background:linear-gradient(180deg,rgba(0,6,14,.32),transparent 30%,transparent 57%,rgba(1,10,19,.76))}}

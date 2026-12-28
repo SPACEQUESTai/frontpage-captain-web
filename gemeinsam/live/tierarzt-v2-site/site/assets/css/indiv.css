@@ -1,0 +1,125 @@
+/* indiv.css – Hollerhof · „Emailleschild“ (Individualisierung 12.12.)
+   Wortmarke auf einem Emailleschild mit Rundbogen (wie am Hoftor), Johanna links im Bild, Handy: rundes Medaillon-Foto;
+   Karten als Karteikarten mit Reitern; Team im Medaillon; Reveal „Karte wird gezogen“; 3D: Karteikarte oben links + EKG-Linie als Fortschritt. */
+:root{--email:#1d3b30;--email-2:#2a5244;--cream:#f6f0e2}
+/* Nav ohne Pille, Buttons wie Emaille */
+.nav__links{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.nav__links a{border-radius:0!important;background:none!important;position:relative}
+.nav__links a::after{content:"";position:absolute;left:50%;bottom:6px;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:0;translate:-50% 0;transition:opacity .5s}
+.nav__links a:hover::after,.nav__links a[aria-current]::after{opacity:.7}
+.btn{border-radius:8px!important}
+.btn--cta{box-shadow:inset 0 0 0 2px var(--red),inset 0 0 0 4px rgba(255,248,230,.75),0 6px 16px -8px rgba(0,0,0,.4)!important}
+
+/* ---------- Emailleschild ---------- */
+.hero__brand{container-type:inline-size;overflow:visible!important;text-align:center;align-items:center;background:radial-gradient(120% 90% at 50% 0%,var(--email-2),var(--email) 70%);border-radius:999px 999px 14px 14px / 260px 260px 14px 14px;padding:clamp(34px,4vw,54px) 26px 20px!important;box-shadow:inset 0 0 0 5px var(--email),inset 0 0 0 7px var(--cream),inset 0 0 0 9px var(--email),0 20px 40px -20px rgba(0,0,0,.55),0 2px 0 rgba(255,255,255,.08);text-shadow:none!important;position:relative}
+.hero__brand::before,.hero__brand::after{content:"";position:absolute;bottom:14px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#b9b2a2 55%,#6d675b);box-shadow:0 1px 1px rgba(0,0,0,.5)}
+.hero__brand::before{left:18px}.hero__brand::after{right:18px}
+.hero .hero__wordmark{font-size:19.5cqi!important;color:var(--cream)!important;letter-spacing:0;line-height:1!important;overflow:visible;padding:0}
+.hero__tag{order:2;color:rgba(246,240,226,.86)!important;font-size:13px!important;letter-spacing:.14em!important;margin:10px 0 0!important;padding-top:10px;border-top:1px solid rgba(246,240,226,.35)}
+/* Glanz zieht einmal langsam über das Schild */
+.hero__brand>.hero__wordmark{position:relative}
+.iv .hero__brand{animation:ivEmail 2s .3s cubic-bezier(.3,.1,.2,1) both}
+@keyframes ivEmail{from{opacity:0;translate:0 -18px;filter:brightness(1.5) saturate(.3)}to{opacity:1;translate:0 0;filter:none}}
+.iv-rm .hero__brand{animation:none}
+
+/* Infokasten → dünne Hof-Leiste */
+.hero__facts{background:none!important;border:0!important;border-top:1px solid rgba(246,240,226,.28)!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:12px 0 0!important;margin-top:22px!important;max-width:none!important}
+.hero__facts ul{display:flex!important;flex-wrap:wrap;gap:4px 22px!important;margin:0!important;padding:0!important}
+.hero__facts li{border:0!important;padding:0!important;font-size:17px!important}
+.hero__facts__x{font-size:13px!important;margin:0 0 6px!important;border:0!important;padding:0!important;display:block!important}
+.hero__facts__x{display:none!important}
+
+@media (min-width:1101px) and (min-height:501px),(orientation:landscape) and (min-width:761px) and (min-height:501px){
+  .hero{display:grid!important;grid-template-columns:minmax(0,1fr) min(540px,41vw);grid-template-rows:auto 1fr;column-gap:0;padding:calc(var(--nav-h) + var(--safe-t) + 30px) max(var(--pad),var(--safe-r)) 34px max(var(--pad),var(--safe-l))!important;min-height:max(700px,100svh)}
+  .hero__frame--wide{transform:scaleX(-1)}
+  .hero__frame img{object-position:60% 40%!important}
+  .hero__media::after{background:linear-gradient(270deg,rgba(22,35,30,.94) 0%,rgba(22,35,30,.75) 34%,rgba(22,35,30,0) 60%),linear-gradient(0deg,rgba(22,35,30,.6) 0%,rgba(22,35,30,0) 30%)!important}
+  .hero__brand{grid-column:2;grid-row:1;align-self:start}
+  .hero__body{grid-column:2;grid-row:2;align-self:end;max-width:none!important;padding:28px 0 0!important;text-align:left}
+  .hero__title{font-size:clamp(36px,3.4vw,56px)!important}
+  .hero__ki{right:auto!important;left:max(var(--pad),var(--safe-l))!important;top:auto!important;bottom:34px}
+}
+@media (max-width:1100px) and (orientation:portrait){
+  .hero{background:var(--linen)!important;color:var(--t-l);padding-bottom:30px!important}
+  .hero__media{position:relative!important;inset:auto!important;height:auto!important;order:2;width:min(78vw,400px);aspect-ratio:1;margin:22px auto 4px;border-radius:50%;overflow:hidden;z-index:0;box-shadow:0 0 0 4px var(--linen),0 0 0 6px var(--email),0 24px 40px -24px rgba(0,0,0,.5)}
+  .hero__media::after{display:none!important}
+  .hero__frame img{object-position:38% 62%!important;transform:scale(1.5);transform-origin:38% 62%}
+  .hero__brand{order:0;margin-top:8px}
+  .hero__body{display:contents!important}
+  .hero__title{order:1;margin-top:20px!important;color:var(--t-l)!important;text-shadow:none!important;text-align:center;font-size:clamp(28px,8vw,36px)!important}
+  .hero__lead{order:3;margin-top:16px!important;padding-top:0!important;color:var(--t-l2)!important;text-shadow:none!important}
+  .hero__ctas{order:4}
+  .hero__note{order:5;color:var(--t-l2)!important}
+  .hero__note a{color:var(--t-l)}
+  .hero__facts{order:6;color:var(--t-l);border-top-color:var(--line-l)!important}
+  .hero__facts__x{color:var(--t-l2)!important}
+  .hero .btn--line{color:var(--t-l);border-color:var(--t-l)}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .hero__brand{max-width:min(420px,52vw);padding:22px 18px 12px!important}
+  .hero__tag{display:none}
+  .hero__media{left:52%!important}
+  .hero__frame--wide{transform:scaleX(-1)}
+  .hero__media::after{background:linear-gradient(90deg,rgba(22,35,30,1) 0%,rgba(22,35,30,0) 30%)!important}
+  .hero__body{max-width:50vw!important}
+}
+
+/* ---------- Karteikarten mit Reiter ---------- */
+.steps{row-gap:46px!important;margin-top:40px}
+.steps li{border-radius:2px 14px 14px 14px!important;overflow:visible!important}
+.steps__n{position:absolute;top:-34px;left:-1px;padding:6px 18px 4px;background:var(--linen);border:1px solid var(--line-l);border-bottom:0;border-radius:10px 10px 0 0;font-size:24px!important;opacity:1!important;color:var(--email)!important}
+.ways3{row-gap:44px!important;padding-top:30px}
+.way3{border-radius:2px 14px 14px 14px!important;overflow:visible!important;position:relative}
+.way3__k{position:absolute;top:-31px;left:-1px;padding:7px 14px 5px;background:inherit;border:inherit;border-bottom:0!important;border-radius:10px 10px 0 0;font-size:13px!important;white-space:nowrap;max-width:calc(100% + 2px);overflow:hidden;text-overflow:ellipsis}
+.way3 b{margin-top:4px}
+/* Team im Medaillon */
+.pp img{border-radius:50%;width:min(78%,300px)!important;aspect-ratio:1!important;margin:26px auto 4px;box-shadow:0 0 0 4px var(--ink-2),0 0 0 5px rgba(246,240,226,.5)}
+.pp--big img{min-height:0!important;height:auto!important;align-self:center;width:min(80%,380px)!important}
+.pp{border-radius:4px 18px 18px 18px!important}
+.label{display:inline-block;background:var(--email);color:var(--cream)!important;padding:6px 12px 5px;border-radius:4px;box-shadow:inset 0 0 0 2px var(--email),inset 0 0 0 3px rgba(246,240,226,.6)}
+
+/* Reveal: Karte wird gezogen */
+.iv [data-iv]{opacity:.66;translate:0 16px;rotate:-1.2deg}
+.iv [data-iv].iv-in{opacity:1;translate:0 0;rotate:0deg;transition:opacity 0.66s ease calc(var(--iv-i,0)*.18s),translate 0.77s cubic-bezier(.2,.8,.2,1) calc(var(--iv-i,0)*.18s),rotate 0.77s cubic-bezier(.2,.8,.2,1) calc(var(--iv-i,0)*.18s)}
+.iv-rm [data-iv]{opacity:1!important;translate:none!important;rotate:none!important;transition:none!important}
+
+/* ---------- 3D: Karteikarte + EKG ---------- */
+.stage__dots{display:none!important}
+.chapter{background:var(--linen)!important;color:var(--t-l)!important;border:1px solid rgba(22,35,30,.2)!important;border-radius:2px 16px 16px 16px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 26px 50px -18px rgba(0,0,0,.55)!important;overflow:visible!important}
+.chapter h2,.chapter p{color:var(--t-l)!important}
+.chapter__no{position:absolute;top:-33px;left:-1px;margin:0!important;padding:7px 16px 6px;background:var(--linen);border:1px solid rgba(22,35,30,.2);border-bottom:0;border-radius:10px 10px 0 0;font-size:13px!important;color:var(--email)!important}
+@media (min-width:761px) and (min-height:501px) and (orientation:landscape){
+  .chapter{left:max(45px,var(--safe-l))!important;right:auto!important;top:calc(var(--nav-h) + 120px)!important;bottom:auto!important;width:min(400px,31vw)!important;transform:translateY(calc((1 - var(--o,0)) * 26px)) rotate(calc((1 - var(--o,0)) * -1.5deg))!important}
+}
+.ekg{position:absolute;z-index:3;left:max(var(--pad),var(--safe-l));right:max(var(--pad),var(--safe-r));bottom:calc(18px + var(--safe-b));height:54px;pointer-events:none}
+.ekg svg{width:100%;height:100%;overflow:visible}
+.ekg path{fill:none;stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.ekg .ekg__bg{stroke:rgba(246,240,226,.16)}
+.ekg .ekg__fg{stroke:var(--red);stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--ivp,0));filter:drop-shadow(0 0 4px rgba(233,162,59,.6))}
+@media (max-width:760px){.ekg{height:36px;bottom:calc(8px + var(--safe-b))}}
+
+@media (max-width:1100px) and (orientation:portrait){
+  :root:not(:has(.menu-open)):not(:has(.nav.is-open)) .nav:not(.is-scrolled){color:var(--t-l)!important;--mark-cut:var(--linen)!important}
+  :root:not(:has(.menu-open)):not(:has(.nav.is-open)) .nav:not(.is-scrolled) .nav__mark{color:var(--ink)}
+  :root:not(:has(.menu-open)) .nav:not(.is-scrolled) .nav__burger{background:rgba(244,239,230,.8)}
+}
+
+@media (min-width:761px) and (max-width:1100px) and (orientation:portrait){.hero__brand,.hero__title,.hero__lead,.hero__ctas,.hero__note,.hero__facts{width:min(100%,620px);margin-left:auto!important;margin-right:auto!important}.hero__brand{margin-top:26px!important}}
+
+@media (max-width:420px){.nav__sub{display:none!important}.nav__logo{min-width:0;flex:0 1 auto}}
+body:not(:has(.hero)) :is(h1,h2,h3){overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto;max-width:100%}
+@media (max-width:1100px) and (orientation:portrait){.hero__ki{left:50%!important;right:auto!important;top:auto!important;bottom:9%!important;translate:-50% 0;white-space:nowrap}}
+
+/* audit-b 12.12.: statt „… diese Woche“-Karte eine ruhige Faktenzeile (kein Kasten, keine Überschrift) */
+.hero__facts{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important;font-size:17px!important;line-height:1.45!important;font-weight:400;display:flex;flex-wrap:wrap;gap:2px 1.8em;opacity:.88;animation:factsIn 1.4s cubic-bezier(.2,.7,.2,1) 1.9s both}
+.hero__facts [data-open-now]::before{display:none!important}
+@keyframes factsIn{from{opacity:0;transform:translateY(8px)}to{opacity:.88;transform:none}}
+@media (prefers-reduced-motion:reduce){.hero__facts{animation:none}}
+
+/* audit-b 12.12. EKG-Linie in Leinen statt Signalfarbe */
+.ekg .ekg__fg{stroke:var(--linen);filter:drop-shadow(0 0 4px rgba(244,239,230,.45))}
+
+
+/* audit-b 12.12. KI-Bild-Marke an jedem generierten Foto */
+.kibild{position:absolute;z-index:6;left:0;top:0;visibility:hidden;pointer-events:none;margin:0;padding:6px 9px;border-radius:8px;font-size:13px;font-weight:600;line-height:1;font-family:inherit;font-style:normal;text-transform:none;letter-spacing:.05em;white-space:nowrap;background:rgba(22,35,30,.68);color:rgb(244,239,230);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.kibild.is-on{visibility:visible}

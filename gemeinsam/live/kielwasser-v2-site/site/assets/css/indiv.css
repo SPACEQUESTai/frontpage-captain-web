@@ -1,0 +1,156 @@
+/* Individualisierung 12.12. — KIELWASSER „Regattabahn“: Bojenlinien teilen das Wasser in Bahnen, Wortmarke bleibt im Wasser, Text in Bahn 1, Startnummern-Schilder, Distanzmarken an den Abschnitten, alles gleitet von links */
+.stage__scrim::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:var(--ix-lanes,1);transition:opacity .6s;
+  background:
+   radial-gradient(circle,rgba(255,138,76,.95) 0 3px,transparent 3.5px) 0 69%/34px 10px repeat-x,
+   radial-gradient(circle,rgba(255,255,255,.85) 0 2.5px,transparent 3px) 17px 77%/30px 10px repeat-x,
+   radial-gradient(circle,rgba(255,138,76,.95) 0 3.5px,transparent 4px) 0 84.5%/40px 12px repeat-x}
+.hero__row{position:relative;padding-top:16px;border-top:1px dashed rgba(255,255,255,.35)}
+.hero__row::before{content:"Bahn 1";position:absolute;left:0;top:-11px;padding:3px 10px;background:#f4ede2;color:#0a101a;font:600 13px/1 var(--f-m);letter-spacing:.14em;text-transform:uppercase}
+.hero__kicker{position:relative;z-index:1}
+/* Kapitel als Bahnmarke */
+@media (min-width:901px){
+  .panel--left,.panel--right{background:rgba(8,14,24,.82)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;border-left:6px solid #f4ede2!important;border-radius:0 4px 4px 0!important}
+}
+.panel .kicker::before{display:none}
+.panel .kicker b{display:inline-grid;place-items:center;min-width:44px;height:44px;padding:0 8px;background:#f4ede2;color:#0a101a!important;font:700 22px/1 var(--f-m);border-radius:2px}
+/* Distanzmarken */
+main{counter-reset:ixdist}
+main > section.sec::before{counter-increment:ixdist 250;content:counter(ixdist) " m";display:block;width:max-content;margin:0 0 0 max(14px,calc(var(--pad) * .4));font:600 13px/1 var(--f-m);letter-spacing:.12em;opacity:.6;padding:0 40px 5px 0;border-bottom:2px solid currentColor}
+.hero{padding-top:calc(var(--nav-h,76px) + 34px)!important}
+.hero__tag{left:0!important;right:0!important;text-align:center!important;white-space:nowrap}
+@media (max-width:760px){.hero{padding-top:calc(var(--nav-h,64px) + 20px)!important}}
+.hero__tag{margin-inline:auto!important;width:max-content!important;transform:none!important}
+@media (max-width:760px){.stage__scrim::after{background:radial-gradient(circle,rgba(255,138,76,.95) 0 3px,transparent 3.5px) 0 var(--ix-lane-y,66.5%)/30px 10px repeat-x!important}}
+@media (orientation:landscape) and (max-height:520px){.stage__scrim::after{display:none}}
+@media (max-width:760px) and (max-height:700px){.hero__lead{display:none}.hero__kicker{visibility:hidden}}@media (max-width:420px){.hero__tag{letter-spacing:.05em!important}}
+@media (max-width:360px){.hero__tag{white-space:normal!important;width:auto!important;padding:0 16px;letter-spacing:.02em!important}}
+@media (max-width:400px){.brand__name{font-size:15px!important;letter-spacing:.02em!important}.nav__right{gap:6px!important}.nav__right .btn--cta{padding-inline:12px!important;font-size:14px!important}}@media (max-width:340px){.brand__name{display:none!important}}
+.brand{min-width:44px;min-height:44px}
+
+/* Restpunkte: Tippflächen ≥44 px – Schwimm-Bestätigung (sichtbar bleibt das 22-px-Kästchen), „Beitragsordnung“, Nav-Link „Verein“ */
+.check input[type=checkbox]{appearance:none;-webkit-appearance:none;position:relative;box-sizing:border-box;width:44px!important;height:44px!important;margin:-11px -11px -11px -11px;padding:0;border:0;background:none;cursor:pointer;flex:none}
+.check input[type=checkbox]::before{content:"";position:absolute;left:11px;top:11px;width:22px;height:22px;box-sizing:border-box;border:1.5px solid rgba(20,34,46,.55);border-radius:3px;background:#fff;transition:background-color .25s,border-color .25s}
+.check input[type=checkbox]::after{content:"";position:absolute;left:18.5px;top:14.5px;width:6.5px;height:12px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) scale(.4);opacity:0;transition:opacity .2s,transform .25s}
+.check input[type=checkbox]:checked::before{background:#2f5d80;border-color:#2f5d80}
+.check input[type=checkbox]:checked::after{opacity:1;transform:rotate(45deg) scale(1)}
+.check input[type=checkbox]:hover::before{border-color:#2f5d80}
+.check input[type=checkbox]:focus-visible{outline:none}
+.check input[type=checkbox]:focus-visible::before{outline:2px solid var(--cta,#f0694c);outline-offset:3px}
+.check{align-items:flex-start}
+.fee__note a{display:inline-flex;align-items:center;min-height:44px;padding-inline:2px;margin-block:-10px}
+.nav__links a{min-width:44px;justify-content:center}
+@media (prefers-reduced-motion:reduce){.check input[type=checkbox]::before,.check input[type=checkbox]::after{transition:none}}
+html.rm .check input[type=checkbox]::before,html.rm .check input[type=checkbox]::after{transition:none}
+.check{min-height:44px;align-items:center}
+/* Prüfung 12.12.: Sonnengelb nur auf Buttons – sonst Himmelblau (dunkel) bzw. Blade-Blau (hell) */
+.kicker b{color:var(--sky)}
+.hud__steps li.is-on{color:var(--sky)}
+.hud__pulse{background:var(--sky)}
+.chronik__boat{background:var(--sky);box-shadow:0 0 18px var(--sky)}
+.lane--cta .lane__no{background:var(--sky);color:var(--ink)}
+.lane:nth-child(2n)::after{background-image:radial-gradient(circle,#CFE3F2 2.6px,rgba(207,227,242,0) 3.2px)}
+.regatta__hint i{background:var(--sky);box-shadow:0 0 0 0 rgba(207,227,242,.7)}
+@keyframes rgPulse{70%{box-shadow:0 0 0 12px rgba(207,227,242,0)}100%{box-shadow:0 0 0 0 rgba(207,227,242,0)}}
+.regatta__pool::before,.regatta__pool::after{background:radial-gradient(circle,#CFE3F2 3px,rgba(207,227,242,0) 3.6px) 0 50%/26px 10px repeat-x}
+.regatta__pool .regatta__hud b{color:var(--sky)}
+.slider__count b{color:var(--sky)}
+.curve__line{stroke:var(--blade)!important}
+.cal__grid button::after{background:var(--blade)}
+.map__pin circle:first-child{fill:rgba(207,227,242,.25)}.map__pin circle:last-child{fill:var(--sky)}
+.foot__bot a:hover{color:var(--sky)}
+.hand u{text-decoration-color:var(--blade)}
+.cursor[data-mode=label] .cursor__ring{background:var(--sky);border-color:var(--sky)}
+
+/* Club history. The first line must stay below the fixed navigation.
+   The view must include the last caption and the whole river. */
+ .chronik__controls{display:flex;gap:10px;justify-content:flex-end;padding:0 var(--pad)}
+ .chronik__controls .circ{display:inline-grid;place-items:center;min-height:44px;min-width:44px;font:400 22px/1 var(--f-d);
+    color:var(--cream);border-radius:100%;border:1px solid currentColor;cursor:pointer}
+ .chronik__controls .circ:hover{color:var(--ink)}
+ .chronik__controls .circ:disabled{opacity:.42;cursor:default;background:none;color:var(--cream)}
+
+.chronik__river svg{display:block}
+.chronik__track .yr figure figcaption{line-height:1.26;gap:8px;
+  background:linear-gradient(transparent,rgba(8,19,29,.68) 63%);padding-top:26px}
+.chronik__track .yr figure figcaption .ai{white-space:nowrap;flex-shrink:0}
+@media(min-width:901px) and (min-height:601px) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .chronik .chronik__pin{padding:80px 0 8px;gap:clamp(12px,2.4svh,32px)}
+ .chronik .chronik__pin{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-content:center;align-items:center}
+ .chronik .chronik__head{margin:0 var(--pad)}
+ .chronik .chronik__track,.chronik .chronik__river{grid-column:1/-1}
+ .chronik .chronik__controls{padding-left:0}
+ .chronik__head .h-l{font-size:clamp(38px,6.6svh,74px)}
+ .chronik__head .kicker{margin:0 0 8px}
+ .chronik__track .yr--img figure{aspect-ratio:auto;height:min(22.7vw,clamp(130px,100svh - 505px,320px));margin-bottom:13px}
+ .chronik__track .yr__n{font-size:clamp(56px,9.3svh,106px)}
+ .chronik__track h3{margin:8px 0 7px}
+ .chronik__track p{font-size:clamp(16px,1.22vw,18px);line-height:1.46;margin-bottom:0}
+ .chronik__river{flex:0 0 40px;margin-bottom:14px}
+}
+@media(max-width:900px),(max-height:600px),(pointer:coarse),(prefers-reduced-motion:reduce){
+ .chronik .chronik__pin{height:auto;gap:18px!important;padding-top:88px!important;padding-bottom:50px!important}
+ .chronik .chronik__head{margin-top:0}
+ .chronik__head .kicker{margin-bottom:10px}
+ .chronik .chronik__track{width:100%;flex-direction:row;overflow-x:auto;gap:clamp(16px,2vw,36px);
+    scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);scrollbar-width:none;transform:none!important}
+ .chronik .chronik__track::-webkit-scrollbar{display:none}
+ .chronik .chronik__track .yr{flex:0 0 min(78vw,420px);scroll-snap-align:start}
+ .chronik .chronik__track .yr figure{height:auto;aspect-ratio:3/2}
+ .chronik .chronik__track .yr figure img{height:100%;width:100%;object-fit:cover}
+ .chronik .chronik__track .yr p{font-size:16px;line-height:1.46}
+ .chronik .chronik__track .yr h3{margin:9px 0 5px}
+ .chronik .chronik__track .yr__n{font-size:54px!important}
+ .chronik .chronik__river{display:block;height:32px;margin:0 var(--pad)}
+ .chronik .chronik__river::after{display:none}
+}
+@media(min-width:641px) and (max-width:900px), (min-width:641px) and (pointer:coarse), (min-width:641px) and (max-height:600px), (min-width:641px) and (prefers-reduced-motion:reduce){
+ .chronik__controls{position:absolute;top:106px;right:0}
+ .chronik .chronik__head{padding-right:clamp(145px,19vw,210px)}
+ .chronik .chronik__track .yr{flex-basis:min(47vw,400px)}
+}
+@media(max-width:640px){
+ .chronik .chronik__pin{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:12px 0!important;align-items:center}
+ .chronik .chronik__head{grid-area:1/1/2/3}
+ .chronik .chronik__controls{grid-area:2/2;gap:8px;padding-left:4px}
+ .chronik .chronik__controls .circ{width:44px;height:44px;min-width:44px;min-height:44px}
+ .chronik .chronik__river{grid-area:2/1;margin-right:8px!important;margin-top:0!important}
+ .chronik .chronik__track{grid-area:3/1/4/3;width:100%!important;gap:calc(2 * var(--pad))!important;
+   overflow-y:hidden;max-height:var(--reading-height,none)}
+ .chronik .chronik__track .yr{flex-basis:100%}
+ .chronik .chronik__track .yr figure figcaption{font-size:12px}
+ .chronik .chronik__track .yr figure{margin-bottom:10px}
+}
+
+/* Looking down the marked stretch of the Neckar. No text sits in the lane. */
+.regatta .regatta__pool{
+  background:linear-gradient(to bottom,#0c212d56,transparent 28%,transparent 55%,#0d2136dc),
+    url('../img/neckar-race.webp') 56% 50% / cover no-repeat,#38576a;
+  touch-action:pan-y pinch-zoom;
+}
+.regatta .regatta__pool:focus-visible{outline:2px solid #ffd23f;outline-offset:-5px}
+.regatta .regatta__pool::before,.regatta .regatta__pool::after{
+  height:9px;opacity:.76;
+  background:
+   radial-gradient(ellipse 4px 3px at 5px 4px,#f6eee1 42%,#c0d8dd 75%,transparent 98%) 0 0/76px 9px repeat-x,
+   radial-gradient(ellipse 4px 3px at 43px 4px,#ffbb82 32%,#cf6952 75%,transparent 98%) 0 0/76px 9px repeat-x,
+   linear-gradient(transparent 3px,#d2e2e672 4px,transparent 5px);
+  filter:drop-shadow(0 1px 1px #0e222edb)
+}
+.regatta .regatta__pool .regatta__hud{color:#fff8ee;letter-spacing:.025em;gap:6px 12px;line-height:1.28}
+.regatta .regatta__pool .regatta__hud[hidden]{display:none}
+@media(max-width:600px){
+ .regatta .regatta__pool{height:clamp(278px,39svh,360px)}
+ .regatta .regatta__pool .regatta__hud{font-size:12px;align-items:flex-end;display:grid;grid-template-columns:1fr auto}
+ .regatta__hint i{flex-shrink:0}
+ .regatta .regatta__hud>span:last-child{text-align:right}
+}
+
+@media(max-width:640px) and (prefers-reduced-motion:no-preference){
+ .chronik .chronik__track{transition:max-height .28s ease}
+}
+@media(max-width:370px){
+ #nav .brand__name{display:block!important;font-stretch:94%;font-size:clamp(12px,4.2vw,15px)!important}
+ #nav .crest{display:none}
+ #nav{gap:4px;padding-inline:10px}
+ #nav .nav__right .btn--cta{padding-inline:9px!important}
+}

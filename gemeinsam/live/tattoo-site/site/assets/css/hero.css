@@ -1,0 +1,9 @@
+#top .wm__ink{color:#130e19}
+#top .wm__line{-webkit-text-stroke-color:#5f2998;-webkit-text-stroke-width:clamp(1.3px,.14vw,2.4px)}
+#top .hero__photo{background:#432967;isolation:isolate}
+#top .hero__photo img{filter:grayscale(.91) contrast(1.185);mix-blend-mode:luminosity}
+#top .hero__photo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(155deg,#f9e9d149 3%,transparent 52%,#2917455e 100%);mix-blend-mode:soft-light}
+#top .hero__h{letter-spacing:-.026em;line-height:1.1;color:#17101d}
+#top .hero__tag{color:#553678;font-weight:600;letter-spacing:.065em}
+#top .hero__line{border-color:#5e318c91}
+@media(max-width:560px){#top .hero__tag{letter-spacing:0;font-size:clamp(11.5px,3.05vw,13px)}}

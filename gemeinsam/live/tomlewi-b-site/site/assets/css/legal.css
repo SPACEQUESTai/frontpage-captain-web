@@ -1,0 +1,10 @@
+@import url(site.css);
+body{background:var(--galerie);color:var(--tinte)}
+.lg-kopf{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px var(--pad);border-bottom:1px solid rgba(10,10,10,.12)}
+.lg-kopf .wm{font-size:36px;text-decoration:none}
+.lg{max-width:760px;margin:0 auto;padding:48px var(--pad) 90px}
+.lg h1{font:400 clamp(44px,9vw,80px)/1 var(--f-serif);margin:0 0 28px}
+.lg h2{font:400 30px/1.15 var(--f-serif);margin:40px 0 12px}
+.lg .ph{color:var(--tinte-dim)}
+.lg-fuss{background:var(--nacht);color:var(--creme);padding:28px var(--pad);display:flex;flex-wrap:wrap;gap:6px 22px;font-size:16px}
+.lg-fuss a{display:inline-flex;align-items:center;min-height:44px}

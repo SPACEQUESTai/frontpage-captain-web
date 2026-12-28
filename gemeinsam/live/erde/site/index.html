@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Irden · Keramik aus der Uckermark</title>
+<meta name="description" content="Besuche Irden in der Uckermark. Verfolge den Weg vom weichen Ton zum glasierten Gefäß und finde einen Platz an der Drehscheibe.">
+<meta name="theme-color" content="#d4c3a9">
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/earth.css"><script defer src="assets/site.js"></script>
+<script defer src="assets/surfaces.js"></script>
+<link rel="stylesheet" href="assets/scope.css">
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+ <symbol id="seal" viewBox="0 0 52 54">
+  <g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+   <path d="M25 4C13 4 4 15 4 28C4 40 14 49 25 49C38 49 48 39 48 26C48 13 38 4 25 4Z"/>
+   <path d="M23 18C17 18 12 23 12 31C12 39 20 44 26 44C34 44 41 38 41 29C41 20 33 12 24 12C16 12 8 19 8 29C8 42 17 48 27 48"/>
+   <path d="M26 26C23 27 21 29 21 32C21 35 23 37 26 37C31 37 34 34 34 30C34 24 29 18 23 18"/>
+  </g>
+ </symbol>
+ <symbol id="arrow" viewBox="0 0 30 30"><path d="M2 15h25m-11-9 10 9-10 9" stroke="currentColor" fill="none" stroke-width="1.5"/></symbol>
+</svg>
+<a class="skip" href="#glasur">Direkt zu den Gefäßen</a>
+<div id="set" aria-hidden="true"><div id="still"></div><canvas id="studio"></canvas></div>
+<header>
+ <a class="word" href="#anfang" aria-label="Irden, zum Anfang"><svg><use href="#seal"/></svg>Irden</a>
+ <nav id="ways"><a href="#ton">Herstellung</a><a href="#ofen">Brand</a><a href="#glasur">Kollektion</a><a href="#werkstatt">Atelier</a></nav>
+ <div class="tools">
+  <button class="course" data-book>Kurs wählen <svg><use href="#arrow"/></svg></button>
+  <button id="menu" aria-label="Menü öffnen" aria-expanded="false" aria-controls="ways"><i></i><i></i></button>
+ </div>
+</header>
+<main>
+ <section id="anfang">
+  <div class="hold">
+   <div class="text">
+    <p class="eyebrow">Keramik · Uckermark</p>
+    <h1>Aus Erde.<br><em>Von Hand.</em></h1>
+    <p>Kleine Serien aus Steinzeug. Gedreht und gebrannt in unserer Werkstatt am See.</p>
+    <a class="action" href="#ton">Vom Ton zum Gefäß <svg><use href="#arrow"/></svg></a>
+   </div>
+  </div>
+ </section>
+ <section id="ton">
+  <div class="hold">
+   <div class="text">
+    <p class="eyebrow">I &ensp; Zentrieren</p>
+    <h2>In die <em>Mitte.</em></h2>
+    <p>Wir kneten die Luft aus dem Ton. Dann ruht der Ballen auf der drehenden Scheibe zwischen beiden Händen, bis er ganz ruhig läuft.</p>
+    <div class="toolsRow"><button class="under" id="gesture" aria-haspopup="dialog">Handgriff ansehen</button>
+     <button class="under" id="wheel" aria-pressed="false">Scheibe anhalten</button></div>
+   </div>
+  </div>
+ </section>
+ <section id="drehen" class="right">
+  <div class="hold">
+   <div class="text">
+    <p class="eyebrow">II &ensp; Aufziehen</p>
+    <h2>Höher mit <em>jeder Runde.</em></h2>
+    <p>Die Daumen öffnen den Ton. Zwischen den Fingerspitzen zieht sich die Wand langsam nach oben. Jede Umdrehung hinterlässt eine feine Rille.</p>
+    <a href="#rand" class="action">Die Silhouette <svg><use href="#arrow"/></svg></a>
+   </div>
+  </div>
+ </section>
+ <section id="rand">
+  <div class="hold">
+   <div id="throw" aria-hidden="true"></div>
+   <div class="text">
+    <p class="eyebrow">III &ensp; Formen</p>
+    <h2>Die letzte <em>Rundung.</em></h2>
+    <p>Ein wenig Druck von innen gibt dem Gefäß seinen Bauch. Zum Schluss runden wir die Lippe mit feuchtem Leder ab.</p>
+    <div class="shaper">
+     <label for="pressure">Bauch formen</label>
+     <output id="diameter" for="pressure">Ø 21 cm</output>
+     <input id="pressure" type="range" min="-16" max="16" value="0" step="1">
+     <button type="button" class="under" id="center">Grundform</button>
+    </div>
+    <a href="#ofen" class="action">Zum Brennofen <svg><use href="#arrow"/></svg></a>
+   </div>
+  </div>
+ </section>
+ <section id="ofen">
+  <div class="hold">
+   <div class="text">
+    <p class="eyebrow">IV &ensp; Brennen</p>
+    <h2>Aus Ton <em>wird Stein.</em></h2>
+    <p>Erst trocknen die Stücke an der Luft. Nach dem ersten Brand tauchen wir sie in die Glasur. Bei 1.240 °C verschmilzt sie mit dem Scherben.</p>
+    <a href="#glasur" class="action">Glasur wählen <svg><use href="#arrow"/></svg></a>
+   </div>
+  </div>
+ </section>
+ <section id="glasur" class="right">
+  <div class="hold">
+   <div class="orbit" aria-hidden="true"></div>
+   <div class="text">
+    <p class="eyebrow">V &ensp; Kollektion</p>
+    <h2 id="piece">Kiesel</h2>
+    <p id="measure">H 24 cm · Ø 21 cm</p>
+    <div class="forms" role="group" aria-label="Gefäßform">
+     <button data-form="0" aria-pressed="true"><svg viewBox="0 0 48 50" aria-hidden="true"><path d="M18 3H30C25 19 43 16 43 29Q43 40 32 44L31 47H17L16 44Q5 40 5 29C5 16 23 19 18 3Z"/></svg>Kiesel</button>
+     <button data-form="1" aria-pressed="false"><svg viewBox="0 0 48 50" aria-hidden="true"><path d="M16 3H32C30 10 37 14 37 29Q37 42 32 44L31 47H17L16 44Q11 42 11 29C11 14 18 10 16 3Z"/></svg>Schilf</button>
+     <button data-form="2" aria-pressed="false"><svg viewBox="0 0 48 50" aria-hidden="true"><path d="M8 22H40Q53 37 35 44L34 47H14L13 44Q-5 37 8 22Z"/></svg>Mulde</button>
+    </div>
+    <div class="palette" role="group" aria-label="Glasur">
+     <button data-glaze="0" aria-pressed="true" aria-label="Kupfergrün"><i></i></button>
+     <button data-glaze="1" aria-pressed="false" aria-label="Muschelkalk"><i></i></button>
+     <button data-glaze="2" aria-pressed="false" aria-label="Kobaltblau"><i></i></button>
+     <span id="finish" aria-live="polite">Kupfergrün</span>
+    </div>
+    <div class="buttons"><button data-book class="action">Selbst drehen <svg><use href="#arrow"/></svg></button><button id="spin" class="under">Ansicht drehen</button></div>
+   </div>
+  </div>
+ </section>
+ <section id="werkstatt">
+  <div class="hold">
+   <div class="text">
+    <p class="eyebrow">Atelier · Am Obersee</p>
+    <h2>Dein Platz <em>am Rad.</em></h2>
+    <p>Sechs Scheiben, drei Stunden und ein Stück für dich. Wir glasieren und brennen dein Gefäß. Vier Wochen später kannst du es bei uns abholen.</p>
+    <button class="action" data-book>Kurs wählen · 95 € <svg><use href="#arrow"/></svg></button>
+   </div>
+  </div>
+ </section>
+</main>
+<footer id="besuch">
+ <div class="visit">
+  <p>Werkstatt Irden<br>Am Obersee 4<br>17291 Warnitz</p>
+  <p>Offenes Atelier<br>Freitag &amp; Samstag<br>11 bis 17 Uhr</p>
+  <button id="about" class="under">Über Irden</button>
+ </div>
+ <a class="signature" href="#anfang" aria-label="Irden, zurück nach oben"><svg><use href="#seal"/></svg>Irden<em>.</em><svg><use href="#arrow"/></svg></a>
+ <div class="credit"><span>Keramik aus der Uckermark</span><span>CaptainForge · KI-gestützte Demo</span></div>
+</footer>
+<aside aria-label="Kapitel"><a id="back" aria-label="Vorheriges Kapitel" href="#anfang"><svg><use href="#arrow"/></svg></a><span id="counter">01</span><i></i><span>07</span><a id="next" aria-label="Nächstes Kapitel" href="#ton"><svg><use href="#arrow"/></svg></a></aside>
+<dialog id="lesson" class="workshop" aria-labelledby="lessonHeading">
+ <img src="assets/hands.jpg" alt="Zwei nasse Hände halten den Ton auf der drehenden Scheibe in der Mitte." loading="lazy">
+ <div>
+  <button class="close" aria-label="Schließen">×</button>
+  <p class="eyebrow">I &ensp; Zentrieren</p>
+  <h2 id="lessonHeading">Ruhige <em>Hände.</em></h2>
+  <p>Stütze die Ellenbogen an den Oberschenkeln ab. Eine Hand führt den Ton von der Seite, der Ballen der anderen drückt von oben.</p>
+  <p>Wandert die Hand noch hin und her? Gib etwas Wasser dazu. Erst wenn der Ton ruhig unter den Fingern durchläuft, öffnest du die Mitte mit den Daumen.</p>
+  <button class="action" id="continue">Weiter zum Aufziehen <svg><use href="#arrow"/></svg></button>
+ </div>
+</dialog>
+<dialog id="booking" class="workshop" aria-labelledby="bookTitle">
+ <img src="assets/wheel.jpg" alt="Ein kleines Gefäß aus hellem Ton auf der Drehscheibe." loading="lazy">
+ <div>
+ <button class="close" aria-label="Schließen">×</button>
+ <p class="eyebrow">Atelier · 3 Stunden</p>
+ <h2 id="bookTitle">Drehkurs</h2>
+ <p id="selection">Kiesel · Kupfergrün</p>
+ <form id="reserve">
+  <label for="slot">Termin</label>
+  <select id="slot"><option>Samstag, 10 bis 13 Uhr</option><option>Samstag, 14 bis 17 Uhr</option><option>Sonntag, 10 bis 13 Uhr</option></select>
+  <label for="amount">Plätze</label>
+  <select id="amount"><option value="1">1 Person</option><option value="2">2 Personen</option><option value="3">3 Personen</option><option value="4">4 Personen</option></select>
+  <p id="total" role="status">95 € inkl. Ton, Glasur und Brand</p>
+  <button class="action">Vorschau öffnen <svg><use href="#arrow"/></svg></button>
+ </form>
+ <div hidden id="preview"><p id="ticket" role="status"></p><button id="again" class="under">Auswahl ändern</button></div>
+ <p class="notice">Lokale Messe-Demo. Es wird keine Buchung übermittelt.</p>
+</div></dialog>
+<dialog id="note" aria-labelledby="noteTitle"><div>
+ <button class="close" aria-label="Schließen">×</button>
+ <h2 id="noteTitle">Über <em>Irden.</em></h2>
+ <p>Irden ist eine fiktive Töpferei für die Messekollektion von CaptainForge. Die Gefäße, die Werkstatt und der Ofen sind digitale Modelle. Die Auswahl bleibt nur bis zum nächsten Laden dieser Seite bestehen.</p>
+</div></dialog>
+</body></html>

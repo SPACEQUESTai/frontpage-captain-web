@@ -1,0 +1,128 @@
+:root{--clay:#ffad78;--ocean:#002837;--aqua:#a3ece4;--mist:#edf7ef;--bar:86px}
+body{background:#001222;color:var(--mist);font:500 17px/1.48 Hanken,sans-serif}
+header{justify-content:space-between;font-size:17px;background:linear-gradient(180deg,#001524b0,transparent);transition:background .3s}
+header.scrolled{background:#001620df;backdrop-filter:blur(14px)}
+.brand,.name{font-weight:770;letter-spacing:-.07em}
+.brand{font-size:35px;gap:8px;line-height:1;padding-bottom:5px}
+.brand svg{height:36px;width:42px}
+header nav,.status,.end,.topgroup,dl div,.species{display:flex;align-items:center}
+header nav{gap:clamp(22px,3vw,64px)}
+.topgroup{gap:18px}
+header nav a:hover,.dive:hover,.status button:hover,.end a:hover,.end button:hover{color:var(--clay)}
+.ticket,.route{background:var(--clay);color:#082535;gap:13px;font-weight:700;min-height:50px;border-radius:100px;padding:0 24px}
+.ticket:hover,.route:hover{background:#fff7d9}
+section{min-height:110svh;padding:calc(var(--bar) + 35px) var(--pad) 80px;position:relative;display:flex;align-items:center}
+#eintauchen{min-height:100svh;padding-block:calc(var(--bar) + 50px) 118px}
+.kicker,.status,.end,.species,.diary article span,.hint{font-weight:530;letter-spacing:.025em;font-size:15px}
+.kicker{font-size:14px;color:var(--aqua);text-transform:uppercase;letter-spacing:.155em}
+h1,h2{font-size:clamp(74px,min(11.45vw,17.4svh),240px);line-height:.96;font-weight:600;letter-spacing:-.074em;margin:28px 0 40px -.035em}
+em{display:inline-block;font:italic 410 1.06em/.94 Playfair,Georgia,serif;letter-spacing:-.074em}
+.dive{gap:16px;font-size:19px;font-weight:610}
+.dive span{display:grid;place-items:center;width:50px;aspect-ratio:1;border:1px solid #e8ffffba;border-radius:50%;font-size:23px}
+.status,.end,dl div,.species{justify-content:space-between;gap:12px}
+.status{position:absolute;inset:auto var(--pad) 4svh}
+.status button,.open{gap:12px}
+.bio{max-width:min(38vw,600px)}
+.bio h2,.paper h2{font-size:clamp(57px,7vw,136px);margin-top:24px;margin-bottom:32px}
+#quallen,#eintritt{justify-content:flex-end}
+.water .bio>p:not(.kicker),#eintritt .bio>p:not(.kicker){font-size:clamp(17px,1.43vw,23px);line-height:1.47;max-width:38ch;text-shadow:0 2px 6px #00131ee6}
+.species{border-top:1px solid #d6f1ee5e;padding-top:18px;margin-top:27px;color:var(--aqua)}
+.open{border-bottom:1px solid;margin-top:20px;text-align:left}
+.open span{font-size:25px;font-weight:350}
+.route,#eintritt .ticket{margin-top:32px;gap:32px}
+.route span{font-size:26px}
+#kalender{display:block;color:var(--ocean);min-height:0;background:var(--mist);padding-block:clamp(76px,10vw,170px);border-radius:8vw 8vw 0 0}
+#kalender .kicker{color:#14695d}
+.diary{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(26px,5vw,120px);margin-top:70px}
+.diary article{border-top:1px solid #14394976;padding-top:20px;display:flex;flex-direction:column;align-items:flex-start}
+.diary time{letter-spacing:-.06em;font-weight:470;font-size:clamp(40px,5vw,95px);color:#14796b;line-height:1}
+h3{font-size:clamp(26px,2.4vw,48px);font-weight:630;line-height:1.09;letter-spacing:-.04em;margin:22px 0 12px}
+.diary p{max-width:33ch;color:#20424d;margin-bottom:16px}
+.diary span{margin-top:auto;color:#116052}
+.hint{margin-top:45px}
+dl{margin-block:24px 0}dl div{padding:10px 0;border-bottom:1px solid #d6f1ee64}dd{margin:0}
+footer{padding:9svh var(--pad) 34px;background:linear-gradient(transparent,#001320 57%)}
+.name{display:block;font-size:26vw;line-height:1.05;letter-spacing:-.08em;width:100%;margin:-.025em 0 .11em}
+.end{font-size:15px;border-top:1px solid #d6f1ee65;padding-top:16px}
+dialog{background:var(--mist);color:var(--ocean);border-radius:18px}
+dialog .kicker{color:#14695d}
+form select{font-size:17px;width:100%;border:1px solid #14506263;border-radius:8px;padding:10px 13px;background:transparent;margin-top:6px}
+.visitors>div{display:grid;grid-template-columns:1fr 44px 24px 44px;align-items:center;text-align:center;padding:8px 0;border-top:1px solid #254b5055}
+.visitors{margin-bottom:20px}.visitors span{text-align:left}
+.visitors button{font-size:24px}.visitors output{font-size:18px}
+#sum{font-size:22px}#booking .hint{font-size:14px;margin:17px 0 0}
+@media(max-width:850px){
+ :root{--bar:66px}
+ header nav.open{background:var(--ocean)}
+ .brand{font-size:26px;gap:6px}.brand svg{width:30px}
+ .topgroup{gap:2px}.ticket{font-size:15px;min-height:44px;padding-inline:16px;gap:7px}
+ header .ticket svg{display:none}
+}
+@media(max-aspect-ratio:4/5),(max-width:680px) and (orientation:portrait){
+ section,#eintauchen{min-height:100svh;padding-top:46svh;padding-bottom:7svh;align-items:flex-end}
+ #eintauchen{padding-bottom:12svh}
+ .kicker{font-size:11px;letter-spacing:.12em}
+ h1{font-size:clamp(57px,min(18.9vw,10.6svh),143px);margin:14px 0 20px}
+ .dive span{width:39px;font-size:19px}.dive{font-size:16px;gap:10px}
+ .status,.status button{font-size:12px;line-height:1.2}
+ .status>span{max-width:135px}.status{bottom:2svh}
+ .status button{gap:4px;text-align:left}.status svg{width:18px}
+ .bio{max-width:none;width:100%}.bio h2,.paper h2{font-size:min(13.5vw,8svh);margin:14px 0 20px}
+ .species{font-size:14px;margin-top:18px;padding-top:12px}
+ .diary{grid-template-columns:1fr;margin-top:36px}
+ .diary p{max-width:44ch}.diary h3{margin-top:15px}
+ #eintritt{padding-top:36svh}
+ .end{font-size:13px;flex-wrap:wrap}
+ .end a{min-width:120px}.end:first-child p{flex:1}
+ .name{margin-block:.22em}
+}
+@media(max-height:500px) and (orientation:landscape){
+ :root{--bar:52px}
+ #eintauchen{padding-block:60px 75px}h1{font-size:clamp(56px,8.4vw,80px);margin:12px 0 22px}
+ .status{bottom:4px;font-size:12px}
+ .bio{max-width:43vw}.bio h2{font-size:54px}
+ .kicker{font-size:12px}
+}
+
+#field button.route{float:none;margin:12px 0 0;font-size:17px}
+
+#pulse{padding:0 12px;border:1px solid #e8ffff66;background:#00132d9a;backdrop-filter:blur(8px);border-radius:24px}
+#schwarm::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#00152794 25%,transparent 62%);mask-image:linear-gradient(transparent,#000 10%,#000 92%,transparent)}#schwarm .bio{position:relative}
+@media(max-aspect-ratio:4/5),(max-width:680px) and (orientation:portrait){
+ #schwarm::before{display:none}
+ .bio,.headline{isolation:isolate;position:relative}
+ .bio::before,.headline::before{content:'';position:absolute;inset:-10svh -10vw -12svh;z-index:-1;pointer-events:none;background:linear-gradient(transparent,#001222ab 21%,#001222bd 75%,transparent)}
+ .headline::before{inset:-9svh -30vw -10svh -10vw}
+ #pulse{padding-inline:7px}
+}
+
+@media (min-width:681px) and (aspect-ratio > 4/5),(orientation:landscape){
+ #quallen::before,#eintritt::before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 42%,#001527a6 62%,#0015274a 100%);mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent)}
+ .bio{position:relative}
+}
+main{overflow:clip}
+
+#strom{height:625svh;display:block;padding:0}
+.surface{position:sticky;top:0;padding:var(--bar) var(--pad) 4svh;min-height:100svh;display:flex;align-items:center}
+.surface h2{font-size:min(6vw,11svh);margin:14px 0}
+#rayName{font-size:clamp(21px,2.4vw,36px);font-weight:550;letter-spacing:-.03em;margin:28px 0 8px}
+#strom .bio{width:min(36vw,37rem)}
+#rayInfo{min-height:6.1em}
+.sides{display:flex;gap:12px;margin:12px 0 0}.sides button{padding:0 20px;border:1px solid #a3ece4b5;border-radius:33px}.sides button:hover,.sides button[aria-pressed=true]{color:var(--ocean);background:var(--aqua)}
+@media(max-aspect-ratio:4/5),(max-width:680px) and (orientation:portrait){
+ .surface{padding-block:49svh 4svh}.surface h2{font-size:min(11.9vw,6.6svh)}#strom .bio{width:100%}#rayName{margin-top:14px}#strom .bio #rayInfo{font-size:clamp(15px,1.9svh,19px);min-height:5.95em}.sides{gap:7px}.sides button{padding-inline:16px}.surface .species{margin-top:8px;padding-top:10px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .surface{padding-block:65px 9px}#strom .bio{width:40vw}#strom .bio #rayInfo{font-size:14px;min-height:5.95em}
+ .surface h2{font-size:34px;margin:4px 0}.surface .species{display:none}#rayName{font-size:19px;margin:6px 0}.sides{gap:6px;margin-top:3px}.sides button{font-size:14px;padding-inline:12px}
+}
+@media(max-height:740px) and (orientation:portrait){.surface{padding-block:46svh 1svh}.surface h2{margin:8px 0}#rayName{margin:6px 0}#strom .bio #rayInfo{font-size:14px}.sides{margin-top:4px}}
+
+#field{width:min(92vw,650px)}
+#lens{padding:0;position:relative;display:block;width:100%;margin-top:20px;overflow:hidden;border-radius:12px;background:#02040a;cursor:zoom-in}
+#lens img{display:block;width:100%;height:clamp(135px,37svh,400px);object-fit:contain;pointer-events:none}
+#lens span{position:absolute;bottom:10px;right:10px;background:#031720ad;color:white;padding:7px 12px;border-radius:22px;font-size:14px}
+#lens[aria-pressed=true]{cursor:zoom-out;touch-action:none}
+#lens[aria-pressed=true] img{transform:scale(2.6)}
+@media(prefers-reduced-motion:no-preference){#lens img{transition:transform .36s ease,transform-origin .09s linear}}
+@media(max-height:520px) and (orientation:landscape){#field{width:min(95vw,940px)}#lens{float:left;width:43%;margin:12px 4% 12px 0}#lens img{height:49svh}}

@@ -1,0 +1,121 @@
+@media(max-width:760px) and (orientation:portrait){html:not(.stage-static) #vorbestellen{padding:14px 16px;bottom:max(10px,var(--safe-b));max-height:54svh}#vorbestellen .cfg__lbl{margin-top:6px;margin-bottom:4px}#vorbestellen .cfg__h{margin-bottom:5px}}
+
+#vorbestellen .chapter__no{color:inherit}
+@media(max-width:760px) and (orientation:portrait){
+#vorbestellen .chapter__no{font-size:11px;line-height:1.25;letter-spacing:.045em}
+#vorbestellen .cfg__buy{margin-top:8px;gap:6px;padding-top:8px}
+#vorbestellen .cfg__price b{font-size:24px}
+#vorbestellen [data-cfg-book]{min-height:44px;padding-block:9px}
+}
+
+/* Landscape stage */
+@media (orientation:landscape) and (max-height:500px) and (min-width:560px){
+html:not(.stage-static) #vorbestellen{padding:10px 14px;inset:calc(var(--nav-h) + 7px) max(15px,var(--safe-r)) auto auto;max-height:calc(100svh - var(--nav-h) - 14px)}
+#vorbestellen .cfg__lbl{margin:5px 0 1px}
+#vorbestellen .cfg__h{margin:0 0 5px}
+#vorbestellen .cfg__sw{margin:0 0 6px}
+#vorbestellen .cfg__open{margin:0 0 4px}
+#vorbestellen .cfg__open input{height:36px}
+#vorbestellen .cfg__count{margin-bottom:5px}
+#vorbestellen .cfg__count button{min-height:36px}
+#vorbestellen .cfg__buy{display:grid;grid-template-columns:1fr 50%;padding-top:7px;margin:0;gap:6px}
+#vorbestellen .cfg__price b{font-size:25px}
+#vorbestellen [data-cfg-book]{min-height:44px;padding:8px 10px;justify-content:center;font-size:15px}
+#aufbluehen .stage__gl{inset:8% 0 auto;height:92%}
+.nav .nav__actions{margin-left:auto}
+}
+
+/* The same bound peonies follow the page from the workbench to the paper. */
+html.has-3d #aufbluehen{
+  overflow:clip visible;
+  background:
+    radial-gradient(ellipse at 68% 47%,#57324785,transparent 58%),
+    var(--plum);
+}
+html.has-3d #aufbluehen .stage__sticky{overflow:clip visible;z-index:2}
+html.has-3d #aufbluehen .stage__sticky:before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 43% 46%,#75435172,transparent 69%),
+    linear-gradient(108deg,transparent 28%,#f2bfa009 49%,transparent 62%);
+}
+html.has-3d #aufbluehen #webgl{
+  inset:0;height:100%;width:100%;pointer-events:none;
+  position:absolute;z-index:1;will-change:transform;
+}
+html.has-3d #aufbluehen .stage__head{z-index:3}
+html.has-3d #aufbluehen .stage__head .label{color:var(--plum)}
+html.has-3d #aufbluehen .chapter__h{text-wrap:balance;hyphens:manual}
+html.has-3d #vorbestellen{background:#271621ea;z-index:4}
+html.has-3d .statement{
+  display:grid;grid-template-columns:45fr 55fr;align-items:center;
+  gap:0 clamp(16px,3vw,55px);padding-block:clamp(64px,7vw,119px) clamp(26px,4vw,82px);
+}
+html.has-3d .statement .bound-stems{height:min(45vw,73svh);grid-row:1;grid-column:1}
+html.has-3d .statement__big{
+  grid-row:1;grid-column:2;margin:0;
+  font-size:clamp(42px,5.25vw,96px);max-width:15ch;line-height:1;
+}
+html.has-3d .statement__facts{grid-column:1/-1;width:100%;margin-top:clamp(20px,3vw,42px)}
+html.has-3d .statement__big,html.has-3d .statement__facts{position:relative;z-index:3}
+@media(max-width:900px) and (min-height:501px),(max-aspect-ratio:92/100){
+ html.has-3d #aufbluehen.on-paper #vorbestellen{visibility:hidden}
+ html.has-3d #aufbluehen #vorbestellen{
+   opacity:calc(var(--o) * var(--on-paper,1));
+   transform:translateY(var(--fold-edge,0px));
+   clip-path:inset(-32px -32px var(--fold-edge,0px) -32px);
+ }
+ html.has-3d .statement{display:block;padding-block:calc(var(--nav-h) + 6px) 40px}
+ html.has-3d .statement .bound-stems{height:min(93vw,51svh);margin-bottom:20px}
+ html.has-3d .statement__big{font-size:clamp(38px,8.47vw,69px)}
+ html.has-3d #aufbluehen .chapter__h{font-size:clamp(23px,6.42vw,30px)}
+ html.has-3d #aufbluehen .chapter{padding:18px 19px;bottom:calc(21px + var(--safe-b))}
+ html.has-3d #aufbluehen .chapter p{font-size:16px;line-height:1.45}
+ html.has-3d #aufbluehen .chapter .chapter__no{font-size:12px}
+}
+.stage-static #aufbluehen .chapter,.stage-static #vorbestellen{opacity:1;pointer-events:auto}
+
+@media(min-height:501px) and (max-width:900px),(max-aspect-ratio:92/100){
+ html.has-3d #aufbluehen .chapter{
+   left:clamp(12px,3vw,34px)!important;
+   right:clamp(12px,3vw,34px)!important;
+   width:auto;max-width:570px;top:auto;
+ }
+ html:not(.stage-static) #vorbestellen{
+   top:auto;bottom:max(10px,var(--safe-b));left:10px;right:10px;
+   width:auto;max-height:55svh;transform:none;
+ }
+}
+@media(min-height:501px) and (max-width:380px){
+ html:not(.stage-static) #vorbestellen{padding:10px 13px 11px;max-height:55svh}
+ #vorbestellen .cfg__h{font-size:21px}
+ #vorbestellen .cfg__price{display:flex;flex-direction:row;align-items:baseline;gap:12px}
+ #vorbestellen [data-cfg-book]{width:100%;padding-inline:7px;justify-content:center;font-size:15px}
+ #vorbestellen .cfg__sw,#vorbestellen .cfg__count{margin-bottom:3px}
+ #vorbestellen .cfg__count button{font-size:14px}
+ #vorbestellen .cfg__buy{padding-top:6px;margin-top:6px}
+}
+@media(min-width:901px) and (min-height:501px) and (min-aspect-ratio:92/100){
+ html:not(.stage-static) #vorbestellen{top:calc(50% + var(--nav-h) / 2);max-height:calc(100svh - var(--nav-h) - 29px);padding:22px}
+ #vorbestellen .cfg__sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ #vorbestellen .cfg__sw button{padding:6px 0 0;flex-direction:column;justify-content:center;gap:8px;font-size:14px}
+ #aufbluehen.is-cfg .stage__count{visibility:hidden}
+ #vorbestellen .cfg__h{margin-bottom:11px}
+ #vorbestellen .cfg__count{margin-bottom:11px}
+ #vorbestellen .cfg__buy{gap:10px}
+}
+.stage-static #aufbluehen .stage__head .label{color:var(--plum)}
+
+html.stage-static #aufbluehen .stage__sticky{grid-template-columns:minmax(0,1fr);gap:30px}
+html.stage-static #aufbluehen .stage__poster{
+  grid-row:2;max-width:100%;height:min(78vw,60svh);border-radius:0;
+  background:radial-gradient(ellipse at 50% 49%,#503245,transparent 58%);
+}
+html.stage-static #aufbluehen .stage__poster img{object-fit:cover}
+html.stage-static #aufbluehen .chapter,html.stage-static #vorbestellen{transform:none;width:auto;max-height:none}
+html.stage-static #aufbluehen .stage__head{opacity:1}
+@media(min-width:861px){
+ html.stage-static #aufbluehen .stage__sticky{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html.stage-static #aufbluehen .stage__head{grid-column:1/-1}
+ html.stage-static #aufbluehen .stage__poster{grid-row:2/4;position:sticky;top:calc(var(--nav-h) + 10px);height:min(42vw,73svh)}
+ html.stage-static #vorbestellen{grid-column:1/-1;width:min(560px,100%);justify-self:center}
+}

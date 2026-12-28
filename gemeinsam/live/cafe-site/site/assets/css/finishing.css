@@ -1,0 +1,8 @@
+/* Studio · cafe-site */
+
+.anschnitt .anschnitt__krume{opacity:.63}
+.anschnitt .anschnitt__messer{z-index:1;mask-image:linear-gradient(to bottom,#000,transparent 75%)}
+.anschnitt .anschnitt__fine{color:#472b15}
+#top .hero__tag{font-size:clamp(16px,1.52vw,28px);line-height:1.26;text-wrap:balance}
+#top .hero__tag .nb{hyphens:none;white-space:nowrap;word-break:normal}
+@media(max-width:360px){#top .hero__tag{font-size:15px}}

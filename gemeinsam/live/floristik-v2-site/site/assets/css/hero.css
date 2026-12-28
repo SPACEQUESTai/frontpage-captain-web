@@ -1,0 +1,11 @@
+/* Bookcloth and a mounted photograph, set in plum and chartreuse. */
+#top.hero::before{background:linear-gradient(163deg,#fff8eb 8%,#f4e3e3 87%);box-shadow:inset 0 0 40px #55253a0f}
+#top.hero .hero__wordmark{color:#36162c}
+#top.hero .hero__title em{color:#813357}
+#top .hero__brand .hero__tag{color:#684458}
+#top.hero .hero__media{border-color:#fffcf2;box-shadow:0 2px 6px #2706233b,0 22px 36px -17px #35162e75}
+#top .hero__media img{filter:saturate(1.17) contrast(1.04)}
+#top .badge{background:#dbea62!important;color:#36162c!important}
+#top .hero__hot i::before{background:#f6ff93;box-shadow:0 0 0 5px #1f102954,0 4px 14px #200f2059}
+#top .hero__hot:focus-visible i::before,#top .hero__hot:hover i::before{background:#fff}
+#top .opening-ink{color:#694621}

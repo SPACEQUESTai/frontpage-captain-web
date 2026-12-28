@@ -1,0 +1,6 @@
+/* page-404-ballsuche v1 */
+.bs__game{background:#5b4a55;cursor:crosshair}
+.bs__game:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.bs__end{display:grid;gap:12px;padding-top:8px;border-top:1px solid currentColor}
+.bs__wt{font-size:19px}
+.bs__end[hidden]{display:none}

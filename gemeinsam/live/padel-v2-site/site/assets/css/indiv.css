@@ -1,0 +1,110 @@
+/* indiv.css – BANDEJA · „Court von oben“ (Individualisierung 12.12.)
+   Hero: linke Hälfte Court-Blau mit Linien (Text im Aufschlagfeld), rechte Hälfte Lea & Javi; die Wortmarke liegt auf dem Netz,
+   das quer durch die ganze Breite läuft. Karten als Glaswand-Paneele mit Pfosten; Rhythmus Ballwechsel (Köpfe links/rechts);
+   Übergang Ballbogen; 3D-Karte oben mittig als Anzeigetafel, Ballweg statt Punkte. */
+:root{--court:#1d4f9c;--net:#0d2550}
+.btn{border-radius:0!important}
+.btn--cta{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.nav__burger,.chip{border-radius:2px!important}
+
+/* ---------- Hero ---------- */
+@media (min-width:901px),(orientation:landscape){
+  .hero{background:var(--court);color:var(--paper)}
+  .hero::before{content:"";position:absolute;z-index:1;left:max(calc(var(--pad) - 18px),10px);top:calc(var(--nav-h) + var(--safe-t) + 18px);bottom:18px;width:calc(42% - var(--pad) + 18px);border:3px solid rgba(255,255,255,.78);border-right:0;pointer-events:none;
+    background:linear-gradient(rgba(255,255,255,.78),rgba(255,255,255,.78)) 0 calc(var(--netY,64%) - var(--nav-h) - 18px)/100% 3px no-repeat}
+  .hero__media{left:42%!important;right:0;background:var(--court)}
+  .hero__frame--wide{left:calc((100cqw - var(--W)) * .92)!important;top:calc((100cqh - var(--W) * .5625) * .15)!important}
+  .hero__body{width:min(39%,640px)!important;padding-top:calc(var(--nav-h) + var(--safe-t) + clamp(30px,6vh,70px))!important}
+  .hero__title{color:var(--paper);font-size:clamp(44px,4.6vw,88px)!important;margin-bottom:20px!important}
+  .hero__lead{color:rgba(243,242,236,.86)!important;max-width:26em}
+  .hero .btn--line{color:var(--paper);border-color:rgba(243,242,236,.8)}
+  .hero .btn--line:hover{background:var(--paper);color:var(--ink)}
+  .hero__brand{position:absolute!important;left:0;right:0;top:var(--netY,64%);transform:translateY(-100%);margin:0!important;padding-bottom:0!important;align-items:center!important;z-index:3}
+  .hero__brand::after{content:"";position:absolute;left:0;right:0;top:100%;height:clamp(40px,7vh,70px);border-top:6px solid #f7f7f2;
+    background:repeating-linear-gradient(90deg,rgba(13,37,80,.55) 0 1.5px,transparent 1.5px 12px),repeating-linear-gradient(0deg,rgba(13,37,80,.55) 0 1.5px,transparent 1.5px 12px);box-shadow:0 2px 0 rgba(0,0,0,.15)}
+  .hero__wordmark{color:#f7f7f2!important;text-shadow:0 6px 30px rgba(13,37,80,.55),0 1px 2px rgba(13,37,80,.5)}
+  .hero__wordmark em{color:#f7f7f2!important}
+  .hero__tag{position:absolute;right:max(var(--pad),var(--safe-r));top:calc(100% + clamp(48px,7.5vh,78px) + 14px);margin:0!important;color:rgba(243,242,236,.85)!important;text-shadow:0 1px 8px rgba(13,37,80,.8)}
+  .hero{--netY:66%}
+  .hero__ctas{position:absolute;left:max(var(--pad),var(--safe-l));top:calc(var(--netY,66%) + clamp(40px,7vh,70px) + 34px);z-index:4}
+  .hero__body{position:static!important}
+  .hero__title,.hero__lead{position:relative;z-index:3}
+  .next{bottom:auto!important;top:calc(var(--nav-h) + var(--safe-t) + 70px)!important;right:max(var(--pad),var(--safe-r))!important;width:min(300px,24vw)!important;border-radius:0!important}
+  .hero__ki{top:auto!important;bottom:22px!important}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .hero{--netY:70%}
+  .hero__lead,.next,.hero__tag{display:none!important}
+  .hero__ctas{top:calc(var(--netY) + 30px)}
+  .hero__brand::after{height:26px}
+}
+@media (max-width:900px) and (orientation:portrait){
+  .hero{background:var(--court);color:var(--paper);display:flex;flex-direction:column}
+  .hero__body{display:contents!important}
+  .hero__title{order:1;color:var(--paper);padding:calc(var(--nav-h) + var(--safe-t) + 18px) max(var(--pad),var(--safe-r)) 0 max(var(--pad),var(--safe-l));margin:0 0 18px!important;font-size:clamp(38px,10vw,64px)!important}
+  .hero__brand{order:2;position:relative!important;margin:0!important;padding-top:0!important;padding-bottom:0!important;z-index:3}
+  .hero__brand::after{content:"";display:block;height:30px;margin:0 calc(-1 * max(var(--pad),var(--safe-l)));border-top:5px solid #f7f7f2;background:repeating-linear-gradient(90deg,rgba(247,247,242,.35) 0 1.5px,transparent 1.5px 10px),repeating-linear-gradient(0deg,rgba(247,247,242,.35) 0 1.5px,transparent 1.5px 10px)}
+  .hero__wordmark,.hero__wordmark em{color:#f7f7f2!important}
+  .hero__tag{color:rgba(243,242,236,.8)!important}
+  .hero__media{order:3;position:relative!important;inset:auto!important;height:min(112vw,720px);flex:0 0 auto}
+  .hero__lead{order:4;color:rgba(243,242,236,.88)!important;padding:22px max(var(--pad),var(--safe-r)) 0 max(var(--pad),var(--safe-l));margin:0 0 20px!important}
+  .hero__ctas{order:5;padding:0 max(var(--pad),var(--safe-r)) 30px max(var(--pad),var(--safe-l))}
+  .hero .btn--line{color:var(--paper);border-color:rgba(243,242,236,.8)}
+  .next{display:none!important}
+}
+
+/* ---------- Glaswand-Paneele mit Pfosten ---------- */
+.steps li,.prod,.svc li,.trust li{border-radius:0!important;position:relative}
+.steps li{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03) 50%,rgba(255,255,255,.08))!important;border:0!important;border-left:6px solid rgba(243,242,236,.55)!important;border-right:6px solid rgba(243,242,236,.55)!important;box-shadow:inset 0 0 0 1px rgba(243,242,236,.12)}
+.prod{box-shadow:inset 6px 0 0 var(--ink),inset -6px 0 0 var(--ink)!important;border-radius:0!important}
+.prod__img{border-radius:0!important}
+.mate img{border-radius:0!important}
+/* Ballwechsel: Köpfe springen links ↔ rechts */
+#fitting .sec-head,#team .sec-head{direction:rtl}
+#fitting .sec-head>*,#team .sec-head>*{direction:ltr;text-align:right}
+#fitting .sec-head .label,#team .sec-head .label{justify-self:end}
+@media (max-width:900px){#fitting .sec-head>*,#team .sec-head>*{text-align:left}#fitting .sec-head .label,#team .sec-head .label{justify-self:start}}
+
+/* Übergang Ballbogen: im Bogen herein, abwechselnd von links und rechts */
+.iv [data-iv]{opacity:.66}
+.iv [data-iv].iv-in{animation:ivArcL 0.77s cubic-bezier(.37,0,.25,1) calc(var(--iv-i,0) * .062s) both}
+.iv [data-iv]:nth-child(even).iv-in{animation-name:ivArcR}
+@keyframes ivArcL{0%{opacity:.66;translate:-32px 26px}45%{opacity:1;translate:-12px -5px}100%{opacity:1;translate:0 0}}
+@keyframes ivArcR{0%{opacity:.66;translate:32px 26px}45%{opacity:1;translate:12px -5px}100%{opacity:1;translate:0 0}}
+.iv-rm [data-iv]{opacity:1!important;animation:none!important}
+/* The four fitting panels already enter in sequence with the court script.
+   Keep the ball arc off the card faces so adjacent text cannot collide. */
+.iv #fitting .steps li[data-iv]{animation:none;opacity:1}
+
+/* ---------- 3D: Anzeigetafel oben mittig + Ballweg ---------- */
+.stage__dots{display:none!important}
+@media (min-width:761px) and (min-height:501px) and (orientation:landscape){
+  .chapter{left:50%!important;right:auto!important;top:calc(var(--nav-h) + var(--safe-t) + 64px)!important;width:min(640px,52vw)!important;transform:translate(-50%,calc((1 - var(--o)) * -24px))!important;text-align:center;padding:22px 34px!important}
+  .chapter .chapter__spec{justify-content:center}
+}
+.chapter{border-radius:0!important;box-shadow:inset 6px 0 0 var(--ink),inset -6px 0 0 var(--ink),0 18px 40px -20px rgba(21,56,111,.35)!important}
+.chapter__no{color:var(--ink)!important;font-weight:650!important}
+.ballweg{position:absolute;z-index:3;left:max(var(--pad),var(--safe-l));right:max(var(--pad),var(--safe-r));bottom:calc(26px + var(--safe-b));height:22px;pointer-events:none}
+.ballweg::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed rgba(21,56,111,.35)}
+.ballweg i{position:absolute;top:0;left:calc(var(--ivp,0) * (100% - 22px));width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f1ff8a,#cde530 60%,#a9bd1c);box-shadow:0 4px 10px rgba(21,56,111,.35)}
+.ballweg i::after{content:"";position:absolute;inset:3px;border-radius:50%;border:1.5px solid rgba(255,255,255,.8);border-color:rgba(255,255,255,.85) transparent rgba(255,255,255,.85) transparent;transform:rotate(30deg)}
+@media (min-width:901px),(orientation:landscape){.hero__media::before{background:linear-gradient(90deg,rgba(29,79,156,.55) 0,rgba(29,79,156,0) 18%),linear-gradient(0deg,rgba(13,37,80,.35) 0,rgba(13,37,80,0) 30%)!important}}
+@media (max-width:900px) and (orientation:portrait){.hero__media::before{background:linear-gradient(0deg,var(--court) 0,rgba(29,79,156,0) 22%),linear-gradient(180deg,rgba(29,79,156,.6) 0,rgba(29,79,156,0) 18%)!important}.hero__ki{top:auto!important;bottom:16px!important}}
+@media (orientation:landscape) and (max-height:500px){.hero__title{font-size:clamp(26px,3.6vw,38px)!important}.hero{--netY:76%}.hero__body{padding-top:calc(var(--nav-h) + 14px)!important}}
+@media (min-width:901px),(orientation:landscape){.hero__frame--wide{display:block!important}.hero__frame--tall{display:none!important}}
+/* Nav über Court-Blau oben hell */
+.nav:not(.is-scrolled){color:#f7f7f2}
+.nav:not(.is-scrolled) .nav__links a:hover{background:rgba(255,255,255,.1)}
+@media (min-width:901px),(orientation:landscape){.next{top:auto!important;bottom:64px!important}.hero__tag{right:auto!important;left:calc(42% + 24px)}}
+.nav__links{background:transparent!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.nav__links a{border-radius:0!important;border-bottom:2px solid transparent}
+.nav__links a:hover{border-bottom-color:currentColor}
+.section,.story{overflow-x:clip}
+
+/* audit-b 12.12.: auf 404/Rechtsseiten (helle Seite) dunkle Nav-Schrift, nicht Weiß auf Hell */
+body.page-404 .nav:not(.is-scrolled),body.page-legal .nav:not(.is-scrolled){color:var(--ink)}
+body.page-404 .nav:not(.is-scrolled) .nav__links a:hover,body.page-legal .nav:not(.is-scrolled) .nav__links a:hover{background:rgba(21,56,111,.08)}
+
+/* audit-b 12.12. KI-Bild-Marke an jedem generierten Foto */
+.kibild{position:absolute;z-index:6;left:0;top:0;visibility:hidden;pointer-events:none;margin:0;padding:6px 9px;border-radius:0px;font-size:13px;font-weight:600;line-height:1;font-family:inherit;font-style:normal;text-transform:none;letter-spacing:.05em;white-space:nowrap;background:rgba(21,56,111,.68);color:rgb(243,242,236);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.kibild.is-on{visibility:visible}

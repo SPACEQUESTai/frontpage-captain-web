@@ -1,0 +1,38 @@
+@media (orientation:landscape) and (max-height:500px){
+ #plasma .plasma__sticky{top:calc(var(--nav-h) + 7px);gap:5px}
+ #plasma .win.win--narrow{margin-top:8px;max-width:72vw}
+ #plasma .mega__num{font-size:clamp(36px,12svh,60px)}
+ #plasma .mega__unit{font-size:36px}
+ #plasma .win__body{padding:14px 21px;text-align:left}
+ #plasma .win__body p{font-size:15px;line-height:1.41;margin-bottom:3px}
+ #plasma .win__body .lead{font-size:23px;line-height:1.13;margin-bottom:8px}
+ :is(#netz,#kaefig,#brennstoff) .win__body{padding:13px 20px}
+ :is(#netz,#kaefig,#brennstoff) .win__body .h2{font-size:26px;line-height:1.1;margin-bottom:8px}
+ :is(#netz,#kaefig,#brennstoff) .win__body p{font-size:15px;line-height:1.36;margin-bottom:6px}
+ :is(#netz,#brennstoff) .stats{gap:7px;margin-top:8px;grid-template-columns:repeat(3,1fr)}
+ :is(#netz,#brennstoff) .stats div{padding:7px 9px;gap:4px}
+ :is(#netz,#brennstoff) .stats dd{font-size:22px}
+ :is(#netz,#brennstoff) .stats dt{font-size:13px}
+}
+
+@media (orientation:landscape) and (max-height:500px){
+ html:not(.rm) :is(#netz,#kaefig,#brennstoff)>.win{position:sticky;top:calc(var(--nav-h,82px) + 10px);align-self:center;max-width:min(610px,72vw);margin-inline:auto}
+ :is(#netz,#kaefig,#brennstoff) .win__bar{height:auto;min-height:32px;padding:8px 18px}
+ :is(#netz,#kaefig,#brennstoff) .win__body{padding-block:10px 12px}
+ #netz .win .h2{font-size:clamp(22px,6.45svh,27px);margin-top:0}
+}
+
+@media (orientation:landscape) and (max-height:500px){
+ #plasma .plasma__sticky{top:calc(var(--nav-h,72px) + 24px)}
+ #plasma .win__body .h2{font-size:clamp(23px,6.6svh,30px)!important;margin:0 0 7px;line-height:1.14}
+}
+
+/* V7 | Final scene */
+#fuss .foot__sun{background:radial-gradient(ellipse 56% 51% at 50% 46%,#702a40 0%,#441c30 44%,transparent 100%),linear-gradient(180deg,#100d18,#251020 54%,#12111a)}
+#fuss .foot__stage{margin:7svh 0 3svh}
+#fuss .foot__wm{color:#fff3ec;text-shadow:0 4px 50px #ff90873b}
+#fuss .foot__line{color:#fff3ee}
+#fuss .foot__grid{background:#160f1dee;border:1px solid #fac4cb31}
+#fuss .foot__hint{background:none;color:#f9dbe3;backdrop-filter:none;-webkit-backdrop-filter:none}
+#fuss .foot__note,#fuss .foot__note li{color:#e7cdd7;opacity:1}
+#fuss .foot__grid a:hover{color:#ffb3af}

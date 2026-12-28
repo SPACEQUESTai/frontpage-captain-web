@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MERTENSEN Immobilien — Immobilienmakler in Potsdam seit 1998</title>
+<meta name="description" content="MERTENSEN Immobilien: inhabergeführter Immobilienmakler in Potsdam. Villen, Stadthäuser und Wohnungen in Berliner Vorstadt, Babelsberg, Bornstedt und am Schwielowsee. Kostenloser Bewertungstermin.">
+<meta name="theme-color" content="#F4E7C5">
+<meta property="og:title" content="MERTENSEN Immobilien · Potsdam">
+<meta property="og:description" content="Häuser mit Geschichte. Für Menschen mit Plänen.">
+<meta property="og:image" content="assets/img/l-villa-tag.webp">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/modules/btn-arrow.css">
+<link rel="stylesheet" href="assets/css/modules/motion-toggle.css">
+<link rel="stylesheet" href="assets/css/modules/xr-view.css">
+<link rel="stylesheet" href="assets/css/modules/progressive-scene.css">
+<link rel="stylesheet" href="assets/css/modules/footer-door.css">
+<link rel="stylesheet" href="assets/css/v2.css">
+<link rel="stylesheet" href="assets/css/indiv.css">
+<link rel="stylesheet" href="assets/css/premium.css">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="assets/css/opening.css">
+
+<link rel="stylesheet" href="assets/css/touch.css">
+<link rel="stylesheet" href="assets/css/hero.css">
+
+<link rel="stylesheet" href="assets/css/typesetting.css">
+<script src="assets/js/exhibition.js"></script><link rel="stylesheet" href="assets/css/composition.css">
+<link rel="stylesheet" href="assets/css/direction.css">
+<link rel="stylesheet" href="film/motion.css"><script>if(new URLSearchParams(location.search).get("film")!=="live"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.setAttribute("data-cf-screen","")</script><style>html[data-cf-screen] :is(#webgl,.stage__fallback,.stage__poster){opacity:0!important;visibility:hidden!important;transition:none!important;pointer-events:none!important}</style><link rel="preload" href="film/cover.jpg" as="image"></head>
+<body class="is-loading">
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader__inner">
+    <svg class="preloader__draw" viewBox="0 0 360 140" fill="none"><path d="M10 128h340M40 128V70h160v58M40 70l0-6h160v6M120 64V24h150v104M120 24h150M140 40h110v24H140zM60 86h40v42M150 92h40M210 92h40M300 128c0-16 14-22 22-22s22 6 22 22"/></svg>
+    <div class="preloader__word">MERTENSEN</div>
+    <div class="preloader__meta"><span>Immobilien · Potsdam</span><span>52°24′ N · 13°04′ E</span><span><b id="loadCount">0</b> %</span></div>
+  </div>
+</div>
+
+<div class="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__ring"><span>Ansehen</span></div></div>
+
+<header class="nav" id="nav">
+  <a href="index.html" class="nav__logo" aria-label="MERTENSEN Immobilien – Startseite">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path class="mk-house" d="M7 34V17L20 7l13 10v17"/><path class="mk-line" d="M3 34h34"/><rect class="mk-win" x="16.5" y="21" width="7" height="8"/></svg>
+    <span class="nav__word">MERTENSEN<small>Immobilien · Potsdam</small></span>
+  </a>
+  <nav class="nav__links" aria-label="Hauptnavigation">
+    <a href="#haus" data-magnetic>Begehung</a>
+    <a href="#angebote" data-magnetic>Angebote</a>
+    <a href="#verkaufen" data-magnetic>Verkaufen</a>
+    <a href="#bewertung" data-magnetic>Bewertung</a>
+    <a href="#team" data-magnetic>Team</a>
+    <a href="#kontakt" data-magnetic>Kontakt</a>
+  </nav>
+  <a href="#termin" class="nav__cta" data-magnetic>Kontakt aufnehmen</a>
+  <button class="nav__burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <nav aria-label="Mobile Navigation">
+    <a href="#termin" class="menu__cta">Kontakt aufnehmen <small>Kostenloser Bewertungstermin vor Ort</small></a>
+    <a href="#haus">Begehung</a>
+    <a href="#angebote">Angebote</a>
+    <a href="#verkaufen">Verkaufen</a>
+    <a href="#bewertung">Wertermittlung</a>
+    <a href="#inhaber">Inhaber</a>
+    <a href="#team">Team &amp; Viertel</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+  <p>Lindenstraße 00 · 14467 Potsdam · 0331 000 000 0</p>
+</div>
+
+<main id="main">
+<section class="stage" id="stage" aria-label="Villa am Heiligen See – Begehung in 3D">
+  <div class="stage__sticky">
+    <div class="stage__poster" aria-hidden="true"></div>
+    <canvas id="webgl" aria-hidden="true"></canvas>
+    <div class="stage__fallback" aria-hidden="true"><img src="assets/img/l-villa-tag.webp" alt="" width="1440" height="900" fetchpriority="high"></div>
+    <div class="stage__wash" aria-hidden="true"></div>
+
+    <div class="hero" id="hero">
+      <div class="hero__top">
+        <p class="hero__eyebrow">Immobilienmakler in Potsdam · inhabergeführt seit 1998</p>
+        <p class="hero__title" aria-hidden="true"><span class="line"><span>Häuser mit Geschichte.</span></span> <span class="line"><span><em>Für Menschen mit Plänen.</em></span></span></p>
+        <p class="hero__lead">Villen, Stadthäuser und Wohnungen zwischen Havel und Heiligem See – mit Architektinnenblick, ehrlicher Bewertung und 1.240 vorgemerkten Käuferinnen und Käufern.</p>
+        <div class="hero__cta">
+          <a href="#termin" class="btn ba btn--primary" data-magnetic><span>Kontakt aufnehmen</span><i class="ba__arr" aria-hidden="true"></i></a>
+          <a href="#haus" class="btn ba btn--ghost" data-magnetic><span>Zur Begehung</span><i class="ba__arr" aria-hidden="true"></i></a>
+        </div>
+      </div>
+      <div class="hero__foot">
+        <p class="hero__trust"><span>§ 34c GewO</span><span>IHK Potsdam</span><span>1.120 vermittelte Objekte</span><span>52°24′ N · 13°04′ O</span></p>
+        <h1 class="hero__brand"><span class="hero__word">MERTENSEN</span><span class="sr-only"> Immobilien – Immobilienmakler in Potsdam. Häuser mit Geschichte. Für Menschen mit Plänen.</span></h1>
+      </div>
+    </div>
+    <div class="scrollhint" aria-hidden="true"><span>Scrollen</span><i></i></div>
+
+    <div class="roomtag" id="roomtag" aria-hidden="true"><span class="roomtag__k">Sie stehen im</span><b id="roomName">Wohnen</b><span id="roomMeta">46 m² · Süd zum See · 3,20 m lichte Höhe</span></div>
+
+    <div class="chapters" id="haus">
+      <article class="chapter chapter--r" data-at="0.13">
+        <p class="chapter__num"><span>01</span> Ankommen</p>
+        <h2 class="chapter__h">Wir lesen ein Haus, bevor wir es <em>zeigen.</em></h2>
+        <p>Baujahr, Bauweise, Denkmalschutz, Sanierungsstand: Henrike Mertensen war 14 Jahre Architektin. Jede Bewertung beginnt mit einem Rundgang – vom Keller bis unters Dach.</p>
+      </article>
+      <article class="chapter chapter--l chapter--walk" data-at="0.30" data-span="0.1">
+        <p class="chapter__num"><span>02</span> Begehung</p>
+        <h2 class="chapter__h">Treten Sie ein – <em>bevor Sie anreisen.</em></h2>
+        <p>Schiebetür auf, durchs Wohnzimmer, vorbei an der Bücherwand bis an die Kochinsel: Jedes Exposé bekommt einen begehbaren Rundgang in echten Maßen. Käufer aus Hamburg oder Zürich kennen das Haus vor der ersten Besichtigung.</p>
+        <button class="xr-btn btn ba btn--ghost" type="button" data-xr hidden aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h13A2.5 2.5 0 0 1 21 8.5v6a2.5 2.5 0 0 1-2.5 2.5h-3.2l-1.6-2.4a2 2 0 0 0-3.4 0L8.7 17H5.5A2.5 2.5 0 0 1 3 14.5z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="11" r="1.6" fill="currentColor"/><circle cx="16" cy="11" r="1.6" fill="currentColor"/></svg><span>Mit VR-Brille im Wohnzimmer stehen</span></button>
+      </article>
+      <article class="chapter chapter--l" data-at="0.52">
+        <p class="chapter__num"><span>03</span> Grundriss</p>
+        <h2 class="chapter__h">Jeder Quadratmeter, <em>ehrlich vermessen.</em></h2>
+        <p>Wir messen selbst nach und berechnen die Wohnfläche nach Wohnflächenverordnung. Jedes Exposé enthält bemaßte Grundrisse – keine geschönten Zahlen, keine Überraschung beim Notar.</p>
+      </article>
+      <article class="chapter chapter--r chapter--sun" data-at="0.68" data-span="0.075">
+        <p class="chapter__num"><span>04</span> Licht</p>
+        <h2 class="chapter__h">Wann scheint die Sonne <em>ins Wohnzimmer?</em></h2>
+        <p>Ziehen Sie die Sonne über das Haus. Zu jedem Objekt zeigen wir den Sonnenverlauf – vom ersten Licht am See bis zum Abend auf der Terrasse.</p>
+        <div class="sun">
+          <label class="sun__lbl" for="sunRange"><span>Sonnenstand</span><output id="sunOut" for="sunRange">17:30 Uhr</output></label>
+          <input class="sun__range" id="sunRange" type="range" min="6" max="21" step="0.25" value="17.5" aria-valuetext="17:30 Uhr">
+          <div class="sun__scale" aria-hidden="true"><span>6 Uhr</span><span>Mittag</span><span>21 Uhr</span></div>
+        </div>
+      </article>
+      <article class="chapter chapter--l" data-at="0.84">
+        <p class="chapter__num"><span>05</span> Lage</p>
+        <h2 class="chapter__h">Sechs Viertel, die wir <em>zu Fuß kennen.</em></h2>
+        <ul class="districts">
+          <li><b>Berliner Vorstadt</b> Clara Wendt</li>
+          <li><b>Babelsberg</b> Malte Brinkmann</li>
+          <li><b>Bornstedt &amp; Sacrow</b> Sevgi Aydın</li>
+          <li><b>Caputh &amp; Werder</b> Tobias Reinke</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="hud" aria-hidden="true">
+      <span>Kapitel <b id="hudChap">00</b> / 05</span>
+      <span>Villa am Heiligen See</span>
+      <span>Sonne <b id="hudTime">16:36</b></span>
+    </div>
+    <div class="stage__dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="stage__progress" aria-hidden="true"><b id="stageBar"></b></div>
+  </div>
+</section>
+
+<section class="numbers" aria-label="Kennzahlen">
+  <div><b data-count="28">28</b><span>Jahre in Potsdam</span></div>
+  <div><b data-count="1120">1.120</b><span>vermittelte Immobilien</span></div>
+  <div><b data-count="94" data-suffix=" Tage">94 Tage</b><span>durchschnittliche Vermarktungsdauer</span></div>
+  <div><b data-count="98" data-suffix=" %">98 %</b><span>des Angebotspreises im Mittel erzielt</span></div>
+</section>
+
+
+<section class="angebote" id="angebote">
+  <div class="sec-head">
+    <div>
+      <p class="eyebrow">Aktuelle Angebote · Kauf</p>
+      <h2 class="h2" data-split>Sechs Häuser und Wohnungen, die wir gerade begleiten.</h2>
+    </div>
+    <div class="filter" role="tablist" aria-label="Angebote filtern">
+      <button role="tab" aria-selected="true" class="on" data-f="alle">Alle</button>
+      <button role="tab" aria-selected="false" data-f="haus">Häuser</button>
+      <button role="tab" aria-selected="false" data-f="wohnung">Wohnungen</button>
+    </div>
+  </div>
+  <div class="listings" id="listings">
+      <article class="listing" data-type="haus">
+        <figure class="card__img"><img src="assets/img/l-villa-see.webp" alt="Villa am Heiligen See, Berliner Vorstadt" width="1152" height="864" loading="lazy"><span class="listing__no">01</span><span class="badge">Haus · Kauf</span></figure>
+        <div class="listing__body">
+          <p class="listing__dist">Berliner Vorstadt · Potsdam</p>
+          <h3>Villa am Heiligen See</h3>
+          <p class="listing__lead">Landhausvilla von 1912, 2021 behutsam saniert, eigener Steg, Blick über den See.</p>
+          <dl class="facts"><div><dt>Wohnfläche</dt><dd>412 m²</dd></div><div><dt>Grundstück</dt><dd>1.450 m²</dd></div><div><dt>Zimmer</dt><dd>8</dd></div><div><dt>Kaufpreis</dt><dd>4.950.000 €</dd></div></dl>
+          <div class="energy" aria-label="Angaben zum Energieausweis">
+            <p class="energy__h">Energieausweis · § 87 GEG</p>
+            <div class="energy__bar"><i class="" data-c="A+">A+</i><i class="" data-c="A">A</i><i class="on" data-c="B">B</i><i class="" data-c="C">C</i><i class="" data-c="D">D</i><i class="" data-c="E">E</i><i class="" data-c="F">F</i><i class="" data-c="G">G</i><i class="" data-c="H">H</i></div>
+            <dl><div><dt>Art</dt><dd>Bedarfsausweis</dd></div><div><dt>Endenergiebedarf</dt><dd>68 kWh/(m²·a)</dd></div><div><dt>Energieträger</dt><dd>Wärmepumpe (Luft/Wasser)</dd></div><div><dt>Baujahr</dt><dd>1912</dd></div><div><dt>Effizienzklasse</dt><dd>B</dd></div></dl>
+          </div>
+          <p class="listing__prov">Käuferprovision 3,57&nbsp;% inkl. MwSt. vom Kaufpreis · Verkäufer zahlt in gleicher Höhe (§ 656c BGB)</p>
+          <a href="#termin" class="btn ba btn--line" data-expose="Villa am Heiligen See"><span>Exposé anfordern</span><i class="ba__arr" aria-hidden="true"></i></a>
+        </div>
+      </article>
+      <article class="listing" data-type="haus">
+        <figure class="card__img"><img src="assets/img/l-stadtvilla.webp" alt="Stadtvilla mit Lindengarten, Babelsberg" width="1152" height="864" loading="lazy"><span class="listing__no">02</span><span class="badge">Haus · Kauf</span></figure>
+        <div class="listing__body">
+          <p class="listing__dist">Babelsberg · Potsdam</p>
+          <h3>Stadtvilla mit Lindengarten</h3>
+          <p class="listing__lead">Kubische Villa der Zwanziger, Originalfenster mit Läden, 5 Gehminuten zum Park Babelsberg.</p>
+          <dl class="facts"><div><dt>Wohnfläche</dt><dd>236 m²</dd></div><div><dt>Grundstück</dt><dd>780 m²</dd></div><div><dt>Zimmer</dt><dd>6</dd></div><div><dt>Kaufpreis</dt><dd>1.890.000 €</dd></div></dl>
+          <div class="energy" aria-label="Angaben zum Energieausweis">
+            <p class="energy__h">Energieausweis · § 87 GEG</p>
+            <div class="energy__bar"><i class="" data-c="A+">A+</i><i class="" data-c="A">A</i><i class="" data-c="B">B</i><i class="" data-c="C">C</i><i class="on" data-c="D">D</i><i class="" data-c="E">E</i><i class="" data-c="F">F</i><i class="" data-c="G">G</i><i class="" data-c="H">H</i></div>
+            <dl><div><dt>Art</dt><dd>Verbrauchsausweis</dd></div><div><dt>Endenergieverbrauch</dt><dd>112 kWh/(m²·a)</dd></div><div><dt>Energieträger</dt><dd>Gas (Brennwert)</dd></div><div><dt>Baujahr</dt><dd>1928</dd></div><div><dt>Effizienzklasse</dt><dd>D</dd></div></dl>
+          </div>
+          <p class="listing__prov">Käuferprovision 3,57&nbsp;% inkl. MwSt. vom Kaufpreis · Verkäufer zahlt in gleicher Höhe (§ 656c BGB)</p>
+          <a href="#termin" class="btn ba btn--line" data-expose="Stadtvilla mit Lindengarten"><span>Exposé anfordern</span><i class="ba__arr" aria-hidden="true"></i></a>
+        </div>
+      </article>
+      <article class="listing" data-type="haus">
+        <figure class="card__img"><img src="assets/img/l-townhouse.webp" alt="Townhouse im Bornstedter Feld, Bornstedt" width="1152" height="864" loading="lazy"><span class="listing__no">03</span><span class="badge">Haus · Kauf</span></figure>
+        <div class="listing__body">
+          <p class="listing__dist">Bornstedt · Potsdam</p>
+          <h3>Townhouse im Bornstedter Feld</h3>
+          <p class="listing__lead">Neubau in Holzhybridbauweise, KfW-Effizienzhaus 40, Erstbezug Frühjahr 2027.</p>
+          <dl class="facts"><div><dt>Wohnfläche</dt><dd>168 m²</dd></div><div><dt>Grundstück</dt><dd>214 m²</dd></div><div><dt>Zimmer</dt><dd>5</dd></div><div><dt>Kaufpreis</dt><dd>1.240.000 €</dd></div></dl>
+          <div class="energy" aria-label="Angaben zum Energieausweis">
+            <p class="energy__h">Energieausweis · § 87 GEG</p>
+            <div class="energy__bar"><i class="on" data-c="A+">A+</i><i class="" data-c="A">A</i><i class="" data-c="B">B</i><i class="" data-c="C">C</i><i class="" data-c="D">D</i><i class="" data-c="E">E</i><i class="" data-c="F">F</i><i class="" data-c="G">G</i><i class="" data-c="H">H</i></div>
+            <dl><div><dt>Art</dt><dd>Bedarfsausweis</dd></div><div><dt>Endenergiebedarf</dt><dd>24 kWh/(m²·a)</dd></div><div><dt>Energieträger</dt><dd>Wärmepumpe, Photovoltaik</dd></div><div><dt>Baujahr</dt><dd>2025</dd></div><div><dt>Effizienzklasse</dt><dd>A+</dd></div></dl>
+          </div>
+          <p class="listing__prov">Käuferprovision 3,57&nbsp;% inkl. MwSt. vom Kaufpreis · Verkäufer zahlt in gleicher Höhe (§ 656c BGB)</p>
+          <a href="#termin" class="btn ba btn--line" data-expose="Townhouse im Bornstedter Feld"><span>Exposé anfordern</span><i class="ba__arr" aria-hidden="true"></i></a>
+        </div>
+      </article>
+      <article class="listing" data-type="wohnung">
+        <figure class="card__img"><img src="assets/img/l-penthouse.webp" alt="Penthouse am Havelufer, Speicherstadt" width="1152" height="864" loading="lazy"><span class="listing__no">04</span><span class="badge">Wohnung · Kauf</span></figure>
+        <div class="listing__body">
+          <p class="listing__dist">Speicherstadt · Potsdam</p>
+          <h3>Penthouse am Havelufer</h3>
+          <p class="listing__lead">Dachgeschoss mit 74 m² Terrasse, Blick über die Havel auf die Altstadt, zwei Stellplätze.</p>
+          <dl class="facts"><div><dt>Wohnfläche</dt><dd>189 m²</dd></div><div><dt>Zimmer</dt><dd>4</dd></div><div><dt>Kaufpreis</dt><dd>2.350.000 €</dd></div></dl>
+          <div class="energy" aria-label="Angaben zum Energieausweis">
+            <p class="energy__h">Energieausweis · § 87 GEG</p>
+            <div class="energy__bar"><i class="" data-c="A+">A+</i><i class="on" data-c="A">A</i><i class="" data-c="B">B</i><i class="" data-c="C">C</i><i class="" data-c="D">D</i><i class="" data-c="E">E</i><i class="" data-c="F">F</i><i class="" data-c="G">G</i><i class="" data-c="H">H</i></div>
+            <dl><div><dt>Art</dt><dd>Bedarfsausweis</dd></div><div><dt>Endenergiebedarf</dt><dd>41 kWh/(m²·a)</dd></div><div><dt>Energieträger</dt><dd>Fernwärme</dd></div><div><dt>Baujahr</dt><dd>2019</dd></div><div><dt>Effizienzklasse</dt><dd>A</dd></div></dl>
+          </div>
+          <p class="listing__prov">Käuferprovision 3,57&nbsp;% inkl. MwSt. vom Kaufpreis · Verkäufer zahlt in gleicher Höhe (§ 656c BGB)</p>
+          <a href="#termin" class="btn ba btn--line" data-expose="Penthouse am Havelufer"><span>Exposé anfordern</span><i class="ba__arr" aria-hidden="true"></i></a>
+        </div>
+      </article>
+      <article class="listing" data-type="haus">
+        <figure class="card__img"><img src="assets/img/l-landhaus.webp" alt="Landhaus am Schwielowsee, Caputh" width="1152" height="864" loading="lazy"><span class="listing__no">05</span><span class="badge">Haus · Kauf</span></figure>
+        <div class="listing__body">
+          <p class="listing__dist">Caputh · Potsdam-Umland</p>
+          <h3>Landhaus am Schwielowsee</h3>
+          <p class="listing__lead">Holzhaus von 1936 mit Bootshaus und Obstwiese, 2018 energetisch modernisiert.</p>
+          <dl class="facts"><div><dt>Wohnfläche</dt><dd>274 m²</dd></div><div><dt>Grundstück</dt><dd>2.300 m²</dd></div><div><dt>Zimmer</dt><dd>7</dd></div><div><dt>Kaufpreis</dt><dd>2.780.000 €</dd></div></dl>
+          <div class="energy" aria-label="Angaben zum Energieausweis">
+            <p class="energy__h">Energieausweis · § 87 GEG</p>
+            <div class="energy__bar"><i class="" data-c="A+">A+</i><i class="" data-c="A">A</i><i class="" data-c="B">B</i><i class="on" data-c="C">C</i><i class="" data-c="D">D</i><i class="" data-c="E">E</i><i class="" data-c="F">F</i><i class="" data-c="G">G</i><i class="" data-c="H">H</i></div>
+            <dl><div><dt>Art</dt><dd>Verbrauchsausweis</dd></div><div><dt>Endenergieverbrauch</dt><dd>96 kWh/(m²·a)</dd></div><div><dt>Energieträger</dt><dd>Holzpellets</dd></div><div><dt>Baujahr</dt><dd>1936</dd></div><div><dt>Effizienzklasse</dt><dd>C</dd></div></dl>
+          </div>
+          <p class="listing__prov">Käuferprovision 3,57&nbsp;% inkl. MwSt. vom Kaufpreis · Verkäufer zahlt in gleicher Höhe (§ 656c BGB)</p>
+          <a href="#termin" class="btn ba btn--line" data-expose="Landhaus am Schwielowsee"><span>Exposé anfordern</span><i class="ba__arr" aria-hidden="true"></i></a>
+        </div>
+      </article>
+      <article class="listing" data-type="wohnung">
+        <figure class="card__img"><img src="assets/img/l-altbau.webp" alt="Altbau im Holländischen Viertel, Innenstadt" width="1152" height="864" loading="lazy"><span class="listing__no">06</span><span class="badge">Wohnung · Kauf</span></figure>
+        <div class="listing__body">
+          <p class="listing__dist">Innenstadt · Potsdam</p>
+          <h3>Altbau im Holländischen Viertel</h3>
+          <p class="listing__lead">Beletage im Denkmal, Fischgrätparkett, Stuck, 3,40 m Deckenhöhe.</p>
+          <dl class="facts"><div><dt>Wohnfläche</dt><dd>128 m²</dd></div><div><dt>Zimmer</dt><dd>4</dd></div><div><dt>Kaufpreis</dt><dd>895.000 €</dd></div></dl>
+          <div class="energy" aria-label="Angaben zum Energieausweis">
+            <p class="energy__h">Energieausweis · § 87 GEG</p>
+            <div class="energy__bar"><i class="" data-c="A+">A+</i><i class="" data-c="A">A</i><i class="" data-c="B">B</i><i class="" data-c="C">C</i><i class="" data-c="D">D</i><i class="on" data-c="E">E</i><i class="" data-c="F">F</i><i class="" data-c="G">G</i><i class="" data-c="H">H</i></div>
+            <dl><div><dt>Art</dt><dd>Verbrauchsausweis</dd></div><div><dt>Endenergieverbrauch</dt><dd>134 kWh/(m²·a)</dd></div><div><dt>Energieträger</dt><dd>Fernwärme</dd></div><div><dt>Baujahr</dt><dd>1742</dd></div><div><dt>Effizienzklasse</dt><dd>E</dd></div></dl>
+          </div>
+          <p class="listing__prov">Käuferprovision 3,57&nbsp;% inkl. MwSt. vom Kaufpreis · Verkäufer zahlt in gleicher Höhe (§ 656c BGB)</p>
+          <a href="#termin" class="btn ba btn--line" data-expose="Altbau im Holländischen Viertel"><span>Exposé anfordern</span><i class="ba__arr" aria-hidden="true"></i></a>
+        </div>
+      </article>
+  </div>
+  <p class="muted small note">Fiktive Objekte für eine Demo-Website. Energieangaben gemäß § 87 GEG (seit 29.07.2026 Gebäudemodernisierungsgesetz, GModG). Weitere Objekte vermarkten wir auf Wunsch der Eigentümer diskret, ohne öffentliche Anzeige.</p>
+</section>
+
+<section class="verkaufen dark" id="verkaufen">
+  <div class="verkaufen__grid">
+    <div class="verkaufen__head">
+      <p class="eyebrow">Für Eigentümer</p>
+      <h2 class="h2" data-split>So verkaufen wir Ihr Haus.</h2>
+      <p class="muted">Ein fester Ansprechpartner aus Ihrem Viertel – vom ersten Rundgang bis zur Schlüsselübergabe. Sie zahlen erst, wenn der Kaufvertrag beurkundet ist.</p>
+      <a href="#termin" class="btn ba btn--primary" data-magnetic><span>Kontakt aufnehmen</span><i class="ba__arr" aria-hidden="true"></i></a>
+    </div>
+    <ol class="process">
+      <li><span class="process__n">01</span><div><h3>Bewertungstermin</h3><p>Rundgang vor Ort, 90 Minuten, kostenfrei und unverbindlich. Wir sprechen über Ihre Pläne – und Ihren Zeitrahmen.</p><em>Woche 1</em></div></li>
+      <li><span class="process__n">02</span><div><h3>Marktwert &amp; Strategie</h3><p>Schriftliche Marktwerteinschätzung mit Vergleichsobjekten, Preisstrategie und Vermarktungsplan. Unterlagen-Check: Grundbuch, Baulasten, Energieausweis.</p><em>Woche 2</em></div></li>
+      <li><span class="process__n">03</span><div><h3>Exposé &amp; diskrete Vorvermarktung</h3><p>Architekturfotografie, bemaßte Grundrisse, 3D-Rundgang. Zuerst an vorgemerkte, geprüfte Käufer – öffentlich nur, wenn Sie es wünschen.</p><em>Woche 3 – 5</em></div></li>
+      <li><span class="process__n">04</span><div><h3>Besichtigungen &amp; Bonität</h3><p>Einzelbesichtigungen statt Massentermine. Finanzierungsnachweis vor dem zweiten Termin, Identifizierung nach Geldwäschegesetz.</p><em>Woche 5 – 10</em></div></li>
+      <li><span class="process__n">05</span><div><h3>Notar &amp; Übergabe</h3><p>Kaufvertragsentwurf mit dem Notar Ihrer Wahl, Begleitung zur Beurkundung, Übergabeprotokoll und Zählerstände am Schlüsseltag.</p><em>Woche 10 – 14</em></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="bewertung" id="bewertung">
+  <div class="bewertung__grid">
+    <div>
+      <p class="eyebrow">Wertermittlung · erste Orientierung</p>
+      <h2 class="h2" data-split>Was ist Ihr Haus heute wert?</h2>
+      <p>Drei Angaben genügen für eine erste Spanne auf Basis unserer Verkaufsdaten in Potsdam. Für eine belastbare Zahl kommen wir vorbei – kostenlos.</p>
+      <form class="calc" id="calcForm" onsubmit="return false">
+        <label>Objektart<select id="cType"><option value="haus">Haus / Villa</option><option value="wohnung">Eigentumswohnung</option></select></label>
+        <label>Lage<select id="cDist">
+          <option value="bv">Berliner Vorstadt / Nauener Vorstadt</option><option value="bb" selected>Babelsberg / Griebnitzsee</option><option value="bo">Bornstedt / Bornim</option><option value="sa">Sacrow / Neu Fahrland</option><option value="in">Innenstadt / Holländisches Viertel</option><option value="um">Werder, Caputh &amp; Umland</option></select></label>
+        <label>Wohnfläche <output id="cAreaOut">180 m²</output><input type="range" id="cArea" min="50" max="450" step="5" value="180"></label>
+        <label>Zustand<select id="cState"><option value="1.12">Neubau / kernsaniert</option><option value="1" selected>gepflegt, modernisiert</option><option value="0.86">renovierungsbedürftig</option></select></label>
+      </form>
+    </div>
+    <div class="result" aria-live="polite">
+      <p class="result__k">Orientierungswert</p>
+      <p class="result__v" id="cResult">—</p>
+      <p class="result__m" id="cSqm"></p>
+      <div class="result__bar"><i id="cBar"></i></div>
+      <p class="small muted">Unverbindliche Spanne auf Basis fiktiver Vergleichswerte. Keine Verkehrswertermittlung nach § 194 BauGB und kein Gutachten. Es werden keine Daten gespeichert oder übertragen.</p>
+      <a href="#termin" class="btn ba btn--primary" data-magnetic><span>Kontakt aufnehmen</span><i class="ba__arr" aria-hidden="true"></i></a>
+    </div>
+  </div>
+</section>
+
+<section class="inhaber" id="inhaber">
+  <div class="inhaber__grid">
+    <figure class="inhaber__a card__img" data-clip><img src="assets/img/henrike.webp" alt="Henrike Mertensen im Büro vor Plänen und einem Architekturmodell" width="864" height="1152" loading="lazy" data-parallax="0.1"><span class="ai">KI-generiertes Porträt · fiktive Person</span></figure>
+    <div class="inhaber__text">
+      <p class="eyebrow">Die Inhaber</p>
+      <h2 class="h2" data-split>Eine Architektin, ein Rechner – und ein Versprechen.</h2>
+      <p>Henrike Mertensen kam 1991 als junge Architektin nach Potsdam und rettete in der Berliner Vorstadt Villen, die damals niemand wollte. Weil die Eigentümer sie immer öfter fragten, wem sie ihr Haus anvertrauen sollen, gründete sie 1998 ein Maklerbüro in der Lindenstraße – mit einem Zeichentisch statt eines Schaufensters.</p>
+      <p>Seit 2012 führt sie das Büro gemeinsam mit Paul Wieland, Immobilienökonom und zertifizierter Sachverständiger für Immobilienbewertung. Er rechnet, sie liest das Haus – zusammen sagen sie Eigentümern, was ihr Haus wert ist, auch wenn es nicht die höchste Zahl ist.</p>
+      <blockquote>„Wir nehmen nur Aufträge an, bei denen wir den Preis selbst für richtig halten.“<cite>Henrike Mertensen, Gründerin</cite></blockquote>
+      <div class="inhaber__paul">
+        <figure class="card__img"><img src="assets/img/paul.webp" alt="Paul Wieland am Fenster" width="864" height="1152" loading="lazy"></figure>
+        <div><h3>Paul Wieland</h3><p class="muted">Geschäftsführer · Partner seit 2012 · Immobilienökonom (IREBS), Sachverständiger nach DIN EN ISO/IEC 17024</p><span class="ai-note">Foto: KI-generiertes Porträt · fiktive Person</span></div>
+      </div>
+      <ol class="timeline">
+        <li><b>1991</b> Henrike Mertensen kommt als Architektin nach Potsdam</li>
+        <li><b>1998</b> Gründung des Maklerbüros in der Lindenstraße</li>
+        <li><b>2012</b> Paul Wieland wird Partner und Geschäftsführer</li>
+        <li><b>2026</b> 1.120 vermittelte Immobilien, sechs Beraterinnen und Berater</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="team" id="team">
+  <div class="sec-head">
+    <div><p class="eyebrow">Team &amp; Viertel</p><h2 class="h2" data-split>Ein Gesicht für jedes Viertel.</h2></div>
+    <p class="muted sec-head__p">Unsere Beraterinnen und Berater leben dort, wo sie verkaufen. Sie kennen die Bebauungspläne, die Schulwege und die Nachbarn, die vielleicht bald verkaufen wollen.</p>
+  </div>
+  <div class="agents">
+      <article class="agent">
+        <figure class="card__img"><img src="assets/img/clara.webp" alt="Porträt Clara Wendt" width="864" height="1152" loading="lazy"><span class="ai">KI-generiertes Porträt · fiktive Person</span></figure>
+        <p class="agent__dist">Berliner Vorstadt · Nauener Vorstadt · Neuer Garten</p><h3>Clara Wendt</h3><p class="muted">Kunsthistorikerin, kennt jede Villa am Heiligen See beim Baujahr.</p>
+        <dl class="agent__meta"><div><dt>Im Team</dt><dd>seit 2014</dd></div><div><dt>Sprachen</dt><dd>Deutsch, Englisch, Französisch</dd></div><div><dt>Durchwahl</dt><dd>0331 000 000-21</dd></div></dl>
+      </article>
+      <article class="agent">
+        <figure class="card__img"><img src="assets/img/malte.webp" alt="Porträt Malte Brinkmann" width="864" height="1152" loading="lazy"><span class="ai">KI-generiertes Porträt · fiktive Person</span></figure>
+        <p class="agent__dist">Babelsberg · Griebnitzsee · Klein Glienicke</p><h3>Malte Brinkmann</h3><p class="muted">Geboren in Babelsberg, zuvor 12 Jahre Bankkaufmann – rechnet Finanzierungen im Kopf.</p>
+        <dl class="agent__meta"><div><dt>Im Team</dt><dd>seit 2006</dd></div><div><dt>Sprachen</dt><dd>Deutsch, Englisch, Dänisch</dd></div><div><dt>Durchwahl</dt><dd>0331 000 000-22</dd></div></dl>
+      </article>
+      <article class="agent">
+        <figure class="card__img"><img src="assets/img/sevgi.webp" alt="Porträt Sevgi Aydın" width="864" height="1152" loading="lazy"><span class="ai">KI-generiertes Porträt · fiktive Person</span></figure>
+        <p class="agent__dist">Bornstedt · Bornim · Sacrow · Eiche</p><h3>Sevgi Aydın</h3><p class="muted">Spezialistin für Neubau und Familien – betreut unsere Suchaufträge.</p>
+        <dl class="agent__meta"><div><dt>Im Team</dt><dd>seit 2017</dd></div><div><dt>Sprachen</dt><dd>Deutsch, Türkisch, Englisch</dd></div><div><dt>Durchwahl</dt><dd>0331 000 000-23</dd></div></dl>
+      </article>
+      <article class="agent">
+        <figure class="card__img"><img src="assets/img/tobias.webp" alt="Porträt Tobias Reinke" width="864" height="1152" loading="lazy"><span class="ai">KI-generiertes Porträt · fiktive Person</span></figure>
+        <p class="agent__dist">Werder (Havel) · Caputh · Geltow · Schwielowsee</p><h3>Tobias Reinke</h3><p class="muted">Segelt, wo er verkauft. Zuständig für Seegrundstücke und Landhäuser im Umland.</p>
+        <dl class="agent__meta"><div><dt>Im Team</dt><dd>seit 2020</dd></div><div><dt>Sprachen</dt><dd>Deutsch, Englisch</dd></div><div><dt>Durchwahl</dt><dd>0331 000 000-24</dd></div></dl>
+      </article>
+  </div>
+</section>
+
+<section class="stimmen dark" id="stimmen">
+  <p class="eyebrow">Stimmen</p>
+  <article class="story">
+    <figure class="story__img card__img" data-clip><img src="assets/img/hartwig.webp" alt="Ulla und Friedrich Hartwig auf den Stufen ihrer Villa, daneben Umzugskartons" width="1152" height="864" loading="lazy" data-parallax="0.1"><span class="ai">KI-generierte Szene · fiktive Personen</span></figure>
+    <div class="story__text">
+      <p class="story__tag">Verkauft · Babelsberg · 2026</p>
+      <h3>„Wir wollten nicht, dass Fremde durch unser Leben laufen.“</h3>
+      <p>Ulla und Friedrich Hartwig haben 41 Jahre in ihrer Villa am Griebnitzsee gelebt. Malte Brinkmann verkaufte sie ohne öffentliche Anzeige an eine Familie aus unserer Kartei – mit drei Besichtigungen in sieben Wochen, zum bewerteten Preis.</p>
+      <p class="story__who"><b>Ulla &amp; Friedrich Hartwig</b>, 79 und 82 · heute in einer Wohnung mit Blick auf den Park Babelsberg</p>
+    </div>
+  </article>
+  <article class="story story--rev">
+    <figure class="story__img card__img" data-clip><img src="assets/img/familie.webp" alt="Familie Okafor-Lindner mit Hausschlüssel vor ihrem neuen Townhouse" width="1152" height="864" loading="lazy" data-parallax="0.1"><span class="ai">KI-generierte Szene · fiktive Personen</span></figure>
+    <div class="story__text">
+      <p class="story__tag">Gekauft · Bornstedt · 2025</p>
+      <h3>„Sevgi hat uns ein Haus gezeigt, das es noch gar nicht gab.“</h3>
+      <p>Chidi und Merle Okafor-Lindner suchten zwei Jahre nach Platz für drei – und einem Garten für Ida. Über unseren Suchauftrag erfuhren sie vom Townhouse-Projekt, bevor es online stand, und kauften vom Plan.</p>
+      <p class="story__who"><b>Chidi, Merle &amp; Ida Okafor-Lindner</b> · Käufer eines Townhouses im Bornstedter Feld</p>
+    </div>
+  </article>
+</section>
+
+<section class="termin" id="termin">
+  <div class="termin__grid">
+    <div>
+      <p class="eyebrow">Termin &amp; Exposé</p>
+      <h2 class="h2" data-split>Lernen wir uns kennen.</h2>
+      <p>Vereinbaren Sie einen kostenlosen Bewertungstermin bei Ihnen vor Ort – oder fordern Sie das Exposé zu einem unserer Angebote an. Wir melden uns innerhalb eines Werktags.</p>
+      <ul class="checks">
+        <li>Bewertung vor Ort, kostenfrei und unverbindlich</li>
+        <li>Fester Ansprechpartner aus Ihrem Viertel</li>
+        <li>Provision nur bei Erfolg, geteilt nach § 656c BGB</li>
+      </ul>
+      <p class="muted small">Demo-Website: Das Formular sendet keine Daten.</p>
+    </div>
+    <form class="form" id="leadForm" novalidate>
+      <div class="seg" role="tablist" aria-label="Anliegen">
+        <button type="button" role="tab" aria-selected="true" class="on" data-mode="bewertung">Bewertungstermin</button>
+        <button type="button" role="tab" aria-selected="false" data-mode="expose">Exposé anfordern</button>
+      </div>
+      <fieldset data-for="bewertung">
+        <label>Adresse der Immobilie<input type="text" name="adresse" placeholder="Straße, PLZ Ort" autocomplete="street-address"></label>
+        <div class="row">
+          <label>Wunschtermin<input type="date" name="datum" id="fDate"></label>
+          <label>Zeitfenster<select name="zeit"><option>Vormittags (9 – 12 Uhr)</option><option>Mittags (12 – 15 Uhr)</option><option>Nachmittags (15 – 18 Uhr)</option><option>Samstag nach Absprache</option></select></label>
+        </div>
+      </fieldset>
+      <fieldset data-for="expose" hidden>
+        <label>Objekt<select name="objekt" id="fObj"></select></label>
+        <div class="box">
+          <label class="check"><input type="checkbox" name="prov" id="fProv"> <span>Ich habe zur Kenntnis genommen, dass bei Abschluss eines Kaufvertrags eine Käuferprovision von <b>3,57&nbsp;% inkl. MwSt.</b> vom Kaufpreis fällig wird. Der Maklervertrag kommt in Textform zustande (§ 656a BGB).</span></label>
+          <label class="check"><input type="checkbox" name="sofort" id="fNow"> <span>Ich verlange ausdrücklich, dass MERTENSEN vor Ablauf der 14-tägigen <a href="widerruf.html">Widerrufsfrist</a> tätig wird (Zusendung des Exposés). Mir ist bekannt, dass ich bei vollständiger Vertragserfüllung mein Widerrufsrecht verliere.</span></label>
+        </div>
+      </fieldset>
+      <div class="row">
+        <label>Name<input type="text" name="name" autocomplete="name" required></label>
+        <label>E-Mail<input type="email" name="email" autocomplete="email" required></label>
+      </div>
+      <label>Telefon <span class="opt">(optional)</span><input type="tel" name="tel" autocomplete="tel"></label>
+      <label>Nachricht <span class="opt">(optional)</span><textarea name="msg" rows="3" placeholder="z. B. Baujahr, Wohnfläche, gewünschter Verkaufszeitraum …"></textarea></label>
+      <label class="check"><input type="checkbox" required> <span>Ich habe die <a href="datenschutz.html">Datenschutzhinweise</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden.</span></label>
+      <button class="btn ba btn--primary btn--full" type="submit"><span id="submitLabel">Termin vereinbaren</span><i class="ba__arr" aria-hidden="true"></i></button>
+      <p class="form__note" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<section class="kontakt" id="kontakt">
+  <figure class="kontakt__img" data-clip><img src="assets/img/buero.webp" alt="Das Büro von MERTENSEN in der Lindenstraße zur blauen Stunde" width="1280" height="720" loading="lazy" data-parallax="0.1"></figure>
+  <div class="kontakt__grid">
+    <div><p class="eyebrow">Büro</p><address><b>MERTENSEN Immobilien GmbH</b><br>Lindenstraße 00<br>14467 Potsdam</address></div>
+    <div><p class="eyebrow">Erreichbarkeit</p><p>Mo – Fr 9 – 18 Uhr<br>Sa nach Vereinbarung<br><span class="status" id="openStatus"></span></p></div>
+    <div><p class="eyebrow">Kontakt</p><p><a href="#" data-demo>0331 000 000 0</a><br><a href="#" data-demo>hallo@mertensen.example</a></p></div>
+  </div>
+</section>
+</main>
+
+
+<footer class="fin dark" id="fin">
+  <section class="fd" data-fd aria-label="Finale: die Haustür">
+    <div class="fd__scene">
+      <div class="fd__room" aria-hidden="true"><div class="fd__glow"></div></div>
+      <div class="fd__inside">
+        <p class="fd__claim">Willkommen<br><em>zu Hause.</em></p>
+        <button class="fd__key" type="button" data-fd-key aria-pressed="false" aria-label="Schlüssel umdrehen"><i class="fd__ring"></i><i class="fd__ring"></i><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="20" cy="32" r="12" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="20" cy="32" r="4" fill="currentColor"/><path d="M32 32h26M50 32v9M43 32v6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button>
+        <p class="fd__msg" data-fd-msg data-on="Aufgeschlossen. So fühlt sich die Übergabe bei uns an." data-off="Tippen Sie auf den Schlüssel." role="status" aria-live="polite">Tippen Sie auf den Schlüssel.</p>
+      </div>
+      <div class="fd__frame" aria-hidden="true">
+        <div class="fd__leaf fd__leaf--l"><span>MERTENSEN</span><i class="fd__knob"></i></div>
+        <div class="fd__leaf fd__leaf--r"><span>MERTENSEN</span><i class="fd__knob"></i></div>
+      </div>
+      <div class="fd__surround" aria-hidden="true"></div><div class="fd__step" aria-hidden="true"></div><div class="fd__spill" aria-hidden="true"></div>
+    </div>
+  </section>
+  <div class="fin__top">
+    <p class="fin__claim">Häuser mit Geschichte.<br><em>Für Menschen mit Plänen.</em></p>
+    <a href="#termin" class="btn ba btn--primary btn--xl" data-magnetic><span>Kontakt aufnehmen</span><i class="ba__arr" aria-hidden="true"></i></a>
+  </div>
+  <div class="fin__nav">
+    <div><h4>Büro</h4><p>MERTENSEN Immobilien GmbH<br>Lindenstraße 00<br>14467 Potsdam</p><p class="fin__status" id="finStatus">Mo – Fr 9 – 18 Uhr</p></div>
+    <div><h4>Kontakt</h4><a href="#" data-demo>0331 000 000 0</a><a href="#" data-demo>hallo@mertensen.example</a></div>
+    <div><h4>Leistungen</h4><a href="#angebote">Angebote</a><a href="#verkaufen">Verkaufen</a><a href="#bewertung">Wertermittlung</a><a href="#team">Team &amp; Viertel</a></div>
+    <div><h4>Rechtliches</h4><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a><a href="widerruf.html">Vertrag widerrufen</a><span class="fin__motion" id="motionHost"></span></div>
+  </div>
+  <div class="fin__bottom"><span>© 2026 MERTENSEN Immobilien GmbH – fiktives Unternehmen, Demo-Website · Personenbilder KI-generiert</span><span>Keine Cookies · kein Tracking</span></div>
+</footer>
+
+<noscript><style>.preloader{display:none}.stage{height:auto}.stage__fallback{opacity:1}.chapters{position:static}.chapter{opacity:1;visibility:visible;position:relative}</style></noscript>
+<script src="assets/js/main.js" defer></script>
+<script defer src="assets/js/opening.js"></script>
+
+<script defer src="assets/js/touch.js"></script>
+<script defer src="assets/js/continuity.js"></script>
+<script defer src="assets/js/pace.js"></script>
+<script defer src="assets/js/flight.js"></script>
+<script defer src="assets/js/bridge.js"></script>
+<script src="film/motion.js"></script><link rel="stylesheet" href="film/adapt.css"><script src="film/adapt.js"></script></body>
+</html>

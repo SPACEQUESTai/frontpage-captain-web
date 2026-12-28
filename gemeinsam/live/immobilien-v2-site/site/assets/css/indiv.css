@@ -1,0 +1,56 @@
+/* Individualisierung 12.12. — MERTENSEN „Exposé“: Hero horizontal geteilt – oben die Villa (3D) frei, unten Papier mit Wortmarke links und Exposé-Faktenleiste rechts; 3D-Kapitel als Faktenleiste unten; Seiten schieben sich hoch */
+.stage__wash{opacity:0!important}
+@media (min-width:761px) and (min-height:501px){
+  .hero{display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:58% 42%;column-gap:clamp(30px,4vw,70px);padding:0 var(--pad)!important}
+  .hero::before{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:#f4efe4;box-shadow:0 -1px 0 rgba(20,30,40,.18),0 -30px 60px -40px rgba(20,30,40,.35);z-index:-1}
+  .hero::after{content:"Exposé · Seite 1";position:absolute;right:var(--pad);bottom:12px;font:500 13px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--tx2)}
+  .hero__foot{grid-column:1;grid-row:2;align-self:center;display:flex;flex-direction:column-reverse;gap:14px}
+  .hero__brand{font-size:min(8.4vw,15vh)!important;margin:0!important}
+  .hero__trust{border-top:0!important;border-left:0;padding-top:0!important;justify-content:flex-start!important;gap:6px 18px!important}
+  .hero__top{grid-column:2;grid-row:2;align-self:center;max-width:none!important;padding-left:clamp(20px,2.4vw,40px);border-left:1px solid rgba(20,30,40,.2)}
+  .hero__eyebrow{margin-bottom:.6rem!important}
+  .hero__title{font-size:clamp(1.6rem,2.3vw,2.6rem)!important;max-width:none!important}
+  .hero__lead{display:none}
+  .roomtag{top:calc(var(--nav-h) + 16px);bottom:auto!important}
+}
+@media (max-width:760px){
+  .hero{justify-content:flex-end!important;padding:0!important}
+  .hero__foot{order:1;background:#f4efe4;padding:18px 18px 4px;display:flex;flex-direction:column-reverse;gap:10px;box-shadow:0 -30px 50px -30px rgba(20,30,40,.4)}
+  .hero__trust{border-top:0!important;padding-top:0!important}
+  .hero__top{order:2;background:#f4efe4;padding:10px 18px 22px;max-width:none!important}
+  .hero__eyebrow{display:none}
+  .hero__brand{margin:0!important}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .hero{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto;align-content:end;column-gap:26px;padding:0 24px!important}
+  .hero::before{content:"";position:absolute;left:0;right:0;bottom:0;height:52%;background:#f4efe4;z-index:-1}
+  .hero__foot{grid-column:1;grid-row:1;align-self:center;padding-bottom:10px}
+  .hero__top{grid-column:2;grid-row:1;max-width:none!important;padding-bottom:12px}
+  .hero__title{font-size:1.4rem!important}
+  .hero__trust{display:none!important}
+}
+/* 3D: Faktenleiste unten statt Karte */
+@media (min-width:761px) and (min-height:501px){
+  html:not(.rm) .chapter,html:not(.rm) .chapter--r,html:not(.rm) .chapter--l{left:var(--pad)!important;right:var(--pad)!important;top:auto!important;bottom:clamp(54px,8vh,80px);max-width:none!important;translate:0 50%;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.4fr);align-items:baseline;column-gap:clamp(20px,3vw,48px);padding:20px 28px!important;background:rgba(244,239,228,.95)!important;border:0!important;border-top:3px solid var(--ink)!important;border-radius:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .chapter__num{margin:0!important}
+  .chapter__h{margin:0!important;font-size:clamp(1.5rem,2vw,2.1rem)!important}
+  .chapter > p:not(.chapter__num){font-size:17px}
+  .chapter > :nth-child(n+4){grid-column:1/-1;margin-top:12px}
+}
+.stage__dots{display:none!important}
+html.rm .hero::before{display:none}
+@media (min-width:761px) and (min-height:501px){.hero__brand{font-size:min(6.6vw,13vh)!important}}
+@media (max-width:760px){.hero__brand{font-size:14.4vw!important}}
+@media (orientation:landscape) and (max-height:500px){.hero__brand{font-size:min(6vw,13vh)!important}}
+/* Nacht 13.12.: Angebote auf dem Handy kompakt – Energieausweis als Zeilen, erst drei Objekte */
+.more-listings{display:none}
+@media (max-width:760px){
+  .energy dl{gap:4px}
+  .energy dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+  .energy dt{margin-top:0}
+  .energy dd{text-align:right}
+  .listings.is-short .listing.is-extra{display:none}
+  .more-listings{display:inline-flex;margin:22px auto 0;min-height:48px}
+}
+/* Nacht 13.12.: Porträts auf dem Handy flacher – Team-Abschnitt kürzer, Gesichter bleiben im Bild */
+@media (max-width:600px){.agent .card__img{aspect-ratio:4/3;height:auto}.agent .card__img img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:50% 22%}}

@@ -1,0 +1,12 @@
+/* preloader-iris v1 — Variablen: --pi-bg, --pi-fg, --pi-dur, --pi-x/--pi-y (Iris-Zentrum, setzt JS), --pi-p (0..1 Ladefortschritt) */
+@property --pi-r { syntax: '<length>'; inherits: false; initial-value: 0px; }
+.pi { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center;
+  background: var(--pi-bg, #0b0a09); color: var(--pi-fg, #f4f1eb); --pi-r: 0px;
+  -webkit-mask: radial-gradient(circle at var(--pi-x, 50%) var(--pi-y, 50%), transparent var(--pi-r), #000 calc(var(--pi-r) + 1px));
+          mask: radial-gradient(circle at var(--pi-x, 50%) var(--pi-y, 50%), transparent var(--pi-r), #000 calc(var(--pi-r) + 1px)); }
+.pi--open { --pi-r: var(--pi-rmax, 150vmax); transition: --pi-r var(--pi-dur, 1.1s) cubic-bezier(.76, 0, .24, 1); }
+.pi--open .pi__inner { transform: scale(1.12); opacity: 0; transition: transform var(--pi-dur, 1.1s) cubic-bezier(.76, 0, .24, 1), opacity .5s ease .2s; }
+.pi--fade { opacity: 0; transition: opacity .35s ease; }
+.pi--done { pointer-events: none; }
+html.pi-lock, html.pi-lock body { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .pi--open { transition: none; } }
