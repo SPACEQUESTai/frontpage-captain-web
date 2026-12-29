@@ -29,7 +29,7 @@
   <p class="legal__note"><b>Hinweis:</b> HALM Blumenatelier ist ein <b>fiktives Unternehmen</b>. Alle Angaben (Namen, Anschrift, Register- und Steuernummern, Telefonnummern, Preise) sind erfundene Platzhalter für eine Demo-Website. Die Texte sind realistische Muster, ersetzen aber keine Rechtsberatung.</p>
 
 <p>Hier können Sie Ihr Blumenabo kündigen&nbsp;– ohne Login, ohne Begründung. Nach dem Absenden erhalten Sie sofort eine Bestätigung mit Datum und Uhrzeit per E-Mail (§ 312k BGB).</p>
-<form class="kform" id="kuendigenForm" novalidate>
+<form onsubmit="return false" class="kform" id="kuendigenForm" novalidate>
   <label class="field"><span>Art der Kündigung</span><select name="art"><option>ordentliche Kündigung</option><option>außerordentliche Kündigung</option></select></label>
   <label class="field"><span>Grund (nur bei außerordentlicher Kündigung)</span><input type="text" name="grund"></label>
   <label class="field"><span>Vor- und Nachname</span><input type="text" name="name" autocomplete="name" required></label>

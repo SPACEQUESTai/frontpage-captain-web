@@ -334,7 +334,7 @@
         <div><h4>Direkt</h4><p><a href="#" data-demo>+49 761 000 0000</a><br><a href="#" data-demo>tisch@silberfeld.example</a></p></div>
       </div>
     </div>
-    <form class="form reveal" id="reservierung" novalidate aria-label="Reservierungsanfrage (Demo)">
+    <form onsubmit="return false" class="form reveal" id="reservierung" novalidate aria-label="Reservierungsanfrage (Demo)">
       <div class="form__row"><label><span>Name</span><input name="name" autocomplete="name" required></label><label><span>E-Mail</span><input name="email" type="email" autocomplete="email" required></label></div>
       <div class="form__row form__row--3">
         <label><span>Datum</span><input name="date" type="date" required></label>

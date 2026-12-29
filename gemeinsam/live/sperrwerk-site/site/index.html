@@ -259,7 +259,7 @@
     <h2 id="a6h">NIS2 in drei Fragen.</h2>
     <p class="lede">Seit das NIS-2-Umsetzungsgesetz gilt, sind in Deutschland viele mittelständische Firmen neu in der Pflicht. Finden Sie in 20 Sekunden heraus, ob Sie dazugehören.</p>
   </header>
-  <form class="check" id="nisForm" data-reveal>
+  <form onsubmit="return false" class="check" id="nisForm" data-reveal>
     <div class="q">
       <label for="nisSector"><span class="qn">1</span> In welchem Bereich ist Ihre Firma tätig?</label>
       <select id="nisSector" name="sector">
@@ -325,7 +325,7 @@
     <li><b>Danach</b><span>Ein fester Ansprechpartner, der Ihr Netz kennt.</span></li>
   </ol>
   <div class="call-grid">
-    <form class="book" id="bookForm" data-reveal novalidate>
+    <form onsubmit="return false" class="book" id="bookForm" data-reveal novalidate>
       <h3>Erstgespräch vereinbaren</h3>
       <div class="f"><label for="bName">Ihr Name</label><input id="bName" name="name" autocomplete="name" required></div>
       <div class="f"><label for="bFirm">Firma</label><input id="bFirm" name="firma" autocomplete="organization"></div>

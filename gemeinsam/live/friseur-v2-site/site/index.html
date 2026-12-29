@@ -240,7 +240,7 @@
         <h2 class="termin__h">Termin <em>vereinbaren</em></h2>
         <p class="termin__lead">Wir melden uns innerhalb eines Werktags und bestätigen Uhrzeit und Preisrahmen.</p>
         <p class="termin__sum" data-sum hidden></p>
-        <form class="form" id="terminForm" novalidate>
+        <form onsubmit="return false" class="form" id="terminForm" novalidate>
           <div class="form__row">
             <label><span>Name</span><input name="name" autocomplete="name" required></label>
             <label><span>E-Mail</span><input name="email" type="email" autocomplete="email" required></label>

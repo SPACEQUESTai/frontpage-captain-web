@@ -142,7 +142,7 @@
       <div class="panel panel--night panel--wide reveal">
         <h2 id="h-booking" class="h-night">Booking anfragen.</h2>
         <p class="lead">Datum, Ort, Anlass – je genauer die Anfrage, desto schneller die Antwort.</p>
-        <form class="form" id="booking-form" novalidate>
+        <form onsubmit="return false" class="form" id="booking-form" novalidate>
           <div class="form__row">
             <label class="field"><span>Datum</span><input type="date" name="datum" required></label>
             <label class="field"><span>Art der Veranstaltung</span>
@@ -301,7 +301,7 @@
       <div class="list__in">
         <h2 id="h-list" class="h-paper">Auf die Liste.</h2>
         <p class="lead">Erfahre zuerst, wann die Edition deines Landes erscheint. Nur Drop-Nachrichten, keine Rabatte – die gibt es bei Tom Lewi nie.</p>
-        <form class="form form--paper" id="list-form" novalidate>
+        <form onsubmit="return false" class="form form--paper" id="list-form" novalidate>
           <div class="form__row">
             <label class="field field--paper"><span>E-Mail</span><input type="email" name="email" autocomplete="email" required></label>
             <label class="field field--paper"><span>Dein Land</span><select name="land" id="list-country" required></select></label>

@@ -5,9 +5,9 @@ window.WIZ=window.WIZ||{};window.WIZ.fr={
 "nv_online":"Mettre en ligne",
 "nv_cta":"Lancer la transformation",
 "t_eyebrow":"Comment mettre votre site en ligne",
-"t_h1":"En ligne en quelques minutes. Nous vous guidons à chaque clic.",
+"t_h1":"En ligne, étape par étape. Nous vous guidons à chaque clic.",
 "t_sub":"Vous avez votre pack Frontpage Captain finalisé ? Trouvez votre hébergeur ci-dessous — et suivez le guide clic par clic. Aucune compétence technique requise.",
-"t_assure":"L'étape 1, c'est toujours une sauvegarde. Ainsi vous pouvez revenir en arrière à tout moment — zéro risque.",
+"t_assure":"L’étape 1, c’est toujours une sauvegarde. Elle vous permet de restaurer votre ancien site.",
 "fl1a":"Votre pack",
 "fl1b":"Les fichiers finalisés par nos soins",
 "fl2a":"Envoyer",
@@ -62,7 +62,7 @@ window.WIZ=window.WIZ||{};window.WIZ.fr={
 "wp_esc_p":"Un doute sur la version ? Communiquez-nous votre adresse — le Captain la vérifie.",
 "bd_badge":"Soyons honnêtes : ici, « envoyer soi-même » n'est pas possible",
 "bd_h3":"Wix, Jimdo, Squarespace & co.",
-"bd_intro":"Ces créateurs de site vous enferment dans leur propre éditeur. Impossible d'y envoyer un site finalisé sous forme de fichiers — quelle que soit la qualité du guide. C'est le cas partout dans le monde et ce n'est pas une faiblesse de notre côté, mais celle de l'hébergeur.",
+"bd_intro":"Ces créateurs de site ne permettent pas d’envoyer un site terminé sous forme de fichiers.",
 "bd_s1h":"Voie A — Captain sur place (recommandé)",
 "bd_s1p":"Nous mettons votre nouveau site en ligne sur un hébergement adapté et transférons proprement votre domaine.",
 "bd_s2h":"Voie B — changer d'hébergeur",
@@ -79,8 +79,8 @@ window.WIZ=window.WIZ||{};window.WIZ.fr={
 "un_s3h":"Ou demandez-nous",
 "un_s3p":"Envoyez-nous votre adresse web — le Captain reconnaît votre hébergeur et vous indique la voie à suivre.",
 "un_esc_p":"Laissez-nous nous en charger. Le Captain vérifie votre hébergeur et met le site en ligne.",
-"disc":"Ce guide est fourni sans garantie. Les modifications apportées à votre hébergement en production se font sous votre propre responsabilité — merci de toujours effectuer une sauvegarde au préalable. Notre support gratuit concerne votre pack Frontpage Captain, et non votre compte d'hébergement. Les noms d'hébergeurs ne sont donnés qu'à titre indicatif ; aucun partenariat n'est sous-entendu.",
+"disc":"Faites une sauvegarde avant chaque modification. Le guide peut différer de l’affichage actuel de votre hébergeur. Il n’existe aucun partenariat avec les hébergeurs cités.",
 "foot_barrierefrei":"Accessibilité",
-"foot_ki_hinweis":"Transparence : ce site a été conçu et réalisé par CaptainForge avec l'aide de l'IA. Les scènes filmiques, le gardien, l'œil, les boucles de ville et d'autres illustrations sont générées par IA et signalées comme telles (EU AI Act, Art. 50). La fonction de lecture à voix haute utilise une voix IA synthétique (synthèse vocale) et ne lit que le texte de cette page. Aucun contenu IA ne montre une personne réelle."
+"foot_ki_hinweis":"Ce site, les films et les sites d’exemple ont été réalisés avec l’intelligence artificielle. La lecture à voix haute utilise une voix artificielle."
 }
 ;

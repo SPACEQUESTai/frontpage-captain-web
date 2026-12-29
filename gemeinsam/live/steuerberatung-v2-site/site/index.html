@@ -248,7 +248,7 @@
       <h2 class="termin__h">Termin vereinbaren</h2>
       <p class="termin__lead">30 Minuten, kostenfrei, unverbindlich. Wir melden uns innerhalb eines Werktags mit einem Terminvorschlag.</p>
       <p class="termin__sum" data-sum hidden></p>
-      <form class="form" id="terminForm" novalidate>
+      <form onsubmit="return false" class="form" id="terminForm" novalidate>
         <fieldset class="chips"><legend>Ich bin …</legend>
           <label><input type="radio" name="typ" value="Gründer:in"><span>Gründer:in</span></label><label><input type="radio" name="typ" value="Selbstständig"><span>Selbstständig</span></label><label><input type="radio" name="typ" value="Handwerk" checked><span>Handwerk</span></label><label><input type="radio" name="typ" value="Mittelstand"><span>Mittelstand</span></label><label><input type="radio" name="typ" value="Privat"><span>Privat</span></label></fieldset>
         <div class="form__row"><label><span>Name</span><input name="name" autocomplete="name" required></label><label><span>E-Mail</span><input name="email" type="email" autocomplete="email" required></label></div>

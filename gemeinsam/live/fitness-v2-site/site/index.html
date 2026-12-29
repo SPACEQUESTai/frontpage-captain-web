@@ -276,7 +276,7 @@
       <h2 class="termin__h">Termin vereinbaren</h2>
       <p class="termin__lead">Trainiere eine Stunde kostenlos mit uns. Innerhalb von 24 Stunden schlägt dir dein Coach einen Termin vor.</p>
       <p class="termin__sum" data-sum hidden></p>
-      <form class="form" id="terminForm" novalidate>
+      <form onsubmit="return false" class="form" id="terminForm" novalidate>
         <fieldset class="chips"><legend>Was möchtest du ausprobieren?</legend>
           <label><input type="radio" name="kurs" value="Egal – berate mich" checked><span>Berate mich</span></label><label><input type="radio" name="kurs" value="IRON"><span>IRON</span></label><label><input type="radio" name="kurs" value="PULSE"><span>PULSE</span></label><label><input type="radio" name="kurs" value="STRIKE"><span>STRIKE</span></label><label><input type="radio" name="kurs" value="RESET"><span>RESET</span></label></fieldset>
         <div class="form__row"><label><span>Name</span><input name="name" autocomplete="name" required></label><label><span>E-Mail</span><input name="email" type="email" autocomplete="email" required></label></div>

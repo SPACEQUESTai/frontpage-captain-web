@@ -76,7 +76,7 @@
    <p>Jeder Flug umfasst die Aufnahme deiner Rebfläche, eine farbige Übersichtskarte und ein Gespräch über die auffälligen Stellen.</p>
    <button class="underline" data-seek=".64">Messflug ansehen <span aria-hidden="true">↗</span></button>
   </div>
-  <form id="cost">
+  <form onsubmit="return false" id="cost">
    <label for="area">Rebfläche <output id="ha" for="area">8 ha</output></label>
    <input type="range" id="area" min="1" max="45" value="8" step="1">
    <label for="visits">Flüge pro Saison</label>

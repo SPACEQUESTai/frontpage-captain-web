@@ -146,7 +146,7 @@
     </div>
     <div class="panel" role="tabpanel" id="p-krank" aria-labelledby="t-krank" hidden>
       <div class="sick" id="krank"><div><h3>Bis 8:30 Uhr Bescheid geben</h3><p>Am Krank-Telefon <a href="#" data-demo class="big">05961 99 41 21</a> (Anrufbeantworter, rund um die Uhr) oder mit dem Formular.</p><p>Nach Fieber über 38 °C oder Magen-Darm bitte 48 Stunden abwarten. Schnupfen ohne Fieber ist kein Grund zum Zuhausebleiben.</p></div>
-        <form class="form" id="sickForm" novalidate><label class="field"><span>Name des Kindes</span><input name="kind" required autocomplete="off"></label>
+        <form onsubmit="return false" class="form" id="sickForm" novalidate><label class="field"><span>Name des Kindes</span><input name="kind" required autocomplete="off"></label>
           <label class="field"><span>Gruppe</span><select name="gruppe"><option>Pusteblumen</option><option>Kieselsteine</option><option>Weidenkätzchen</option><option>Eisvögel</option><option>Uferläufer</option></select></label>
           <div class="field2"><label class="field"><span>von</span><input type="date" name="von" required></label><label class="field"><span>bis (voraussichtlich)</span><input type="date" name="bis"></label></div>
           <button class="btn btn--ink btn--block" type="submit">Abmeldung vorbereiten</button>
@@ -219,7 +219,7 @@
   <ol class="howto"><li><i>1</i><h3>Kennenlernen</h3><p>Hausführung oder Gespräch – vereinbaren Sie einfach einen Termin.</p></li><li><i>2</i><h3>Anmelden</h3><p>Im Kita-Portal der Stadt bis 31. Januar 2027, uns als Wunsch-Kita angeben.</p></li><li><i>3</i><h3>Zusage</h3><p>Die Stadt verschickt die Zusagen im März. Danach rufen wir Sie an.</p></li><li><i>4</i><h3>Ankommen</h3><p>Aufnahmegespräch im Juni, Eingewöhnung ab August – zeitversetzt.</p></li></ol>
   <div class="apply__grid">
     <dl class="cost"><div><dt>Kindergarten ab 3 Jahren</dt><dd><b>beitragsfrei</b> bis 8 Stunden am Tag</dd></div><div><dt>Krippe unter 3 Jahren</dt><dd>einkommensabhängig nach Satzung der Stadt</dd></div><div><dt>Mittagessen</dt><dd>60 € im Monat pauschal</dd></div><div><dt>Randzeit vor 8 / nach 16 Uhr</dt><dd>je halbe Stunde nach Satzung</dd></div><p class="fine">Fiktive Demo-Angaben. Verbindlich ist immer die aktuelle Satzung der Stadt.</p></dl>
-    <form class="form card" id="placeForm" novalidate>
+    <form onsubmit="return false" class="form card" id="placeForm" novalidate>
       <h3>Unverbindliche Platzanfrage</h3>
       <div class="field2"><label class="field"><span>Vorname des Kindes</span><input name="kind" required autocomplete="off"></label><label class="field"><span>Geburtsdatum</span><input type="date" name="geb" required></label></div>
       <div class="field2"><label class="field"><span>Gewünschter Beginn</span><select name="beginn"><option>August 2027</option><option>So bald wie möglich</option><option>Januar 2028</option><option>August 2028</option></select></label><label class="field"><span>Betreuung</span><select name="zeit"><option>bis 13 Uhr</option><option>bis 14:30 Uhr</option><option selected>bis 16:30 Uhr</option></select></label></div>
@@ -237,7 +237,7 @@
     <p class="sec__lead">Kommen Sie vorbei, gern mit Ihrem Kind. Marlene oder Aylin zeigen Ihnen das Haus und den Garten und beantworten alle Fragen – ohne Eile, ohne Verpflichtung.</p>
     <ul class="book__facts"><li><b>Hausführung</b>dienstags &amp; donnerstags, 15:00 oder 15:45 Uhr · ca. 45 Minuten</li><li><b>Tag der offenen Tür</b>Samstag, 16. Januar 2027, 10–13 Uhr</li><li><b>Lieber telefonieren?</b><a href="#" data-demo>05961 99 41 20</a> · Mo–Fr 8–12 Uhr</li></ul>
   </div>
-  <form class="form card" id="terminForm" novalidate>
+  <form onsubmit="return false" class="form card" id="terminForm" novalidate>
     <p class="form__sum" data-sum hidden></p>
     <fieldset class="chips"><legend>Was möchten Sie?</legend><label><input type="radio" name="thema" value="Hausführung" checked><span>Hausführung</span></label><label><input type="radio" name="thema" value="Kennenlerngespräch"><span>Kennenlerngespräch</span></label><label><input type="radio" name="thema" value="Tag der offenen Tür"><span>Tag der offenen Tür</span></label></fieldset>
     <div class="field2"><label class="field"><span>Wunschtermin (Di oder Do)</span><input type="date" name="datum" required></label><label class="field"><span>Uhrzeit</span><select name="zeit"><option>15:00</option><option>15:45</option></select></label></div>

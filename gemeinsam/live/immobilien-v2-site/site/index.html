@@ -401,7 +401,7 @@
       </ul>
       <p class="muted small">Demo-Website: Das Formular sendet keine Daten.</p>
     </div>
-    <form class="form" id="leadForm" novalidate>
+    <form onsubmit="return false" class="form" id="leadForm" novalidate>
       <div class="seg" role="tablist" aria-label="Anliegen">
         <button type="button" role="tab" aria-selected="true" class="on" data-mode="bewertung">Bewertungstermin</button>
         <button type="button" role="tab" aria-selected="false" data-mode="expose">Exposé anfordern</button>

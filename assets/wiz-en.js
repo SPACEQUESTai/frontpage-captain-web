@@ -5,9 +5,9 @@ window.WIZ=window.WIZ||{};window.WIZ.en={
 "nv_online":"Go live",
 "nv_cta":"Start your transformation",
 "t_eyebrow":"How to put your site online",
-"t_h1":"Live in minutes. We'll walk you through every click.",
+"t_h1":"Online step by step. We’ll walk you through every click.",
 "t_sub":"Got your finished Frontpage Captain package? Find your hosting provider below — and follow the click-by-click guide. No tech degree required.",
-"t_assure":"Step 1 is always a backup. That way you can roll back anytime — zero risk.",
+"t_assure":"Step 1 is always a backup. It lets you restore your old site.",
 "fl1a":"Your package",
 "fl1b":"The finished files from us",
 "fl2a":"Upload",
@@ -62,7 +62,7 @@ window.WIZ=window.WIZ||{};window.WIZ.en={
 "wp_esc_p":"Not sure which version? Send us your address — the Captain will check it.",
 "bd_badge":"Honestly: “upload it yourself” isn't possible here",
 "bd_h3":"Wix, Squarespace, GoDaddy Builder & co.",
-"bd_intro":"These site builders lock you into their own editor. You can't upload a finished site there as files — no matter how good the guide would be. This is true worldwide and isn't a shortcoming on our end, but the provider's.",
+"bd_intro":"These site builders don’t let you upload a finished website as a file package.",
 "bd_s1h":"Path A — Captain on site (recommended)",
 "bd_s1p":"We take your new site live on suitable hosting and move your domain over cleanly.",
 "bd_s2h":"Path B — switch providers",
@@ -79,8 +79,8 @@ window.WIZ=window.WIZ||{};window.WIZ.en={
 "un_s3h":"Or just ask us",
 "un_s3p":"Send us your web address — the Captain will recognize your provider and tell you the route.",
 "un_esc_p":"Let us take it off your hands. The Captain checks your provider and takes it live.",
-"disc":"This guide is provided without warranty. Changes to your live hosting are at your own risk — please always make a backup first. Our free support covers your Frontpage Captain package, not your hosting account. Provider names are for orientation only; no partnership is implied.",
+"disc":"Please make a backup before every change. The guide may differ from what your provider currently shows. There is no partnership with the providers named here.",
 "foot_barrierefrei":"Accessibility",
-"foot_ki_hinweis":"Transparency: This website was designed and built by CaptainForge with AI support. The film scenes, the guardian, the eye, the city loops and other illustrations are AI-generated and labelled as such (EU AI Act, Art. 50). The read-aloud feature uses a synthetic AI voice (text-to-speech) and reads only the text of this page. No AI content shows a real person."
+"foot_ki_hinweis":"This website, the films and the sample sites were made with artificial intelligence. The read-aloud feature uses an artificial voice."
 }
 ;

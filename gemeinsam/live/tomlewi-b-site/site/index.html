@@ -227,7 +227,7 @@
     <h2 id="h-kontakt" class="h2-gal">Zwei Türen, ein Name</h2>
     <p>Messedemo · Beide Formulare prüfen deine Eingaben direkt im Browser. Es wird nichts verschickt.</p>
     <div class="kontakt__grid">
-      <form class="form form--nacht" id="booking" novalidate>
+      <form onsubmit="return false" class="form form--nacht" id="booking" novalidate>
         <h3 class="h3-nacht">Booking anfragen</h3>
         <label>Name<input name="name" autocomplete="name" required></label>
         <label>E-Mail<input name="email" type="email" autocomplete="email" required></label>
@@ -236,7 +236,7 @@
         <button class="btn btn--amber ba" type="submit">Booking anfragen<span class="ba__arr" aria-hidden="true"></span></button>
         <p class="form__status" role="status"></p>
       </form>
-      <form class="form form--gal" id="liste" novalidate>
+      <form onsubmit="return false" class="form form--gal" id="liste" novalidate>
         <h3 class="h3-gal">Auf die Liste</h3>
         <p>Erfahre zuerst, wann die Edition deines Landes erscheint.</p>
         <label>E-Mail<input name="email" type="email" autocomplete="email" required></label>

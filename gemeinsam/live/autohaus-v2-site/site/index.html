@@ -241,7 +241,7 @@
       <h2 class="termin__h">Termin vereinbaren</h2>
       <p class="termin__lead">Probefahrt, Beratung oder Werkstatt – wählen Sie Ihren Wunschtermin. Wir bestätigen innerhalb von zwei Stunden während der Öffnungszeiten.</p>
       <p class="termin__sum" data-sum hidden></p>
-      <form class="form" id="terminForm" novalidate>
+      <form onsubmit="return false" class="form" id="terminForm" novalidate>
         <fieldset class="chips"><legend>Ihr Anliegen</legend>
           <label><input type="radio" name="anliegen" value="Probefahrt" checked><span>Probefahrt</span></label><label><input type="radio" name="anliegen" value="Beratung"><span>Beratung</span></label><label><input type="radio" name="anliegen" value="Inzahlungnahme"><span>Inzahlungnahme</span></label><label><input type="radio" name="anliegen" value="Werkstatt"><span>Werkstatt</span></label><label><input type="radio" name="anliegen" value="Räder &amp; Reifen"><span>Räder &amp; Reifen</span></label></fieldset>
         <div class="form__row"><label><span>Name</span><input name="name" autocomplete="name" required></label><label><span>E-Mail</span><input name="email" type="email" autocomplete="email" required></label></div>

@@ -346,7 +346,7 @@
       <ol class="book__steps" aria-label="Schritte"><li class="is-on">Anlass</li><li>Datum</li><li>Uhrzeit</li><li>Angaben</li></ol>
       <button class="book__x" type="button" data-close aria-label="Fenster schließen">✕</button>
     </header>
-    <form class="book__body" id="bookForm" novalidate>
+    <form onsubmit="return false" class="book__body" id="bookForm" novalidate>
       <fieldset class="step is-on" data-step="0"><legend class="book__q">Wie möchten Sie uns kennenlernen?</legend>
         <div class="choices" id="types"></div>
       </fieldset>

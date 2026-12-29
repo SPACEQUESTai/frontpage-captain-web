@@ -169,7 +169,7 @@
 <section class="book" id="probe" aria-labelledby="bo-h">
   <div class="book__in">
     <div class="book__txt"><h2 id="bo-h" data-rv-lines>Probetraining vereinbaren</h2><p data-rv>Kostenlos, zweimal pro Person. Ausrüstung liegt bereit, sag uns nur Schuhgröße und Größe. In dieser Demo wird nichts gesendet, du bekommst nur einen Kalendereintrag.</p></div>
-    <form class="form book__form" id="termin-form" novalidate>
+    <form onsubmit="return false" class="form book__form" id="termin-form" novalidate>
       <label class="field"><span>Team</span><select name="art" data-team-select><option>Laufschule U7</option><option>U9</option><option>U11</option><option>U13</option><option>U15</option><option>U17</option><option>U20</option><option>Herren, Landesliga</option><option>Grubenwölfinnen (Damen)</option><option>Grubenhunde (Hobby)</option></select></label>
       <div class="form__row"><label class="field"><span>Datum</span><input type="date" name="datum" required></label><label class="field"><span>Schuhgröße</span><input type="number" name="schuh" min="24" max="50" inputmode="numeric" placeholder="z. B. 32"></label></div>
       <div class="form__row"><label class="field"><span>Name</span><input type="text" name="name" autocomplete="name" required></label><label class="field"><span>E-Mail oder Telefon</span><input type="text" name="kontakt" autocomplete="email" required></label></div>

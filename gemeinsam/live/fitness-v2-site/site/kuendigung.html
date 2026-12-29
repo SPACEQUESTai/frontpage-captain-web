@@ -29,7 +29,7 @@
   <p class="note">Hinweis: Die FERRUM Athletic Club GmbH ist ein <b>fiktives Unternehmen</b>. Alle Angaben (Adressen, Registernummer, USt-IdNr., Telefonnummern, Personen) sind erfundene Platzhalter für eine Demo-Website. Die Texte sind realistische Muster, ersetzen aber keine Rechtsberatung.</p>
 
 <p>Hier kannst du deine Mitgliedschaft, 10er-Karte oder dein Personal-Training-Paket online kündigen – ohne Login, ohne Anruf. Du erhältst sofort eine Eingangsbestätigung per E-Mail.</p>
-<form class="form" id="cancelForm" novalidate>
+<form onsubmit="return false" class="form" id="cancelForm" novalidate>
   <fieldset class="chips"><legend>Art der Kündigung</legend><label><input type="radio" name="art" value="ordentlich" checked><span>Ordentliche Kündigung</span></label><label><input type="radio" name="art" value="ausserordentlich"><span>Außerordentliche Kündigung</span></label></fieldset>
   <div class="form__row"><label>Vor- und Nachname<input name="name" required autocomplete="name"></label><label>Geburtsdatum <small>(zur Zuordnung)</small><input name="geb" type="date"></label></div>
   <div class="form__row"><label>Mitgliedsnummer <small>(falls zur Hand)</small><input name="nr" inputmode="numeric"></label>

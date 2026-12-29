@@ -446,7 +446,7 @@ var Vorlesen = (function () {
   function stimmeWaehlen() {
     if (!syn || !syn.getVoices) { return null; }
     var l = sprache(), v = [], i;
-    try { v = syn.getVoices() || []; } catch (e) { return null; }
+    try { v = (syn.getVoices() || []).filter(function (x) { return x.localService === true; }); } catch (e) { return null; }
     for (i = 0; i < v.length; i++) { if (v[i].lang && v[i].lang.toLowerCase().indexOf(l + "-") === 0) { return v[i]; } }
     for (i = 0; i < v.length; i++) { if (v[i].lang && v[i].lang.slice(0, 2).toLowerCase() === l) { return v[i]; } }
     return null;

@@ -148,7 +148,7 @@
 <section class="book light tiles" id="probe" aria-labelledby="bo-h">
   <div class="book__in">
     <div class="book__txt"><p class="lane-no" aria-hidden="true">8</p><h2 id="bo-h" data-rv-lines>Probetraining vereinbaren</h2><p data-rv>Kostenlos, einmal pro Person. Für Kinder kommt ein Elternteil mit an den Beckenrand. In dieser Demo wird nichts gesendet, du bekommst nur einen Kalendereintrag.</p></div>
-    <form class="form book__form" id="termin-form" novalidate>
+    <form onsubmit="return false" class="form book__form" id="termin-form" novalidate>
       <label class="field"><span>Kurs</span><select name="art" data-kurs-select><option>Wassergewöhnung</option><option>Seepferdchen</option><option>Bronze</option><option>Silber</option><option>Gold</option><option>Jugend-Wettkampfgruppe</option><option>Kraulen für Erwachsene</option><option>Masters</option><option>Aquafitness</option></select></label>
       <div class="form__row"><label class="field"><span>Datum</span><input type="date" name="datum" required></label><label class="field"><span>Alter der Person</span><input type="number" name="alter" min="3" max="99" inputmode="numeric" placeholder="z. B. 6"></label></div>
       <div class="form__row"><label class="field"><span>Name</span><input type="text" name="name" autocomplete="name" required></label><label class="field"><span>E-Mail oder Telefon</span><input type="text" name="kontakt" autocomplete="email" required></label></div>

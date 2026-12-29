@@ -5,9 +5,9 @@ window.WIZ=window.WIZ||{};window.WIZ.nl={
   "nv_online": "Online gaan",
   "nv_cta": "Transformatie starten",
   "t_eyebrow": "Zo zet je je site online",
-  "t_h1": "Binnen enkele minuten live. Wij laten je elke klik zien.",
+  "t_h1": "Stap voor stap online. Wij laten je elke klik zien.",
   "t_sub": "Heb je je kant-en-klare Frontpage-Captain-pakket? Zoek hieronder je hostingprovider — en volg de klik-handleiding. Geen technische opleiding nodig.",
-  "t_assure": "Stap 1 is altijd: een back-up. Zo kun je altijd terug — nul risico.",
+  "t_assure": "Stap 1 is altijd een back-up. Daarmee kun je je oude site herstellen.",
   "fl1a": "Jouw pakket",
   "fl1b": "De kant-en-klare bestanden van ons",
   "fl2a": "Uploaden",
@@ -62,7 +62,7 @@ window.WIZ=window.WIZ||{};window.WIZ.nl={
   "wp_esc_p": "Twijfel je welke variant? Geef ons je adres door — de Captain controleert het.",
   "bd_badge": "Eerlijk: hier werkt „zelf uploaden“ niet",
   "bd_h3": "Wix, Jimdo, Squarespace & co.",
-  "bd_intro": "Deze websitebouwers sluiten je op in hun eigen editor. Een kant-en-klare site kun je daar niet als bestand uploaden — hoe goed de handleiding ook zou zijn. Dat geldt wereldwijd en is geen tekortkoming van ons, maar van de provider.",
+  "bd_intro": "Bij deze websitebouwers kun je een kant-en-klare website niet als bestandspakket uploaden.",
   "bd_s1h": "Weg A — Captain op locatie (aanbevolen)",
   "bd_s1p": "Wij zetten je nieuwe site live op een passende hosting en verhuizen je domein netjes mee.",
   "bd_s2h": "Weg B — van provider wisselen",
@@ -79,8 +79,8 @@ window.WIZ=window.WIZ||{};window.WIZ.nl={
   "un_s3h": "Of vraag het ons",
   "un_s3p": "Stuur ons je webadres — de Captain herkent je provider en zegt je de weg.",
   "un_esc_p": "Laat het ons uit handen nemen. De Captain controleert je provider en zet alles live.",
-  "disc": "Deze handleiding zonder garantie. Wijzigingen aan je live-hosting op eigen verantwoordelijkheid — maak altijd eerst een back-up. Onze gratis support heeft betrekking op je Frontpage-Captain-pakket, niet op je hostingaccount. Providernamen dienen alleen ter oriëntatie; er bestaat geen partnerschap.",
+  "disc": "Maak vóór elke wijziging een back-up. De handleiding kan afwijken van wat je provider nu laat zien. Er is geen partnerschap met de genoemde providers.",
   "foot_barrierefrei": "Toegankelijkheid",
-  "foot_ki_hinweis": "Transparantie: deze website is door CaptainForge met AI-ondersteuning ontworpen en gebouwd. De filmscènes, de Wachter, het oog, de stad-loops en andere illustraties zijn AI-gegenereerd en als zodanig gekenmerkt (EU AI Act, Art. 50). De voorleesfunctie gebruikt een synthetische AI-stem (tekst-naar-spraak) en leest uitsluitend de tekst van deze pagina voor. Geen enkele AI-inhoud toont een echte persoon."
+  "foot_ki_hinweis": "Deze website, de films en de voorbeeldsites zijn met kunstmatige intelligentie gemaakt. De voorleesfunctie gebruikt een kunstmatige stem."
 }
 ;

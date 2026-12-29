@@ -199,7 +199,7 @@
       <h2 id="bestell-h">Ihr Brot liegt mit Namen bereit.</h2>
       <p class="sec__lead">Bis 20 Uhr bestellen, am nächsten Tag abholen. Bezahlt wird an der Theke. Lieber anrufen? <a href="#" data-demo>0761 123 456 78</a></p>
     </div>
-    <form class="bform" data-bform novalidate>
+    <form onsubmit="return false" class="bform" data-bform novalidate>
       <fieldset class="bform__set"><legend>Was soll bereitliegen?</legend>
         <div class="bestell__row" data-row="landbrot"><span class="bestell__n">Landbrot hell <small>1000 g · 6,40 €</small></span><span class="step"><button type="button" data-dec="landbrot" aria-label="Landbrot hell weniger">−</button><output data-qty="landbrot" aria-live="polite">0</output><button type="button" data-inc="landbrot" aria-label="Landbrot hell mehr">+</button></span></div>
         <div class="bestell__row" data-row="roggen"><span class="bestell__n">Roggen-Sauerteig <small>1000 g · 6,10 €</small></span><span class="step"><button type="button" data-dec="roggen" aria-label="Roggen-Sauerteig weniger">−</button><output data-qty="roggen" aria-live="polite">0</output><button type="button" data-inc="roggen" aria-label="Roggen-Sauerteig mehr">+</button></span></div>

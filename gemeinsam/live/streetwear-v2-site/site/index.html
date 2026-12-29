@@ -139,7 +139,7 @@
       <div class="countdown" data-countdown aria-live="off">
         <div><b data-cd="d">0</b><span>Tage</span></div><div><b data-cd="h">00</b><span>Stunden</span></div><div><b data-cd="m">00</b><span>Minuten</span></div><div><b data-cd="s">00</b><span>Sekunden</span></div>
       </div>
-      <form class="waitlist" data-demo-form="waitlist" novalidate>
+      <form onsubmit="return false" class="waitlist" data-demo-form="waitlist" novalidate>
         <label for="wl-mail" class="label">Auf die Liste (Demo – es wird nichts gespeichert)</label>
         <div class="waitlist__row"><input id="wl-mail" type="email" placeholder="deine@mail.de" autocomplete="email" required><button class="btn btn--ink" type="submit">Eintragen</button></div>
         <p class="waitlist__ok" hidden>Du stehst drauf. (Nicht wirklich – das ist eine Demo-Seite. Kein Versand, keine Speicherung.)</p>
@@ -306,7 +306,7 @@
         <div><dt>Kontakt</dt><dd><a href="#" data-demo>0621 0000 000</a><br><a href="#" data-demo>hallo@laerm-studio.example</a></dd></div>
       </dl>
     </div>
-    <form class="booking" id="booking" data-demo-form="booking" novalidate>
+    <form onsubmit="return false" class="booking" id="booking" data-demo-form="booking" novalidate>
       <p class="booking__step">Schritt 1 · Worum geht’s?</p>
       <div class="booking__types" role="radiogroup" aria-label="Anlass">
         <label><input type="radio" name="typ" value="fit" checked><span><b>Fit-Session</b><small>30 Min · kostenlos</small></span></label>
@@ -438,7 +438,7 @@
   <div class="kasse__bar"><button class="pdp__back" type="button" data-k-close>← Zum Korb</button><span class="pdp__brand">LÄRM<sup>®</sup> Kasse</span><span class="kasse__demo">Demo · ohne Zahlung</span></div>
   <div class="kasse__scroll">
     <div class="kasse__grid">
-      <form class="kasse__form" novalidate data-k-form>
+      <form onsubmit="return false" class="kasse__form" novalidate data-k-form>
         <h1 id="k-h" class="kasse__h">Kasse</h1>
         <ol class="kasse__steps" aria-label="Schritte"><li class="is-on" data-k-dot="0">Adresse</li><li data-k-dot="1">Versand</li><li data-k-dot="2">Zahlung</li><li data-k-dot="3">Prüfen</li></ol>
         <fieldset class="kstep is-on" data-k-step="0"><legend>Wohin soll’s gehen?</legend>

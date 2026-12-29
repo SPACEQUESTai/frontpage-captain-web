@@ -217,7 +217,7 @@
       <h2 class="termin__h">Termin vereinbaren</h2>
       <p class="termin__lead">Wählen Sie Rechtsgebiet, Gesprächsform und Wunschtermin. Wir bestätigen am selben Werktag – vorher prüfen wir mögliche Interessenkonflikte.</p>
       <p class="termin__sum" data-sum hidden></p>
-      <form class="form" id="terminForm" novalidate>
+      <form onsubmit="return false" class="form" id="terminForm" novalidate>
         <fieldset class="chips"><legend>Gesprächsform</legend>
           <label><input type="radio" name="format" value="In der Kanzlei" checked><span>In der Kanzlei</span></label><label><input type="radio" name="format" value="Video"><span>Video</span></label><label><input type="radio" name="format" value="Telefon"><span>Telefon</span></label></fieldset>
         <div class="form__row"><label><span>Name</span><input name="name" autocomplete="name" required></label><label><span>E-Mail</span><input name="email" type="email" autocomplete="email" required></label></div>
