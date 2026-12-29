@@ -1,0 +1,18 @@
+#hero .hero__title{color:#141437;letter-spacing:-.041em;line-height:1.05}
+#hero .hero__sub{letter-spacing:.101em;color:#3e3a65}
+#hero .hero__lead{color:#202143;line-height:1.44}
+#hero .hero__body .btn--primary{background:#352cb5;color:white}
+#hero .hero__body .btn--primary:hover{background:#231c90}
+#hero .hero__wordmark{filter:drop-shadow(0 1px 0 #ffffffc4) drop-shadow(0 5px 13px #38366512)}
+@media(min-width:1000px){
+ #hero .hero__title{font-size:clamp(2rem,3.3vw,3.5rem)!important}
+ #hero .hero__lead{border-left:2px solid #a43578;padding-left:1.1em}
+ #hero .hero__brand{background:linear-gradient(180deg,#efeff7ae 48%,transparent)}
+ #hero .hero__sub{font-weight:550}
+}
+@media(max-width:640px) and (orientation:portrait){
+ #hero .hero__body{background:linear-gradient(180deg,transparent 0,#eeeff5da 10%,#eeeff5ee 68%,transparent)}
+ #hero .hero__title{line-height:1.08;letter-spacing:-.023em;text-wrap:balance}
+}
+
+@media(min-width:761px) and (max-width:950px){#hero .hero__body{background:radial-gradient(closest-side,#f6f7fbfa 62%,transparent);padding:24px 12px}}

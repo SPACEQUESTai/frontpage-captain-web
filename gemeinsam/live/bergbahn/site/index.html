@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Grat 2180 · Panoramabahn am Hohen Kamm</title><meta name="theme-color" content="#153338"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="assets/alpin.css"><script defer src="assets/site.js"></script><link rel="stylesheet" href="assets/scope.css">
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+ <symbol id="mark" viewBox="0 0 60 41"><path fill="currentColor" d="M1 39 22 5l6 10-15 24zm17 0L42 0l6 10-18 29zm18 0 14-22 9 22z"/></symbol>
+ <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" fill="none" stroke-width="2"/></symbol>
+</svg>
+<header>
+ <a href="#fahrt" class="brand"><svg><use href="#mark"/></svg>Grat 2180</a>
+ <nav id="nav"><a href="#fahrt">Die Bergfahrt</a><a href="#wege">Oben am Grat</a><a href="#plan">Fahrplan</a></nav>
+ <div class="tools"><button class="buy" data-open="ticket">Tickets <svg><use href="#out"/></svg></button><button id="menu" aria-label="Menü" aria-expanded="false" aria-controls="nav"><i></i><i></i></button></div>
+</header>
+<main>
+<section class="reel" id="fahrt">
+ <div class="screen">
+  <img class="still" alt="" src="assets/wide0-0.jpg"><canvas aria-hidden="true"></canvas>
+  <div class="shade"></div>
+  <div class="intro">
+   <p class="label">Panoramabahn &nbsp; / &nbsp; Hoher Kamm</p><h1>Die Welt<br>von oben<span>.</span></h1>
+   <p>Vom letzten Waldstück bis zum Grat.<br>Begleite Kabine 07 auf ihrer Bergfahrt.</p>
+   <a class="explore" href="#wege">Wanderwege entdecken <svg><use href="#out"/></svg></a>
+  </div>
+  <div class="way" data-when=".224"><p class="label">01 &nbsp; Die Waldgrenze</p><h2>Über den Wipfeln.</h2></div>
+  <div class="way" data-when=".386"><p class="label">02 &nbsp; Die freie Spannweite</p><h2>Ein Tal zu Füßen.</h2></div>
+  <div class="way" data-when=".552"><p class="label">03 &nbsp; Begegnung am Seil</p><h2>Gruß ins Tal.</h2></div>
+  <div class="way" data-when=".818"><p class="label">04 &nbsp; Anflug auf den Grat</p><h2>Der Kamm ist nah.</h2></div>
+  <div class="way" data-when="1"><p class="label">05 &nbsp; Bergstation</p><h2>Aussteigen.</h2></div>
+  <div class="rail"><button id="play">Fahrt starten</button><div class="beats"><button data-beat="prev" aria-label="Vorige Szene"><svg viewBox="0 0 24 24"><path d="M17 5l-8 7 8 7"/></svg></button><button data-beat="next" aria-label="Nächste Szene"><svg viewBox="0 0 24 24"><path d="M8 5l8 7-8 7"/></svg></button></div><input id="seek" aria-label="Position der Gondel" type="range" min="0" max="10000" value="0" step="1"><span id="height">1818 m</span><button id="mode">Abendfahrt</button></div>
+ </div>
+</section>
+<section class="routes" id="wege">
+ <div class="cap"><h2>Drei Wege<span>.</span><br>Ein Ausgangspunkt.</h2><p>Die Glastür geht auf, die Luft wird kühl. Von der Terrasse vor der Bergstation aus siehst du schon die ersten Wegweiser.</p></div>
+ <div class="trail">
+  <div class="map"><svg id="relief" viewBox="0 0 620 540" role="img" aria-label="Schematische Wegeskizze an der Bergstation"></svg><small>Wegeskizze · Modellregion</small></div>
+  <div class="walk"><p class="label">Ab Bergstation &nbsp; / &nbsp; 2.180 m</p>
+  <div class="paths"><button data-walk="0">Kanzelblick</button><button data-walk="1">Almweg</button><button data-walk="2">Gratrunde</button></div>
+  <figure class="trail-shot"><img src="assets/summit.jpg" id="routeView" loading="lazy" alt="Schmaler Grat im Abendlicht"></figure><div aria-live="polite"><h3 id="trailName">Kanzelblick</h3><p id="desc"></p><dl><div><dt>Strecke</dt><dd id="distance"></dd></div><div><dt>Gehzeit</dt><dd id="duration"></dd></div><div><dt>Anstieg</dt><dd id="up"></dd></div></dl></div>
+  <button class="buy" data-open="ticket">Berg- und Talfahrt <svg><use href="#out"/></svg></button>
+  </div>
+ </div>
+</section>
+<section id="plan"><div><p class="label">Sommersaison &nbsp; / &nbsp; Juni bis Oktober</p><h2>Früh hinauf.<br>Spät ins Tal<span>.</span></h2>
+<p>Die Kabinen fahren im Viertelstundentakt. Für deine Runde oben kannst du dir bis zur letzten Talfahrt Zeit nehmen.</p><button class="switch" data-seek=".5">Zur Mitte der Bergfahrt ↗</button></div>
+ <div class="times"><dl><div><dt>Erste Bergfahrt</dt><dd>08.00</dd></div><div><dt>Letzte Bergfahrt</dt><dd>16.30</dd></div><div><dt>Letzte Talfahrt</dt><dd>18.00</dd></div></dl><button class="buy" data-open="ticket">Fahrkarte planen <svg><use href="#out"/></svg></button></div>
+</section>
+</main>
+<footer><a href="#fahrt" class="end"><svg><use href="#mark"/></svg>Grat 2180<svg><use href="#out"/></svg></a>
+ <div class="credits"><span>Panoramabahn am Hohen Kamm</span><span>CaptainForge · KI-gestützte Demo</span><button data-open="about">Über die Demo</button></div>
+</footer>
+<dialog id="ticket"><div><button data-close class="close" aria-label="Schließen">×</button><span class="label">Grat 2180 &nbsp; / &nbsp; Tageskarte</span>
+ <form id="selection"><h3>Deine Bergfahrt.</h3>
+ <label>Erwachsene · je 32 €<select id="adults"></select></label><label>Kinder · je 16 €<select id="kids"></select></label><label>Bergfahrt<select id="time"></select></label>
+ <div id="sum" role="status"></div><button class="buy">Vorschau zeigen <svg><use href="#out"/></svg></button>
+ </form><div id="preview" hidden><h3>Hin und zurück.</h3><div id="details"></div><button id="edit" class="buy">Auswahl ändern</button></div>
+ <small>Fiktive Fahrkarte · Nur zur Ansicht. Es wird nichts gebucht.</small></div>
+</dialog>
+<dialog id="about"><div><button data-close class="close" aria-label="Schließen">×</button><h3>Grat 2180.</h3><p>Eine fiktive Panoramabahn aus der Messekollektion von CaptainForge. Die Region, Fahrten, Wege und Preise sind frei erfunden. Die Skizze dient ausschließlich der Illustration.</p><p>Alle Angaben bleiben in dieser Ansicht. Es werden keine Daten übertragen.</p></div></dialog>
+</body></html>

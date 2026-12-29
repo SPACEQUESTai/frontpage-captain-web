@@ -1,0 +1,26 @@
+/* Premium-Pass 13.12. – ACHSE */
+@media (max-width:640px){
+  .section{padding-top:76px!important;padding-bottom:76px!important}
+  .rooms.section{padding-top:0!important}
+  .stage{height:380vh}
+  /* Leistungen: als ruhige Wisch-Reihe nebeneinander */
+  .svc__list{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:4px 20px 14px;scroll-padding:0 20px;scrollbar-width:thin}
+  .svc__list > .svc{flex:0 0 82%;scroll-snap-align:start}
+  .pp-swipe{font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin:6px 0 0;display:flex;gap:8px;align-items:center}
+  .pp-swipe::after{content:"";flex:0 0 36px;height:1px;background:currentColor}
+  /* Kasse/Privat: nur die gewählte Spalte */
+  .pay-explain.pp-tabs .pay-explain__col:not(.is-on){display:none!important}
+  /* Gründer & Geschichten: Bilder flacher */
+  .founder img,.founders .founder figure img{aspect-ratio:4/3!important;height:auto!important;object-fit:cover;object-position:50% 25%}
+  .story__img img{aspect-ratio:16/10!important;height:auto!important;object-fit:cover}
+}
+@media (min-width:641px){ .pp-swipe{display:none} }
+@media (max-width:640px){
+  .svc__list > .svc{padding-left:22px!important;padding-right:22px!important}
+  .founder__img{width:66%!important;max-width:260px;margin-left:auto!important;margin-right:auto!important}
+  .founders__grid{gap:48px!important}
+}
+.member a.link,.member .link{min-height:44px;display:inline-flex;align-items:center}
+@media (max-width:380px){ .nav__cta{font-size:15px!important;padding-left:12px!important;padding-right:12px!important;white-space:nowrap} .nav__links{gap:6px!important} }
+.member a.link,.career a{min-height:44px!important;display:inline-flex!important;align-items:center!important;padding-top:0!important;padding-bottom:0!important}
+@media (max-width:340px){ .nav__cta{font-size:14px!important;padding-left:10px!important;padding-right:10px!important} .nav__brand small,.nav__sub{display:none!important} }

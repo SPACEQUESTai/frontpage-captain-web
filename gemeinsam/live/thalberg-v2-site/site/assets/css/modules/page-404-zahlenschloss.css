@@ -1,0 +1,10 @@
+/* page-404-zahlenschloss v1 */
+.zs4__board{position:relative;border-radius:22px;overflow:hidden;background:#a9adae;aspect-ratio:1/1;width:100%;max-width:560px;margin-inline:auto;touch-action:none;cursor:grab;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.zs4__board:active{cursor:grabbing}
+.zs4__board:focus-visible{outline:3px solid var(--zs4-focus,#2a2825);outline-offset:4px}
+.zs4__board canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.zs4__hud{display:flex;gap:18px;flex-wrap:wrap;font:600 14px/1.4 var(--f-b,system-ui);letter-spacing:.08em;text-transform:uppercase;margin:16px 0 10px}
+.zs4__hud b{font-variant-numeric:tabular-nums;letter-spacing:0;text-transform:none;font-size:17px;margin-left:6px}
+.zs4__ctrl,.zs4__more{display:flex;gap:8px;flex-wrap:wrap}
+.zs4__ctrl .btn,.zs4__more .btn{min-height:48px;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.zs4__status{min-height:1.5em;margin:12px 0;font-size:17px;line-height:1.5}

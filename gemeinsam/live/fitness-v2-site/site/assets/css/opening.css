@@ -1,0 +1,17 @@
+/* fitness-v2 | opening */
+#top .hero__wordmark .wm{-webkit-text-stroke:clamp(1.3px,.14vw,2.4px) #fcfaf2;paint-order:stroke fill}
+#top .hero__title .line:first-child{color:#ffa370}
+#top .hero__frame img{filter:grayscale(1) contrast(1.15)}
+#top .hero__lead{color:#f4efe6}
+#top .hero__body{filter:drop-shadow(0 1px 5px #12100ecc)}
+@media(max-width:640px){#top .hero__body{padding-bottom:20px}}
+@supports (animation-timeline: scroll(root block)) {
+ @media (prefers-reduced-motion:no-preference) {
+  @keyframes opening-0 { from{scale:1;translate:0 0}to{scale:1.135;translate:4% 0%} }
+  .opening-live #top .hero__frame img {animation:opening-0 auto linear both;animation-timeline:scroll(root block);animation-range:0px 90svh}
+  @keyframes opening-1 { from{translate:0 0}to{translate:0 -9svh} }
+  .opening-live #top .hero__brand {animation:opening-1 auto linear both;animation-timeline:scroll(root block);animation-range:0px 66svh}
+  @keyframes opening-2 { from{translate:0 0}to{translate:0 -14px} }
+  .opening-live #top .hero__title .line:first-child {animation:opening-2 auto linear both;animation-timeline:scroll(root block);animation-range:0px 85svh}
+ }
+}

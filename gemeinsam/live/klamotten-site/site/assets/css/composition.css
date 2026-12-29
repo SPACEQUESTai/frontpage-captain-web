@@ -1,0 +1,23 @@
+/* Each local background ends at its own section's edge. */
+[data-ground]{isolation:isolate}
+[data-ground="static"]{position:relative}
+[data-ground]>.cf-depth{position:absolute!important;inset:0!important;overflow:hidden!important;overflow:clip!important;width:auto!important;height:auto!important;display:block!important;z-index:-1!important;pointer-events:none!important;contain:strict!important;user-select:none;isolation:isolate;box-sizing:border-box;margin:0!important;padding:0!important;border:none!important;background:transparent!important;filter:none!important;transform:none!important}
+[data-ground]>.cf-depth>.cf-depth-art{display:block!important;position:absolute!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:none!important;border-radius:0!important;pointer-events:none!important;box-shadow:none!important;background:transparent!important;opacity:1!important;transition:none!important;transform-origin:center}
+html.rm [data-ground]>.cf-depth,[data-ground]>.cf-depth[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce),print{[data-ground]>.cf-depth{display:none!important}}
+
+
+
+@media(max-width:462px){
+ body .haken{grid-template-columns:auto 1fr auto;gap:4px;padding-inline:10px}
+ body .haken .haken__menu{padding-inline:6px;justify-self:start;gap:5px;font-size:15px}
+ body .haken .haken__menu-t{display:inline}
+ body .haken .haken__mark{display:block;font-size:clamp(16px,4.7vw,21px)}
+ body .haken .haken__cta{grid-column:3;justify-self:end;min-width:0;max-width:none;padding-inline:23px 10px;font-size:clamp(13px,3.72vw,16px)}
+ body .haken .haken__cta .btn__hole{left:10px}
+}
+@media(max-width:356px){body .haken .haken__mark{display:none}}
+body.home main :is(h2,h3){hyphens:manual;-webkit-hyphens:manual;text-wrap:balance;overflow-wrap:break-word}
+
+
+

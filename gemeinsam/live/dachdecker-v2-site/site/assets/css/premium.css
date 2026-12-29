@@ -1,0 +1,16 @@
+/* Premium-Pass 13.12.: Fortschritt als Dachlatten statt Punkte (kein Akzent außerhalb von Knöpfen), Leistungen als Ziegel-Raster, Aufbau-Fahrt kürzer */
+.build__dot{width:18px;height:3px;border-radius:0;border:0;background:rgba(243,240,234,.22)}
+.build__dot.is-done{background:rgba(243,240,234,.85)}
+.build__dot.is-cur{transform:scaleX(1.6);background:var(--chalk)}
+@media (max-width:760px){
+  .build{height:calc(100svh * 4.1)}
+  .serv-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .serv{padding:14px 14px 16px;border-radius:16px}
+  .serv--sos{grid-column:1/-1}
+  .serv__top{margin-bottom:8px}
+  .serv__tag{display:none}
+  .serv h3{font-size:22px;margin:0 0 6px}
+  .serv p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .serv--sos p{-webkit-line-clamp:unset;display:block}
+  .serv__img{aspect-ratio:4/3;margin:0 0 10px}
+}

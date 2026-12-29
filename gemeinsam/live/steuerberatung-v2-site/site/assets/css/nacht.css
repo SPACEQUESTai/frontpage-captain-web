@@ -1,0 +1,17 @@
+/* Nachtschicht 13.12. – Feinschliff Scrolllänge & Ablauf */
+.stage{height:460vh}
+@media (max-width:560px){
+  /* Team am Handy: Porträt klein neben Name & Rolle, Text darunter */
+  .person,.person--lg,.person:last-child{display:grid!important;grid-template-columns:104px minmax(0,1fr);column-gap:16px;padding:16px;align-items:end}
+  .person img,.person--lg img,.person:last-child img{grid-row:1 / span 2;width:104px;height:auto!important;aspect-ratio:4/5;border-radius:14px}
+  .person>div{display:contents}
+  .person h3{grid-column:2;grid-row:1;align-self:end;margin:0 0 4px}
+  .person__role{grid-column:2;grid-row:2;align-self:start;margin:0}
+  .person>div>p:not(.person__role),.person .link{grid-column:1 / -1}
+  .person>div>p:not(.person__role){margin:14px 0 0}
+  .person .link{margin-top:12px;justify-self:start}
+}
+@media (max-width:560px){.person .person__role{font-size:14px!important;line-height:1.4;letter-spacing:.02em}}
+@media (max-width:560px){.person,.person--lg,.person:last-child{grid-template-columns:112px minmax(0,1fr)}.person img,.person--lg img,.person:last-child img{width:112px}}
+/* Hero-Bild ist gespiegelt und breiter als der Bildschirm: das zusätzliche KI-Etikett stand spiegelverkehrt außerhalb des Sichtfelds. Die sichtbare Bildunterschrift „KI-generiertes Bild · Jana Ostendorf" kennzeichnet das Bild. */
+.hero__frame .kibild{display:none!important}

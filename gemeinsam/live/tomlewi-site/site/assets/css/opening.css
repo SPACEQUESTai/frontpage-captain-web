@@ -1,0 +1,14 @@
+/* tomlewi | opening */
+#start .hero__word{color:#f7ecd5;text-shadow:0 1px 5px #0a07065c}
+#start .hero__tag{color:#f1ddc2}
+#start .hero__line:last-child{color:#faf1df99;-webkit-text-stroke:clamp(1.3px,.15vw,2.1px) #f7ecd5;paint-order:stroke fill}
+#start .hero__worlds{color:#ffdcc4;letter-spacing:.1em}
+@media(min-width:990px){#start .hero__line:last-child{color:#faf1df3d}}
+@supports (animation-timeline: scroll(root block)) {
+ @media (prefers-reduced-motion:no-preference) {
+  @keyframes opening-0 { from{translate:0 0}to{translate:-2vw 0} }
+  .opening-live #start .hero__line:first-child {animation:opening-0 auto linear both;animation-timeline:scroll(root block);animation-range:0px 78svh}
+  @keyframes opening-1 { from{translate:0 0}to{translate:4vw -1.6svh} }
+  .opening-live #start .hero__line:last-child {animation:opening-1 auto linear both;animation-timeline:scroll(root block);animation-range:0px 78svh}
+ }
+}

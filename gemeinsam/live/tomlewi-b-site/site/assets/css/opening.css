@@ -1,0 +1,15 @@
+/* tomlewi-b | opening */
+#top .hero__wm{color:#f8edda;text-shadow:0 2px 32px #0e090990;line-height:.9}
+#top .hero__tag{color:#f3dcc3}
+#top .hero__line:last-child{color:#e5b07a}
+#top .hero__inner .ph{font-size:clamp(13px,1vw,15px);line-height:1.35;color:#e3d6c6}
+@media(min-width:950px) and (min-height:510px){#top .hero__wm{font-size:clamp(95px,min(12.5vw,19svh),210px);display:flex;flex-direction:column;align-items:flex-start;line-height:.87}}
+@media(max-width:600px){#top .hero__wm{font-size:min(25vw,14svh)}}
+@supports (animation-timeline: scroll(root block)) {
+ @media (prefers-reduced-motion:no-preference) {
+  @keyframes opening-0 { from{translate:0 0}to{translate:0 -7svh} }
+  .opening-live #top .hero__line:first-child {animation:opening-0 auto linear both;animation-timeline:scroll(root block);animation-range:0px 72svh}
+  @keyframes opening-1 { from{translate:0 0}to{translate:2vw -4svh} }
+  .opening-live #top .hero__line:last-child {animation:opening-1 auto linear both;animation-timeline:scroll(root block);animation-range:0px 72svh}
+ }
+}

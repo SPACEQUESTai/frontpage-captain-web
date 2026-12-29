@@ -1,0 +1,14 @@
+/* Enamel sign and reflective signwriting at dusk. */
+#top.hero{background-color:#101e1c}
+#top.hero .hero__brand{background-image:linear-gradient(112deg,transparent 26%,#fff5b370 31%,#fff3b42b 38%,transparent 40%),linear-gradient(169deg,#ffdf40,#f6c300 65%,#e6a923);background-size:230% 100%,100% 100%;filter:drop-shadow(1px 5px 0 #715d1b) drop-shadow(0 16px 13px #070d1280)}
+#top .hero__brand .hero__wordmark{color:#11211e;text-shadow:0 1px #ffefa1}
+#top .hero__title .line:last-child{color:#ffdc54}
+#top .hero__media img{filter:saturate(1.09) contrast(1.07)}
+#top .hero__note{color:#e1e9da}
+#top .hero__lead{color:#f9f8ee}
+#top .hero__ctas .btn--cta{box-shadow:inset 0 1px #b7ffc5,inset 0 -3px #0e48294a}
+@media(min-width:990px) and (min-height:750px){
+ #top .hero__body::before{height:5px;width:62%;background:repeating-linear-gradient(90deg,#ffda44 0 32px,transparent 32px 47px);mask-image:linear-gradient(to right,#000,transparent)}
+}
+
+@media(max-width:359px){#top .hero__brand .hero__tag{font-size:11px!important;letter-spacing:.065em;white-space:normal}}

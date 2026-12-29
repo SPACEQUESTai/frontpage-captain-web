@@ -1,0 +1,16 @@
+:where(main,footer) :is(p,li,blockquote,figcaption){text-wrap:pretty} :is(a,button,input,summary,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:3px}.agent__dist{hyphens:auto;overflow-wrap:anywhere} @media(max-width:420px){.agent__dist{line-height:1.45}}
+
+/* v7 | immobilien-v2-site */
+.fin #motionHost .mt {max-width:100%; min-width:0; flex-wrap:wrap; padding-inline:0; gap:5px 8px; justify-content:flex-start; text-align:left; white-space:normal}
+.fin #motionHost .mt>span:last-child {min-width:0; max-width:100%; overflow-wrap:anywhere; hyphens:auto}
+@media (max-width:580px){
+ .fin .fin__nav {gap:24px 12px}
+ .fin .fin__nav>div {min-width:0}
+ .fin .fin__nav>div p {overflow-wrap:anywhere}
+ .fin #motionHost .mt {padding-block:12px; line-height:1.45}
+}
+
+#fin .fin__claim::before {content:'MERTENSEN';display:block;letter-spacing:.115em;color:var(--hl);font:500 clamp(20px,3vw,56px)/1.15 var(--serif,Georgia,serif);margin-bottom:.55em}
+#fin .fd__leaf {box-shadow:inset 0 0 0 1px #e0b6796e,inset 0 0 0 9px #2518071a,inset 0 0 0 10px #f4dfb745}
+#fin .fd__key:focus-visible {outline-color:var(--hl); outline-offset:8px}
+/* end v7 | immobilien-v2-site */

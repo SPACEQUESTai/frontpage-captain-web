@@ -1,0 +1,15 @@
+/* restaurant-v2 | opening */
+#hero .hero__bottom{background:#fbf6ea;box-shadow:0 2px 0 #e0d8c6,0 10px 20px -10px #604d3040,0 31px 44px -32px #1b2616a8}
+#hero .hero__bottom::before{border-color:#87795980;outline-color:#84745440}
+#hero .hero__word{color:#182a1f;background:none}
+#hero .hero__claim{color:#652f23}
+@media(min-width:1100px) and (min-height:650px){#hero .hero__bottom{margin-left:0;margin-right:auto;width:min(34vw,480px)}}
+@media(max-width:500px){#hero .hero__bottom{padding:21px 18px 22px}}
+@supports (animation-timeline: scroll(root block)) {
+ @media (prefers-reduced-motion:no-preference) {
+  @keyframes opening-0 { from{scale:1}to{scale:.25 1} }
+  .opening-live #hero .hero__brand::after {animation:opening-0 auto linear both;animation-timeline:scroll(root block);animation-range:0px 70svh}
+  @keyframes opening-1 { from{translate:0 0}to{translate:0 -2svh} }
+  .opening-live #hero .hero__meta {animation:opening-1 auto linear both;animation-timeline:scroll(root block);animation-range:0px 50svh}
+ }
+}

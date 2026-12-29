@@ -1,0 +1,25 @@
+:where(main,footer) :is(p,li,blockquote,figcaption){text-wrap:pretty} :is(a,button,input,summary,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:3px}figcaption{hyphens:auto;overflow-wrap:anywhere} @media(max-width:420px){figcaption{white-space:normal;line-height:1.45}}
+
+/* Exhibition typography */
+@media(max-width:425px){
+  .craft .eyebrow{letter-spacing:.07em;gap:12px}
+  .craft .eyebrow::before{width:18px}
+  .craft .stats{grid-template-columns:1fr;gap:0;padding:0}
+  .craft .stats div{display:grid;grid-template-columns:5.25rem 1fr;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+  .craft .stats dd{margin:0;letter-spacing:.07em}
+}
+
+/* v7 | kuechenstudio-v2-site */
+#footer .footer__brand::before {content:'HALDENBERG';display:block;font:400 clamp(22px,3vw,56px)/1.15 var(--serif);letter-spacing:.071em;margin-bottom:.62em}
+#team .team__grid {grid-template-columns:repeat(4,minmax(0,1fr))}
+#team .person {min-width:0}
+#team .person h3 {overflow-wrap:anywhere}
+@media (min-width:761px) and (max-width:1100px){
+ #team .team__grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px}
+ #team .person__img {aspect-ratio:1/1}
+ #team .person__img img {object-position:center 30%}
+}
+@media(prefers-reduced-motion:reduce) and (min-width:761px) and (min-height:530px) {
+ #hero.hero::before {content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(180deg,#f3ebded6 0%,#f3ebde98 19%,transparent 42% 65%,#efe8ddc4 93%),linear-gradient(270deg,#efe8ddbc,transparent 58%),url('../img/project-alpine.webp') center 53% / cover}
+}
+/* end v7 | kuechenstudio-v2-site */

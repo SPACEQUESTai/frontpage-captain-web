@@ -1,0 +1,3 @@
+:where(main,footer) :is(p,li,blockquote,figcaption){text-wrap:pretty} :is(a,button,input,summary,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:3px}.pp__role,.pp__t h3{hyphens:auto;overflow-wrap:anywhere} @media(max-width:420px){.pp__role{letter-spacing:.025em;white-space:normal!important}}
+body body .svc li>p:not(.svc__no):not(.svc__p){-webkit-line-clamp:unset;display:block;overflow:visible}
+body .svc li>p:not(.svc__no):not(.svc__p){-webkit-line-clamp:unset;display:block;overflow:visible}

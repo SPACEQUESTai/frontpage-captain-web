@@ -1,0 +1,19 @@
+/* The unsplit static wordmark has different metrics from the animated letters. */
+.rm #hero .wm-line {
+  overflow: visible;
+  letter-spacing: -.033em;
+  padding-bottom: .09em;
+  font-size: min(calc((100vw - 2 * var(--pad) - 12px) / 5.89), 21svh) !important;
+}
+@media (max-width: 760px) {
+  .rm #hero .wm-b {
+    font-size: min(calc((100vw - 36px) / 5.89), 21svh) !important;
+  }
+  .rm #hero .wm-a {
+    font-size: min(calc((100vw - 36px) / 2.96), 17svh) !important;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .rm #hero .wm-a { font-size: min(15vw, 19svh) !important; }
+  .rm #hero .wm-b { font-size: min(15vw, 19svh) !important; }
+}

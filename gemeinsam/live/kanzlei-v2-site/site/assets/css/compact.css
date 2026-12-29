@@ -1,0 +1,13 @@
+/* Give both long native select values the full form width when necessary. */
+#terminForm .form__row:has(select[name="person"]) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+#terminForm .form__row > label {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+#terminForm .form__row select {
+  min-width: 0;
+  max-width: 100%;
+  height: 52px;
+}

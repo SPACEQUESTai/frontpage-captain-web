@@ -1,0 +1,29 @@
+:where(main,footer) :is(p,li,blockquote,figcaption){text-wrap:pretty} :is(a,button,input,summary,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:3px}.area p{hyphens:auto;overflow-wrap:anywhere} @media(max-width:420px){.area p{line-height:1.5}}
+body body .area p{-webkit-line-clamp:unset;display:block;overflow:visible}
+body .area p{-webkit-line-clamp:unset;display:block;overflow:visible}
+
+/* Exhibition typography */
+@media(min-width:901px){
+  .foot__grid .foot__brand{container-type:inline-size}
+  .foot__grid .foot__word{font-size:min(70px,13.2cqi)}
+}
+@media(min-width:1241px) and (max-width:1499px){
+  .nav .nav__sub{display:none}
+  .nav .nav__links a{white-space:nowrap;padding-inline:10px}
+}
+
+/* v7 | kanzlei-v2-site */
+html.rm .nav,html.rm.on-dark .nav.is-scrolled {background:#f6f2ecf7;color:#181d34;box-shadow:0 1px 0 #15192d20}
+html.rm .nav .nav__logo,html.rm .nav .nav__links a {color:#181d34}
+html:not(.rm).on-dark .nav.is-scrolled {background:#15192df5}
+.sg .sg__pad {isolation:isolate}
+.sg .sg__line {border-color:#24368080}
+.sg .sg__pad:is(:hover,:focus-visible) .sg__line {border-color:#243680}
+.sg .sg__pad:focus-visible {outline:2px solid #2536a4}
+.sg .sg__pad:is(:hover,:focus-visible) .sg__x {color:#283da7}
+.sg .sg__status {text-wrap:balance}
+.sg .sg__btn {min-height:44px}
+/* end v7 | kanzlei-v2-site */
+
+/* Tablet navigation */
+@media (min-width:761px) and (max-width:920px){.nav .nav__sub{display:none}}

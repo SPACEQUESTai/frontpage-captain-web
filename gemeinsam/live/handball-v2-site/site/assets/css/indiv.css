@@ -1,0 +1,49 @@
+/* Individualisierung 12.12. — HORNISSEN „Spieltagsplakat“: Diagonale, Luca im schrägen Panel rechts, Wortmarke −8° über der Kante, Eintrittskarte statt Glas-Bug, Anzeigetafel oben mittig, diagonale Wischblenden */
+.hero{overflow:hidden}
+.hero__brand{overflow:visible!important}
+.hero__wordmark{transform:rotate(-8deg);transform-origin:0% 100%;color:var(--hornet)!important;-webkit-text-stroke:0;text-shadow:0 6px 0 rgba(0,0,0,.35)}
+.hero__wordmark{color:var(--sky)!important}
+/* Eintrittskarte */
+.bug{background:var(--sky)!important;color:var(--night)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;border-radius:6px!important;padding:14px 22px 14px 22px!important;-webkit-mask:radial-gradient(circle 9px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 9px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat;transform:rotate(-3deg)}
+.bug:hover{transform:rotate(-3deg) translateY(-3px)!important}
+.bug__l,.bug__w{color:var(--night)!important}
+.bug__w{border-top:2px dashed rgba(18,23,29,.4);padding-top:8px;margin-top:4px}
+.bug__cd{background:var(--night)!important;color:var(--sky)!important}
+@media (min-width:761px) and (min-aspect-ratio:9/10) and (min-height:501px){
+  .hero__media{inset:0 0 0 34%;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%)}
+  .hero__media::after{background:linear-gradient(0deg,rgba(18,23,29,.85) 0%,rgba(18,23,29,0) 34%)!important}
+  .hero__frame img{object-position:60% 30%}
+  .hero__body{align-self:start;max-width:min(40%,560px);padding-top:clamp(20px,5vh,60px)}
+  .hero__title{font-size:clamp(48px,5vw,92px)}
+  .hero__brand{padding-bottom:max(30px,var(--safe-b))}
+  .bug{right:auto;left:calc(34% + 2vw);bottom:auto;top:calc(var(--nav-h) + var(--safe-t) + 40px)}
+  .hero__ki{top:auto;bottom:calc(var(--wm,180px) * .35 + 30px)}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .hero__media{clip-path:polygon(22% 0,100% 0,100% 100%,0 100%);left:38%!important}
+  .hero__wordmark{transform:rotate(-5deg)}
+  .hero__brand{padding-bottom:16px}
+}
+@media (max-width:760px){
+  .hero__media{clip-path:polygon(0 0,100% 0,100% 82%,0 96%)}
+  .hero__wordmark{transform:rotate(-7deg) translateY(4%);transform-origin:0% 100%}
+  .hero__brand{padding-top:calc(var(--wm,100px) * .14 + 10px)}
+  .bug{margin:20px 6px 26px;width:auto}
+}
+@media (min-width:761px) and (max-aspect-ratio:9/10){.hero__media{clip-path:polygon(0 8%,100% 0,100% 92%,0 100%);border-radius:0!important}.hero__brand{padding-top:calc(var(--wm,100px) * .14 + 10px)}}
+/* 3D: Anzeigetafel oben mittig */
+@media (min-width:761px) and (min-aspect-ratio:9/10) and (min-height:501px){
+  .stage .chapter,.stage .chapter[data-side="l"],.stage .chapter[data-side="r"]{left:50%!important;right:auto!important;top:calc(var(--nav-h) + 96px);width:min(640px,56vw);transform:translate(-50%,calc((1 - var(--o,0)) * -20px));background:#0b0f13!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:3px solid var(--night-3)!important;border-radius:6px!important;text-align:center;box-shadow:inset 0 0 0 1px rgba(211,230,244,.08),0 20px 40px -20px rgba(0,0,0,.8)}
+  .stage .chapter__no{font-size:15px!important;letter-spacing:.24em!important;color:var(--sky)}
+}
+.stage__dots{display:none!important}
+/* Halbzeit-Linien: Hallenboden-Linie vor Sektionsköpfen */
+.h2{position:relative}
+html.rm .ix-wipe{clip-path:none!important}
+@media (min-width:761px) and (min-aspect-ratio:9/10),(orientation:landscape) and (max-height:500px){
+  .hero__tag{order:2;margin:10px 0 0!important}
+  .hero__brand{display:flex;flex-direction:column}
+}
+@media (min-width:761px) and (min-aspect-ratio:9/10) and (min-height:501px){
+  .hero::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(34% - 16px);right:0;background:var(--sky);clip-path:polygon(18% 0,calc(18% + 6px) 0,6px 100%,0 100%);opacity:.9}
+}

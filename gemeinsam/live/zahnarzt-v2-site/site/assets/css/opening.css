@@ -1,0 +1,18 @@
+/* zahnarzt-v2 | opening */
+#hero .atem{background:radial-gradient(circle,#d2e2de61 0 51%,#e0efe945 52% 70%,transparent 71%)}
+#hero .atem i:first-child{border-color:#32454c47}
+#hero .atem i:nth-child(2){border-color:#4b6c6338}
+#hero .hero__brand{color:#132540}
+#hero .hero__claim{color:#193047}
+#hero .hero__lead{color:#283b4c;text-wrap:balance}
+#hero .hero__ctas{opacity:1!important;visibility:visible!important}
+@media(prefers-reduced-motion:reduce){#hero .atem i{animation:none}}
+html:not(.opening-live) #hero .atem i{animation:none}
+@supports (animation-timeline: scroll(root block)) {
+ @media (prefers-reduced-motion:no-preference) {
+  @keyframes opening-0 { from{scale:1}to{scale:.83} }
+  .opening-live #hero .atem i:nth-child(2) {animation:opening-0 auto linear both;animation-timeline:scroll(root block);animation-range:0px 58svh}
+  @keyframes opening-1 { from{scale:1}to{scale:.71} }
+  .opening-live #hero .atem i:nth-child(3) {animation:opening-1 auto linear both;animation-timeline:scroll(root block);animation-range:0px 58svh}
+ }
+}

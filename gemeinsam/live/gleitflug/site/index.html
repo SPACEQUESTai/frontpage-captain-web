@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cirrus — Drohnenvermessung im Weinbau</title>
+  <meta name="description" content="Ein Messflug über den Weinberg. Entdecke die Luftbilder und erstelle deinen Flugplan für eine oder mehrere Rebflächen. Eine interaktive Demo von CaptainForge.">
+  <meta name="theme-color" content="#e9ecd9">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/field.css">
+  <script src="assets/site.js" defer></script>
+<link rel="stylesheet" href="assets/scope.css">
+</head>
+<body>
+<header>
+ <a class="brand" href="#flug" aria-label="Cirrus, zum Anfang"><img src="assets/mark.svg" alt="" width="42" height="42">cirrus</a>
+ <nav id="links" aria-label="Hauptmenü"><a href="#flug">Messflug</a><a href="#feld">Rebkarte</a><a href="#angebot">Kalkulation</a></nav>
+ <a href="#angebot" class="cta">Flug planen <span aria-hidden="true">↗</span></a>
+ <button id="menu" aria-expanded="false" aria-controls="links">Menü</button>
+</header>
+<main>
+ <section class="reel" id="flug" aria-label="Messflug über dem Nordhang">
+  <div class="screen">
+   <img class="still" alt="" src="assets/wide0-0.jpg"><canvas aria-hidden="true"></canvas>
+   <div class="shade"></div>
+   <div class="readout"><span class="dot"></span> <b id="step">01</b> / 05 <i></i> Nordhang <i></i> Pfalz</div>
+   <div class="title">
+     <small>Drohnenvermessung im Weinbau</small>
+     <h1>Rebe für <em>Rebe.</em></h1>
+     <p>Wir fliegen deine Weinberge ab und zeigen dir, wo sich ein zweiter Blick vor Ort lohnt.</p>
+     <a class="underline" href="#feld">Rebkarte öffnen <span aria-hidden="true">↘</span></a>
+   </div>
+   <div class="copy" data-time=".268"><small>02 &nbsp; / &nbsp; Optik</small><h2>Ein ruhiger <em>Blick.</em></h2><p>Die Kamera schwenkt unter dem Rumpf mit. So bleibt jede Aufnahme auf die Reben ausgerichtet.</p></div>
+   <div class="copy" data-time=".451"><small>03 &nbsp; / &nbsp; Flugbahn</small><h2>Zeile für <em>Zeile.</em></h2><p>Die Drohne folgt dem Hang. Aufeinanderfolgende Bilder überlappen sich an ihren Rändern.</p></div>
+   <div class="copy" data-time=".642"><small>04 &nbsp; / &nbsp; Aufnahmen</small><h2>Farben <em>lesen.</em></h2><p id="shift">Schalte unten auf die Farbkarte. Die Unterschiede im Bestand werden direkt im Weinberg sichtbar.</p></div>
+   <div class="copy" data-time=".894"><small>05 &nbsp; / &nbsp; Auswertung</small><h2>Zurück am <em>Boden.</em></h2><p>Aus den Aufnahmen entsteht eine Karte. Drei Stellen am Nordhang haben wir für deinen Rundgang markiert.</p></div>
+   <div class="controls">
+    <button id="play">Flug starten</button>
+    <div class="beats"><button data-beat="prev" aria-label="Vorige Szene"><svg viewBox="0 0 24 24"><path d="M17 5l-8 7 8 7"/></svg></button><button data-beat="next" aria-label="Nächste Szene"><svg viewBox="0 0 24 24"><path d="M8 5l8 7-8 7"/></svg></button></div><input id="seek" min="0" max="10000" value="0" type="range" aria-label="Position im Messflug">
+    <span id="counter">00 / 86</span>
+    <button id="mode" aria-pressed="false">Farbkarte</button>
+   </div>
+  </div>
+ </section>
+ <section id="feld">
+  <div class="field-intro">
+   <small>Aus dem Flugbuch &nbsp; / &nbsp; 16. Juni</small>
+   <h2>Am <em>Nordhang.</em></h2>
+   <p>Wähle einen Punkt auf der Karte. Zu jedem Ort findest du eine Beobachtung aus dem Luftbild und eine Frage für den nächsten Gang durch die Reben.</p>
+  </div>
+  <div class="study">
+    <div class="pairview"><div class="image" role="group" aria-label="Beispielkarte mit drei Messpunkten">
+     <img id="aerial" src="assets/wide1-9.jpg" alt="Luftansicht der Rebzeilen mit markierten Stellen">
+     <img id="natural" src="assets/wide0-9.jpg" alt=""><i id="splitbar"></i><button class="pin" data-id="0" aria-label="Punkt A, Westzeile" aria-pressed="true">A</button>
+     <button class="pin" data-id="1" aria-label="Punkt B, Mittelfeld" aria-pressed="false">B</button>
+     <button class="pin" data-id="2" aria-label="Punkt C, Ostzeile" aria-pressed="false">C</button>
+     <button id="mapView" aria-pressed="true">Naturfarben</button>
+     <div class="key"><span>Schwach</span><div></div><span>Kräftig</span></div>
+    </div>
+    <label class="blend">Farbkarte<input type="range" min="0" max="100" value="0" id="swipe" aria-label="Anteil Naturfarben">Naturfarben</label></div>
+    <div class="field-text" aria-live="polite">
+      <div class="botanical"><img src="assets/vine.jpg" loading="lazy" alt="" id="harvest"></div>
+      <small id="plot"></small>
+      <h3 id="finding"></h3>
+      <p id="observation"></p>
+      <p id="question"></p>
+      <button id="next" class="underline">Nächster Messpunkt <span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+  <p class="note">Beispieldaten aus der Simulation. Die Farben zeigen Unterschiede im Bewuchs. Ihre Ursache klärt das Team im Weinberg.</p>
+ </section>
+ <section id="angebot">
+  <div class="offer-intro"><small>Kalkulation &nbsp; / &nbsp; Saison 2028</small>
+   <h2>Dein <em>Weinberg.</em></h2>
+   <p>Jeder Flug umfasst die Aufnahme deiner Rebfläche, eine farbige Übersichtskarte und ein Gespräch über die auffälligen Stellen.</p>
+   <button class="underline" data-seek=".64">Messflug ansehen <span aria-hidden="true">↗</span></button>
+  </div>
+  <form id="cost">
+   <label for="area">Rebfläche <output id="ha" for="area">8 ha</output></label>
+   <input type="range" id="area" min="1" max="45" value="8" step="1">
+   <label for="visits">Flüge pro Saison</label>
+   <select id="visits"><option value="1">Einmal im Frühsommer</option><option value="2">Frühsommer und Spätsommer</option><option value="3">Mai, Juli und September</option></select>
+   <p id="math"></p>
+   <div class="sum"><span>Richtpreis</span><output id="amount" for="area visits" aria-live="polite"></output></div>
+   <button class="cta" type="submit">Flugplan erstellen <span aria-hidden="true">↗</span></button>
+   <p class="note">Lokale Demo · Keine Buchung oder Datenübertragung.</p>
+  </form>
+ </section>
+</main>
+<footer>
+ <a class="brand" href="#flug" aria-label="Zurück zum Messflug"><img src="assets/mark.svg" alt="" loading="lazy">cirrus</a>
+ <p>Drohnenvermessung<br>im Weinbau</p>
+ <a href="#flug" aria-label="Zum Anfang" class="back">↑</a>
+ <div><span>CaptainForge · KI-gestützte Demo</span><button data-open="about">Über die Demo</button></div>
+</footer>
+<dialog id="order" aria-labelledby="plan">
+ <small>Cirrus &nbsp; / &nbsp; Saison 2028</small>
+ <h2 id="plan">Dein <em>Flugplan.</em></h2>
+ <div id="brief"></div>
+ <p>Enthalten sind pro Flug ein Luftbild, die Farbkarte und die gemeinsame Auswertung. Der Plan bleibt auf diesem Gerät.</p>
+ <button class="cta" id="save">Plan herunterladen <span aria-hidden="true">↓</span></button>
+ <button data-close class="underline">Flugplan anpassen</button>
+</dialog>
+<dialog id="about" aria-labelledby="aboutTitle">
+ <small>CaptainForge</small><h2 id="aboutTitle">Über <em>Cirrus.</em></h2>
+ <p>Cirrus ist ein erfundenes Unternehmen. Der Messflug, die Rebkarte und alle Preise sind Teil einer KI-gestützten Messedemo. Die Anwendung läuft lokal und nimmt keine Buchungen entgegen.</p>
+ <button class="cta" data-close>Schließen</button>
+</dialog>
+</body></html>

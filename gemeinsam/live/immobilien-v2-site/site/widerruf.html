@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vertrag widerrufen — MERTENSEN Immobilien Potsdam</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F4E7C5">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/modules/btn-arrow.css">
+<link rel="stylesheet" href="assets/css/v2.css">
+<script>document.documentElement.classList.add('js');</script>
+<script src="assets/js/exhibition.js"></script></head>
+<body class="legal-page">
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<div class="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__ring"><span></span></div></div>
+<header class="nav" id="nav">
+  <a href="index.html" class="nav__logo" aria-label="MERTENSEN Immobilien – Startseite">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path class="mk-house" d="M7 34V17L20 7l13 10v17"/><path class="mk-line" d="M3 34h34"/><rect class="mk-win" x="16.5" y="21" width="7" height="8"/></svg>
+    <span class="nav__word">MERTENSEN<small>Immobilien · Potsdam</small></span>
+  </a>
+  <nav class="nav__links" aria-label="Hauptnavigation"><a href="index.html" data-magnetic>← Zur Startseite</a></nav>
+  <a href="index.html#termin" class="nav__cta" data-magnetic>Termin vereinbaren</a>
+  <button class="nav__burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</header>
+<div class="menu" id="menu" aria-hidden="true"><nav aria-label="Mobile Navigation"><a href="index.html#termin" class="menu__cta">Termin vereinbaren <small>Kostenloser Bewertungstermin vor Ort</small></a><a href="index.html">Startseite</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a><a href="widerruf.html">Vertrag widerrufen</a></nav><p>Lindenstraße 00 · 14467 Potsdam · 0331 000 000 0</p></div>
+<main id="main" class="legal">
+  <nav class="legal-nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a><a href="widerruf.html" aria-current="page">Vertrag widerrufen</a></nav>
+  <h1>Vertrag widerrufen</h1>
+  <p class="legal__meta">Widerrufsfunktion für Verbraucher · ohne Angabe von Gründen</p>
+  <p class="note">Hinweis: MERTENSEN Immobilien ist ein <b>fiktives Unternehmen</b>. Alle Angaben (Adresse, Register- und Erlaubnisdaten, Versicherer, Telefonnummern, Personen) sind erfundene Platzhalter für eine Demo-Website. Die Texte sind realistische Muster, ersetzen aber keine Rechtsberatung.</p>
+
+<p>Hier können Sie einen mit uns online, per E-Mail oder telefonisch geschlossenen Maklervertrag widerrufen (Widerrufsfunktion nach § 356a BGB). Eine Begründung ist nicht erforderlich. Die Bedingungen finden Sie in unserer <a href="agb.html#widerrufsbelehrung">Widerrufsbelehrung</a>.</p>
+<form class="revoke" id="revokeForm" novalidate>
+  <div data-step="1">
+    <div style="display:grid;gap:18px">
+      <label>Name<input type="text" name="name" autocomplete="name" required></label>
+      <label>E-Mail-Adresse für die Eingangsbestätigung<input type="email" name="email" autocomplete="email" required></label>
+      <label>Welchen Vertrag möchten Sie widerrufen?<select name="vertrag"><option>Maklervertrag Exposé-Anforderung (Kauf)</option><option>Suchauftrag</option><option>Vermarktungsauftrag (Verkauf)</option><option>Sonstiger Vertrag</option></select></label>
+      <label>Objekt oder Vorgangsnummer <span class="opt">(optional)</span><input type="text" name="objekt" placeholder="z. B. 03 · Townhouse im Bornstedter Feld"></label>
+      <label>Vertragsdatum <span class="opt">(optional)</span><input type="date" name="datum"></label>
+      <button class="btn ba btn--primary" type="submit"><span>Vertrag widerrufen</span><i class="ba__arr" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div data-step="2" hidden>
+    <p><b>Bitte prüfen Sie Ihre Angaben.</b> Mit „Widerruf bestätigen“ erklären Sie den Widerruf.</p>
+    <div class="revoke__summary"><dl id="revokeSummary"></dl></div>
+    <div class="revoke__btns" style="margin-top:18px"><button class="btn ba btn--primary" type="button" id="revokeConfirm"><span>Widerruf bestätigen</span><i class="ba__arr" aria-hidden="true"></i></button><button class="btn btn--line" type="button" id="revokeBack"><span>Angaben ändern</span></button></div>
+  </div>
+  <div data-step="3" hidden>
+    <div class="revoke__ok" role="status"><p><b>Eingangsbestätigung</b></p><p id="revokeOk"></p><p class="small">Demo-Website: Es wurden keine Daten gesendet. Im Echtbetrieb erhielten Sie diese Bestätigung zusätzlich per E-Mail.</p></div>
+  </div>
+</form>
+<p class="small muted">Sie können den Widerruf auch formlos per E-Mail an widerruf@mertensen.example oder per Brief erklären.</p>
+</main>
+<footer class="footer legal-footer dark">
+  <div class="footer__bottom"><span>© 2026 MERTENSEN Immobilien GmbH — fiktives Unternehmen, Demo-Website</span><span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="agb.html">AGB</a> · <a href="widerruf.html" class="footer__revoke">Vertrag widerrufen</a></span></div>
+</footer>
+<script src="assets/js/legal.js" defer></script>
+</body>
+</html>

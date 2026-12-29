@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vertrag widerrufen – LÄRM® Studio Mannheim (fiktiv)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#E6E5E0">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/modules/btn-arrow.css">
+<link rel="stylesheet" href="assets/css/modules/motion-toggle.css">
+<link rel="stylesheet" href="assets/css/v2.css">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="assets/css/indiv.css">
+<script src="assets/js/exhibition.js"></script></head>
+<body class="legal-page">
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="nav" data-nav>
+  <a href="index.html" class="nav__logo" aria-label="LÄRM Studio Mannheim – Startseite"><span class="nav__word">LÄRM<sup>®</sup></span><span class="nav__sub">Studio · Jungbusch</span></a>
+  <nav class="nav__links" aria-label="Hauptnavigation"><a href="index.html#drop">Drop 07</a><a href="index.html#shop">Shop</a><a href="index.html#leine">Die Leine</a><a href="index.html#looks">Looks</a><a href="index.html#crew">Crew</a><a href="index.html#store">Store</a></nav>
+  <div class="nav__actions">
+    <a href="index.html#termin" class="btn btn--cta nav__cta"><span>Termin vereinbaren</span></a>
+    <button class="nav__burger" type="button" data-burger aria-expanded="false" aria-controls="menu"><span></span><span></span><span class="sr">Menü</span></button>
+  </div>
+</header>
+<div class="menu" id="menu" aria-hidden="true">
+  <nav aria-label="Mobiles Menü">
+    <a href="index.html#termin" class="menu__cta"><span>Termin vereinbaren</span></a>
+    <a href="index.html#drop"><i>01</i>Drop 07 · Nachhall</a><a href="index.html#shop"><i>02</i>Shop</a><a href="index.html#leine"><i>03</i>Die Leine · Farbe wählen</a><a href="index.html#looks"><i>04</i>Shop the Look</a><a href="index.html#geschichte"><i>05</i>Geschichte</a><a href="index.html#crew"><i>06</i>Crew</a><a href="index.html#fair"><i>07</i>Fair &amp; Reparatur</a><a href="index.html#store"><i>08</i>Store im Jungbusch</a>
+  </nav>
+  <div class="menu__foot"><p>Werftstraße 0 · 68159 Mannheim-Jungbusch<br>Di–Fr 12–20 · Sa 11–18 · Drop-Freitage bis 22 Uhr</p><button class="menu__close" type="button" data-menu-close>Schließen</button></div>
+</div>
+<main id="main" class="legal">
+  <nav class="legal-nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB &amp; Widerrufsbelehrung</a><a href="versand.html">Versand &amp; Rückgabe</a><a href="widerruf.html" aria-current="page">Vertrag widerrufen</a></nav>
+  <h1>Vertrag widerrufen</h1>
+  <p class="legal__meta">Elektronische Widerrufsfunktion nach § 356a BGB</p>
+  <p class="note"><b>Hinweis:</b> LÄRM Studio GmbH ist ein <b>fiktives Unternehmen</b>. Alle Angaben (Adresse, Registernummer, USt-IdNr., Telefon, E-Mail, Dienstleister, Partner) sind erfundene Platzhalter für eine Demo-Website. Die Texte sind realistische Muster, ersetzen aber keine anwaltliche Prüfung.</p>
+
+<p class="lead">Hier kannst du einen Kaufvertrag ganz oder teilweise widerrufen – ohne Login und ohne Angabe von Gründen. Wir fragen nur, was wir wirklich brauchen.</p>
+<form class="form-demo" id="widerrufForm" novalidate>
+  <p class="label">Schritt 1 von 2 · Angaben</p>
+  <label class="field"><span>Dein Name</span><input name="name" autocomplete="name" required></label>
+  <label class="field"><span>Bestell- oder Vertragsnummer</span><input name="bestellung" required placeholder="z. B. LRM-2026-04812"></label>
+  <label class="field"><span>Nur einzelne Artikel widerrufen? (optional)</span><input name="teil" placeholder="z. B. Zip SCHWER, Größe L"></label>
+  <label class="field"><span>E-Mail-Adresse für die Eingangsbestätigung</span><input name="email" type="email" autocomplete="email" required></label>
+  <button class="btn btn--ink btn--lg" type="submit">Weiter zur Bestätigung</button>
+</form>
+<div class="confirm" id="widerrufConfirm" hidden>
+  <p class="label">Schritt 2 von 2 · Bitte prüfen</p>
+  <p data-sum></p>
+  <button class="btn btn--cta btn--lg" type="button">Widerruf bestätigen</button>
+</div>
+<div class="ok" id="widerrufDone" hidden tabindex="-1">
+  <h2>Eingangsbestätigung</h2>
+  <p>Dein Widerruf ist am <b data-time></b> bei uns eingegangen. Eine Bestätigung mit dem Inhalt deiner Erklärung sowie Datum und Uhrzeit senden wir dir unverzüglich per E-Mail. Das Rücksendeetikett folgt separat.</p>
+  <p><b>Demo-Hinweis:</b> Diese Seite gehört zu einem fiktiven Shop. Es wurde nichts gesendet oder gespeichert.</p>
+</div>
+<h2>Gut zu wissen</h2>
+<p>Der Widerruf ist rechtzeitig, wenn du ihn vor Ablauf der Widerrufsfrist über diese Funktion absendest (§ 356a Abs. 5 BGB). Alternativ kannst du das <a href="agb.html#muster">Muster-Widerrufsformular</a> nutzen oder uns formlos schreiben.</p>
+
+</main>
+<footer class="footer footer--legal">
+  <div class="wrap foot">
+    <div class="foot__grid">
+      <div class="foot__brand"><p class="foot__word">LÄRM<sup>®</sup></p><p class="foot__tag">Schwere Hoodies aus dem Jungbusch. <em>Leise gemacht.</em></p><div id="motionHost"></div></div>
+      <div><h3>Laden</h3><p>Werftstraße 0 (Hafenhalle 3)<br>68159 Mannheim<br>Di–Fr 12–20 · Sa 11–18<br><a href="#" data-demo>0621 0000 000</a></p></div>
+      <div><h3>Hilfe</h3><p><a href="versand.html">Versand &amp; Rückgabe</a><br><a href="index.html#shop">Größentabelle</a><br><a href="index.html#faq">Häufige Fragen</a></p></div>
+      <div><h3>Rechtliches</h3><p><a href="impressum.html">Impressum</a><br><a href="datenschutz.html">Datenschutz</a><br><a href="agb.html">AGB &amp; Widerruf</a></p></div>
+    </div>
+    <div class="foot__bottom">
+      <a href="widerruf.html" class="withdraw">Vertrag widerrufen</a>
+      <span>© <span data-year>2026</span> LÄRM Studio GmbH – fiktives Unternehmen, Demo-Website. Keine Cookies, kein Tracking.</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/legal.js" defer></script>
+<script src="assets/js/indiv.js"></script>
+</body>
+</html>

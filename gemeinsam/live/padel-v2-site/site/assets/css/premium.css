@@ -1,0 +1,111 @@
+/* Premium-Pass 13.12. – BANDEJA */
+@media (max-width:640px){
+  .section{padding-top:64px!important;padding-bottom:64px!important}
+  /* Fitting: Schritte als ruhige Zeilen, Dauer als Chip neben der Überschrift */
+  .fitting .steps{gap:0!important}
+  .fitting .steps li{display:grid!important;grid-template-columns:auto 1fr auto;column-gap:14px;row-gap:6px;align-items:baseline;padding:20px 0!important;border-left:0!important;border-right:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;border-top:1px solid rgba(255,255,255,.16)!important}
+  .fitting .steps li .steps__n{grid-row:1;grid-column:1}
+  .fitting .steps li h3{grid-row:1;grid-column:2;margin:0!important}
+  .fitting .steps li .mini{grid-row:1;grid-column:3;margin:0!important;padding:0!important;border:0!important;background:none!important;display:flex;gap:6px}
+  .fitting .steps li .mini__k{display:none}
+  .fitting .steps li .mini__v{font-size:13px!important;opacity:.8;white-space:nowrap}
+  .fitting .steps li > p{grid-column:2 / 4;margin:0!important}
+  /* Shop: erst 6 Stück, Rest auf Wunsch */
+  .prods.pp-short:not(:has(> li[hidden])) > li:nth-child(n+7){display:none!important}
+  .prods:has(> li[hidden]) + .pp-more{display:none}
+  .pp-more{display:flex;justify-content:center;margin-top:24px}
+  .pp-more button{min-height:48px;padding:0 22px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;font:inherit;font-size:17px}
+  /* Stimmen: nebeneinander wischen */
+  .club .voices{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-right:-20px;padding-right:20px;padding-bottom:8px;scrollbar-width:none}
+  .club .voices .voice{flex:0 0 84%;scroll-snap-align:start}
+  /* Footer: Linkspalten paarweise */
+  .foot__grid{grid-template-columns:1fr 1fr!important;column-gap:20px!important;row-gap:32px!important}
+  .foot__grid .foot__brand{grid-column:1 / -1}
+}
+@media (min-width:641px){ .pp-more{display:none} }
+@media (max-width:640px){ .stage{height:400vh} }
+
+/* premium-2: Hero-CTA im ersten Bildschirm auf kleinen Handys (320x640) */
+@media (max-width:480px) and (max-height:700px) and (orientation:portrait){
+  .hero .hero__lead{order:6!important}.hero .hero__media{height:150px!important;max-height:none!important}.hero .hero__media img{height:100%!important;object-fit:cover}
+}
+
+/* premium-2: eigenes Querformat-Hero (bisher nur bis 500px Höhe) auch für 501–600px (717x512, Foldables quer) */
+/* aus assets/css/pd.css */
+@media (max-width:760px),(orientation:landscape) and (min-height:501px) and (max-height:600px) and (max-width:1000px){.nav__sub{display:none}.nav__word{font-size:28px}}
+/* aus assets/css/pd.css */
+@media (orientation:landscape) and (min-height:501px) and (max-height:600px) and (max-width:1000px){
+  .hero{min-height:100svh}
+  .hero__body{width:min(66%,640px);padding-top:calc(var(--nav-h) + var(--safe-t) + 6px)}
+  .hero__title{font-size:clamp(34px,8vh,56px);margin-bottom:14px}
+  .hero__ctas .btn--lg{min-height:48px;padding:0 20px;font-size:16px}
+  .hero__brand{padding-top:8px}
+  .hero__lead{display:none}
+  .next,.hero__ki{display:none}
+}
+/* aus assets/css/pd.css */
+@media (orientation:landscape) and (min-height:501px) and (max-height:600px) and (max-width:1000px){
+  .chapter{top:auto;bottom:calc(14px + var(--safe-b));transform:translateY(calc((1 - var(--o)) * 26px));width:min(420px,46vw);padding:16px 18px}
+  .chapter__h{font-size:28px}.chapter p{font-size:17px;line-height:1.45;margin-bottom:6px}
+  .chapter .chapter__spec{display:none}
+  .cfg{top:calc(var(--nav-h) + 6px + var(--safe-t));bottom:calc(8px + var(--safe-b));transform:translateY(calc((1 - var(--o)) * 30px));max-height:none;width:min(460px,54vw);padding:14px 16px}
+  .cfg__h{font-size:26px}
+  .hud,.stage__dots{display:none}
+}
+/* aus assets/css/pd.css */
+@media (orientation:landscape) and (min-height:501px) and (max-height:600px) and (max-width:1000px){.lbl--r .lbl__c{left:auto;right:14px;justify-items:end}}
+/* aus assets/css/pd.css */
+@media (orientation:landscape) and (min-height:501px) and (max-height:600px) and (max-width:1000px){.lbl--out .lbl__c{max-width:118px;white-space:normal}.lbl--out .lbl__c small{white-space:normal}}
+/* aus assets/css/indiv.css */
+@media (orientation:landscape) and (min-height:501px) and (max-height:600px) and (max-width:1000px){
+  .hero{--netY:70%}
+  .hero__lead,.next,.hero__tag{display:none!important}
+  .hero__ctas{top:calc(var(--netY) + 30px)}
+  .hero__brand::after{height:26px}
+}
+/* aus assets/css/indiv.css */
+@media (orientation:landscape) and (min-height:501px) and (max-height:600px) and (max-width:1000px){.hero__title{font-size:clamp(26px,3.6vw,38px)!important}.hero{--netY:76%}.hero__body{padding-top:calc(var(--nav-h) + 14px)!important}}
+
+/* Product counts determine the space that the selected category needs. */
+.who:has([data-filter=wear][aria-pressed=true]) + .prods {
+  max-width:790px;
+  margin-inline:auto;
+}
+.who:has(:is([data-filter=shoe],[data-filter=ball])[aria-pressed=true]) + .prods {
+  grid-template-columns:minmax(0,1fr);
+  max-width:880px;
+  margin-inline:auto;
+}
+@media(min-width:1000px){
+  .who:has([data-filter=racket][aria-pressed=true]) + .prods{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:561px){
+  .who:has(:is([data-filter=shoe],[data-filter=ball])[aria-pressed=true]) + .prods > .prod:not([hidden]){
+    display:grid;
+    grid-template-columns:46% minmax(0,1fr);
+    align-items:center;
+  }
+  .who:has(:is([data-filter=shoe],[data-filter=ball])[aria-pressed=true]) + .prods .prod__body{padding:clamp(22px,3vw,44px);gap:14px}
+  .who:has(:is([data-filter=shoe],[data-filter=ball])[aria-pressed=true]) + .prods h3{font-size:clamp(28px,3vw,44px);letter-spacing:-.04em}
+}
+@media(max-width:560px){
+  .who:has(:is([data-filter=shoe],[data-filter=ball])[aria-pressed=true]) + .prods{max-width:356px}
+  .who:has(:is([data-filter=shoe],[data-filter=ball])[aria-pressed=true]) + .prods .prod__body{padding:20px}
+  .prod__acts:has(>.prod__add:only-child){width:auto}
+}
+.drawer [hidden]{display:none!important}
+.drawer__panel{scroll-padding-top:86px}
+.drawer__head{position:sticky;top:0;z-index:2;background:var(--paper)}
+@media(max-height:500px){
+  .drawer__head{padding-block:6px}
+  .drawer__panel{scroll-padding-top:62px}
+}
+.drawer__go:disabled{opacity:.5;cursor:default}
+@media(max-width:369px){
+  .drawer__list{padding-inline:14px}
+  .drawer__list li.line{grid-template-columns:48px minmax(0,1fr) auto;gap:8px}
+  .line img,.line .line__ph{width:48px;height:48px}
+  .line>div:nth-child(2){overflow-wrap:anywhere}
+  .drawer__upsell{margin-inline:14px;padding:12px}
+  .drawer__upsell .btn{padding-inline:12px}
+}

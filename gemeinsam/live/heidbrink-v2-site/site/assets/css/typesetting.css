@@ -1,0 +1,5 @@
+:where(main,footer) :is(p,li,blockquote,figcaption){text-wrap:pretty} :is(a,button,input,summary,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:3px}.kit__nr,.kit__lt{hyphens:auto;overflow-wrap:anywhere} @media(max-width:420px){.kit__lt,.kit__nr{letter-spacing:.03em;white-space:normal}}
+body body .svc p{-webkit-line-clamp:unset;display:block;overflow:visible}
+body .svc p{-webkit-line-clamp:unset;display:block;overflow:visible}
+
+html.stage-static .stage .stage__sticky .chapter[data-side]{position:relative!important;inset:auto!important;transform:none!important;rotate:0deg!important;width:100%!important;max-width:680px!important;margin:0 auto!important;max-height:none;overflow:visible}html.stage-static .stage .stage__sticky{row-gap:28px}

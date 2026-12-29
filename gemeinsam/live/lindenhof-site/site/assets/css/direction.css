@@ -1,0 +1,11 @@
+
+@media (orientation:landscape) and (max-height:500px){
+#ballflug .beat--call{padding:0 14px 0;justify-content:end}
+ #ballflug .beat--call .call{width:39vw;padding:10px 14px 12px;top:calc(var(--nav-h) + 10px);max-height:calc(100svh - var(--nav-h) - 16px);overflow-y:auto}
+ #ballflug .call p{font-size:15px;line-height:1.34}
+ #ballflug .call__btns{margin-top:6px;gap:8px}
+ #ballflug .call__btns .btn{min-width:90px;min-height:44px;height:44px;padding-inline:14px}
+ #ballflug .call__a:empty{display:none}
+ #ballflug .call__a,#ballflug .call__next{margin-top:5px}
+ #ballflug .call:has(.call__next:not([hidden])) :is(.call__q,.call__btns){display:none}
+}

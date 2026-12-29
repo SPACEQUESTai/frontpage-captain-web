@@ -1,0 +1,9 @@
+/* Linen bookbinding, terracotta piping and a sewn photographic inset. */
+#top.hero{background-color:#ede1cb;background-image:repeating-linear-gradient(3deg,#8a67320a 0 1px,transparent 1px 4px),repeating-linear-gradient(91deg,#fff9df38 0 1px,transparent 1px 3px)}
+#top.hero .hero__media{border:1px solid #724d321c;box-shadow:0 0 0 4px #f8eccf,0 0 0 5px #a5593575,0 26px 40px -20px #58391f88}
+#top.hero .hero__media img{filter:contrast(1.07) saturate(1.06)}
+#top .hero__title{color:#133837;letter-spacing:-.019em}
+#top.hero .hero__wordmark{color:#133837;text-shadow:1px 2px #f6e1bb,2px 3px #a64c27,3px 5px #c8794857}
+#top .hero__brand .hero__tag{color:#482914}
+#top .hero__ctas .btn--cta{outline:1px dashed #7b3016;outline-offset:-5px}
+#top .hero__ctas .btn--line{background:#fffaf048}

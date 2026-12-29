@@ -1,7 +1,0 @@
-_src/
-*.command
-*.md
-._*
-**/._*
-.DS_Store
-**/.DS_Store

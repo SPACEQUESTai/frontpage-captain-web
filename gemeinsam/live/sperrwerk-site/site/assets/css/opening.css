@@ -1,0 +1,15 @@
+/* sperrwerk | opening */
+#top .hero-fig{border-radius:0;box-shadow:0 0 0 1px #cadbdf3b,0 30px 56px -28px #081218}
+#top .hero-fig img{filter:saturate(.88) contrast(1.09)}
+#top .hero-copy .tagline{color:#d2e4ea}
+#top .hero-tc{color:#c8e8ed;font-variant-numeric:tabular-nums}
+#top .hero-copy h1{letter-spacing:-.02em}
+#top .hero-note{color:#becdd3}
+@supports (animation-timeline: scroll(root block)) {
+ @media (prefers-reduced-motion:no-preference) {
+  @keyframes opening-0 { from{scale:1;translate:0 0}to{scale:1.125;translate:-1% 2%} }
+  .opening-live #top .hero-fig img {animation:opening-0 auto linear both;animation-timeline:scroll(root block);animation-range:0px 90svh}
+  @keyframes opening-1 { from{opacity:1}to{opacity:.64} }
+  .opening-live #top .wordmark > :last-child {animation:opening-1 auto linear both;animation-timeline:scroll(root block);animation-range:0px 60svh}
+ }
+}

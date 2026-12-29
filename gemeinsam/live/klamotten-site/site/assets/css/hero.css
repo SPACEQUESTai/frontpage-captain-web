@@ -1,0 +1,20 @@
+#top .hero__mark .bg:nth-child(2){color:#193d40}
+#top .hero__mark .bg:nth-child(4){color:#933f29}
+#top .hero__mark .bg:nth-child(6){color:#384c39}
+#top .bg__l{filter:drop-shadow(.012em .026em .013em #55352236)}
+#top .hero__pic img {filter:contrast(1.064) saturate(.87)}
+#top .hero__copy .btn--cta {background:#943619;color:#fff4d7}
+#top .hero__tag{color:#883321;letter-spacing:.13em}
+#top .hero__lead{font-weight:490;line-height:1.26}
+@media (min-width:1050px) and (min-height:720px){
+ #top .hero__lead{max-width:34ch}
+ #top .hero__pic{rotate:1.1deg}
+ #top .hero__pic img{box-shadow:0 0 0 7px #fffaf0,0 0 0 8px #93897b64,0 1.4rem 1rem -1rem #36160766}
+}
+@media (max-width:680px){
+ #top .hero__mark{font-size:calc(var(--slot)*.79)}
+ #top .hero__pic img{height:clamp(230px,44svh,103vw);min-height:0;object-position:50% 21%}
+ #top .hero__pic{margin-top:16px}
+}
+
+.stoff__stage{background:radial-gradient(ellipse at 63% 70%,#56422526,transparent 58%),radial-gradient(ellipse at 25% 24%,#fff5ce4d,transparent 47%)}.stoff__stage .stoff__gl{filter:drop-shadow(7px 12px 9px #28180e35)}

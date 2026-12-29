@@ -1,0 +1,31 @@
+/* kita-v2 | opening */
+#top .hero__title em{color:#356346;text-decoration:underline;text-decoration-color:#ecb01d;text-decoration-style:wavy;text-decoration-thickness:2px;text-underline-offset:.025em}
+#top .hero__media{box-shadow:0 0 0 3px #fffbee,0 15px 34px -24px #55431575}
+#top .hero__body{color:#183224}
+#top .hero__frame img{filter:saturate(1.06)}
+@media(max-width:1110px),(max-height:680px){#top .opening-ink{display:none}}
+
+#top .hero__title .line>span {transform:none!important}
+#top .hero__lead,#top .hero__ctas>*,#top .hero__title,#top .hero__ki {opacity:1!important;visibility:visible!important}
+@media (prefers-reduced-motion:no-preference) {
+ .opening-live #top .hero__title .line>span {animation:opening-type 660ms cubic-bezier(.15,.72,.24,1) both}
+ .opening-live #top .hero__title .line:nth-child(2)>span {animation-delay:85ms}
+ .opening-live #top .hero__title .line:nth-child(3)>span {animation-delay:165ms}
+ @keyframes opening-type {from{translate:0px 10px}to{translate:0 0}}
+}
+
+svg.opening-ink{position:absolute;pointer-events:none;display:block;aspect-ratio:3;max-width:100%;height:auto;overflow:visible;color:#d28216;left:-3%;width:24%;top:19%;opacity:.85}
+@media (prefers-reduced-motion:no-preference) {
+ .opening-live .opening-ink path {stroke-dasharray:1;animation:ink-on 1.7s cubic-bezier(.27,.53,.2,1) var(--ink-delay) backwards}
+ @keyframes ink-on {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+}
+@supports (animation-timeline: scroll(root block)) {
+ @media (prefers-reduced-motion:no-preference) {
+  @keyframes opening-0 { from{rotate:0deg}to{rotate:2deg;translate:0 -9px} }
+  .opening-live #top .hero__media {animation:opening-0 auto linear both;animation-timeline:scroll(root block);animation-range:0px 64svh}
+  @keyframes opening-1 { from{rotate:0deg}to{rotate:24deg} }
+  .opening-live #top .opening-ink {animation:opening-1 auto linear both;animation-timeline:scroll(root block);animation-range:0px 80svh}
+  @keyframes opening-2 { from{translate:0 0}to{translate:0 -4svh} }
+  .opening-live #top .hero__wordmark {animation:opening-2 auto linear both;animation-timeline:scroll(root block);animation-range:0px 85svh}
+ }
+}

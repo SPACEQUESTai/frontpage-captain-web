@@ -1,0 +1,11 @@
+#start .wordmark .wm{color:#fff6eb;filter:drop-shadow(0 7px 16px #0b001376);text-shadow:none}
+@supports (-webkit-background-clip:text){
+ #start .wordmark .wm .ch{background:linear-gradient(175deg,#fffdf5 8%,#ffeedb 38%,#ffb998 75%,#fa8892);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+}
+#start .tagline{letter-spacing:.145em;color:#ffcec0}
+#start .hero__lead{letter-spacing:-.027em;color:#fff8ee;text-wrap:balance;text-shadow:0 1px 6px #130a1b,0 4px 26px #0d0819}
+#start .hero__ctas .btn--ghost:not(:hover){background:#130e26be;border-color:#f5c2a386;color:#fff3df}
+#start .hero__foot .hud-line{color:#fff0e8;text-shadow:0 1px 3px #100a19,0 2px 8px #0c0814}
+@media(min-width:1000px) and (min-height:720px){#start .hero__inner{margin-top:0;gap:12px}#start .hero__lead{margin:12px 0 2px}}
+@media(max-width:580px) and (min-height:740px){#start .hero__inner{margin-top:4svh;gap:12px}#start .hero__lead{font-size:clamp(24px,6.8vw,33px)}}
+@media(max-width:760px){#start .wordmark .wm{font-size:min(var(--wm-size,16.9vw),16.9vw)!important;width:max-content}}

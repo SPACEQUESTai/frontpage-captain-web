@@ -1,0 +1,9 @@
+#top .hero__media{box-shadow:0 0 0 7px #f7f2e7,0 13px 10px 2px #0b08065e,0 32px 59px -19px #161419db}
+#top .hero__media img{filter:contrast(1.13) saturate(1.12)}
+#top .hero__wordmark{background:#d1ff44!important;color:#191715!important;border-color:#191715!important;box-shadow:0 4px 0 #161515,0 15px 32px #110c0961}
+#top .hero__body{background:#f8f4ec!important;box-shadow:2px 6px 14px #110a0450}
+#top .hero__body .hero__title{letter-spacing:-.043em}
+#top .hero__body .hero__title em{color:#932b18}
+#top .cd-chip{color:#f5efd9;box-shadow:0 3px 4px #10090561}
+#top .cd-chip__n{color:#ceff40}
+@media(min-width:1090px) and (min-height:650px){#top .hero__wordmark{font-size:12.9cqi!important;rotate:-3.3deg}}

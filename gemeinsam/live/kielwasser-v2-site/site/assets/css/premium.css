@@ -1,0 +1,33 @@
+/* premium pass 13.12. – Kielwasser */
+.stage{height:640vh}
+.cal{max-width:100%;box-sizing:border-box}
+@media (max-width:640px){
+  .stage{height:470vh!important}
+  /* Chronik: auf dem Phone fließt sie wie der Fluss quer – wischen statt scrollen */
+  .chronik__pin{padding:72px 0 44px!important;gap:22px!important}
+  .chronik__head{margin-top:0!important}
+  .chronik__track{flex-direction:row!important;width:auto!important;gap:16px!important;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:0 var(--pad) 8px!important;scroll-padding-inline:var(--pad);scrollbar-width:none;transform:none!important}
+  .chronik__track::-webkit-scrollbar{display:none}
+  .chronik__track .yr{flex:0 0 76%;scroll-snap-align:start;margin:0!important}
+  .chronik__track .yr--img{flex-basis:64%}
+  .chronik__track .yr--img img{aspect-ratio:4/5;object-fit:cover;width:100%;height:auto}
+  .chronik__track .yr__n{font-size:56px!important;line-height:1!important}
+  .chronik__river{display:block!important;height:22px!important;margin:4px var(--pad) 0!important;opacity:.7}
+  .chronik__river::after{content:"wischen  →";position:absolute;right:0;top:-18px;font:500 13px/1 var(--f-m,monospace);letter-spacing:.12em;text-transform:uppercase;color:rgba(243,237,226,.6)}
+  .chronik__boat{display:none}
+}
+@media (max-width:360px){ .cal{width:100vw!important;max-width:100vw!important;margin-inline:calc(50% - 50vw)!important;padding:6px 0!important;border-radius:0!important;border-inline:0!important} .cal__grid{gap:0!important} }
+
+/* premium-2: Kapitel-Tafeln der Ruderfahrt – statt dunkler halbtransparenter Karte (Glas-Muster) jetzt deckende „Startnummer-Tafeln“ aus Bootshaus-Papier: Nummer wie die Bugnummer im Rennboot, Tinte statt Leuchtschrift */
+.panel--left,.panel--right{background:#f4ede2!important;color:#0c1622!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;border-top:8px solid #0c1622!important;border-radius:2px 2px 14px 2px!important;box-shadow:0 30px 70px -30px rgba(0,0,0,.75),0 0 0 1px rgba(12,22,34,.08)!important;padding:26px 30px 28px!important}
+:is(.panel--left,.panel--right) p,:is(.panel--left,.panel--right) h2,:is(.panel--left,.panel--right) h3,:is(.panel--left,.panel--right) .h-xl,:is(.panel--left,.panel--right) .kicker{color:#0c1622!important;text-shadow:none!important}
+:is(.panel--left,.panel--right) .kicker{color:#3d566e!important}
+:is(.panel--left,.panel--right) em{color:#2b5d84!important}
+:is(.panel--left,.panel--right) .hand{color:#a6492a!important}
+:is(.panel--left,.panel--right) .note{color:#3d566e!important;opacity:1!important}
+:is(.panel--left,.panel--right) .kicker b{background:#0c1622!important;color:#f4ede2!important}
+:is(.panel--left,.panel--right) .btn:not(.btn--primary):not(.btn--cta){color:#0c1622!important;border-color:#0c1622!important;background:transparent!important}
+:is(.panel--left,.panel--right) [class*=light],:is(.panel--left,.panel--right) .light{color:#3d566e!important}
+@media (max-width:760px){.panel--left,.panel--right{padding:20px 20px 22px!important;border-top-width:6px!important}}
+
+@media (max-width:760px){:is(.panel--left,.panel--right) .hand{display:none!important}}

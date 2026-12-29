@@ -1,0 +1,6 @@
+/* footer-achtzehn v1 */
+.ae__stage{position:relative;width:100%;height:clamp(600px,100svh,1000px);overflow:hidden;background:#1e3326;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:pointer;outline-offset:-6px}
+.ae__stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.ae__cap{position:absolute;z-index:1;left:clamp(20px,5vw,80px);top:calc(var(--nav-h,64px) + clamp(10px,3vh,40px));max-width:min(30rem,calc(100% - 40px));pointer-events:none}
+.ae__card{position:absolute;z-index:1;right:clamp(20px,5vw,80px);bottom:clamp(20px,5vh,56px);pointer-events:none;opacity:.55;transition:opacity 1.2s ease}
+.ae__card.is-on{opacity:1}

@@ -1,0 +1,93 @@
+/* ===== SALZGANG v2 (9.12.2026) — Drei Farben: Nachtblau #0B1220 · Creme #F1EBE1 · Backsteinrot #C63D22 (Lübecker Backsteingotik) ===== */
+:root{--brass:#EE6B4D;--brass2:#B5371F;--brick:#C63D22;--cta:#C63D22;--cta-h:#D9472B;--cta-ink:#FFF8F0}
+/* Akzent nur auf CTA/Hover/Schlüsselstellen: Labels und kursive Wörter werden neutral */
+.eyebrow,[data-theme=night] .eyebrow,[data-theme=wine] .eyebrow{color:var(--fg2)}
+em,[data-theme=night] em,[data-theme=wine] em{color:inherit}
+.hand,.letter__ps{color:var(--fg2)!important}
+.course__sub{color:#c9d2de}
+.course__note{color:#f1ebe1}
+.menu__arrow{stroke:#f1ebe1}
+.panel__k,.quote cite,.voices cite,.ev__t,.visit__dl dt,.person__r{color:var(--fg2)}
+.panel__k span{border-color:currentColor}
+.btn--brass{background:var(--cta);color:var(--cta-ink)}
+.btn--brass:hover{background:var(--cta-h)}
+.mmenu .mmenu__cta{background:var(--cta);color:var(--cta-ink)}
+::selection{background:var(--cta);color:var(--cta-ink)}
+.btn--brass .ba__arr{margin-left:2px}
+
+/* Drehteller-Etiketten */
+.plate-tags{position:absolute;left:50%;top:50%;width:0;height:0;z-index:4;pointer-events:none;transform:rotate(var(--rot,0deg))}
+.plate-tags span{position:absolute;left:0;top:0;white-space:nowrap;font:500 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#0b1220;background:rgba(241,235,225,.92);padding:8px 11px;border-radius:99px;box-shadow:0 6px 18px rgba(0,0,0,.35);
+  --a:0deg;transform:rotate(var(--a)) translateX(calc(var(--pr,200px) * 1.04)) rotate(calc(-1 * var(--a) - var(--rot,0deg))) translate(-50%,-50%);opacity:0;transition:opacity .5s}
+.plate-tags span::before{content:"";display:inline-block;width:6px;height:6px;margin-right:8px;border-radius:50%;background:var(--cta);vertical-align:1px}
+.plate-tags span.is-in{opacity:1;transition:opacity .7s .5s}
+.plate-tags span:nth-child(1){--a:-62deg}.plate-tags span:nth-child(2){--a:52deg}.plate-tags span:nth-child(3){--a:172deg}
+.plate-tags span:empty{display:none}
+html:not(.motion) .plate-tags{display:none}
+@media (max-width:900px){.plate-tags span{padding:7px 9px}.plate-tags span:nth-child(1){--a:-28deg}.plate-tags span:nth-child(2){--a:28deg}.plate-tags span:nth-child(3){--a:180deg}}
+
+/* Footer-Finale: Vorhang (Inhalt hebt sich weg, Footer liegt darunter) + Wortmarke spiegelt sich in der Trave */
+main{z-index:3}
+.visit{background:var(--paper);box-shadow:0 40px 80px -30px rgba(0,0,0,.55)}
+.footer{z-index:2;padding:clamp(60px,6vw,90px) 0 22px;--ff-bg:var(--night);--ff-oy:100%}
+.footer.ff--curtain:not(.is-near){visibility:hidden}
+.footer[data-ff-active=curtain] .ff__bg{clip-path:none}
+.footer__hand{margin:0 0 12px;font:400 26px/1.3 var(--hand);color:#c9d2de;transform:rotate(-2deg);transform-origin:left}
+.footer__water{position:relative;padding-bottom:min(10vw,200px);touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.footer__water .wm--foot{margin:clamp(28px,4vw,56px) 0 0}
+.footer__water::after{content:"";position:absolute;left:0;right:0;bottom:0;height:min(10vw,200px);background:linear-gradient(180deg,rgba(40,70,105,.0),rgba(40,70,105,.22));pointer-events:none}
+.footer__hint{position:absolute;right:var(--pad);bottom:10px;margin:0;font:500 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#9fb0c4;z-index:2}
+.footer__bottom{align-items:center}
+.footer__bottom nav{flex-wrap:wrap}
+.footer__bottom nav a{display:inline-flex;align-items:center;min-height:44px}
+.footer__fine{list-style:none;display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;padding:0;font-size:14px;color:var(--fg2);flex-basis:100%}
+@media (max-width:900px){.footer__hint{left:var(--pad);right:auto}}
+/* Toms Mindestgrößen: längere Texte ≥17 px auch auf dem Handy */
+.notebook__cap{font:400 17px/1.5 var(--sans);letter-spacing:0}
+.book__demo{font:400 17px/1.55 var(--sans)!important}
+.check{font-size:17px}
+.hero__tag span{letter-spacing:.06em}
+.menu__price{font:400 17px/1.5 var(--sans);letter-spacing:0}
+.menu__price span{font-size:17px}
+@media (max-width:1000px) and (orientation:landscape) and (max-height:600px){.panel__t,.course__desc{font-size:17px!important}}
+/* Rechtsseiten: Kopfzeile auf schmalen Handys nicht abschneiden, Mindestgrößen */
+@media (max-width:520px){.nav .btn--line[href="index.html"]{display:none}}
+.note{font-size:17px!important;line-height:1.55}
+.footer__bottom p{font-size:17px}
+footer p:not(.wm):not(.footer__lead){font-size:17px!important}
+/* ===== POLISH 11.12. ===== */
+/* Phone: Zutaten-Etiketten bleiben auf festen Plätzen und immer ganz im Bild */
+@media (max-width:900px){
+  .plate-tags{--rot:0deg!important}
+  .plate-tags span{transform:rotate(var(--a)) translateX(min(calc(var(--pr,200px) * 1.04),calc(50vw - 94px))) rotate(calc(-1 * var(--a))) translate(-50%,-50%)}
+}
+/* Desktop-Kapitel: Text auf Milchglas-Karte statt auf unruhiger Fassade */
+@media (min-width:901px){
+  .panel{padding:30px 34px 32px;border-radius:22px;background:rgba(8,12,22,.46);-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);border:1px solid rgba(236,230,218,.1);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+  .panel::before{display:none}
+  .panel__h{font-size:clamp(36px,3.6vw,58px)}
+}
+/* Scroll-Tempo: Bühne, Statement und Menü kürzer */
+.stage{height:540vh}
+.kin{height:290vh}
+.menu{height:620vh}
+html:not(.motion) .stage,html:not(.motion) .kin,html:not(.motion) .menu{height:auto}
+main,body>footer,.footer{overflow-x:clip}
+/* Foldable/Tablet hochkant: Formular und Adressblock zweispaltig, Logo größer */
+@media (min-width:640px) and (max-width:1000px) and (orientation:portrait){
+  .book__types{grid-template-columns:repeat(3,1fr)}
+  .book__fields{grid-template-columns:1fr 1fr}
+  .visit__dl{grid-template-columns:1fr 1fr}
+  .nav__wm{font-size:30px}
+}
+@media (max-width:639px){.nav__wm{font-size:26px}}
+/* Kleine/niedrige Phones: Menü-Gang passt komplett über die Fußleiste, CTA nie abgeschnitten */
+@media (max-width:400px){.menu__ticks{display:none}.menu__foot{justify-content:flex-end}}
+@media (max-width:900px) and (orientation:portrait) and (max-height:760px){
+  .menu__media{flex-basis:25vh}
+  .menu__head .eyebrow{display:none}
+  .course__note{display:none}
+  .course__name{font-size:40px}
+  .course__desc{line-height:1.5}
+}
+@media (max-width:340px){.cal{margin-inline:-12px;gap:4px 0}}

@@ -1,0 +1,24 @@
+#top.cine{background:linear-gradient(110deg,#161419,#191414 45%,#120f14 86%)}
+#top .cine__wordmark{color:#fff0d5;text-shadow:0 1px 1px #3a2115,0 3px 9px #0b0805}
+@supports (-webkit-background-clip:text){
+ #top .cine__wordmark{background:linear-gradient(176deg,#fffce9 24%,#f5dfbd 56%,#d19e65 99%);background-clip:text;-webkit-background-clip:text;color:transparent;text-shadow:none}
+}
+#top .cine__tag{color:#eec498}
+#top .cine__screen{box-shadow:0 1px 0 #d8ab6e8f,0 -1px 0 #d8ab6e6e}
+#top .cine__frame img{filter:saturate(.93) contrast(1.125) sepia(.094)}
+#top .cine__sub span{color:#fff1d4;background:#100b0bd6}
+#top .cine__title{color:#ffe6c0;letter-spacing:-.017em}
+#top .cine__lead{color:#ebdfd4;text-wrap:pretty}
+#top .cine__info{color:#edd4b3;font-variant-numeric:tabular-nums}
+
+#top .cine__wordmark,#top .cine__wordmark .wm,#top .cine__wordmark .ch{color:#f5e4ce!important;-webkit-text-fill-color:#f5e4ce;background:none}
+#top .cine__frame--wide img{object-position:center 42%}
+@media(min-width:960px) and (min-height:601px){
+ #top .cine__screen{min-height:44svh}
+ html:not(.stage-static) #werkstatt .chapter{left:var(--pad)!important;right:auto!important;bottom:auto;top:50%;width:min(31vw,440px);transform:translateY(calc(-50% + (1 - var(--o,0))*16px));display:block;border-radius:1px;padding:52px 25px 27px;background:#fcf5e8f7}
+ html:not(.stage-static) #werkstatt .chapter>*:not(.chapter__staff){display:block;float:none;position:static;width:auto;max-width:none;margin-left:0;margin-right:0}
+ html:not(.stage-static) #werkstatt .chapter .swatches{display:flex;flex-wrap:wrap}
+ html:not(.stage-static) #werkstatt .chapter .chapter__h{margin:12px 0 15px}
+ html:not(.stage-static) #werkstatt .chapter .btn{display:inline-flex}
+}
+@media(min-width:761px) and (max-width:1050px){#top .cine__credits{grid-template-columns:minmax(0,1fr);gap:10px;padding-top:16px}#top .cine__ctas{justify-content:flex-start}#top .cine__screen{min-height:32svh;height:33svh}}@media(min-width:761px){#top .cine__frame--wide img{object-position:center 19%!important}}

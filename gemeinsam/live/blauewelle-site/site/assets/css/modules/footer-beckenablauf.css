@@ -1,0 +1,7 @@
+/* footer-beckenablauf v1 */
+.bkn__run{position:relative;height:230svh}
+.bkn__pool{position:sticky;top:0;height:100svh;min-height:520px;overflow:hidden;background:#0c2a3a}
+.bkn__pool canvas{position:absolute;inset:0;width:100%;height:100%}
+.bkn__cap{position:absolute;z-index:1;left:clamp(20px,5vw,80px);right:clamp(20px,5vw,80px);top:calc(var(--nav-h,64px) + clamp(12px,3vh,36px));pointer-events:none}
+.bkn__depth{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.bkn__run{height:auto}.bkn__pool{position:relative}}

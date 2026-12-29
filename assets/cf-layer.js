@@ -488,7 +488,7 @@ var Vorlesen = (function () {
   function schuetzen(t) {
     return t
       .replace(/(https?):\/\//gi, "$1" + D_MASKE + "//")   /* https://… */
-      .replace(/(\d)\.(?=\d)/g, "$1" + P_MASKE)            /* 2.2 · 1.976 */
+      .replace(/(\d)\.(?=\d)/g, "$1" + P_MASKE)            
       .replace(ABK, "$1" + P_MASKE)                        /* Abs. · z. B. · u. a. */
       .replace(TLD, P_MASKE + "$1");                       /* frontpagecaptain.com */
   }

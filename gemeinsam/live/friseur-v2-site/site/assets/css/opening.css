@@ -1,0 +1,23 @@
+/* friseur-v2 | opening */
+#top .hero__media{outline-color:#a4744a!important;box-shadow:0 0 0 2px #f8ece0,0 0 0 3px #8f6c5166}
+#top .hero__title em{color:#7c422a}
+#top .hero__title{text-shadow:0 1px 7px #f9f0e2}
+#top .hero__wordmark{color:#30211b}
+#top .hero__media::after{content:'';position:absolute;inset:0;background:linear-gradient(119deg,transparent 35%,#fff5db35 42%,#fff8eb3b 43%,transparent 52%);background-size:230% 100%;pointer-events:none}
+
+#top .hero__title .line>span {transform:none!important}
+#top .hero__lead,#top .hero__ctas>*,#top .hero__title,#top .hero__ki {opacity:1!important;visibility:visible!important}
+@media (prefers-reduced-motion:no-preference) {
+ .opening-live #top .hero__title .line>span {animation:opening-type 680ms cubic-bezier(.15,.72,.24,1) both}
+ .opening-live #top .hero__title .line:nth-child(2)>span {animation-delay:85ms}
+ .opening-live #top .hero__title .line:nth-child(3)>span {animation-delay:165ms}
+ @keyframes opening-type {from{translate:-5px 4px}to{translate:0 0}}
+}
+@supports (animation-timeline: scroll(root block)) {
+ @media (prefers-reduced-motion:no-preference) {
+  @keyframes opening-0 { from{background-position:100% 0}to{background-position:0 0} }
+  .opening-live #top .hero__media::after {animation:opening-0 auto linear both;animation-timeline:scroll(root block);animation-range:0px 75svh}
+  @keyframes opening-1 { from{translate:0 0}to{translate:0 -3svh} }
+  .opening-live #top .hero__wordmark {animation:opening-1 auto linear both;animation-timeline:scroll(root block);animation-range:0px 85svh}
+ }
+}

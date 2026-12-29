@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a222e">
+<title>Helling 7 · Vespera auf der Ems</title>
+<meta name="description" content="Die Vespera auf ihrer ersten Fahrt von der Werft bis zur Nordsee. Eine fiktive Kreuzfahrtschiff-Werft im Emsland.">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/site.js"></script>
+<link rel="stylesheet" href="assets/edition.css">
+<link rel="stylesheet" href="assets/feature.css">
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="mark" viewBox="0 0 42 46"><path fill="currentColor" d="M1 3h40l-5.3 7H1zm0 11h30.8l-5.3 7H1zm9.1 11h13.4L10 43H0l12.1-15.5z"/></symbol>
+<symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="m6 3 14 9-14 9z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M6 4v16h4V4zm8 0v16h4V4z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="arr" viewBox="0 0 24 24"><path d="M2 12h20M14 4l8 8-8 8"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19"/></symbol>
+</defs></svg>
+<a class="skip" href="#ship">Zur Schiffsansicht</a>
+<main>
+<section id="park" aria-label="Die Überführung der Vespera">
+<div class="movie">
+<div id="stage">
+<picture class="still"><source media="(max-aspect-ratio: 9/10)" srcset="assets/river-0-sm.webp"><img src="assets/river-0.webp" alt=""></picture>
+<canvas aria-hidden="true"></canvas>
+</div>
+<div class="veil"></div>
+<header>
+<a class="brand" href="#park" aria-label="Helling 7, zum Anfang"><svg><use href="#mark"/></svg>Helling 7</a>
+<nav aria-label="Hauptnavigation">
+<a href="#park" class="selected">Überführung</a>
+<a href="#ship">Das Schiff</a>
+<a href="#visit" class="visitLink">Werftbesuch <svg class="i"><use href="#ne"/></svg></a>
+</nav>
+</header>
+<div id="story">
+<article class="chapter active">
+<div class="tag">Werft Papenburg <i></i> Neubau 417</div>
+<h1>296 Meter<br><em>rückwärts.</em></h1>
+<p>Die erste Fahrt der Vespera führt über die Ems. Zwei Schlepper bringen sie mit dem Heck voraus zur Nordsee.</p>
+<button type="button" class="start" data-play><svg class="i"><use href="#play"/></svg>Fahrt starten</button>
+</article>
+<article class="chapter">
+<div class="tag">Ausrüstungskai <i></i> Papenburg</div>
+<h2>Leinen <em>los.</em></h2>
+<p>Die Laufbrücke ist an Land. Von der Nock aus hat die Werftcrew die Bordwand und die letzten Meter bis zur Kaimauer im Blick.</p>
+</article>
+<article class="chapter">
+<div class="tag">Am Heck <i></i> Schleppverband</div>
+<h2>Auf <em>Zug.</em></h2>
+<p>Die Leine spannt sich. Der Schlepper am Heck zieht die Vespera in die Fahrrinne. Sein Partner am Bug hält sie auf Kurs.</p>
+</article>
+<article class="chapter">
+<div class="tag">Binnenems <i></i> Brückenpassage</div>
+<h2>Ein <em>Spalt</em><br>im Land.</h2>
+<p>Beide Brückenflügel stehen fast senkrecht. Die Lotsen peilen die Mitte der Durchfahrt an. Das Heck passiert die Brücke zuerst.</p>
+</article>
+<article class="chapter">
+<div class="tag">Flussfahrt <i></i> Emsland</div>
+<h2>Gegen den<br><em>Strom.</em></h2>
+<p>Auf diesem schmalen Fluss lässt sich der Neubau rückwärts besser lenken. Am Bug hält der zweite Schlepper den Abstand zum Ufer.</p>
+</article>
+<article class="chapter">
+<div class="tag">Außenems <i></i> Mündung</div>
+<h2>Das Ufer<br><em>weicht.</em></h2>
+<p>Hinter dem letzten Leuchtfeuer öffnet sich die Mündung. Hier gibt es zum ersten Mal Platz zum Drehen. Die Schlepper werfen die Leinen los.</p>
+</article>
+<article class="chapter">
+<div class="tag">Reede <i></i> Wendemanöver</div>
+<h2>Der Bug<br><em>dreht ein.</em></h2>
+<p>Die Vespera dreht auf der Reede. Als die Dämmerung einsetzt, gehen auf den Promenadendecks die Lichter an.</p>
+</article>
+<article class="chapter">
+<div class="tag">Nordsee <i></i> Probefahrt</div>
+<h2>Freies<br><em>Wasser.</em></h2>
+<p>Jetzt fährt die Vespera aus eigener Kraft. Auf See beginnt die Erprobung von Antrieb, Ruder und Stabilisatoren.</p>
+<a class="start" href="#ship">An Bord <svg class="i down"><use href="#arr"/></svg></a>
+</article>
+</div>
+<div class="controls">
+<div class="controlTop">
+<button type="button" data-play id="toggle" aria-label="Fahrt abspielen"><svg class="i"><use href="#play"/></svg></button>
+<div class="position"><span id="current">01</span> &nbsp;/&nbsp; 08</div>
+<div class="route" aria-label="Kapitel der Fahrt" role="group">
+<button data-step="0"><span>Werft</span></button>
+<button data-step=".15"><span>Ablegen</span></button>
+<button data-step=".313"><span>Schlepper</span></button>
+<button data-step=".409"><span>Brücke</span></button>
+<button data-step=".55"><span>Fluss</span></button>
+<button data-step=".703"><span>Mündung</span></button>
+<button data-step=".795"><span>Wende</span></button>
+<button data-step=".954"><span>Nordsee</span></button>
+</div>
+<div class="arrows">
+<button type="button" id="prev" aria-label="Vorheriges Kapitel"><svg class="i back"><use href="#arr"/></svg></button>
+<button type="button" id="next" aria-label="Nächstes Kapitel"><svg class="i"><use href="#arr"/></svg></button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="ship">
+<div class="shell">
+<div class="tag">Neubau 417 <i></i> Schiffsporträt</div>
+<div class="shipHead"><h2><em>Vespera</em></h2>
+<dl><div><dt>Länge</dt><dd>296 m</dd></div><div><dt>Breite</dt><dd>36,2 m</dd></div><div><dt>Decks</dt><dd>16</dd></div></dl></div>
+<div class="plans">
+<div class="detailAnchor">
+<div id="detail">
+<img alt="Vespera aus der Nähe" src="assets/deck-0.webp">
+<canvas role="img" aria-label="Vespera in 3D. Zum Drehen ziehen oder Pfeiltasten verwenden."></canvas>
+<div class="detailTop"><button type="button" id="deckMode" aria-pressed="false">Live-3D</button><span id="deckLabel">01 / 04</span><button id="night" aria-label="Abendlicht" aria-pressed="false">Abendlicht</button></div>
+<div class="turn"><svg class="i back"><use href="#arr"/></svg> Ansicht drehen <svg class="i"><use href="#arr"/></svg></div>
+</div>
+<button id="enlarge" type="button" aria-haspopup="dialog">Ganzes Schiff erkunden <svg class="i"><use href="#ne"/></svg></button>
+</div>
+<div class="tour" role="group" aria-label="Schiffsdetails">
+<div><button data-spot="0" aria-expanded="true" aria-controls="deck0"><span>01</span>Kommandobrücke</button>
+<p id="deck0">Die Nock ragt über die Bordwand hinaus. Hier kann die Brückencrew beim Anlegen bis hinunter zur Wasserlinie sehen.</p></div>
+<div><button data-spot="1" aria-expanded="false" aria-controls="deck1"><span>02</span>Promenade</button>
+<p id="deck1" hidden>Über den orangefarbenen Rettungsbooten läuft die Promenade am Rumpf entlang. Darüber öffnen sich sieben Reihen Balkone zum Meer.</p></div>
+<div><button data-spot="2" aria-expanded="false" aria-controls="deck2"><span>03</span>Sonnendeck</button>
+<p id="deck2" hidden>Vom obersten Deck fällt der Blick in das eingelassene Becken. Die Aufbauten brechen den Wind und fassen die Liegeflächen ein.</p></div>
+<div><button data-spot="3" aria-expanded="false" aria-controls="deck3"><span>04</span>Heckterrassen</button>
+<p id="deck3" hidden>Zum Heck hin springen die Decks stufenweise zurück. Von den Terrassen aus bleibt das Kielwasser bis zum Horizont zu sehen.</p></div>
+</div>
+</div>
+</div>
+</section>
+<section id="visit">
+<div class="shell">
+<div class="tag">Zu Gast <i></i> Helling 7</div>
+<div class="visitHead"><h2>Ein Tag an<br><em>der Werft.</em></h2>
+<div class="book">
+<p>Vom Modellsaal führt unser Rundgang zur verglasten Galerie über der Bauhalle. Zum Schluss geht es an den Ausrüstungskai.</p>
+<button class="start" id="reserve">Besuch planen <svg class="i"><use href="#ne"/></svg></button>
+</div></div>
+<button class="panorama" type="button" aria-haspopup="dialog"><img loading="lazy" src="assets/harbour.webp" alt="Blick über den Werftkai zur Vespera"><span>Vom Kai auf die Brücke <svg class="i"><use href="#ne"/></svg></span></button>
+<div class="visitRow">
+<div><b>90 Minuten</b><span>Geführter Rundgang</span></div>
+<div><b>Di – Sa</b><span>10, 13 und 15 Uhr</span></div>
+<div><b>Tor 7</b><span>Treffpunkt am Werftkai</span></div>
+</div>
+<details><summary>Welcher Weg führt zur Galerie?</summary><p>Die Gruppe trifft sich am Modellsaal bei Tor 7. Zur Galerie führen eine Treppe und ein Aufzug. Bis zur Kaimauer ist der Weg stufenlos.</p></details>
+<details><summary>Kann ich das Schiff betreten?</summary><p>Der Rundgang bleibt an Land. Von der Galerie aus siehst Du die Arbeiten in der Halle. Was gerade am Kai liegt, hängt vom Baufortschritt ab.</p></details>
+<details><summary>Was sollte ich mitbringen?</summary><p>Für den letzten Teil der Führung empfehlen wir eine windfeste Jacke und bequeme, geschlossene Schuhe.</p></details>
+</div>
+</section>
+</main>
+<footer>
+<a class="brand" href="#park"><svg><use href="#mark"/></svg>Helling 7</a>
+<span>Fiktive Werft · KI-gestützte Demo von CaptainForge</span>
+<button id="credits">Über die Fahrt</button>
+<a href="#park">Nach oben <svg class="i up"><use href="#arr"/></svg></a>
+</footer>
+<dialog id="viewer" aria-labelledby="viewerTitle">
+ <div class="viewTop"><span class="tag">Helling 7 <i></i> Vespera</span><strong id="viewerTitle">Schleppverband</strong><button type="button" class="viewClose" aria-label="Ansicht schließen"><svg class="i"><use href="#close"/></svg></button></div>
+ <div id="viewPort"></div>
+ <div class="viewBottom">
+  <div class="viewRail" role="group" aria-label="Perspektive wählen">
+   <button data-view="4">Schleppverband</button><button data-view="5">Bug</button>
+   <button data-view="0">Brücke</button><button data-view="1">Promenade</button>
+   <button data-view="2">Sonnendeck</button><button data-view="3">Heck</button>
+   <button data-view="6">Schlepper</button>
+  </div>
+  <div class="viewLens">
+   <button id="minus" aria-label="Verkleinern">−</button>
+   <input type="range" min="90" max="270" step="1" value="100" aria-label="Vergrößerung" id="zoom">
+   <button id="plus" aria-label="Vergrößern">+</button>
+   <button id="resetView">Zurücksetzen</button>
+  </div>
+ </div>
+</dialog>
+<dialog id="slot" aria-label="Besuch planen">
+<button type="button" class="close" aria-label="Schließen"><svg class="i"><use href="#close"/></svg></button>
+<div class="tag">Helling 7 <i></i> Werftbesuch</div>
+<form id="booking">
+<h2>Dein <em>Rundgang.</em></h2>
+<label>Besuchstag<select name="date" required></select></label>
+<div class="fields"><label>Beginn<select name="time"><option>10 Uhr</option><option>13 Uhr</option><option>15 Uhr</option></select></label>
+<label>Gäste<select name="guests"><option>1 Person</option><option selected>2 Personen</option><option>3 Personen</option><option>4 Personen</option><option>5 Personen</option><option>6 Personen</option></select></label></div>
+<p>Dies ist eine Demo. Der Termin wird nur hier angezeigt. Es erfolgt keine Buchung.</p>
+<button class="start" type="submit">Besuchsplan erstellen <svg class="i"><use href="#arr"/></svg></button>
+</form>
+<section id="ticket" hidden aria-live="polite">
+<h2>Dein <em>Besuchsplan.</em></h2><p id="entry"></p>
+<p>Tor 7 am Werftkai · Dauer 90 Minuten<br>Modellsaal, Galerie und Ausrüstungskai</p>
+<p class="demo">Demo · Keine gültige Eintrittskarte</p>
+<button type="button" id="edit">Termin ändern</button>
+<button type="button" class="start closePlan">Schließen</button>
+</section>
+</dialog>
+<dialog id="notes" aria-label="Über die Fahrt">
+<button type="button" class="close" aria-label="Schließen"><svg class="i"><use href="#close"/></svg></button>
+<div class="tag">CaptainForge <i></i> Werknotiz</div>
+<h2>Über die <em>Fahrt.</em></h2>
+<p>Helling 7 und die Vespera sind frei erfunden. Die Ems ist in dieser 3D-Fahrt verkürzt dargestellt. Werft, Brücke und Leuchtfeuer sind entworfene Schauplätze.</p>
+<p>Angeregt wurde die Fahrt durch die realen Überführungen der Meyer Werft. In ihrer Pressemitteilung zur 50. Überführung beschreibt die Werft das Fahren mit dem Heck voraus und zwei Schleppern.</p>
+<p class="demo">KI-gestützte Messedemo · Keine Verbindung zur Meyer Werft</p>
+</dialog>
+</body></html>

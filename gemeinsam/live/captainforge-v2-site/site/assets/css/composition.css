@@ -1,0 +1,25 @@
+/* Each local background ends at its own section's edge. */
+[data-ground]{isolation:isolate}
+[data-ground="static"]{position:relative}
+[data-ground]>.cf-depth{position:absolute!important;inset:0!important;overflow:hidden!important;overflow:clip!important;width:auto!important;height:auto!important;display:block!important;z-index:-1!important;pointer-events:none!important;contain:strict!important;user-select:none;isolation:isolate;box-sizing:border-box;margin:0!important;padding:0!important;border:none!important;background:transparent!important;filter:none!important;transform:none!important}
+[data-ground]>.cf-depth>.cf-depth-art{display:block!important;position:absolute!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:none!important;border-radius:0!important;pointer-events:none!important;box-shadow:none!important;background:transparent!important;opacity:1!important;transition:none!important;transform-origin:center}
+html.rm [data-ground]>.cf-depth,[data-ground]>.cf-depth[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce),print{[data-ground]>.cf-depth{display:none!important}}
+
+
+
+body main [data-cam]:not(#top) .sec__head{position:relative;isolation:isolate}
+body main [data-cam]:not(#top) .sec__head::before{content:"";position:absolute;z-index:-1;inset:-32% 0 -32% -10%;pointer-events:none;background:radial-gradient(ellipse at 39% 53%,rgba(7,9,13,.83) 0%,rgba(7,9,13,.62) 43%,transparent 71%)}
+body main [data-cam]:not(#top) .sec__head :is(h2,.lead){text-shadow:0 2px 6px #050509b5}
+body main [data-cam]:not(#top) .sec__head .lead{color:#f3efe8}
+
+
+
+@media(max-width:489px){
+  .hub header.nav{gap:7px;padding-inline:max(11px,env(safe-area-inset-left)) max(11px,env(safe-area-inset-right))}
+  .hub header.nav .cta-long{display:none}
+  .hub header.nav .cta-short{display:inline}
+  .hub header.nav .nav__cta{padding-inline:13px}
+  .hub header.nav .burger{width:44px;height:44px}
+  .hub header.nav.is-scrolled{background-color:#0b0c0ff7}
+}

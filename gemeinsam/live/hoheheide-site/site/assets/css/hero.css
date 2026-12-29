@@ -1,0 +1,16 @@
+/* The heather line is the horizon, not a separate card. */
+#top .hero__media img { filter:contrast(1.09) saturate(1.17); }
+#top .hero__club { color:#344537; letter-spacing:.188em; font-weight:550; }
+#top .hero__h { text-wrap:balance; max-width:22ch; text-shadow:0 1px 5px #fff3da; }
+#top .hero__ctas .btn { background-color:#713868; color:#fff9ef; box-shadow:0 9px 23px -11px #2c1729a8; }
+#top .hero__ctas .btn:hover { background-color:#472846; }
+@media(min-width:901px) and (min-height:600px){
+ #top .hero__media::after{background:radial-gradient(ellipse 42% 52% at 75% 37%,#fff5e3f2 4%,#f8f2e7b8 45%,transparent 86%),linear-gradient(180deg,#fff1dcb8,transparent 20%,transparent 72%,#24162360)}
+ #top .hero__club{display:flex;align-items:center;gap:14px}
+ #top .hero__club::before{content:'';width:clamp(28px,4vw,86px);height:1px;background:#713868}
+ #top .hero__h{font-size:clamp(23px,2.1vw,36px);line-height:1.13}
+}
+@media(max-width:900px) and (orientation:portrait){
+ #top .hero__media::after{background:linear-gradient(180deg,#efe9dd9e,transparent 17% 39%,#efe9dd90 51%,#efe9dd 63%)}
+ #top .hero__h{max-width:28ch}
+}

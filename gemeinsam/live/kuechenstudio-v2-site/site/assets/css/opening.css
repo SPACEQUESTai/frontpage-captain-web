@@ -1,0 +1,22 @@
+/* kuechenstudio-v2 | opening */
+#hero .hero__wordmark{color:#162e24;text-shadow:0 1px 0 #f2ebe0,0 0 27px #f9f1e0a6}
+#hero .hero__body{text-shadow:0 0 9px #fff6e3;position:relative;isolation:isolate}
+@media(min-width:761px){#hero .hero__body::after{content:"";position:absolute;inset:-12% -12% 0 -12%;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 68% 48%,#eee8daf5 4%,#eee8daeb 40%,transparent 73%)}}
+#hero .hero__body .btn{text-shadow:none}
+#hero .hero__lead{color:#20342b}
+#hero .hero__title em{color:#2c5640}
+@media(max-width:950px),(max-height:600px){#hero .opening-ink{display:none}}
+
+svg.opening-ink{position:absolute;pointer-events:none;display:block;aspect-ratio:3;max-width:100%;height:auto;overflow:visible;color:#20382a;width:28%;left:4%;bottom:20%;opacity:.6}
+@media (prefers-reduced-motion:no-preference) {
+ .opening-live .opening-ink path {stroke-dasharray:1;animation:ink-on 1.7s cubic-bezier(.27,.53,.2,1) var(--ink-delay) backwards}
+ @keyframes ink-on {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+}
+@supports (animation-timeline: scroll(root block)) {
+ @media (prefers-reduced-motion:no-preference) {
+  @keyframes opening-0 { from{translate:0 0}to{translate:-8vw 0} }
+  .opening-live #hero .opening-ink {animation:opening-0 auto linear both;animation-timeline:scroll(root block);animation-range:0px 48svh}
+  @keyframes opening-1 { from{translate:0 0}to{translate:2vw -1svh} }
+  .opening-live #hero .hero__wordmark {animation:opening-1 auto linear both;animation-timeline:scroll(root block);animation-range:0px 52svh}
+ }
+}

@@ -1,0 +1,13 @@
+
+
+/* Landscape stage */
+@media (orientation:landscape) and (max-height:500px) and (min-width:560px){
+html:not(.stage-static) #licht .chapter[data-side]{inset:calc(var(--nav-h) + 12px) max(14px,var(--safe-r)) auto auto!important;transform:none!important;width:min(36vw,384px);padding:15px 16px;max-height:calc(100svh - var(--nav-h) - 68px)}
+#licht .chapter .chapter__h{margin:6px 0;font-size:25px}
+#licht .chapter p:not(.chapter__no){font-size:16px;line-height:1.34}
+#licht .swatches{gap:4px}
+#licht .sw{min-width:40px;min-height:40px;padding:2px}
+#licht .sw i{width:32px;height:32px}
+#licht .chapter .btn{margin-top:10px;padding-block:8px;min-height:44px}
+#licht .stage__gl{inset:7% 0 auto;height:93%}
+}

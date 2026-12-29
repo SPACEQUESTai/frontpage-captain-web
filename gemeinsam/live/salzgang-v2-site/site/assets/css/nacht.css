@@ -1,0 +1,12 @@
+/* Nachtschicht 13.12. – Feinschliff Scrolllänge & Ablauf */
+/* Drei Scroll-Bühnen hintereinander (Stadt, Kinetik-Satz, Menü) = 14,5 Bildschirme – gestrafft */
+.stage{height:460vh}
+.kin{height:220vh}
+.menu{height:560vh}
+@media (prefers-reduced-motion:reduce){.kin,.menu{height:auto}}
+.visit__live,.course__wine{font-size:17px}
+/* KI-Bild-Etikett saß in der Rundung (oben rechts) und war angeschnitten → oben mittig */
+.letter__media .ph .kibild,.ev .kibild{left:50%!important;right:auto!important;top:12px!important;transform:translateX(-50%)!important}
+.cellar__img .kibild{left:50%!important;right:auto!important;top:12px!important;transform:translateX(-50%)!important}
+/* Tablet: KI-Marke am alten Foto ragte über den Bildschirmrand → oben links ins Foto */
+.letter__media .print .kibild{left:10px!important;right:auto!important;top:10px!important}

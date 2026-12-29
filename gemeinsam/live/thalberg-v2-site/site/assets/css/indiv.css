@@ -1,0 +1,151 @@
+/* indiv.css – THALBERG · „Wertpapier“ (Individualisierung 12.12.)
+   Hero als Wertpapier: Büttenpapier mit Guilloche-Grund, Charlotte als ovale Banknoten-Vignette, Wortmarke in Kartusche;
+   Karten als Kupons mit Seriennummer und gestanzten Ecken; Ablauf als Zinsscheinbogen; Reveal „Siegel öffnet“ (von der Mitte);
+   3D: Kupon unten rechts + 12 Riegel als Fortschritt; Footer-Kopf ohne „Zum Schluss“. */
+:root{--paper:#f4f1ea;--guil:rgba(35,70,216,.07);--brass:#b8954a}
+
+/* Nav über Papier: dunkle Schrift, keine Pille – feine Doppellinie */
+.nav:not(.is-scrolled){color:var(--t-l);--mark-cut:var(--linen)}
+.nav:not(.is-scrolled) .nav__mark{color:var(--ink)}
+.nav__links{background:transparent!important;border:0!important;border-radius:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-top:1px solid currentColor!important;border-bottom:1px solid currentColor!important;padding:0 4px!important;box-shadow:0 3px 0 -2px currentColor,0 -3px 0 -2px currentColor}
+.nav__links a{border-radius:0!important;letter-spacing:.06em;font-size:15px!important;text-transform:uppercase}
+.nav__links a:hover{background:transparent!important;text-decoration:underline;text-underline-offset:6px}
+.nav__burger{border-radius:4px!important;background:transparent!important}
+/* Buttons: Kupon-Form (gestanzte Ecken) statt Pille */
+.btn{border-radius:2px;-webkit-mask:radial-gradient(circle 7px at 0 0,#0000 98%,#000) top left/51% 51% no-repeat,radial-gradient(circle 7px at 100% 0,#0000 98%,#000) top right/51% 51% no-repeat,radial-gradient(circle 7px at 0 100%,#0000 98%,#000) bottom left/51% 51% no-repeat,radial-gradient(circle 7px at 100% 100%,#0000 98%,#000) bottom right/51% 51% no-repeat;mask:radial-gradient(circle 7px at 0 0,#0000 98%,#000) top left/51% 51% no-repeat,radial-gradient(circle 7px at 100% 0,#0000 98%,#000) top right/51% 51% no-repeat,radial-gradient(circle 7px at 0 100%,#0000 98%,#000) bottom left/51% 51% no-repeat,radial-gradient(circle 7px at 100% 100%,#0000 98%,#000) bottom right/51% 51% no-repeat;letter-spacing:.04em}
+.btn--cta{box-shadow:none}
+.menu .menu__cta{border-radius:2px}
+
+/* ---------- Hero: Wertpapier ---------- */
+.hero{background:
+  repeating-radial-gradient(ellipse at 78% 50%,var(--guil) 0 1px,transparent 1px 9px),
+  repeating-radial-gradient(ellipse at 22% 120%,rgba(42,40,37,.045) 0 1px,transparent 1px 11px),var(--paper)!important;color:var(--t-l)}
+.hero::before{content:"";position:absolute;inset:calc(var(--nav-h) + var(--safe-t) + 6px) max(14px,calc(var(--pad) - 22px)) 14px;border:1px solid rgba(42,40,37,.55);outline:5px double rgba(42,40,37,.28);outline-offset:4px;pointer-events:none;z-index:0}
+.hero__media::after{display:none}
+.hero__ki{background:rgba(244,241,234,.86)!important;color:var(--t-l)!important}
+.hero__title,.hero__lead,.hero__note{color:var(--t-l)!important;text-shadow:none!important}
+.hero__lead{color:var(--t-l2)!important}
+.hero .btn--line{color:var(--ink)}
+.hero__brand{position:relative;z-index:1;text-align:center;align-items:center;padding:26px 30px 20px!important;border:1px solid rgba(42,40,37,.6);border-radius:48% / 50%;outline:1px solid rgba(42,40,37,.35);outline-offset:6px;background:radial-gradient(ellipse at 50% 50%,#fbf9f3,#f1ece1);container-type:inline-size;overflow:visible!important}
+.hero .hero__wordmark{color:var(--ink);font-size:14.2cqi!important;text-shadow:0 1px 0 #fff;letter-spacing:.04em}
+.hero__tag{color:var(--t-l2)!important;order:2;margin:4px 0 0!important;font-size:13px!important;letter-spacing:.16em}
+.iv .hero__brand{animation:ivSeal 1.9s .35s cubic-bezier(.45,.05,.25,1) both}
+@keyframes ivSeal{from{clip-path:inset(0 50% 0 50% round 40%);opacity:.3}to{clip-path:inset(0 0 0 0 round 0);opacity:1}}
+.iv-rm .hero__brand{animation:none}
+/* Infokasten → Kupon-Zeile mit Perforation */
+.hero__facts{position:relative!important;inset:auto!important;width:auto!important;max-width:none!important;margin:26px 0 0!important;padding:12px 0 0!important;border-radius:0!important;background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border-top:2px dashed rgba(42,40,37,.4)!important;color:var(--t-l)!important;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;transform:none!important}
+.hero__facts__x{color:var(--t-l2)!important;border:0!important;padding:0!important;margin:0!important;font-size:13px!important}
+.hero__facts__x::before{content:"Kupon · "}
+.hero__facts ul{display:flex!important;flex-wrap:wrap;gap:2px 18px;margin:0!important}
+.hero__facts li{font-size:15px!important}
+.hero__facts li:nth-child(n+3),.hero__facts__x{display:none!important}
+@media (min-width:761px) and (min-aspect-ratio:9/10){
+  .hero{grid-template-columns:46% minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:clamp(40px,5vw,90px);padding-top:calc(var(--nav-h) + var(--safe-t) + 44px);padding-bottom:44px;min-height:max(720px,100svh)}
+  .hero__media{position:relative!important;inset:auto!important;grid-column:1;grid-row:1 / span 2;z-index:1;border-radius:50% / 50%;overflow:hidden;margin:0 0 0 clamp(10px,2vw,30px);box-shadow:0 0 0 2px var(--paper),0 0 0 3px rgba(42,40,37,.6),0 0 0 11px var(--paper),0 0 0 12px rgba(42,40,37,.35),0 30px 60px -30px rgba(0,0,0,.45)}
+  .hero__frame img{object-position:68% 26%!important}
+  .hero__brand{grid-column:2;grid-row:1;align-self:start;margin-top:8px}
+  .hero__body{grid-column:2;grid-row:2;align-self:center;max-width:560px!important;padding:24px 0 0!important}
+  .hero__title{font-size:clamp(34px,3.3vw,52px)!important}
+  .hero__ki{right:auto!important;left:calc(var(--pad) + 30px);top:auto!important;bottom:60px}
+}
+@media (max-width:760px),(max-aspect-ratio:9/10){
+  .hero{background:var(--paper)!important}
+  .hero::before{display:none}
+  .hero__brand{margin:10px 4px 0!important;padding:16px 14px 12px!important}
+  .hero__body{min-height:0!important;padding-top:16px!important}
+  .hero__media{position:relative!important;inset:auto!important;order:2;height:min(118vw,620px)!important;margin:22px auto 6px;width:84%;border-radius:50% / 50%!important;overflow:hidden;z-index:0;box-shadow:0 0 0 2px var(--paper),0 0 0 3px rgba(42,40,37,.6),0 0 0 9px var(--paper),0 0 0 10px rgba(42,40,37,.35)}
+  .hero__frame img{object-position:50% 46%!important}
+  .hero__lead{margin-top:14px!important}
+  .hero{padding-bottom:28px!important}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .hero{grid-template-columns:40% minmax(0,1fr)!important;display:grid!important;padding-top:calc(var(--nav-h) + 10px)!important}
+  .hero__media{position:relative!important;inset:auto!important;grid-column:1;grid-row:1 / span 2;height:auto!important;width:auto;margin:0 20px 10px 0!important;order:0}
+  .hero__brand{grid-column:2;grid-row:1;padding:8px 14px 6px!important}
+  .hero__body{grid-column:2;grid-row:2;max-width:none!important}
+  .hero__facts{display:none!important}
+}
+
+/* ---------- Kupons ---------- */
+.svc{counter-reset:kup}
+.svc li{counter-increment:kup;border-radius:2px!important;border:1px solid rgba(42,40,37,.5)!important;outline:1px solid rgba(42,40,37,.22);outline-offset:-7px;
+  -webkit-mask:radial-gradient(circle 14px at 0 0,#0000 98%,#000) top left/51% 51% no-repeat,radial-gradient(circle 14px at 100% 0,#0000 98%,#000) top right/51% 51% no-repeat,radial-gradient(circle 14px at 0 100%,#0000 98%,#000) bottom left/51% 51% no-repeat,radial-gradient(circle 14px at 100% 100%,#0000 98%,#000) bottom right/51% 51% no-repeat;
+  mask:radial-gradient(circle 14px at 0 0,#0000 98%,#000) top left/51% 51% no-repeat,radial-gradient(circle 14px at 100% 0,#0000 98%,#000) top right/51% 51% no-repeat,radial-gradient(circle 14px at 0 100%,#0000 98%,#000) bottom left/51% 51% no-repeat,radial-gradient(circle 14px at 100% 100%,#0000 98%,#000) bottom right/51% 51% no-repeat;
+  background-image:repeating-radial-gradient(circle at 100% 0,var(--guil) 0 1px,transparent 1px 7px)!important}
+.svc li::after{content:"№ 1871-0" counter(kup)!important;position:absolute;left:auto!important;right:24px!important;top:20px!important;height:auto!important;width:auto!important;background:none!important;font:400 15px/1 var(--f-d);letter-spacing:.08em;opacity:.6!important;border-radius:0!important}
+.crew li{border-radius:2px!important}
+
+/* Ablauf als Zinsscheinbogen: Kupons ohne Abstand, Perforation dazwischen */
+.steps{gap:0!important;border:1px solid rgba(42,40,37,.5);outline:5px double rgba(42,40,37,.2);outline-offset:6px}
+.steps li{border-radius:0!important;border:0!important;border-right:2px dashed rgba(42,40,37,.3)!important;border-bottom:2px dashed rgba(42,40,37,.3)!important;background:transparent!important;padding:22px 24px 20px!important}
+.steps--6 li:nth-child(3n){border-right:0!important}
+.steps--6 li:nth-child(n+4){border-bottom:0!important}
+.steps li::after,.steps li+li::before{display:none!important}
+@media (max-width:1100px){.steps--6 li{border-right:2px dashed rgba(42,40,37,.3)!important;border-bottom:2px dashed rgba(42,40,37,.3)!important}.steps--6 li:nth-child(2n){border-right:0!important}.steps--6 li:nth-child(n+5){border-bottom:0!important}}
+@media (max-width:640px){.steps--6 li{border-right:0!important;border-bottom:2px dashed rgba(42,40,37,.3)!important}.steps--6 li:last-child{border-bottom:0!important}}
+
+/* Section-Köpfe zentriert mit Rosette – symmetrische Achse wie auf einer Urkunde */
+#leistungen .sec__head,#ablauf .sec__head,#team .sec__head,#haltung .sec__head{text-align:center;margin-left:auto;margin-right:auto}
+#leistungen .sec__head .lead,#ablauf .sec__head .lead,#team .sec__head .lead{margin-left:auto;margin-right:auto}
+#leistungen .label::before,#ablauf .label::before,#team .label::before,#haltung .label::before,#leistungen .label::after,#ablauf .label::after,#team .label::after,#haltung .label::after{content:"";display:inline-block;width:36px;height:1px;background:currentColor;vertical-align:middle;margin:0 12px;opacity:.6}
+
+/* Reveal „Siegel öffnet“: von der Mittelachse nach außen, langsam */
+.iv [data-iv]{clip-path:inset(0 9% 0 9%);transition:clip-path 0.82s cubic-bezier(.45,.05,.25,1) calc(var(--iv-i,0) * .062s)}
+.iv [data-iv].iv-in{clip-path:inset(0 0 0 0)}
+.iv .svc [data-iv],.iv .steps [data-iv]{clip-path:inset(0 50% 0 50%)}
+.iv .svc [data-iv].iv-in,.iv .steps [data-iv].iv-in{clip-path:inset(0 0 0 0)}
+.iv-rm [data-iv]{clip-path:none!important;transition:none!important}
+
+/* ---------- 3D: Kupon unten rechts + 12 Riegel ---------- */
+.stage__dots{display:none!important}
+@media (min-width:761px) and (min-aspect-ratio:9/10) and (min-height:501px){
+  .chapter{left:auto!important;right:max(45px,var(--safe-r))!important;top:auto!important;bottom:max(96px,calc(var(--safe-b) + 96px));width:min(440px,36vw)!important;transform:translateY(calc((1 - var(--o,0)) * 22px))!important}
+}
+.chapter{background:linear-gradient(#f6f3ec,#efe9dc)!important;color:var(--t-l)!important;border:0!important;border-radius:2px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 24px 50px rgba(0,0,0,.4),inset 0 0 0 1px rgba(42,40,37,.45),inset 0 0 0 7px #f6f3ec,inset 0 0 0 8px rgba(42,40,37,.25)!important;padding-top:30px!important}
+.chapter::before{content:"";position:absolute;left:10px;right:10px;top:12px;border-top:2px dashed rgba(42,40,37,.35)}
+.chapter p,.chapter__h{color:var(--t-l)!important}
+.chapter p:not(.chapter__no){color:var(--t-l2)!important}
+.chapter__no{color:#2346d8!important;opacity:1!important}
+.chapter .btn--line{color:var(--ink)}
+.riegel{position:absolute;z-index:3;right:max(45px,var(--safe-r));bottom:max(36px,calc(var(--safe-b) + 30px));width:min(440px,36vw);height:22px;display:flex;align-items:center;gap:10px;font:400 13px/1 var(--f-b);letter-spacing:.12em;text-transform:uppercase;color:var(--t-d)}
+.riegel b{font-weight:600;white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.riegel span{position:relative;flex:1;height:14px;background:repeating-linear-gradient(90deg,rgba(244,241,234,.25) 0 calc(100%/12 - 5px),transparent calc(100%/12 - 5px) calc(100%/12));}
+.riegel span::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#d9b866 0 calc(100%/12 - 5px),transparent calc(100%/12 - 5px) calc(100%/12));clip-path:inset(0 calc(100% - var(--ivp,0) * 100%) 0 0)}
+@media (max-width:760px),(max-aspect-ratio:9/10),(max-height:500px){.riegel{left:max(16px,var(--safe-l));right:auto;width:min(300px,62vw);top:calc(var(--nav-h) + var(--safe-t) + 58px);bottom:auto}}
+
+/* Footer */
+.gl__h{max-width:18ch}
+/* Telefon/Hochformat: Kartusche → Satz → Vignette → Text (Blickkette Name → Charlotte → CTA) */
+.hero__lead::before{display:none!important}
+@media (max-width:760px),(max-aspect-ratio:9/10){
+  .hero{display:flex!important;flex-direction:column}
+  .hero__body{display:contents!important}
+  .hero__brand{order:0}
+  .hero__title{order:1;margin-top:18px}
+  .hero__media{order:2;width:min(74%,520px)!important;height:min(96vw,680px)!important;margin:20px auto 4px!important}
+  .hero__lead{order:3;margin-top:18px!important;padding-top:0!important}
+  .hero__ctas{order:4}
+  .hero__note{order:5}
+  .hero__facts{order:6}
+  .hero__title{font-size:clamp(28px,7.6vw,46px)!important}
+}
+@media (max-width:760px),(max-aspect-ratio:9/10){.hero__title{margin-bottom:0!important}}
+@media (max-width:380px){.hero__facts__x{white-space:normal!important;flex-wrap:wrap}}
+
+/* audit-b 12.12.: 401–470 px (z. B. Pixel 412): Nav-CTA umbrechen wie bis 400 px, damit der Burger im Bild bleibt */
+@media (min-width:401px) and (max-width:470px){.nav__cta{white-space:normal;max-width:7.6em;line-height:1.05;padding:0 12px;font-size:13.5px}.nav__word{font-size:22px}}
+
+/* audit-b 12.12.: statt „… diese Woche“-Karte eine ruhige Faktenzeile (kein Kasten, keine Überschrift) */
+.hero__facts{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important;font-size:17px!important;line-height:1.45!important;font-weight:400;display:flex;flex-wrap:wrap;gap:2px 1.8em;opacity:.88;animation:factsIn 1.4s cubic-bezier(.2,.7,.2,1) 1.9s both}
+.hero__facts [data-open-now]::before{display:none!important}
+@keyframes factsIn{from{opacity:0;transform:translateY(8px)}to{opacity:.88;transform:none}}
+@media (prefers-reduced-motion:reduce){.hero__facts{animation:none}}
+/* audit-b 12.12. Königsblau nur auf Buttons: Kapitelnummern/Marker/Guillochen in Messing */
+:root{--guil:rgba(184,149,74,.1)}
+.chapter__no{color:var(--brass)!important}
+.amap .a-home{fill:var(--brass)}
+.amap .a-ring{fill:rgba(184,149,74,.12)}
+
+/* audit-b 12.12. KI-Bild-Marke an jedem generierten Foto */
+.kibild{position:absolute;z-index:6;left:0;top:0;visibility:hidden;pointer-events:none;margin:0;padding:6px 9px;border-radius:2px;font-size:13px;font-weight:600;line-height:1;font-family:inherit;font-style:normal;text-transform:none;letter-spacing:.05em;white-space:nowrap;background:rgba(42,40,37,.68);color:rgb(244,241,234);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.kibild.is-on{visibility:visible}

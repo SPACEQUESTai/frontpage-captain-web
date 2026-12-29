@@ -1,0 +1,21 @@
+/* sonnwerk-v2 | opening */
+#start .wordmark .wm{filter:none;text-shadow:0 5px 25px #0b0810d1;background:none;color:#fff4ed;-webkit-text-fill-color:#fff4ed}
+#start .hero__lead{color:#f3f5ff;text-shadow:0 2px 11px #10101cbf}
+#start .tagline{color:#fbc6c9}
+#start .hero__inner{isolation:isolate}
+#start .hero__ctas .btn{box-shadow:0 4px 10px #0a081142}
+@media(max-width:760px){#start svg.opening-ink{width:88%;left:5%;bottom:4%;opacity:.25}}
+
+svg.opening-ink{position:absolute;pointer-events:none;display:block;aspect-ratio:3;max-width:100%;height:auto;overflow:visible;color:#d98392;width:53%;left:24%;bottom:2.5%;opacity:.4;z-index:-1}
+@media (prefers-reduced-motion:no-preference) {
+ .opening-live .opening-ink path {stroke-dasharray:1;animation:ink-on 1.7s cubic-bezier(.27,.53,.2,1) var(--ink-delay) backwards}
+ @keyframes ink-on {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+}
+@supports (animation-timeline: scroll(root block)) {
+ @media (prefers-reduced-motion:no-preference) {
+  @keyframes opening-0 { from{rotate:0deg}to{rotate:8deg} }
+  .opening-live #start .opening-ink {animation:opening-0 auto linear both;animation-timeline:scroll(root block);animation-range:0px 80svh}
+  @keyframes opening-1 { from{translate:0 0}to{translate:0 -4svh} }
+  .opening-live #start .wordmark {animation:opening-1 auto linear both;animation-timeline:scroll(root block);animation-range:0px 66svh}
+ }
+}

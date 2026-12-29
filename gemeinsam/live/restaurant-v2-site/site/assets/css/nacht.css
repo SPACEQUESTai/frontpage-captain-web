@@ -1,0 +1,4 @@
+/* Nachtschicht 13.12. – Feinschliff Scrolllänge & Ablauf */
+.stage{height:440vh}
+/* KI-Bild-Etikett saß in der Rundung (oben rechts) und war angeschnitten/unsichtbar → oben mittig */
+.course__img .kibild{left:50%!important;right:auto!important;top:12px!important;transform:translateX(-50%)!important}

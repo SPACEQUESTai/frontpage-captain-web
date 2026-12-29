@@ -1,0 +1,21 @@
+/* Each local background ends at its own section's edge. */
+[data-ground]{isolation:isolate}
+[data-ground="static"]{position:relative}
+[data-ground]>.cf-depth{position:absolute!important;inset:0!important;overflow:hidden!important;overflow:clip!important;width:auto!important;height:auto!important;display:block!important;z-index:-1!important;pointer-events:none!important;contain:strict!important;user-select:none;isolation:isolate;box-sizing:border-box;margin:0!important;padding:0!important;border:none!important;background:transparent!important;filter:none!important;transform:none!important}
+[data-ground]>.cf-depth>.cf-depth-art{display:block!important;position:absolute!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:none!important;border-radius:0!important;pointer-events:none!important;box-shadow:none!important;background:transparent!important;opacity:1!important;transition:none!important;transform-origin:center}
+html.rm [data-ground]>.cf-depth,[data-ground]>.cf-depth[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce),print{[data-ground]>.cf-depth{display:none!important}}
+
+.story__frame>.ki-tag{bottom:auto;left:auto;top:14px;right:14px}
+
+@media (max-width:760px){
+ #projekte .projects__row{grid-template-columns:1fr!important;gap:32px!important;margin-top:32px}
+ #projekte .projects__row .project--offset{margin-top:0!important}
+ #projekte .projects__row .project__img{aspect-ratio:5/4}
+ #projekte .project__meta{grid-template-columns:32px minmax(0,1fr);column-gap:8px;padding-block:16px}
+ #projekte .project__meta h3{overflow-wrap:anywhere;hyphens:auto}
+ #geschichte .story__media{padding-bottom:0}
+ #geschichte .story__polaroid{position:relative;bottom:auto;left:2%;margin-top:-11%;width:min(77%,306px);transform-origin:20% 60%}
+ #geschichte .story__polaroid figcaption{font-size:16px;line-height:1.28}
+ #geschichte .story__polaroid > .ki-tag{top:18px;left:18px}
+}

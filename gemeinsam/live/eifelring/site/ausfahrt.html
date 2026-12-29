@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#181714">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/pass.css">
+<title>Termine &amp; Tagespass — Kaldera Motorpark Eifel</title>
+</head>
+<body>
+<header class="bar opaque"><a class="word" href="index.html" aria-label="Kaldera Motorpark Eifel, Startseite"><svg viewBox="0 0 64 42" aria-hidden="true" class="mark"><path d="M1 39 15 3H28L14 39Zm19 0 5-13L48 3h16L43 24l9 15H36l-6-10-4 10z" fill="currentColor"/></svg><span>Kaldera</span></a><a class="back" href="index.html#erlebnisse"><span><svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17M13 4l8 8-8 8" stroke="currentColor" fill="none" stroke-width="2"/></svg></span>Zurück</a></header>
+<main class="pass-page">
+ <section class="choice">
+  <p class="kicker"><i></i> Saison 2027</p>
+  <h1>Dein Fahrtag<span>.</span></h1>
+  <p class="explain">Stell deinen Tagespass zusammen. Diese Vorschau läuft nur auf deinem Gerät. Es gibt keine echte Buchung.</p>
+  <form id="plan">
+   <label>Erlebnis
+    <select name="ride" id="ride">
+     <option value="gt">GT-Taxi · 149 € pro Person</option>
+     <option value="turn">Abendturn · 229 € pro Person</option>
+     <option value="deck">Boxendach · 29 € pro Person</option>
+    </select>
+   </label>
+   <div class="fields">
+    <label>Termin
+     <select name="date" id="date">
+      <option value="24.07.2027">Sa., 24. Juli</option>
+      <option value="14.08.2027">Sa., 14. August</option>
+      <option value="11.09.2027">Sa., 11. September</option>
+     </select>
+    </label>
+    <label>Personen
+     <select name="people" id="people">
+      <option value="1">1 Person</option><option value="2">2 Personen</option><option value="3">3 Personen</option><option value="4">4 Personen</option>
+     </select>
+    </label>
+   </div>
+   <div class="total"><span>Gesamtpreis</span><strong aria-live="polite" id="price">149 €</strong></div>
+   <button class="button dark" type="submit">Tagespass erstellen <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17M13 4l8 8-8 8" stroke="currentColor" fill="none" stroke-width="2"/></svg></button>
+  </form>
+  <div id="result" hidden>
+    <h2 tabindex="-1">Dein Pass ist fertig<span>.</span></h2>
+    <p class="explain">Du kannst den Musterpass jetzt drucken oder über den Druckdialog als PDF sichern.</p>
+    <div class="actions">
+     <button id="print" class="button dark">Pass drucken <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17M13 4l8 8-8 8" stroke="currentColor" fill="none" stroke-width="2"/></svg></button>
+     <button id="edit">Auswahl ändern</button>
+    </div>
+  </div>
+ </section>
+ <section class="paper" id="ticket" aria-label="Vorschau Tagespass">
+  <div class="photograph"><img src="media/gt27-pass.jpg" width="1920" height="1080" alt="Roter GT mit Heckflügel in der Kurve im Abendlicht">
+    <span class="overline">Kaldera / Motorpark Eifel</span>
+    <span class="overline" id="status">Vorschau</span>
+  </div>
+  <div class="stub">
+   <p class="overline">Tagespass · <span id="amount">1 Person</span></p>
+   <p id="event" class="headline">GT-Taxi</p>
+   <p id="detail">Drei Runden im GT 27</p>
+   <div class="pair">
+    <p><span class="overline">Samstag</span><br><span id="day">24.07.2027</span></p>
+    <p><span class="overline">Einlass</span><br><span id="hour">17.00</span> Uhr</p>
+   </div>
+   <p class="gate">Nordtor · Rote Halle</p>
+  </div>
+  <div class="tear"><span class="finish" aria-hidden="true"></span>Musterpass · Kein Einlass</div>
+ </section>
+</main>
+<footer><p class="credit"><b>CaptainForge</b> <span>Fiktiver Motorpark · KI-unterstützte Gestaltung und 3D-Szenen</span></p><a href="index.html#besuch">Besucherinfos <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17M13 4l8 8-8 8" stroke="currentColor" fill="none" stroke-width="2"/></svg></a></footer>
+<script src="src/pass.js"></script>
+</body></html>

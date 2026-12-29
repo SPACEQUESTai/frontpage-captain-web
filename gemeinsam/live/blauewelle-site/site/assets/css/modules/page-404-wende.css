@@ -1,0 +1,6 @@
+/* page-404-wende v1 */
+.wd__game{background:#2f9aa3}
+.wd__game:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.wd__end{display:grid;gap:12px;padding-top:8px;border-top:2px solid currentColor}
+.wd__end[hidden]{display:none}
+.wd__wt{font-size:19px;font-weight:700}

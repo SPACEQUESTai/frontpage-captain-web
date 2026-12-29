@@ -1,0 +1,7 @@
+/* drag-rail v1 */
+.dr{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.dr::-webkit-scrollbar{display:none}
+.dr>*{flex:none;scroll-snap-align:start}
+@media (hover:hover) and (pointer:fine){.dr{cursor:grab}.dr.is-drag{cursor:grabbing;user-select:none}}
+.dr.is-drag,.dr.no-snap{scroll-snap-type:none}
+.dr img{-webkit-user-drag:none;user-select:none}

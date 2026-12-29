@@ -1,0 +1,39 @@
+@media (min-width:961px){#agenote.agenote{left:auto;right:var(--pad);bottom:18px;max-width:min(365px,36vw);padding-block:6px}}
+@media(max-width:960px){#agenote.agenote{left:10px;right:10px;bottom:auto;top:calc(65px + env(safe-area-inset-top,0px));max-width:410px;padding:5px 10px;gap:8px}#agenote .agenote__badge{width:29px;height:29px}#agenote p{font-size:12px}#agenote button{width:36px;height:36px}
+html:not(.rm) #stage .chapter:nth-child(n){padding:21px 22px 18px!important}#stage .chapter p{font-size:clamp(15px,1.8svh,17px);line-height:1.43}#stage .chapter h2{font-size:clamp(24px,3.55svh,34px);line-height:1.09;margin-block:8px 10px}#stage .chapter .spec{margin-top:14px}}
+
+@media (orientation:landscape) and (max-height:500px){
+ #agenote.agenote{top:8px;left:auto;right:max(12px,2vw);max-width:43vw;padding:4px 7px;line-height:1.18}
+ #agenote.agenote button{width:40px;height:40px}
+ .pstep{max-width:35vw}
+ .pstep .h2{font-size:26px;margin-bottom:13px}
+ .pstep p:not(.eyebrow){font-size:15px;line-height:1.42;margin-bottom:13px}
+}
+
+/* V7 | Final scene */
+#hero .hero__lead{line-height:1.48;color:#261a13;font-weight:510;text-shadow:none}
+@media(min-height:660px) and (min-width:881px){
+ #hero .hero__lead{background:linear-gradient(90deg,transparent 0%,#f8eee0e5 16%,#f8eee0ed 84%,transparent 100%);padding:10px 4.5%;max-width:42em!important}
+}
+#hero .hero__sec{color:#411321;text-underline-offset:.23em}
+#footer .dh__panel .cellar-mark{font:500 clamp(25px,4.45vw,80px)/1.15 var(--serif);letter-spacing:.058em;color:#f7edd1;margin:0}
+#footer .dh__panel .cellar-mark span{display:block;font:550 13px/1.6 var(--sans);letter-spacing:.25em;color:#e8c593;text-transform:uppercase;margin-bottom:3px}
+#footer .dh__panel .fv2__lead{padding-block:clamp(24px,4.2svh,54px);gap:22px 40px}
+#footer .dh__panel .fv2__claim{font-weight:430;line-height:1.06;font-size:clamp(32px,3.45vw,66px)}
+#footer .dh__panel .fv2__h{color:#efd09d}
+#footer .dh__panel .footer__age{padding:16px 21px;color:#e2e8dd}
+@media(min-width:1200px){
+ #footer .dh__panel .fv2__lead{display:grid;grid-template-columns:1.14fr 1fr auto}
+ #footer .dh__panel .cellar-mark{font-size:clamp(25px,3.55vw,78px)}
+ #footer .dh__panel .fv2__claim{font-size:clamp(30px,2.75vw,57px)}
+}
+
+/* V7 | Reading room */
+html.rm #glas .pour__steps{height:auto;min-height:0;padding-block:clamp(32px,6svh,90px);gap:clamp(32px,6svh,90px)}
+html.rm #glas .pstep{position:relative;max-width:none;transform:none;inset:auto}
+html.rm #glas .pstep .link-arrow{display:inline-flex;min-height:44px;align-items:center}
+html.rm #glas .pour__sticky::after{display:none}
+@media(max-width:420px){html.rm #glas .pstep .h2{font-size:clamp(23px,7vw,28px);line-height:1.12}}
+
+/* V7 | Exhibition screens */
+@media(max-width:428px){#glas .pstep .link-arrow{font-size:clamp(14px,4.2vw,16px);letter-spacing:.065em;gap:8px;max-width:100%;white-space:normal}}

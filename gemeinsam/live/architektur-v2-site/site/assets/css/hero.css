@@ -1,0 +1,12 @@
+/* Scale drawing. A shallow drafting grid dissolves over the study model. */
+.stage__sticky .sheet {border-color:#63472b59;background-image:linear-gradient(to right,#72512616 1px,transparent 1px),linear-gradient(to bottom,#72512616 1px,transparent 1px);background-size:2.05rem 2.05rem}
+#hero .wm-a .wm-main,#hero .wm-a .ch{color:#20292a}
+#hero .wm-b .wm-main,#hero .wm-b .ch{color:#faf5e68f;-webkit-text-stroke-color:#26241c;paint-order:stroke fill}
+#hero .hero__body{background-color:#fffdf6;box-shadow:4px 4px 0 #fffff2,5px 5px 0 #725b40,9px 9px 0 #ffca31,10px 10px 0 #4e3918,12px 22px 35px -12px #352a1c66}
+#hero .hero__title{letter-spacing:-.043em}
+#hero.hero .hero__tb{background:#242d2b;color:#f6cb45}
+#hero .hero__tb span+span{border-color:#dbc08180}
+#hero .hero__print{box-shadow:0 2px 3px #241d1347,0 20px 34px -15px #271c14b8}
+#hero .hero__print img{filter:sepia(.14) contrast(1.09)}
+#hero .opening-ink{color:#2e3b36;opacity:.76}
+@media(max-width:720px){#hero .hero__body{box-shadow:3px 4px #ffca31,4px 5px #523920}}

@@ -1,0 +1,159 @@
+/* Native and film layers share the page's actual section boxes. */
+.scopeFilm{
+  display:block;position:fixed;pointer-events:none;object-fit:contain;opacity:0;
+  visibility:hidden;inset:auto;overflow:hidden;
+  --screen:min(57.5vw,120svh);--edge:max(0px,(57.5vw - var(--screen))*.5);
+  width:var(--screen);height:calc(var(--screen)*.5625);aspect-ratio:16/9;
+  top:calc(51svh - var(--screen)*.28125);right:var(--edge);
+  mask-image:linear-gradient(to right,transparent,#000 17%),linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent);
+  mask-composite:intersect;
+}
+html.projected .scopeFilm{visibility:visible}
+html.projected .scopeFilm.primed,html.projected .scopeFilm[poster]{opacity:1}
+/* A reel's stage owns its own background. Keep dark text on the paper
+   background in the route planner and footer below the ride. */
+html.projected:not([data-studio=bergbahn],[data-studio=gleitflug]) body,html.projected :is(#set,.movie,.screen){background:var(--scope)}
+html.projected :is(canvas#film,canvas#studio,.screen canvas,.screen .still,.screen .shade,.fallback:not(html),#still,#fallback,.vignette){visibility:hidden}
+html.projected[data-side=left] .scopeFilm{left:var(--edge);right:auto;mask-image:linear-gradient(to left,transparent,#000 17%),linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent)}
+html.projected .screen .scopeFilm{position:absolute;--screen:min(69vw,131svh);--edge:max(0px,(69vw - var(--screen))*.5);--rim:5vw}
+html.projected .screen :is(.intro,.title,.way,.copy){max-width:33vw;left:var(--edge,5.25vw);bottom:auto;top:48%;translate:0 -48%;text-shadow:none}
+html.projected .screen .intro{transform:none}
+html.projected .screen .intro h1{font-size:min(6.7vw,12svh)}
+html.projected .screen .way h2{font-size:min(5.3vw,11svh)}
+html.projected .screen .intro p:not(.label){font-size:clamp(15px,1.35vw,23px)}
+@media(max-aspect-ratio:1/1){
+  html.projected .scopeFilm,html.projected[data-side=left] .scopeFilm{
+    --screen:min(100vw,61svh);
+    inset:max(63px,11svh) auto auto calc((100% - var(--screen))*.5);
+    mask-image:linear-gradient(to bottom,#000 92%,transparent)
+  }
+  html.projected .screen .scopeFilm{
+    --screen:min(100vw,74svh);inset:calc(var(--bar) + 1svh) auto auto calc((100% - var(--screen))*.5)
+  }
+  html.projected .screen :is(.intro,.title,.way,.copy){
+    top:calc(var(--bar) + 2.8svh + min(56.25vw,41.625svh));bottom:auto;translate:none;
+    left:5vw;width:90vw;max-width:none
+  }
+  html.projected .screen .intro h1{font-size:min(11.9vw,7.28svh);margin:.23em 0}
+  html.projected .screen .intro h1 br{display:none}
+  html.projected .screen .way h2{font-size:min(10vw,6.6svh)}
+}
+@media(min-aspect-ratio:21/10){
+  html.projected :is(.scopeFilm,.screen .scopeFilm),html.projected[data-side=left] .scopeFilm{
+    mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent),linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent)
+  }
+}
+@media(max-height:500px) and (orientation:landscape){
+  html.projected .screen .scopeFilm{--screen:min(62vw,114svh)}
+  html.projected .screen :is(.intro,.title,.copy,.way){max-width:37vw}
+  html.projected .screen .intro h1{font-size:min(6.2vw,10svh);margin:7px 0}
+  html.projected .screen .intro p:not(.label){font-size:13px}
+  html.projected .screen .intro .explore{margin-top:11px;font-size:13px}
+}
+
+/* Do not leave a rendered canvas or fallback in the compositing tree behind
+   the film's transparent edge mask. The live renderer still needs its box. */
+html:not([data-render]) :is(canvas#film,canvas#studio,.screen canvas,.screen .still,.screen .shade,div.fallback,#still,#fallback,.vignette,.movie #cooler,.movie #spout),
+html[data-render=unreal]:is(.projected,:not([data-live-chapter])) :is(canvas#film,canvas#studio,.screen canvas,.screen .still,.screen .shade,div.fallback,#still,#fallback,.vignette,.movie #cooler,.movie #spout){
+  visibility:hidden!important;opacity:0!important;pointer-events:none!important;
+  transition:none!important;animation:none!important;
+}
+html .scopeFilm{transition:none!important;animation:none!important}
+html:not(.projected) .scopeFilm{opacity:0!important;visibility:hidden!important}
+html.projected .scopeFilm{opacity:1!important;visibility:visible!important}
+
+html[data-studio=bergbahn].projected .screen .intro h1 br{display:initial}
+html[data-studio=gleitflug].projected .screen :is(.title,.copy){left:var(--margin)}
+html[data-studio=gleitflug].projected .screen .readout{color:white;background:transparent;padding-inline:0}
+html[data-studio=gleitflug].projected header:not(.dark):not(:has(.open)){background:var(--paper)}
+html[data-studio=gleitflug].projected .screen .title h1{font-size:min(7vw,12.6svh)}
+html[data-studio=gleitflug].projected .screen .copy h2{font-size:min(5.6vw,11svh)}
+html[data-studio=gleitflug].projected .screen :is(.title,.copy){top:54%}
+html[data-studio=lichtspur].projected .scopeFilm{--screen:min(57vw,128svh)}
+html[data-studio=tonwerk].projected .scopeFilm{--screen:min(56vw,119svh)}
+html[data-studio=tonwerk].projected #set{background:var(--scope)}
+html[data-studio=tonwerk].projected[data-cue=modell] .hero h1{font-size:min(8.7vw,15svh)}
+html[data-studio=formlicht].projected .front h1{font-size:min(14.5vw,23svh)}
+html[data-studio=formlicht].projected .scopeFilm{--screen:min(56vw,119svh);mask-image:linear-gradient(to right,transparent,#000 12%)}
+html[data-studio=formlicht].projected[data-side=left] .scopeFilm{mask-image:linear-gradient(to left,transparent,#000 12%)}
+html[data-studio=formlicht].projected body.night{background:#29221b}
+html[data-studio=pelagos].projected .scopeFilm,html[data-studio=sternwarte].projected .scopeFilm{
+  --screen:min(62vw,132svh);
+  mask-image:radial-gradient(ellipse at center,#000 58%,transparent 77%)
+}
+html[data-studio=spielbrief].projected .scopeFilm{--screen:min(63vw,128svh)}
+html[data-studio=erde].projected[data-cue=ofen] body{color:#f5ecda}
+html[data-studio=roestgrad].projected .scopeFilm{--screen:min(60vw,121svh)}
+@media(max-aspect-ratio:1/1){
+ html.projected[data-studio] .scopeFilm,html.projected[data-studio][data-side=left] .scopeFilm{
+   --screen:min(100vw,61svh);--edge:0px;
+   mask-image:linear-gradient(to bottom,#000 92%,transparent)
+ }
+ html.projected[data-studio] .screen .scopeFilm{--screen:min(100vw,72svh)}
+ html[data-studio=gleitflug].projected .screen :is(.title,.copy){
+   top:calc(var(--bar) + 3svh + min(56.25vw,40.5svh));width:87vw
+ }
+ html[data-studio=gleitflug].projected .screen .title h1{font-size:min(11vw,7svh)}
+ html[data-studio=gleitflug].projected .screen .copy h2{font-size:min(10vw,6svh)}
+ html[data-studio=gleitflug].projected .screen .readout{display:none}
+ html[data-studio=tonwerk].projected[data-cue=modell] .scopeFilm{top:calc(var(--head) + 21svh);--screen:min(100vw,56svh)}
+ html[data-studio=tonwerk].projected[data-cue=modell] .hero h1{font-size:min(12vw,8svh)}
+ html[data-studio=pelagos].projected .scopeFilm,html[data-studio=sternwarte].projected .scopeFilm{mask-image:radial-gradient(ellipse at center,#000 60%,transparent 80%)}
+ html[data-studio=roestgrad].projected .scopeFilm{--screen:min(100vw,54svh)}
+}
+@media(max-height:665px) and (max-aspect-ratio:1/1){
+ html.projected[data-studio] .screen .scopeFilm{--screen:min(100vw,60svh)}
+ html.projected .screen :is(.intro,.title,.way,.copy),html[data-studio=gleitflug].projected .screen :is(.title,.copy){
+   top:calc(var(--bar) + 2svh + min(56.25vw,33.75svh))
+ }
+ html[data-studio=bergbahn].projected .screen .intro .explore{display:none}
+ html[data-studio=gleitflug].projected .screen .title .underline{margin-top:8px}
+ html[data-studio=gleitflug].projected .screen .title h1{font-size:min(9vw,5.8svh)}
+}
+@media(max-height:510px) and (orientation:landscape){
+ html[data-studio=gleitflug].projected .screen :is(.title,.copy){top:49%}
+ html[data-studio=gleitflug].projected .screen .readout{display:none}
+ html[data-studio=gleitflug].projected .screen .title h1{font-size:min(5.9vw,10svh)}
+ html[data-studio=gleitflug].projected .screen .title .underline{margin-top:5px}
+}
+
+html[data-studio=bergbahn].projected .screen .intro .explore{position:static}
+html[data-studio=bergbahn].projected .screen .intro{height:auto}
+html[data-studio=formlicht].projected .scopeFilm,html[data-studio=formlicht].projected[data-side=left] .scopeFilm{
+ mask-image:radial-gradient(ellipse at center,#000 61%,transparent 84%)
+}
+@media(min-aspect-ratio:1/1){
+ html[data-studio=tonwerk].projected .scopeFilm{mask-image:linear-gradient(to right,transparent,#000 18%,#000 96%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent)}
+ html[data-studio=tonwerk].projected[data-side=left] .scopeFilm{mask-image:linear-gradient(to left,transparent,#000 18%,#000 96%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent)}
+}
+@media(max-aspect-ratio:1/1){
+ html[data-studio=lichtspur].projected .scopeFilm,html[data-studio=erde].projected .scopeFilm,html[data-studio=spielbrief].projected .scopeFilm,html[data-studio=roestgrad].projected .scopeFilm,html[data-studio=sternwarte].projected .scopeFilm,html[data-studio=pelagos].projected .scopeFilm{top:max(74px,13.2svh)}
+ html[data-studio=tonwerk].projected[data-cue=modell] .scopeFilm{top:calc(var(--head) + 26svh)}
+ html[data-studio=formlicht].projected .front h1{font-size:min(24vw,12svh)}
+ html[data-studio=formlicht].projected #masse .detail{translate:0 -4svh}
+
+ html[data-studio=formlicht].projected .scopeFilm,html[data-studio=formlicht].projected[data-side=left] .scopeFilm{top:max(68px,13svh);mask-image:linear-gradient(to bottom,transparent,#000 3%,#000 96%,transparent)}
+}
+@media(max-aspect-ratio:3/5) and (min-height:665px){
+ html[data-studio=bergbahn].projected .screen .intro{top:calc(var(--bar) + 6svh + min(56.25vw,40.5svh))}
+ html[data-studio=bergbahn].projected .screen .intro h1{font-size:min(13.45vw,8.5svh)}
+ html[data-studio=gleitflug].projected .screen :is(.title,.copy){top:calc(var(--bar) + 6svh + min(56.25vw,40.5svh))}
+ html[data-studio=gleitflug].projected .screen .title h1{font-size:min(15.7vw,8.4svh)}
+}
+
+/* Center each landmark between the complete film and the ride controls. */
+@media(max-aspect-ratio:3/4) and (min-height:610px){
+ html[data-studio=bergbahn].projected .screen .way{
+   top:calc(43svh + var(--bar)*.5 + min(28.125vw,20.25svh));
+   translate:0 -50%;max-width:84vw
+ }
+ html[data-studio=bergbahn].projected .screen .way h2{
+   font-size:min(14vw,8svh);line-height:1;text-wrap:balance
+ }
+}
+
+@media(max-width:680px) and (orientation:portrait){
+ html[data-studio=sternwarte] header{background:#050811}
+ html[data-studio=sternwarte] #programm{padding-top:max(calc(var(--bar) + 16px),10svh)}
+ html[data-studio=sternwarte] .base::before{top:-5px}
+}

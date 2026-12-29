@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070a11">
+<title>Mondatlas · Polhöhe</title>
+<link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="assets/common.css"><link rel="stylesheet" href="assets/atlas.css">
+<script defer src="assets/site.js"></script></head>
+<body id="atlas">
+<header>
+ <a href="index.html#relief"><svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 11h24M11 1 1 11l10 10"/></svg>Zur Sternwarte</a>
+ <a href="index.html" class="brand">Polhöhe</a>
+</header>
+<main id="atlas-main">
+ <div class="plate">
+  <div class="viewport" tabindex="0" role="group" aria-label="Mond drehen durch Ziehen oder mit den Pfeiltasten. Mit zwei Fingern, dem Mausrad oder Plus und Minus zoomen. Mit Null zur Vorderseite.">
+   <div class="fallback"></div><canvas id="film" aria-hidden="true"></canvas>
+   <div class="target"></div>
+  </div>
+  <div class="tools" role="group" aria-label="Ansicht">
+   <button id="expand" title="Großansicht öffnen" aria-label="Großansicht öffnen" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/><path d="M10 4v6H4m10-6v6h6M4 14h6v6m4 0v-6h6"/></svg></button>
+   <button id="origin" title="Zur Vorderseite" aria-label="Zur Vorderseite"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 10a9 9 0 1 1 1.8 8M3 3v7h7"/></svg></button>
+  </div>
+  <div class="scale" role="group" aria-label="Mond vergrößern">
+   <button id="less" aria-label="Verkleinern">−</button><button id="factor" aria-label="Vergrößerung zurücksetzen" title="Auf 1 × zurücksetzen">1,0 ×</button><button id="more" aria-label="Vergrößern">+</button>
+  </div>
+  <button id="tour" aria-pressed="false">360° starten</button>
+  <div class="read"><span id="coords"></span><span id="tip">Ziehen · Mausrad zum Zoomen</span></div>
+ </div>
+ <section>
+  <p class="eye">Sternwarte am Torfgrat</p><h1>Mondatlas<em>.</em></h1>
+  <div class="station" id="artemis"><button id="shots">Artemis II · Fotos ansehen ↗</button><button id="hd">8K laden</button></div>
+  <div id="poles" class="locations" role="group" aria-label="Ziel auswählen">
+   <button data-target="0">Vorderseite</button><button data-target="1">Tycho</button>
+   <button data-target="2">Copernicus</button><button data-target="3">Mare Crisium</button>
+   <button data-target="4">Tsiolkovskiy</button>
+   <button data-target="5">Rückseite</button><button data-target="6">Nordpol</button><button data-target="7">Südpol</button>
+   <button data-target="8">Mare Orientale</button><button data-target="9">Vavilov</button><button data-target="10">Aristarchus</button>
+  </div>
+  <div id="legend" aria-live="polite"><h2></h2><p></p></div>
+  <div class="controls">
+   <label for="zoom">Vergrößerung <output id="zoomVal"></output></label>
+   <input type="range" min="1" max="6" step=".1" value="1" id="zoom">
+   <label for="incidence">Lichteinfall <output id="incVal"></output></label>
+   <input type="range" min="-85" max="85" step="1" value="31" id="incidence">
+  </div>
+ </section>
+</main>
+<footer><span>Polhöhe · CaptainForge · KI-gestützte Demo</span><button id="sources">Datenquellen &amp; Hinweise</button></footer>
+<dialog id="credits"><div><button data-close aria-label="Schließen">×</button><h2>Zum Modell</h2>
+<p>Oberfläche und Höhenprofil stammen aus dem CGI Moon Kit von Ernie Wright, NASA Scientific Visualization Studio. Sternkarte aus Deep Star Maps 2020, NASA/Goddard und ESA/Gaia/DPAC. Die Höhen sind für das Modell verstärkt. Farbkarte von 2025, an den Polen durch Lasermessungen ergänzt. Die fünf Fotos vom Mondvorbeiflug stammen von der Crew von Artemis II (NASA, 6. April 2026). Der Atlas zeigt die Region aus einer eigenen Perspektive. Die Fotos dienen nicht als Textur.</p>
+<p>Namen, Mittelpunkte und gerundete Durchmesser nach dem Gazetteer of Planetary Nomenclature der IAU und USGS. Im Modell kannst du das Licht unabhängig von der Position einstellen.</p></div></dialog>
+<dialog id="flyby" aria-labelledby="caption"><div>
+   <div class="picbar"><span>Artemis II &nbsp; / &nbsp; 6. April 2026</span><button aria-label="Schließen" id="dismiss">×</button></div>
+   <img id="photo" alt="">
+   <div class="picbar"><small id="file"></small><span><button id="back" aria-label="Voriges Foto">←</button><span id="number"></span><button id="next" aria-label="Nächstes Foto">→</button></span></div>
+   <div aria-live="polite"><h2 id="caption"></h2><p id="captionText"></p></div>
+   <button id="locate">Region im Modell ansehen ↗</button><button id="returnPhoto">Zurück zum Mondatlas ↗</button>
+  </div></dialog>
+</body></html>

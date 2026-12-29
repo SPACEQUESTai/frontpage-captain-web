@@ -1,0 +1,14 @@
+
+
+/* Landscape stage */
+@media (orientation:landscape) and (max-height:500px) and (min-width:560px){
+.route .move{padding-inline:3.2vw;padding-top:17svh;padding-bottom:7svh;align-items:center}
+.route .move__card{width:min(42vw,360px);margin:0;padding:14px 20px}
+.route .move--r{justify-content:flex-end}
+.route .move__card .move__n{margin-bottom:8px;font-size:13px}
+.route .move__card h3{font-size:23px;margin-bottom:6px}
+.route .move__card p{font-size:15px;line-height:1.32}
+.route .move__end{margin-top:8px}
+.route .move__end .btn{min-height:44px;font-size:15px;padding:9px 14px}
+.route .route__hud{bottom:11px}
+}

@@ -1,0 +1,139 @@
+
+@media (orientation:landscape) and (max-height:500px){
+#menue .courses__pin.cf-swipe-pin{display:grid;grid-template-columns:40% minmax(0,1fr);padding-block:15px;align-items:center}
+ #menue .cf-swipe-pin .courses__intro{grid-row:1/3;padding:0 14px 0 var(--pad)}
+ #menue .courses__intro .eyebrow{margin:0 0 6px}
+ #menue .courses__intro h2{font-size:28px;line-height:1.02}
+ #menue .courses__intro p.lead{font-size:15px;line-height:1.3;margin:10px 0}
+ #menue .courses__intro .prices{margin:6px 0}
+ #menue .prices div{font-size:14px;padding-block:4px}
+ #menue .cf-swipe-pin .courses__track{padding:6px 12px;scroll-padding-inline:12px}
+ #menue .cf-swipe-pin .course{width:calc(100% - 2px);max-width:100%;display:grid;align-content:center;grid-template-columns:42% 1fr;gap:4px 12px;aspect-ratio:auto}
+ #menue .cf-swipe-pin .course__img{grid-row:1/4;align-self:center;max-height:55svh}
+ #menue .course h3{font-size:22px;line-height:1.1}
+ #menue .course p{font-size:15px;line-height:1.32;margin-top:3px}
+ #menue .course:not(.course--text) .course__n{margin-top:12px}
+ #menue .cf-swipe-pin .course--text,#menue .cf-swipe-pin .course--cta{display:flex;justify-content:center;min-height:53svh;padding:16px 20px!important}
+ #menue .course--text .course__n{margin:0 0 7px;font-size:42px}
+ #menue .courses__note{font-size:14px;padding-block:8px 18px}
+ #menue .cf-swipe-tools{padding-top:3px}
+}
+
+/* Silberfeld: keep the table visible behind the menu and the chapter notes. */
+.stage .stage__sticky{background:#261713}
+#stage .stage__vignette {
+  background:linear-gradient(180deg,#100b0961 0%,#1b100d00 22%, transparent 76%,#1409042e 100%);
+}
+#stage .kerze { display:none }
+#stage .stage__hud,#stage .stage__hud span { color:#eee0c2 }
+#stage #hero .hero__meta,#stage #hero .hero__meta span { color:#fff9eb;text-shadow:0 2px 6px #100a07 }
+#stage #hero .hero__bottom{background:#fffaf0;margin-inline:0 auto}
+#stage .hero__ctas{padding-bottom:8px}
+#stage .chapter h2{font-size:clamp(35px,3.04vw,49px)}
+body:not(.legal-page) #nav:not(.is-scrolled):not(:has([aria-expanded=true])){color:#fff7e6;background:linear-gradient(180deg,rgba(20,12,8,.52),transparent)}
+body:not(.legal-page) #nav:not(.is-scrolled):not(:has([aria-expanded=true])) :is(.nav__brand,.nav__logo svg,.nav__brand small,.nav__burger){color:#fff7e6}
+#stage .zt__panel{
+  background:#fffaf0;
+  padding:clamp(20px,2.4vw,36px);
+  border-radius:0;
+  border:none;
+  box-shadow:0 20px 46px -15px rgba(0,0,0,.4);
+  outline:1px solid #85704b6e;outline-offset:-8px;
+  max-height:calc(100svh - 91px);
+}
+#stage .zt__dot {
+  border-radius:2px;box-shadow:none;
+  font-size:15px;line-height:1.12;min-height:44px;
+  padding-inline:10px;justify-content:center;gap:6px
+}
+#stage .zt__dot i { width:8px;height:8px;border-width:1px }
+#stage .zt__dot:not(.is-on){background:transparent}
+#stage .zt__panel .zt__dots{margin-bottom:14px;gap:6px}
+#stage .zt__panel .zt__title{font-size:clamp(26px,2.5vw,36px)}
+#stage .zt__panel .zt__card{min-height:12.9rem}
+#stage .zt--static .zt__panel{max-height:none;overflow:visible}
+#stage .zt--static .zt__dots{width:auto}
+html.rm #stage .stage__sticky {background:#eee9db}
+html.rm #stage .stage__vignette {display:none}
+html.rm #stage .chapters {grid-template-columns:repeat(auto-fit,minmax(min(350px,100%),1fr));gap:22px;padding-block:34px}
+html.rm #stage .chapter,html.rm #stage .chapter:nth-child(even){inset:auto!important;margin:0;width:100%!important}
+html.no-webgl #stage .stage__fallback img {filter:none;object-position:55% center}
+html.no-webgl #stage .stage__fallback .kibild.is-on{top:calc(100% - 46px)!important;bottom:auto!important;left:auto!important;right:16px!important;transform:none!important}
+@media(min-width:761px) and (min-aspect-ratio:9/10) and (min-height:501px){
+  #stage #hero .hero__bottom{width:min(37vw,468px)}
+  #stage .chapter,#stage .chapter:nth-child(even){width:min(395px,34vw)!important}
+  #stage .zt:not(.zt--static) .zt__panel{width:min(438px,40vw)}
+  #stage .zt__panel .chapter__num{margin-bottom:10px}
+}
+@media(max-width:760px),(max-aspect-ratio:9/10){
+  #stage #hero .hero__bottom{margin-inline:auto}
+  #stage .chapter,#stage .chapter:nth-child(even){
+    width:calc(100% - 2*var(--pad))!important;max-width:580px!important;
+    padding:24px 22px 22px!important;left:var(--pad)!important;right:var(--pad)!important;margin-inline:auto;bottom:40px
+  }
+  #stage .chapter h2{font-size:clamp(28px,6.8vw,40px);margin-bottom:10px}
+  #stage .chapter .spec{margin-top:11px;padding-top:10px}
+  #stage .chapter p{font-size:16px;line-height:1.42;display:block;overflow:visible}
+  #stage .stage__hud {bottom:13px}
+  #stage .zt:not(.zt--static) .zt__panel{display:block;max-height:calc(100svh - 170px);padding:21px 20px 20px}
+  #stage .zt__panel .zt__title{font-size:24px}
+  #stage .zt__panel .zt__card{min-height:0}
+  #stage .zt__panel .zt__dots{margin-bottom:8px}
+  #stage .zt__dot{font-size:14px;min-height:42px;padding-inline:8px;gap:4px}
+  #stage .zt__panel .chapter__num{display:none}
+  #stage .zt__panel .zt__row{margin-top:10px}
+  #stage .zt__card .zt__allerg{display:block;margin-top:4px}
+  html.no-webgl #stage .stage__fallback img{height:59%;object-position:center center}
+  html.no-webgl #stage .stage__fallback .kibild.is-on{top:13svh!important}
+}
+@media (max-width:760px) and (min-height:501px){
+  #stage #hero .hero__meta{margin-block:0 12px;justify-content:center}
+  #stage #hero .hero__bottom{padding:20px!important}
+  #stage #hero .hero__foot{gap:10px!important}
+  #stage #hero .hero__hosts{font-size:15px;line-height:1.34}
+  #stage #hero .hero__ctas{padding-bottom:0}
+}
+@media(orientation:landscape) and (max-height:500px){
+  #stage #hero .hero__bottom{width:min(47vw,380px);padding:14px 18px!important;gap:2px}
+  #stage #hero .hero__brand{font-size:14.5cqi!important}
+  #stage #hero .hero__brand::after{display:none}
+  #stage #hero .hero__ctas{gap:4px;flex-direction:column;padding-bottom:0}
+  #stage .chapter,#stage .chapter:nth-child(even){top:auto;bottom:12px;width:47vw!important;left:20px!important;right:auto!important;padding:14px 19px!important;max-height:calc(100svh - 70px)}
+  #stage .chapter p{display:block;font-size:15px;line-height:1.34;overflow:visible}
+  #stage .chapter h2{font-size:28px;line-height:1;margin-bottom:8px}
+  #stage .zt:not(.zt--static) .zt__panel{width:48vw;left:12px;right:auto;bottom:10px;max-height:calc(100svh - 52px);padding:15px 19px}
+  #stage .zt__panel .zt__title{display:none}
+  #stage .zt__panel .zt__card{min-height:0}
+  #stage .zt__dot{min-height:38px;font-size:13px}
+}
+html.no-webgl #stage .zt:not(.zt--static){top:0}
+#stage #hero .hero__ctas .btn{transition-property:background-color,box-shadow;color:inherit}
+#stage #hero .hero__ctas .btn--primary{color:white}
+#stage #hero .hero__bottom{padding-bottom:30px!important}
+#stage #hero .hero__ctas{padding-bottom:0}
+#stage .chapter p{hyphens:manual;-webkit-hyphens:manual}
+#stage .zt--static .zt__panel{inset:auto}
+@media(min-width:761px) and (min-aspect-ratio:9/10) and (max-width:1099px){
+  #stage #hero .hero__hosts{display:none!important}
+  #stage #hero .hero__bottom{padding-inline:19px;width:min(39vw,390px)}
+}
+@media(orientation:landscape) and (max-height:500px){
+  #stage #hero .hero__bottom{padding-bottom:17px!important}
+}
+#stage .chapter .spec.for-veg li+li{display:none!important}
+@media(max-width:370px){
+  #stage #hero .hero__ctas .btn{padding-inline:10px;font-size:15px}
+  #stage .zt__panel .zt__dots{display:grid;grid-template-columns:1.23fr .7fr 1fr;gap:4px}
+  #stage .zt__dot{min-height:42px;font-size:13px;padding:0 6px}
+  #stage .zt__dot i{display:none}
+  #stage .zt__card .zt__origin{font-size:12px}
+  #stage .zt__panel .zt__card p#ztText{font-size:15px;line-height:1.37}
+}
+@media (orientation:landscape) and (max-height:500px){
+  #stage .zt:not(.zt--static) .zt__panel{max-height:calc(100svh - 48px)}
+  #stage .zt__panel .zt__card p#ztText {font-size:15px;line-height:1.3}
+  #stage .zt__panel .zt__card{padding-top:6px}
+  #stage .zt__panel .zt__row{margin-top:5px}
+  #stage .zt__panel .zt__dots{margin-bottom:5px}
+  #stage .zt__panel .zt__card h3{margin:0}
+}

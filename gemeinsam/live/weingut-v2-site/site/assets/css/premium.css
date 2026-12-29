@@ -1,0 +1,14 @@
+/* Premium-Pass 13.12. – MERLHEIM */
+@media (max-width:640px){
+  .story{padding-top:72px!important;padding-bottom:72px!important}
+  .sites,.contact{padding-top:76px!important;padding-bottom:76px!important}
+  .visit{padding-top:76px!important}
+  .sites .sites__row{margin-top:48px!important}
+  .stage{height:400vh}
+  .pour{height:280vh}
+  .family{height:170vh}
+  /* Abspann: Spalten paarweise, ruhiger */
+  .fv2__grid{grid-template-columns:1fr 1fr!important;gap:26px 18px!important}
+  .fv2__grid > nav.fv2__col{grid-column:1 / -1}
+  .fv2__lead{padding-top:30px!important;padding-bottom:30px!important}
+}

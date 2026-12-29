@@ -1,0 +1,42 @@
+/* Premium-Pass 13.12. – FERRUM */
+/* Hero Phone: Name → Kim im Gegenlicht → Satz schneidet ins Bild → Einladung im ersten Screen */
+@media (max-width:900px) and (orientation:portrait){
+  .hero__media{height:min(48svh,128vw)}
+  .hero__frame--tall img{object-position:50% 30%}
+  .hero__body{margin-top:calc(-1 * clamp(84px,24vw,120px));padding-top:0;position:relative;z-index:3}
+  .hero__title{font-size:clamp(52px,15.5vw,92px);margin-bottom:18px;text-shadow:0 4px 30px rgba(9,9,10,.6)}
+  .hero__ki{top:calc(var(--nav-h) + var(--safe-t) + 10px);bottom:auto}
+}
+@media (max-width:900px) and (orientation:portrait) and (max-height:760px){.hero__lead{display:none}.hero__media{height:min(42svh,120vw)}}
+/* Live-Punkt ohne Akzentfarbe (Akzent nur auf Buttons) */
+.next__live{background:var(--chalk);box-shadow:0 0 0 0 rgba(236,234,228,.5)}
+@media (max-width:640px){
+  .stage{height:430vh}
+  /* Formate wie eine Anzeigetafel: Name groß, Eckdaten als eine Zeile */
+  .format{padding:22px 20px}
+  .format h3{font-size:60px;margin-bottom:10px}
+  .format p{margin-bottom:14px}
+  .format dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .format dl div{flex-direction:column;justify-content:flex-start;gap:2px}
+  .format dt{font-size:13px}
+  .crowd img{aspect-ratio:16/10}
+  /* Stimmen: Bild breit statt hochkant */
+  .voice img{max-width:none;aspect-ratio:5/4;object-position:50% 25%}
+  .voice{gap:16px}
+  .voices{gap:44px}
+  /* Gründerin: Zeitleiste dichter */
+  .timeline{margin:24px 0}
+  .timeline li{grid-template-columns:60px minmax(0,1fr);gap:12px;padding:10px 0}
+}
+/* Mitgliedschaft Phone: Probetraining als Karte, Laufzeiten als Preistafel */
+@media (max-width:640px){
+  .plans{gap:10px}
+  .plan:not(.plan--trial){display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:12px;padding:18px 20px!important}
+  .plan:not(.plan--trial) .plan__name{grid-column:1;margin:0}
+  .plan:not(.plan--trial) .plan__price{grid-column:2;margin:0;text-align:right}
+  .plan:not(.plan--trial) .plan__price b{font-size:40px}
+  .plan:not(.plan--trial) .plan__price span{display:block;font-size:13px}
+  .plan:not(.plan--trial) ul{grid-column:1/-1;margin:10px 0 0;display:flex;flex-direction:column;gap:2px}
+  .plan .plan__badge{display:table;margin:6px 0 0}
+  .pricing__notes li{margin-bottom:14px}
+}

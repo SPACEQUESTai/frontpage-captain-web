@@ -1,0 +1,27 @@
+@media (orientation:landscape) and (max-height:500px){
+ html.motion #start .panel{width:min(42vw,340px)!important;max-width:none;bottom:auto!important;top:45%!important;transform:translateY(-50%)!important;padding:40px 23px 24px;border-radius:49% 49% 5px 5px / 42% 42% 5px 5px}
+ html.motion #start .panel--left{left:var(--pad)!important;right:auto!important}
+ html.motion #start .panel--right{right:var(--pad)!important;left:auto!important}
+ #start .panel__k{font-size:12px;gap:8px;margin-bottom:8px}
+ #start .panel__h{font-size:25px!important;margin-bottom:9px}
+ #start .panel__t{font-size:15px!important;line-height:1.39}
+}
+
+/* V7 | Final scene */
+.nav:not(.is-light):not(.is-solid)::before{bottom:-34px;background:linear-gradient(#050c18de,#071127a6 52%,transparent);pointer-events:none}
+#fuss .footer__hand{color:#eccfa8;font-size:clamp(23px,2.1vw,39px);line-height:1.42}
+#fuss .footer__lead{max-width:31ch;text-wrap:balance;line-height:1.26}
+#fuss .footer__water{background:radial-gradient(ellipse 66% 45% at 50% 50%,#28445947,transparent);cursor:crosshair}
+#fuss .footer__hint{letter-spacing:.065em;color:#d7e1e9;text-shadow:0 1px 3px #0e1621}
+#fuss .footer__fine{color:#b4beca}
+
+/* V7 | Reading room */
+.stage .hero::after{width:26px;height:24px;background:linear-gradient(112deg,#9b733b 0%,#ebca91 25%,#ac7938 31%,#dbc08b 65%,#745025 82%);clip-path:polygon(0 0,100% 0,86% 22%,72% 96%,28% 96%,14% 22%)}
+
+/* V7 | Exhibition screens */
+@media(min-width:901px){
+ html:not(.motion) #abend #evePin{height:auto;overflow:visible;padding:clamp(72px,10svh,148px) 0}
+ html:not(.motion) #abend #eveTrack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 2.45vw;transform:none!important;overflow:visible}
+ html:not(.motion) #abend .ev .ph img{height:clamp(240px,23vw,446px);width:100%;object-fit:cover}
+ html:not(.motion) #abend .evening__progress{display:none}
+}

@@ -1,0 +1,136 @@
+/* ACHSE v2 (11.12.2026) — „Marshmallow & Galaxieviolett“ (Tom-Inspiration n05): Marshmallow-Lila · Tiefnacht-Ink · Galaxieviolett (CTA) · Kaugummirosa (nur Bewegungs-Akzente).
+   Schriften: Unbounded (Marke/Headlines, breit-rund) + Rethink Sans (Text). Keine Verläufe. */
+:root{
+  --bg:#eceaf5;--bg2:#e1def0;--paper:#f6f5fb;--ink:#120e3a;--ink2:#35315e;--muted:#5d5a80;
+  --accent:#3726ff;--accent-d:#2617d6;--violet:#3726ff;--violet-l:#d6d1ff;--rosa:#ff9ade;--dark:#120e3a;--dark2:#1c1750;
+  --line:rgba(18,14,58,.14);--line-d:rgba(236,234,245,.16);
+  --display:"Unbounded",system-ui,sans-serif;--sans:"Rethink Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+html{font-synthesis:none}
+h1,h2,h3,.h2{font-family:var(--display);letter-spacing:-.035em}
+em{font-style:normal;color:var(--accent)}
+.section--dark em,.founders em{color:var(--rosa)}
+::selection{background:var(--rosa);color:var(--ink)}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:3px}
+/* CTAs Galaxieviolett mit Weiß */
+.btn--primary,.nav__cta,.menu a.menu__cta,.booking .btn,.form .btn,button[type=submit]{background:var(--accent)!important;color:#fff!important;border-color:var(--accent)!important}
+.btn--primary:hover,.nav__cta:hover,.menu a.menu__cta:hover{background:var(--accent-d)!important}
+.nav__cta{min-height:44px;align-items:center;gap:.5em;white-space:nowrap}
+.nav__links .nav__cta{display:inline-flex!important}
+.ba[hidden]{display:none!important}
+.nav{transition:transform .6s var(--ease),background .4s,padding .4s,color .4s}
+.nav.is-scrolled{background:rgba(236,234,245,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.nav--dark{color:#f1effa}
+.nav--dark .nav__name small{color:#c9c5ea}
+.nav--dark.is-scrolled{background:rgba(18,14,58,.88)}
+.nav__name b{font-family:var(--display);font-weight:800;letter-spacing:-.04em;font-size:1.5rem}
+.nav__links a{min-height:44px;display:inline-flex;align-items:center}
+.nav__burger{flex:none;min-width:44px;min-height:44px}
+.nav__cta--mobile{min-height:44px}
+/* Hero */
+.hero__wordmark{font-family:var(--display);font-weight:800;letter-spacing:-.06em;font-variation-settings:normal!important;line-height:.82}
+.hero__sub{display:flex;flex-wrap:wrap;gap:.3rem 0;margin:.9rem 0 0;font-size:.8125rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hero__sub span+span::before{content:"·";margin:0 .7rem;color:var(--accent)}
+.hero__title{font-family:var(--display);font-weight:600;letter-spacing:-.035em}
+.stage__vignette{background:none!important}
+.chapter__num span{background:var(--accent);color:#fff}
+.tape,.tape--hero{filter:none} /* Polish: hue-rotate machte die Kinesio-Tapes auf der v2-Palette grasgrün */
+.tape i{background:var(--accent);opacity:.85}.tape i:last-child{background:var(--rosa);opacity:.9}
+/* Rechtliches */
+.legal a{color:var(--accent)}
+.legal-nav a,.legal-footer a,.footer__bottom a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
+
+/* ===== Footer-Finale „Dehnen“ (footer-stretch-letters) ===== */
+.footer.fs{padding:0;border:0;background:var(--dark);color:#f1effa;--ink:#f1effa;--ink2:#c9c5ea;--muted:#a6a2cc;--line:rgba(241,239,250,.16)}
+.sl{--sl-fg:#f1effa;--sl-hl:var(--rosa)}
+.sl__word{font-family:var(--display);font-weight:800;letter-spacing:-.04em}
+.sl__l:nth-child(2n){color:var(--rosa)}
+.sl__word{position:relative;z-index:0}
+.rm .sl__bar{display:none}
+.rm .sl__l{cursor:default}
+.sl__bar{position:relative;z-index:2;display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center}
+.sl__hint{margin:0;font-size:.8125rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#a6a2cc}
+.sl__warm{min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid rgba(241,239,250,.35);background:none;color:#f1effa;font:inherit;font-weight:700;cursor:pointer}
+.sl__warm:hover{border-color:var(--rosa)}
+.fs__panel{padding:clamp(28px,5vh,56px) var(--pad) calc(24px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.fv2__lead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;padding-bottom:clamp(28px,5vh,48px)}
+.fv2__claim{font-family:var(--display);font-size:clamp(1.8rem,3.6vw,3.2rem);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.04em;max-width:18ch;color:#f1effa}
+.fv2__claim em{color:var(--rosa)}
+.fs .btn{min-height:56px}
+.fv2__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;padding:28px 0;border-top:1px solid var(--line)}
+.fv2__col{display:grid;align-content:start;gap:2px;font-style:normal;color:#c9c5ea}
+.fv2__col p{margin:0}.fv2__col b{color:#f1effa}
+.fv2__h{font-size:.8125rem!important;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#a6a2cc!important;margin-bottom:10px!important}
+.fv2__col a{display:flex;align-items:center;min-height:44px;color:#f1effa;word-break:break-word}
+.fv2__col a:hover{color:var(--rosa)}
+.fv2__live{display:inline-flex;align-items:center;gap:8px;margin-top:8px;color:#f1effa}
+.fv2__live::before{content:"";width:9px;height:9px;border-radius:50%;background:#7cf0b0}
+.fv2__live.is-closed::before{background:#8a87a8}
+.fv2__legal{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px;padding-top:16px;border-top:1px solid var(--line);color:#c9c5ea}
+.fv2__legal nav{display:flex;gap:26px;flex-wrap:wrap}
+.fv2__legal nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:#f1effa}
+.fv2__legal p{margin:0;flex-basis:100%}
+.fs .mt{color:#c9c5ea}
+@media (max-width:1100px){.fv2__grid{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.fv2__grid{grid-template-columns:1fr;gap:20px}.hero__sub .eb-long{display:none}}
+@media (max-width:760px){
+  .hero{isolation:isolate}
+  .hero::before{content:"";position:absolute;left:0;right:0;bottom:0;height:56%;background:linear-gradient(to top,rgba(236,234,245,.97) 0,rgba(236,234,245,.92) 62%,rgba(236,234,245,0));z-index:-1;pointer-events:none}
+}
+@media (max-width:760px) and (max-height:500px){.hero::before{height:100%}}
+/* Mindestgrößen & Tap-Ziele */
+:root{--fs-small:1.0625rem}
+.spot .spot__hit{pointer-events:all}
+.spot.is-on .spot__halo{fill:rgba(255,154,222,.45)}
+.nav__links a{min-width:44px;justify-content:center}
+.nav__logo{min-height:44px}
+.legal .note,.legal .legal__meta,.legal td,.footer__bottom,.footer__bottom span{font-size:1.0625rem!important}
+.footer__nav a{display:flex;align-items:center;min-height:44px}
+.legal p a,.legal li a,.legal td a,.legal address a,.form a,label a{display:inline-block;padding:12px 0;margin:-12px 0}
+.story__meta{font-size:1.0625rem!important}
+.link{min-height:44px;display:inline-flex;align-items:center}
+@media (max-width:760px){.nav__cta--mobile{display:inline-flex!important}}
+@media (min-width:761px) and (max-width:1100px) and (orientation:portrait){
+  .hero{isolation:isolate}
+  .hero::before{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(to top,rgba(236,234,245,.96) 0,rgba(236,234,245,.9) 60%,rgba(236,234,245,0));z-index:-1;pointer-events:none}
+}
+.nav--dark .nav__logo svg{color:#f1effa}
+.nav--dark .nav__burger{color:#f1effa}
+.nav__burger{width:46px!important;height:46px!important}
+/* Polish: nicht gewählte Abrechnungs-Spalte war auf 38 % Deckkraft (weiß auf Lila, nicht lesbar) – jetzt helle Karte, voll lesbar */
+.pay-explain__col{opacity:1!important;transition:background-color .5s,color .5s,box-shadow .5s}
+.pay-explain__col:not(.is-on){background:var(--paper);color:var(--ink2);box-shadow:inset 0 0 0 1.5px var(--line)}
+.pay-explain__col:not(.is-on) h3,.pay-explain__col:not(.is-on) b{color:var(--ink)}
+/* Polish: Kapitel am Desktop als Milchglas-Karte – lesbar auch über Etappen-Pfad und Modell-Etiketten */
+@media (min-width:761px){
+  .chapters{z-index:5}
+  .chapter{padding:28px 32px 26px;border-radius:22px;background:rgba(246,245,251,.86);backdrop-filter:blur(14px) saturate(1.1);-webkit-backdrop-filter:blur(14px) saturate(1.1);border:1px solid rgba(18,14,58,.08);box-shadow:0 26px 60px -34px rgba(18,14,58,.45)}
+  .chapter::before{display:none}
+}
+/* Polish: Story 620 → 540 vh; mobiler Leseverlauf im v2-Lavendel statt altem Grau */
+.stage{height:540vh}
+@media (max-width:760px){.stage__sticky::after{background:linear-gradient(rgba(236,234,245,0),rgba(236,234,245,.96) 40%)}}
+/* Polish: Tablet quer / Handy quer – Logo-Zusatz einzeilig, kompakter Hero mit sichtbarem Termin-Button */
+@media (min-width:761px) and (max-width:1100px){ .nav__city{display:none} .nav__name small{white-space:nowrap} }
+@media (orientation:landscape) and (max-height:500px){
+  .nav{padding-top:10px;padding-bottom:10px}
+  .nav__name small{display:none}
+  .nav__links{gap:1rem}
+  .hero__wordmark{font-size:clamp(3rem,15vh,4.4rem)!important}
+  .hero__sub{margin-top:.3rem}
+  .hero__title{font-size:1.45rem!important}
+  .hero__lead,.hero__foot{display:none}
+  .hero__ctas{margin-top:.8rem}
+}
+.pay-explain__col:not(.is-on) li,.pay-explain__col:not(.is-on) p{color:var(--ink2)!important}
+
+/* ===== POLISH 11.12. – Raster-Sicherheit ===== */
+main,body>footer,.footer{overflow-x:clip}
+.stats>div{min-width:0}
+.form,.form__row>*,.form label,[class*="__grid"]>*,[class*="__inner"]>*{min-width:0}
+.form input:not([type=checkbox]):not([type=radio]),.form select,.form textarea{min-width:0;max-width:100%;box-sizing:border-box}
+.legal p a,.legal li a,.legal address a{display:inline-block;padding:11px 0;margin:-11px 0}
+/* Polish: 320 px – lange Leistungsnamen (Beckenbodentherapie, Lymphdrainage) machten die Seite 352 px breit */
+.svc__head,.svc__head h3{min-width:0}
+.svc__head h3{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
+@media (max-width:360px){.svc__head h3{font-size:1.3rem}}

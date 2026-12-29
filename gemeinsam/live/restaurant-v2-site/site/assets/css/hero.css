@@ -1,0 +1,7 @@
+#hero.hero{isolation:isolate}
+#hero .hero__bottom{background:#fffaf0;box-shadow:0 1px #e1d8c6,0 9px 18px -8px #1f1b1766,0 30px 37px -26px #1c130dbc}
+#hero .hero__bottom::before{outline-color:#89764760;border-color:#846936a1}
+#hero .hero__meta{color:#25322b;font-weight:550;letter-spacing:.128em}
+#hero .hero__claim{color:#783423}
+#hero .hero__word{color:#1b3325}
+@media(max-width:370px){.stage__fallback .kibild.is-on{top:32svh!important;bottom:auto!important;right:14px!important;left:auto!important;transform:none!important}}

@@ -1,0 +1,101 @@
+/* indiv.css – Ostendorf & Kaya · „Beleg“ (Individualisierung 12.12.)
+   Hero: Jana links im Kontor, rechts ein Kassenbon aus Thermopapier mit der Wortmarke im Bon-Kopf, Satz und Buttons als Posten;
+   Karten als Thermopapier mit Zackenrand; Abschnitte wie ein Kontoauszug (Datumsspalte links); Reveal „Bon wird gedruckt“;
+   3D: Bon wächst unten links aus der Kasse, Kassendisplay „Summe %“ statt Punkte. */
+:root{--thermo:#fbfbf6;--zig:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/14px 51% repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 51% repeat-x}
+.btn{border-radius:3px!important}
+.nav__links{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+.nav__links a{border-radius:0!important;font-family:var(--f-m);font-size:14px!important;letter-spacing:.02em}
+
+/* ---------- Hero ---------- */
+.hero__frame--wide{transform:scaleX(-1)}
+@media (min-width:901px),(orientation:landscape){
+  .hero{display:grid!important;grid-template-columns:minmax(0,1fr) min(500px,38vw);grid-template-rows:auto auto 1fr;padding:calc(var(--nav-h) + var(--safe-t) + 22px) max(var(--pad),var(--safe-r)) 26px 0;row-gap:0}
+  .hero__media::before{background:linear-gradient(270deg,rgba(20,53,43,.35) 0,rgba(20,53,43,0) 45%)!important}
+  .hero__brand,.hero__body,.next{grid-column:2;background:var(--thermo);margin:0!important;position:relative;z-index:3;box-shadow:12px 0 30px -22px rgba(0,0,0,.4),-12px 0 30px -22px rgba(0,0,0,.4)}
+  .hero__brand{grid-row:1;align-items:center!important;text-align:center;padding:30px 30px 14px!important;-webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/14px 14px repeat-x,linear-gradient(#000,#000) 0 7px/100% 100% no-repeat;mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/14px 14px repeat-x,linear-gradient(#000,#000) 0 7px/100% 100% no-repeat}
+  .hero__wordmark .wm__a,.hero__wordmark .wm__b{display:block}
+  .hero__wordmark{line-height:.92!important;text-align:center;margin:0 auto}
+  .hero__tag{order:2;margin:12px 0 0!important;padding-top:12px;border-top:2px dashed rgba(20,53,43,.35);width:100%;font-family:var(--f-m)!important}
+  .hero__body{grid-row:2;width:auto!important;padding:18px 30px 8px!important;align-items:stretch!important}
+  .hero__title{font-size:clamp(30px,2.7vw,46px)!important;margin:0 0 12px!important;text-align:center}
+  .hero__lead{font-size:17px!important;margin:0 0 18px!important;text-align:center}
+  .hero__ctas{display:grid!important;grid-template-columns:1fr;gap:10px}
+  .hero__ctas .btn{width:100%}
+  .next{grid-row:3;position:relative!important;inset:auto!important;width:auto!important;border:0!important;border-top:2px dashed rgba(20,53,43,.35)!important;border-radius:0!important;padding:16px 30px 34px!important;align-self:start;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 14px repeat-x,linear-gradient(#000,#000) 0 -7px/100% 100% no-repeat;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 14px repeat-x,linear-gradient(#000,#000) 0 -7px/100% 100% no-repeat}
+  .next:hover{transform:none!important}
+  .hero__ki{right:auto!important;left:max(var(--pad),var(--safe-l))!important;top:auto!important;bottom:22px!important}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .hero{grid-template-columns:minmax(0,1fr) min(420px,52vw)}
+  .hero__lead,.next{display:none!important}
+  .hero__brand{padding-top:18px!important}
+  .hero__title{font-size:24px!important}
+  .hero__body{-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 14px repeat-x,linear-gradient(#000,#000) 0 -7px/100% 100% no-repeat;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 14px repeat-x,linear-gradient(#000,#000) 0 -7px/100% 100% no-repeat;padding-bottom:24px!important;align-self:start}
+  .hero__ctas{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px) and (orientation:portrait){
+  .hero{display:flex!important;flex-direction:column}
+  .hero__brand{order:0;position:relative;z-index:3;margin:calc(var(--nav-h) + var(--safe-t) + 8px) max(14px,var(--safe-r)) 0 max(14px,var(--safe-l))!important;padding:24px 20px 14px!important;background:var(--thermo);align-items:center!important;text-align:center;-webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/14px 14px repeat-x,linear-gradient(#000,#000) 0 7px/100% 100% no-repeat;mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/14px 14px repeat-x,linear-gradient(#000,#000) 0 7px/100% 100% no-repeat}
+  .hero__wordmark .wm__b{padding-left:0!important}
+  .hero__wordmark{text-align:center;margin:0 auto}
+  .hero__tag{order:2;margin:10px 0 0!important;padding-top:10px;border-top:2px dashed rgba(20,53,43,.35);width:100%;font-family:var(--f-m)!important}
+  .hero__body{order:1;position:relative;z-index:3;width:auto!important;margin:0 max(14px,var(--safe-r)) 0 max(14px,var(--safe-l));padding:16px 20px 26px!important;background:var(--thermo);text-align:center;align-items:stretch!important;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 14px repeat-x,linear-gradient(#000,#000) 0 -7px/100% 100% no-repeat;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 14px repeat-x,linear-gradient(#000,#000) 0 -7px/100% 100% no-repeat}
+  .hero__title{font-size:clamp(28px,8vw,44px)!important;margin:0 0 10px!important}
+  .hero__lead{font-size:17px!important;margin:0 0 16px!important}
+  .hero__media{position:relative!important;inset:auto!important;order:3;height:min(100vw,640px);margin-top:-40px;z-index:1}
+  .hero__frame--tall{transform:scaleX(-1)}
+  .hero{order:0;padding-top:0!important}
+  .next{display:none!important}
+}
+
+/* ---------- Thermopapier mit Zackenrand ---------- */
+.svc__item,.steps li,.cal__item,.openings a{border-radius:0!important;-webkit-mask:var(--zig);mask:var(--zig);padding-top:30px!important;padding-bottom:30px!important}
+.svc__item,.cal__item{background:var(--thermo)!important;border:0!important}
+.svc__no,.steps__n{font-family:var(--f-m)!important;border-bottom:2px dashed currentColor;padding-bottom:10px;opacity:.85}
+.steps li{background:rgba(232,236,228,.09)!important;border:0!important}
+/* Kontoauszug: Kopfzeile mit Buchungsspalte links */
+@media (min-width:901px){
+  .sec-head{grid-template-columns:200px minmax(0,1.2fr) minmax(0,1fr)!important;column-gap:40px!important;border-top:1px solid var(--line);padding-top:22px}
+  .dark .sec-head{border-top-color:var(--line-d)}
+  .sec-head .label{grid-column:1!important;grid-row:1 / span 2;align-self:start;font-family:var(--f-m)!important;font-size:13px!important;line-height:1.6!important;text-transform:none!important;letter-spacing:0!important}
+  .sec-head .h2{grid-column:2}
+  .sec-head .lead{grid-column:3}
+}
+/* Reveal: Bon wird gedruckt – von oben nach unten, ruhig */
+.iv [data-iv]{clip-path:inset(0 0 18% 0)}
+.iv [data-iv].iv-in{clip-path:inset(0 0 0 0);transition:clip-path 0.82s cubic-bezier(.45,.05,.3,1) calc(var(--iv-i,0) * .062s)}
+.iv-rm [data-iv]{clip-path:none!important;transition:none!important}
+
+/* ---------- 3D: Bon wächst aus der Kasse (unten links) + Kassendisplay ---------- */
+.stage__dots{display:none!important}
+@media (min-width:761px) and (min-height:501px) and (orientation:landscape){
+  .chapter{left:max(45px,var(--safe-l))!important;right:auto!important;top:auto!important;bottom:0!important;width:min(400px,32vw)!important;transform:translateY(calc((1 - var(--o)) * 100%))!important;padding:34px 30px 36px!important}
+}
+.chapter{background:var(--thermo)!important;border:0!important;border-radius:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 -10px 40px -20px rgba(0,0,0,.35)!important;-webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/14px 14px repeat-x,linear-gradient(#000,#000) 0 7px/100% 100% no-repeat;mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/14px 14px repeat-x,linear-gradient(#000,#000) 0 7px/100% 100% no-repeat}
+.chapter__no{font-family:var(--f-m)!important;border-bottom:2px dashed rgba(20,53,43,.3);padding-bottom:10px}
+.kasse{position:absolute;z-index:3;right:max(45px,var(--safe-r));bottom:calc(30px + var(--safe-b));display:flex;align-items:baseline;gap:12px;padding:12px 18px;background:#0f241d;color:#9cf0b8;font:500 15px/1 var(--f-m);letter-spacing:.06em;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(156,240,184,.25),0 10px 30px -10px rgba(0,0,0,.5)}
+.kasse b{font:600 28px/1 var(--f-m);text-shadow:0 0 10px rgba(156,240,184,.55);min-width:2.4ch;text-align:right}
+@media (max-width:760px),(max-height:500px),(orientation:portrait){.kasse{top:calc(var(--nav-h) + var(--safe-t) + 56px);bottom:auto;right:max(16px,var(--safe-r));padding:8px 12px}.kasse b{font-size:20px}}
+
+@media (orientation:landscape) and (max-height:500px){
+  .hero__brand{padding:16px 22px 8px!important}
+  .hero__wordmark{font-size:clamp(34px,6.4vh + 12px,46px)!important}
+  .hero__tag{margin-top:6px!important;padding-top:6px}
+  .hero__body{padding:10px 22px 22px!important}
+  .hero__title{font-size:22px!important;margin-bottom:10px!important}
+}
+@media (max-width:420px){.legal h1,main>h1,.page h1,h1.h1{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}}
+
+
+body:not(:has(.hero)) h1{font-size:clamp(26px,8vw,52px)!important;hyphens:auto;-webkit-hyphens:auto}
+@media (min-width:901px),(orientation:landscape){.nav__logo{background:rgba(251,251,246,.92);padding:6px 12px 6px 8px;border-radius:2px;transition:background .6s}}
+
+
+/* audit-b 12.12. KI-Bild-Marke an jedem generierten Foto */
+.kibild{position:absolute;z-index:6;left:0;top:0;visibility:hidden;pointer-events:none;margin:0;padding:6px 9px;border-radius:3px;font-size:13px;font-weight:600;line-height:1;font-family:inherit;font-style:normal;text-transform:none;letter-spacing:.05em;white-space:nowrap;background:rgba(20,53,43,.68);color:rgb(232,236,228);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.kibild.is-on{visibility:visible}
+
+/* The logo shares the bar's dark state instead of inheriting light ink on a pale square. */
+html.on-dark .nav.is-scrolled .nav__logo{background:none;color:var(--paper)}
+html.on-dark .nav.is-scrolled{background-color:rgba(20,53,43,.97)}

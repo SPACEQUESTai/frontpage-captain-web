@@ -1,0 +1,14 @@
+/* thalberg-v2 | opening */
+#top .hero__brand{outline-color:#a98562;border-color:#785d42}
+#top .hero__media{box-shadow:0 1px 0 3px #f5f2e7,0 0 0 5px #93755785,0 24px 34px -15px #4e322e44}
+#top .hero__frame img{filter:saturate(.79) contrast(1.06)}
+#top .hero__facts{font-variant-numeric:oldstyle-nums}
+#top .hero__title{text-wrap:balance}
+@supports (animation-timeline: scroll(root block)) {
+ @media (prefers-reduced-motion:no-preference) {
+  @keyframes opening-0 { from{scale:1;translate:0 0}to{scale:1.08;translate:0% 2%} }
+  .opening-live #top .hero__frame img {animation:opening-0 auto linear both;animation-timeline:scroll(root block);animation-range:0px 90svh}
+  @keyframes opening-1 { from{scale:1}to{scale:.95} }
+  .opening-live #top .hero__wordmark {animation:opening-1 auto linear both;animation-timeline:scroll(root block);animation-range:0px 80svh}
+ }
+}

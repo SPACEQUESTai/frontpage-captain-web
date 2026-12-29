@@ -88,39 +88,74 @@
       "destination": "/kontakt.html"
     },
     {
-      "source": "/live-gehen",
-      "destination": "/live-gehen.html"
-    },
-    {
-      "source": "/preise",
-      "destination": "/preise.html"
-    },
-    {
-      "source": "/so-laeufts",
-      "destination": "/so-laeufts.html"
-    },
-    {
       "source": "/so-online",
       "destination": "/so-online.html"
     },
     {
       "source": "/vor-ort",
       "destination": "/vor-ort.html"
-    },
-    {
-      "source": "/vorschau",
-      "destination": "/vorschau.html"
-    },
-    {
-      "source": "/warum-cinematic",
-      "destination": "/warum-cinematic.html"
     }
   ],
   "redirects": [
     {
+      "source": "/vorschau",
+      "destination": "/#anfrage",
+      "permanent": false
+    },
+    {
+      "source": "/vorschau.html",
+      "destination": "/#anfrage",
+      "permanent": false
+    },
+    {
       "source": "/kundenseite",
-      "destination": "/vorschau",
-      "permanent": true
+      "destination": "/#anfrage",
+      "permanent": false
+    },
+    {
+      "source": "/kundenseite.html",
+      "destination": "/#anfrage",
+      "permanent": false
+    },
+    {
+      "source": "/preise",
+      "destination": "/#preise",
+      "permanent": false
+    },
+    {
+      "source": "/preise.html",
+      "destination": "/#preise",
+      "permanent": false
+    },
+    {
+      "source": "/so-laeufts",
+      "destination": "/#ablauf",
+      "permanent": false
+    },
+    {
+      "source": "/so-laeufts.html",
+      "destination": "/#ablauf",
+      "permanent": false
+    },
+    {
+      "source": "/warum-cinematic",
+      "destination": "/#warum",
+      "permanent": false
+    },
+    {
+      "source": "/warum-cinematic.html",
+      "destination": "/#warum",
+      "permanent": false
+    },
+    {
+      "source": "/live-gehen",
+      "destination": "/so-online",
+      "permanent": false
+    },
+    {
+      "source": "/live-gehen.html",
+      "destination": "/so-online",
+      "permanent": false
     }
   ]
 }

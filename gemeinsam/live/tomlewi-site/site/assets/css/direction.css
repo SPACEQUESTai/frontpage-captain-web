@@ -1,0 +1,130 @@
+#termine .mix>div{min-width:0}
+#termine .mix audio{display:block;width:min(100%,21rem);height:44px;margin-top:12px;color-scheme:dark;accent-color:var(--sand)}
+@media(prefers-reduced-motion:no-preference){html:not(.rm) #termine .mix.is-playing .mix__disc{animation-play-state:running}}
+@media(max-width:550px){#termine .mix{gap:.65rem;grid-template-columns:42px minmax(0,1fr)}#termine .mix__disc{width:42px;height:42px}#termine .dates{margin-bottom:20px}#termine .dates li{padding-block:10px}}
+
+/* Move the two lines clear of the widening iris, leaving the globe visible. */
+#wechsel .shift__sticky{isolation:isolate;grid-template-columns:100%;padding-block:0;box-sizing:border-box}
+#wechsel .shift__sticky::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,#0a0807b3 0%,#0a0807cf 38%,transparent 47%,transparent 58%,#0a0807ac 80%,#0a0807bb 100%);opacity:var(--unfold,0)}
+#wechsel .shift__h{margin:0 0 1.4svh;line-height:1;font-size:clamp(38px,min(8.7vw,12svh),132px);transform:translateY(calc(-19svh * var(--unfold,0)));text-wrap:balance}
+#wechsel .shift__a,#wechsel .shift__b{color:#fffaf0;text-shadow:0 2px 6px #000b,0 1px 22px #0009}
+#wechsel .shift__p{max-width:39ch;background:transparent;color:#fff4e8;font-size:clamp(16px,1.3vw,19px);text-wrap:balance;line-height:1.42;transform:translateY(calc(22svh * var(--unfold,0)));text-shadow:0 1px 5px #000,0 2px 15px #000b}
+#wechsel .shift__p{isolation:isolate;position:relative}
+#wechsel .shift__p::before{content:"";position:absolute;z-index:-1;inset:-1.2em max(-3.2em,-7vw);pointer-events:none;background:radial-gradient(ellipse at center,#07050599 35%,transparent 72%);opacity:calc(1 - var(--unfold,0))}
+#wechsel.iris-open .shift__sticky{opacity:0}
+html:not(.reduce) #wechsel .shift__sticky{transition:opacity 280ms cubic-bezier(.27,.53,.42,1)}
+html.reduce #wechsel :is(.shift__a,.shift__b){opacity:1!important;transform:none!important}
+@media(max-aspect-ratio:4/5){
+ #wechsel .shift__h{font-size:min(11.9vw,6.65svh);transform:translateY(calc(-19.5svh * var(--unfold,0)))}
+ #wechsel .shift__p{transform:translateY(calc(22svh * var(--unfold,0)));max-width:29ch}
+}
+@media(max-height:500px){
+ #wechsel .shift__h{font-size:min(7vw,10svh);transform:translateY(calc(-11svh * var(--unfold,0)))}
+ #wechsel .shift__p{font-size:15px;max-width:72ch;transform:translateY(calc(22svh * var(--unfold,0)))}
+}
+
+@media (orientation:landscape) and (max-height:500px){
+ .night-track .step>.panel.panel--night{max-width:min(390px,44vw);padding:16px 20px}
+ .night-track .step>.panel .h-night{font-size:clamp(26px,8.35svh,35px);margin-bottom:10px;line-height:1}
+ .night-track .step>.panel p{font-size:15px;line-height:1.36;margin-bottom:8px}
+ .night-track .step>.panel p:last-child{margin-bottom:0}
+ #wechsel .shift__h{transform:translateY(calc(-14svh * var(--unfold,0)));font-size:min(6.5vw,9.5svh)}
+ #wechsel .shift__p{font-size:15px;transform:translateY(calc(24svh * var(--unfold,0)))}
+ #wechsel .shift__a,#wechsel .shift__b{text-shadow:0 2px 6px #000,0 1px 18px #000}
+}
+/* V7 Club */
+
+/* Club and map share a full-bleed lens. Let the panel settle before
+   the next camera move. Small screens keep the top of the frame clear. */
+html:not(.reduce) .night-track .step{min-height:213svh;padding-top:36svh;padding-bottom:24svh}
+html:not(.reduce) #wechsel{height:405svh}
+html:not(.reduce) #atlas .atlas__intro{min-height:135svh}
+#atlas .globe-drag{z-index:0}
+#atlas .panel{position:relative;z-index:1}
+#atlas .tagcard{background:linear-gradient(116deg,#f9f4e9,#efe5cf);box-shadow:inset 0 0 0 1px #90632947,0 11px 26px -18px #3d2c17a3;padding:clamp(16px,2.1vw,28px);border-radius:3px;position:relative}
+#atlas .tagcard__no{font-variant-numeric:tabular-nums}
+#atlas #matrix{cursor:crosshair}
+#start .hero__line:last-child{color:#e16e4136;-webkit-text-stroke-color:#ffbf90}
+.night-track .panel--night{background:linear-gradient(118deg,#120b0be8,#100a0ad4);box-shadow:inset 0 1px #ffdbb939,0 18px 45px -26px #0009;border-radius:4px}
+.night-track .panel--night:not(.panel--photo){padding-inline-start:clamp(24px,3vw,48px)}
+@media(min-width:900px){
+ #start .hero__word{font-size:min(16.85vw,27svh)}
+ .night-track .panel--night{max-width:min(40vw,540px)}
+ .night-track .h-night{font-size:clamp(34px,min(5.2vw,7.3svh),72px)}
+ #atlas .atlas__intro .panel{max-width:min(44vw,570px)}
+ .night-track .step>.panel{top:max(86px,calc(50svh - var(--ph,400px)/2))}
+}
+@media(max-width:899px){
+ #start .hero__line:last-child{color:#ffbfa2}
+ .night-track .panel--night{font-size:16px;line-height:1.43}
+ .night-track .h-night{font-size:clamp(27px,min(9.3vw,5.8svh),46px);margin-bottom:10px}
+ .night-track .step>.panel:not(.panel--photo){padding:20px}
+ .night-track .panel--photo figcaption{padding:16px 19px}
+ #atlas .atlas__intro{padding-top:74svh;padding-bottom:7svh}
+ #atlas .globe-drag{inset:18svh 0 auto;height:56svh}
+ #atlas .atlas__intro .panel{background:#f4f1ebed}
+}
+@media(max-width:380px){#start .hero__word{font-size:22.3vw}#atlas .tagcard{padding:11px}}
+
+#atlas .tagcard,#atlas .tagcard__no{color:#24190e}
+#atlas .tagcard__flag{color:#301906;background:#e8d8ba;border-color:#95673766}
+#atlas .tagcard__of{color:#6a4625}
+#atlas .tagcard::after{opacity:.55;background:repeating-radial-gradient(circle,#78542436 0 1px,transparent 1px 5px)}
+#atlas .tagcard__line{font-size:clamp(20px,1.69vw,27px);text-wrap:balance;color:#412c17}
+#atlas .tagcard__no{font-size:clamp(39px,5.55vw,77px)}
+#atlas .tagcard>*{position:relative;z-index:1}
+#atlas .tagcard__flag{font-size:16px;letter-spacing:.08em;font-weight:650}
+#atlas .tagcard__no #c-serial{letter-spacing:-.045em}
+#atlas .calc__in,#atlas .calc__out{min-width:0}
+#wechsel .shift__sticky::before{background:linear-gradient(to bottom,#08070bce 0%,#0906059e 36%,transparent 48%,transparent 58%,#0706079e 78%,#070609cf 100%)}
+#wechsel .shift__a,#wechsel .shift__b{text-shadow:0 1px 4px #000b,0 1px 24px #000,0 6px 76px #000f}
+@media(min-width:1060px) and (min-height:640px){
+ #rechner{justify-content:flex-start}
+ #rechner .panel{width:60%;max-width:920px;background:#f7f3ecef}
+ #rechner .calc__grid{gap:24px}
+ #rechner .tagcard__no{font-size:clamp(40px,4.4vw,70px)}
+ #rechner .calc__facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #rechner .calc__facts dd{font-size:15px;overflow-wrap:anywhere}
+ #rechner .calc__facts .big{font-size:32px}
+ #rechner #c-tier{font-size:clamp(20px,1.83vw,28px)}
+}
+@media(max-width:400px){#atlas .panel--wide{padding:18px 14px}#atlas .calc__facts div{padding:14px 9px}#atlas .calc__facts .big{font-size:28px}}
+
+/* V7 | Reading room */
+@media(min-width:900px){#start .hero__line:last-child{color:#ef98696e;-webkit-text-stroke-color:#ffc39b;-webkit-text-stroke-width:clamp(1.7px,.17vw,2.5px)}}
+/* V7 | Edition timing */
+@media(min-width:900px) and (min-height:570px){
+ #rechner .panel{padding:clamp(20px,3.3svh,36px) clamp(20px,2.4vw,36px)}
+ #rechner .h-paper{font-size:clamp(35px,min(3.88vw,6.14svh),57px);line-height:1.04;margin-bottom:clamp(18px,2.8svh,27px);text-wrap:balance}
+ #rechner .calc__grid{gap:clamp(18px,1.8vw,30px)}
+ #rechner .note{font-size:15px;line-height:1.42;text-wrap:pretty}
+ #rechner .tagcard{padding:18px 22px}
+ #rechner .tagcard__no{margin-top:11px}
+ #rechner .tagcard__line{font-size:clamp(20px,1.6vw,25px)}
+ #rechner .calc__formula{font-size:16px;line-height:1.35}
+ #rechner .prices li{min-height:37px;padding-block:6px;line-height:1.35}
+}
+@media(min-width:760px) and (max-width:999px) and (max-height:560px){
+ #atlas .atlas__intro{padding-top:14svh;min-height:118svh}
+ #atlas .atlas__intro .panel{width:48vw;padding:16px}
+ #atlas .atlas__intro .h-paper{font-size:35px;line-height:1;margin-block:8px 11px}
+ #atlas .atlas__intro .panel p{font-size:15px;line-height:1.38;margin-block:6px}
+ #atlas .atlas__intro .legend{margin-block:10px}
+ #atlas .calc__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #atlas .panel--wide{padding:24px}
+}
+
+/* V7 | Listening positions */
+#wechsel .shift__b{text-shadow:0 2px 6px #000,0 1px 18px #000,0 1px 42px #120805}
+#wechsel .shift__p{margin-top:clamp(15px,2.3svh,28px)}
+@media(max-width:760px){
+ #wechsel .shift__h{margin-block-end:2.6svh}
+ #atlas .atlas__intro .panel{background:#f5f2ebf5}
+ #atlas .atlas__intro .legend{row-gap:8px}
+ #atlas .calc__in{padding-bottom:14px}
+}
+@media(orientation:landscape) and (max-height:500px){
+ #wechsel .shift__p{margin-top:0}
+ #atlas .atlas__intro .panel{padding:14px 18px}
+ #atlas .atlas__intro .legend{font-size:14px}
+}

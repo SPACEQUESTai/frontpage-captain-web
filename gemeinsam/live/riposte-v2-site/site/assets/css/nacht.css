@@ -1,0 +1,4 @@
+/* Nachtschicht 13.12. – Feinschliff Scrolllänge & Ablauf */
+.stage{height:680vh}
+/* Bewegung reduziert: Glanz über den Knöpfen ruht */
+@media (prefers-reduced-motion:reduce){.btn-cta::after{animation:none!important;display:none}}

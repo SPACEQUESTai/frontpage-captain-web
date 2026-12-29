@@ -1,0 +1,43 @@
+/* Premium-Pass 13.12.: kürzere Handy-Strecke, Planblatt statt Milchglas, Blattverzeichnis statt Kartenstapel */
+.cfg{background:#F7F5EE;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border-radius:0}
+.stage__dots{display:none}
+@media (min-width:761px){
+  .cfg{left:auto;right:var(--pad);top:50%;transform:translateY(-50%)}
+  .stage__rail{right:auto;left:var(--pad)}
+}
+@media (max-width:760px){
+  .stage{height:430vh}
+  /* Projekte: ein großes Titelblatt, der Rest als Blattverzeichnis */
+  .projects__grid{row-gap:0}
+  .proj--wide{padding-bottom:22px}
+  .proj--wide .proj__img{aspect-ratio:16/11}
+  .proj:not(.proj--wide){display:grid;grid-template-columns:108px minmax(0,1fr);column-gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+  .proj:not(.proj--wide) .proj__img{aspect-ratio:1/1}
+  .proj:not(.proj--wide) .proj__meta{padding-top:0;grid-template-columns:1fr}
+  .proj:not(.proj--wide) .proj__meta p,.proj:not(.proj--wide) .proj__meta dl div:nth-child(n+3){display:none}
+  .proj:not(.proj--wide) .proj__meta dl{border-top:0}
+  .proj:not(.proj--wide) .proj__meta h3{font-size:1.25rem}
+  /* Büro: Porträt klein neben dem Namen */
+  .partner{grid-template-columns:112px minmax(0,1fr);align-items:start;gap:6px 16px}
+  .partner:nth-child(2){margin-top:0}
+  .partner__img{grid-row:1/span 2}
+  .partner__txt{display:contents}
+  .partner__role,.partner h3{grid-column:2}
+  .partner__role{align-self:end;margin:0}
+  .partner h3{margin:0;align-self:start}
+  .partner__txt>p:not(.partner__role),.partner__txt>button{grid-column:1/-1}
+  .founders__grid{gap:30px}
+  /* Team quadratischer */
+  .member__img{aspect-ratio:1/1.1;margin-bottom:.7rem}
+  /* Arbeitsweise */
+  .process__img{aspect-ratio:16/9}
+  .step{padding:18px 0}
+  .step small{display:none}
+  .step{padding:14px 0}
+  .member__spec{display:none}
+  .member .link{margin-top:.4rem}
+  .studio__img,.studio figure{max-height:46svh;overflow:hidden}
+}
+.nav__links a{min-width:44px;justify-content:center}
+.form__check{grid-template-columns:44px minmax(0,1fr);column-gap:14px;align-items:center}
+.form__check>span{border-bottom:0}

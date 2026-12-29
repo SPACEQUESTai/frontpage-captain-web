@@ -1,0 +1,24 @@
+/* architektur-v2 | opening */
+#hero.hero .hero__tb{background:#ffcf32;color:#272620}
+#hero .hero__print{box-shadow:0 4px 2px -3px #241d1340,0 16px 27px -15px #271c14a6}
+#hero .hero__body{box-shadow:5px 5px 0 #f7f5ee,6px 6px 0 #302b22,15px 20px 36px -22px #38271888}
+#hero .wm-b{paint-order:stroke fill}
+#hero .wm-b .ch{-webkit-text-stroke-width:clamp(1.1px,.16vw,2.2px)}
+@media(max-width:900px),(max-height:640px){#hero svg.opening-ink{display:none}}
+@media(max-width:720px){#hero .hero__tb span{padding:5px 9px}#hero .hero__title{margin-top:11px}}
+
+svg.opening-ink{position:absolute;pointer-events:none;display:block;aspect-ratio:3;max-width:100%;height:auto;overflow:visible;color:#302f28;top:18%;right:22%;width:19%;opacity:.37}
+@media (prefers-reduced-motion:no-preference) {
+ .opening-live .opening-ink path {stroke-dasharray:1;animation:ink-on 1.7s cubic-bezier(.27,.53,.2,1) var(--ink-delay) backwards}
+ @keyframes ink-on {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+}
+@supports (animation-timeline: scroll(root block)) {
+ @media (prefers-reduced-motion:no-preference) {
+  @keyframes opening-0 { from{translate:0 0}to{translate:-10vw 0} }
+  .opening-live #hero .wm-a {animation:opening-0 auto linear both;animation-timeline:scroll(root block);animation-range:0px 50svh}
+  @keyframes opening-1 { from{translate:0 0}to{translate:9vw 0} }
+  .opening-live #hero .wm-b {animation:opening-1 auto linear both;animation-timeline:scroll(root block);animation-range:0px 50svh}
+  @keyframes opening-2 { from{rotate:0deg}to{rotate:-5deg;translate:0 -8px} }
+  .opening-live #hero .hero__print {animation:opening-2 auto linear both;animation-timeline:scroll(root block);animation-range:0px 64svh}
+ }
+}

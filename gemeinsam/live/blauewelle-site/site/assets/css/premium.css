@@ -1,0 +1,10 @@
+/* Premium-Pass 13.12.: Kursliste dichter (Status + Knopf in einer Zeile), Bahnfahrt etwas kürzer */
+@media (max-width:720px){
+  .kurs{padding:16px 0;gap:8px}
+  .kurs__a p:last-child{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .kurs__b{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%}
+  .kurs__meta{margin:2px 0 4px}
+  .bahn .mark{min-height:80svh}
+  .bahn .mark--end{min-height:98svh}
+}
+@media (max-width:720px){.hero .ki{left:14px;right:auto}}

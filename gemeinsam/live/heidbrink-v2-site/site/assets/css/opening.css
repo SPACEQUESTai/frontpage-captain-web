@@ -1,0 +1,22 @@
+/* heidbrink-v2 | opening */
+#top .hero__frame img{filter:saturate(.88) contrast(1.04)}
+#top .hero__media{box-shadow:0 18px 42px -26px #47392670}
+#top .hero__frame::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,#fffcf121,transparent 7%,#56341018 11%,#fdf2d721 13%);transform-origin:left center}
+@media(max-width:900px) and (orientation:portrait){#top .hero__body{background:#f3eee6!important;backdrop-filter:none!important;box-shadow:none!important;position:relative;z-index:3}#top .hero__body::before,#top .hero__body::after,#top .hero__lead::before{display:none!important}#top .hero__lead{color:#2e3031}}
+
+#top .hero__title .line>span {transform:none!important}
+#top .hero__lead,#top .hero__ctas>*,#top .hero__title,#top .hero__ki {opacity:1!important;visibility:visible!important}
+@media (prefers-reduced-motion:no-preference) {
+ .opening-live #top .hero__title .line>span {animation:opening-type 860ms cubic-bezier(.15,.72,.24,1) both}
+ .opening-live #top .hero__title .line:nth-child(2)>span {animation-delay:85ms}
+ .opening-live #top .hero__title .line:nth-child(3)>span {animation-delay:165ms}
+ @keyframes opening-type {from{translate:-8px 0px}to{translate:0 0}}
+}
+@supports (animation-timeline: scroll(root block)) {
+ @media (prefers-reduced-motion:no-preference) {
+  @keyframes opening-0 { from{scale:1 1}to{scale:.22 1} }
+  .opening-live #top .hero__frame::after {animation:opening-0 auto linear both;animation-timeline:scroll(root block);animation-range:0px 75svh}
+  @keyframes opening-1 { from{scale:1;translate:0 0}to{scale:1.075;translate:-2% 0%} }
+  .opening-live #top .hero__frame img {animation:opening-1 auto linear both;animation-timeline:scroll(root block);animation-range:0px 90svh}
+ }
+}

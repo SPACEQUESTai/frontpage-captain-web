@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>404 · Seite nicht gefunden · SPERRWERK (fiktiv)</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0c1822">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/css/site.css">
+<style>
+body{background:radial-gradient(90% 60% at 50% 0%,#1b3242,var(--ink) 70%)}
+.g-main{max-width:980px;margin:0 auto;padding:calc(var(--navh) + 40px) var(--pad) 60px;display:grid;gap:26px}
+.g-main .tc{color:var(--txt-d2)}
+.g-main h1{font-weight:660;font-stretch:80%;font-size:clamp(36px,9vw,76px);line-height:1}
+.g-main .lede{color:var(--txt-d2)}
+.g-wrap{display:grid;gap:22px;align-items:start}
+.g-hud{display:flex;flex-wrap:wrap;gap:10px 26px;font:500 15px var(--mono);color:var(--txt-d2)}
+.g-hud b{color:#fff;font-size:22px;display:block;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(44px,64px));gap:5px;justify-content:start}
+.cell{aspect-ratio:1;min-width:44px;min-height:44px;border:0;border-radius:6px;background:#22394a;cursor:pointer;position:relative;transition:background-color .6s var(--ease),transform .5s var(--ease)}
+.cell::after{content:"";position:absolute;inset:38%;border-radius:50%;background:#7f97a8;transition:background-color .6s,inset .6s}
+.cell:hover:not([disabled])::after{background:#fff}
+.cell.inf{background:#5a2a24;cursor:default}
+.cell.inf::after{background:#d8573f;inset:30%}
+.cell.gate{background:#e9eef1;cursor:default}
+.cell.gate::after{inset:18% 42%;border-radius:2px;background:var(--ink)}
+.cell.saved::after{background:#9fd6c0}
+.cell.fresh{animation:pop .7s var(--ease)}
+@keyframes pop{from{transform:scale(.6)}}
+.g-side{display:grid;gap:14px}
+.g-msg{font-size:19px;line-height:1.45;min-height:3em}
+.g-msg b{color:#fff}
+.g-btns{display:flex;flex-wrap:wrap;gap:10px}
+.g-btns .btn-line{color:#fff}
+.g-rules{font-size:16px;color:var(--txt-d2)}
+.g-rules li{padding:8px 0;border-top:1px solid rgba(255,255,255,.12)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:15px;color:var(--txt-d2)}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend i{width:16px;height:16px;border-radius:4px;display:inline-block}
+.g-foot{text-align:center;padding:40px var(--pad);color:var(--txt-d2);font-size:15px}
+.g-foot a{display:inline-flex;min-height:44px;align-items:center;padding:0 10px}
+@media (min-width:860px){.g-wrap{grid-template-columns:auto 1fr;gap:48px}}
+</style><script src="assets/js/exhibition.js"></script><style id="type-fit">@media(max-width:600px){footer.sub-foot{grid-template-columns:minmax(0,1fr)}footer.sub-foot .cr-word{font-size:9.55vw!important}footer.sub-foot nav{gap:4px}}</style></head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="nav solid" id="nav">
+  <a class="nav-brand" href="index.html" aria-label="SPERRWERK, zur Startseite"><svg class="gate-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27h26M6 27V8h4v19M14 27V8h4v19M22 27V8h4v19M4 8h24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><path d="M6 20h4M14 16h4M22 20h4" stroke="currentColor" stroke-width="2.2"/></svg><span class="nav-word">SPERRWERK</span></a>
+  <div class="nav-actions">
+    <a class="btn btn-line nav-sos" href="#" data-demo aria-label="Notfall-Hotline anrufen: 0421 0 247-247 (fiktiv)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5l2.6 4.2-1.9 1.9a12 12 0 0 0 7.1 7.1l1.9-1.9 4.2 2.6-1.5 3.1c-.4.8-1.2 1.2-2 1A17.5 17.5 0 0 1 2.5 7c-.2-.8.2-1.6 1-2z" fill="currentColor"/></svg><span class="sos-l">Notfall 24/7</span></a>
+    <a class="btn btn-cta nav-cta" href="index.html#erstgespraech"><span class="l-long">Erstgespräch vereinbaren</span><span class="l-short">Erstgespräch</span></a>
+  </div>
+</header>
+<main id="main" class="g-main">
+  <p class="tc">Fehler 404 · T+00:00</p>
+  <h1>Diese Seite gibt es nicht. Dafür einen Angriff.</h1>
+  <p class="lede">Ein Rechner ist befallen. Bei jedem Zug schließen Sie ein Tor, danach breitet sich der Angreifer aus. Riegeln Sie ihn ein und retten Sie so viele Systeme wie möglich.</p>
+  <div class="g-wrap">
+    <div class="grid" id="grid" role="grid" aria-label="Netzwerk mit 54 Systemen"></div>
+    <div class="g-side">
+      <div class="g-hud" aria-live="polite"><p>Einsatzzeit<b id="gT">T+00:00</b></p><p>Gerettet<b id="gS">53</b></p><p>Tore<b id="gG">0</b></p></div>
+      <p class="g-msg" id="gMsg">Wählen Sie ein System neben dem roten Herd, um dort ein Tor zu schließen.</p>
+      <div class="legend" aria-hidden="true"><span><i style="background:#d8573f"></i>befallen</span><span><i style="background:#e9eef1"></i>Tor</span><span><i style="background:#7f97a8"></i>gesund</span></div>
+      <div class="g-btns"><button class="btn btn-line" id="gAuto" type="button">Mareike ziehen lassen</button><button class="btn btn-line" id="gNew" type="button">Neuer Angriff</button></div>
+      <a class="btn btn-cta" href="index.html">Zur Startseite</a>
+      <ol class="g-rules"><li>Jeder Zug kostet 3 Einsatzminuten.</li><li>Nach jedem Tor erobert der Angreifer bis zu zwei Nachbarsysteme.</li><li>Kann er nirgends mehr hin, ist der Angriff eingedämmt.</li></ol>
+    </div>
+  </div>
+</main>
+<p class="g-foot"><a href="index.html">Startseite</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="agb.html">AGB</a> · Demo einer fiktiven Firma</p>
+<script>
+(function(){
+var C=6,R=9,N=C*R,state,turn,over,gates;
+var grid=document.getElementById('grid'),msg=document.getElementById('gMsg'),gT=document.getElementById('gT'),gS=document.getElementById('gS'),gG=document.getElementById('gG');
+var cells=[];
+for(var r=0;r<R;r++){var row=document.createElement('div');row.setAttribute('role','row');row.style.display='contents';grid.appendChild(row);
+ for(var c=0;c<C;c++){(function(i){var b=document.createElement('button');b.type='button';b.className='cell';b.setAttribute('role','gridcell');b.addEventListener('click',function(){play(i)});b.addEventListener('keydown',function(e){var k={ArrowRight:1,ArrowLeft:-1,ArrowDown:C,ArrowUp:-C}[e.key];if(k){e.preventDefault();var j=i+k;if(j>=0&&j<N&&!(Math.abs(k)===1&&Math.floor(j/C)!==Math.floor(i/C)))cells[j].focus();}});row.appendChild(b);cells.push(b);})(r*C+c);}}
+function nb(i){var r=Math.floor(i/C),c=i%C,o=[];if(r>0)o.push(i-C);if(r<R-1)o.push(i+C);if(c>0)o.push(i-1);if(c<C-1)o.push(i+1);return o;}
+function frontier(){var f={};for(var i=0;i<N;i++)if(state[i]===1)nb(i).forEach(function(j){if(state[j]===0)f[j]=1;});return Object.keys(f).map(Number);}
+function label(i){var r=Math.floor(i/C)+1,c=i%C+1,s=state[i];return 'System Reihe '+r+', Spalte '+c+': '+(s===1?'befallen':s===2?'Tor geschlossen':'gesund');}
+function draw(fresh){for(var i=0;i<N;i++){var b=cells[i];b.className='cell'+(state[i]===1?' inf':state[i]===2?' gate':'')+(over&&state[i]===0?' saved':'')+(fresh&&fresh.indexOf(i)>=0?' fresh':'');b.disabled=over||state[i]!==0;b.setAttribute('aria-label',label(i));}
+ var saved=state.filter(function(s){return s===0}).length;gS.textContent=saved;gG.textContent=gates;var m=turn*3;gT.textContent='T+'+String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');}
+function reset(){state=new Array(N).fill(0);turn=0;over=false;gates=0;var s=C*4+2+Math.floor(Math.random()*2);state[s]=1;msg.innerHTML='Wählen Sie ein System neben dem roten Herd, um dort ein Tor zu schließen.';draw([s]);}
+function spread(){var f=frontier(),got=[];for(var k=0;k<2&&f.length;k++){var j=f.splice(Math.floor(Math.random()*f.length),1)[0];state[j]=1;got.push(j);}return got;}
+function play(i){if(over||state[i]!==0)return;state[i]=2;gates++;turn++;var got=spread();if(!frontier().length){over=true;var saved=state.filter(function(s){return s===0}).length;
+ msg.innerHTML='<b>Eingedämmt nach '+(turn*3)+' Minuten.</b> '+saved+' von 54 Systemen gerettet. '+(saved>=38?'Lehrbuchreif, Mareike würde Sie einstellen.':saved>=26?'Solide Arbeit, die Produktion läuft.':'Das war knapp. Genau dafür gibt es uns.');}
+ else msg.textContent='Der Angreifer hat '+got.length+(got.length===1?' System':' Systeme')+' erobert. Nächstes Tor?';draw(got.concat([i]));}
+function auto(){if(over)return;var f=frontier();if(!f.length)return;var best=f[0],bs=-1;f.forEach(function(j){var s=nb(j).filter(function(k){return state[k]===0}).length*2-nb(j).filter(function(k){return state[k]===1}).length;if(s>bs){bs=s;best=j;}});play(best);}
+document.getElementById('gNew').addEventListener('click',reset);document.getElementById('gAuto').addEventListener('click',auto);
+reset();
+})();
+</script>
+</body></html>

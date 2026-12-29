@@ -1,0 +1,15 @@
+/* Each local background ends at its own section's edge. */
+[data-ground]{isolation:isolate}
+[data-ground="static"]{position:relative}
+[data-ground]>.cf-depth{position:absolute!important;inset:0!important;overflow:hidden!important;overflow:clip!important;width:auto!important;height:auto!important;display:block!important;z-index:-1!important;pointer-events:none!important;contain:strict!important;user-select:none;isolation:isolate;box-sizing:border-box;margin:0!important;padding:0!important;border:none!important;background:transparent!important;filter:none!important;transform:none!important}
+[data-ground]>.cf-depth>.cf-depth-art{display:block!important;position:absolute!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:none!important;border-radius:0!important;pointer-events:none!important;box-shadow:none!important;background:transparent!important;opacity:1!important;transition:none!important;transform-origin:center}
+html.rm [data-ground]>.cf-depth,[data-ground]>.cf-depth[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce),print{[data-ground]>.cf-depth{display:none!important}}
+
+
+
+@media(max-width:455px){
+ body .dock[data-dock]{gap:5px;left:8px;right:8px;padding:6px;max-width:calc(100vw - 16px)}
+ body .dock[data-dock] .dock__sos{font-size:clamp(13px,3.55vw,15px);gap:4px;padding-inline:clamp(7px,2.4vw,14px)}
+ body .dock[data-dock] .btn{min-width:0;flex:1 1 auto;padding-inline:6px;font-size:clamp(13px,3.72vw,16px);letter-spacing:-.02em}
+}

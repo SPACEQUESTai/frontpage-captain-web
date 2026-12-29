@@ -1,0 +1,57 @@
+/* Individualisierung 12.12. — STILLWASSER „Horizont“: Wortmarke zentriert auf der Horizontlinie mit Spiegelung im Wasser, Text minimal unten mittig, Gastgeber als Postkarte mit Briefmarke, 3D-Kapitel als Untertitel unten mittig */
+.hero{align-items:center;text-align:center;justify-content:flex-end}
+.hero__brand{position:absolute;left:0;right:0;top:52%;transform:translateY(-100%);display:flex;justify-content:center}
+.hero__word{margin:0!important;letter-spacing:.32em!important;padding-left:.32em;-webkit-box-reflect:below .04em linear-gradient(transparent 35%,rgba(255,255,255,.28));font-size:clamp(2.6rem,7.4vw,7.6rem)!important}
+.hero__claim{position:absolute;left:0;right:0;top:calc(52% + clamp(2.6rem,7.4vw,7.6rem) * 1.05);margin:0!important;font-size:clamp(1.2rem,1.8vw,1.9rem)!important;letter-spacing:.04em}
+.hero__foot{display:flex!important;flex-direction:column!important;align-items:center!important;gap:18px!important;margin-top:0!important;max-width:44rem;margin-inline:auto}
+.hero__lead{max-width:34rem!important;margin:0 auto!important;text-align:center}
+.hero__ctas{justify-content:center}
+.hero__foot::before{content:"";display:block;width:min(420px,60vw);height:1px;background:linear-gradient(90deg,transparent,rgba(243,239,232,.7),transparent);margin-bottom:6px}
+.hero__hosts{position:absolute;right:var(--pad);bottom:clamp(34px,7vh,72px);max-width:270px!important;background:#f4efe6;color:#2a241c!important;padding:14px 16px 14px 14px;transform:rotate(2.5deg);box-shadow:0 18px 30px -16px rgba(0,0,0,.55);text-align:left;align-items:flex-start!important}
+.hero__hosts b{color:#2a241c!important;text-shadow:none!important;font-size:1rem!important}
+.hero__hosts span{color:#5a5146!important}
+.hero__faces{order:2;padding:4px;background:#fff;outline:2px dashed #c9bfae;outline-offset:-2px}
+.hero__faces img{border-radius:0!important;width:34px!important;height:42px!important;border:0!important}
+.hero__faces img+img{margin-left:2px!important}
+.scrollhint{display:none!important}
+.clock{left:50%!important;transform:translateX(-50%)}
+/* Kapitel als Untertitel unten mittig */
+.chapter,.chapter[data-side=right],.chapter[data-side=left]{left:0!important;right:0!important;margin-inline:auto;top:auto!important;bottom:clamp(30px,7vh,70px);max-width:min(46rem,88vw)!important;text-align:center;background:radial-gradient(ellipse at 50% 60%,rgba(6,8,10,.62),rgba(6,8,10,0) 72%)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;box-shadow:none!important;padding:28px 40px!important;text-shadow:0 1px 18px rgba(6,8,10,.7)}
+.chapter .spec{justify-content:center}
+
+.stage__dots,.chapters__dots{display:none!important}
+@media (max-width:760px){
+  .hero__brand{top:44%}
+  .hero__word{font-size:min(11vw,3.6rem)!important;letter-spacing:.22em!important;padding-left:.22em}
+  .hero__claim{top:calc(44% + min(11vw,3.6rem) * 1.1)}
+  .hero__hosts{display:none}
+  .hero__foot::before{display:none}
+  .chapter{padding:22px 10px!important;bottom:5vh}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .hero__brand{top:44%}
+  .hero__word{font-size:min(7vw,15vh)!important}
+  .hero__claim{display:none}
+  .hero__lead{display:none!important}
+  .hero__foot{flex-direction:row!important}
+  .hero__foot::before{display:none}
+  .hero__hosts{display:none}
+}
+.rm .hero__brand,.rm .hero__claim{position:static;transform:none}
+@media (min-width:761px){.chapter,.chapter[data-side=right],.chapter[data-side=left]{translate:0 50%}}
+a[href^="mailto:"],a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}input[type=checkbox]{width:24px;height:24px}label:has(>input[type=checkbox]){min-height:44px}
+
+/* Restpunkte: Einwilligungs-Checkbox – Tippfläche 44×44 px, sichtbar bleibt das 24-px-Kästchen */
+.form__check input[type=checkbox]{appearance:none;-webkit-appearance:none;position:relative;box-sizing:border-box;width:44px!important;height:44px!important;margin:-10px -10px -10px -10px;padding:0;border:0;background:none;cursor:pointer;flex:none}
+.form__check input[type=checkbox]::before{content:"";position:absolute;left:10px;top:10px;width:24px;height:24px;box-sizing:border-box;border:1.5px solid rgba(237,232,223,.6);border-radius:3px;background:rgba(255,255,255,.05);transition:background-color .25s,border-color .25s}
+.form__check input[type=checkbox]::after{content:"";position:absolute;left:18px;top:14px;width:7px;height:13px;border:solid #0b0f12;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) scale(.4);opacity:0;transition:opacity .2s,transform .25s}
+.form__check input[type=checkbox]:checked::before{background:var(--gold);border-color:var(--gold)}
+.form__check input[type=checkbox]:checked::after{opacity:1;transform:rotate(45deg) scale(1)}
+.form__check input[type=checkbox]:hover::before{border-color:var(--gold)}
+.form__check input[type=checkbox]:focus-visible{outline:none}
+.form__check input[type=checkbox]:focus-visible::before{outline:2px solid var(--gold);outline-offset:3px}
+.form__check{align-items:start}
+.form__topic label{min-height:44px}
+@media (prefers-reduced-motion:reduce){.form__check input[type=checkbox]::before,.form__check input[type=checkbox]::after{transition:none}}
+html.rm .form__check input[type=checkbox]::before,html.rm .form__check input[type=checkbox]::after{transition:none}
+.form__check{min-height:44px}

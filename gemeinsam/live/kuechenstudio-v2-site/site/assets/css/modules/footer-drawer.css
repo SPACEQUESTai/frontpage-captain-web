@@ -1,0 +1,20 @@
+/* footer-drawer (v1) – Schublade. Variablen: --dw-front (Frontfarbe), --dw-front2 (Lamellen-Schatten), --dw-top (Arbeitsplatte),
+   --dw-inside (Korpus innen), --dw-tray (Einsatz), --dw-ink, --dw-h (Innenhöhe), --dw-fh (Fronthöhe) */
+.dw{--dw-open:0;--dw-h:clamp(300px,44vw,460px);--dw-fh:clamp(64px,8vw,96px);position:relative}
+.dw__stage{perspective:1600px;perspective-origin:50% -20%;padding-bottom:clamp(20px,4vw,56px)}
+.dw__cab{position:relative;transform:rotateX(calc(14deg + 10deg * (1 - var(--dw-open))));transform-origin:50% 0;transform-style:preserve-3d}
+.dw__top{height:clamp(22px,3vw,34px);background:var(--dw-top,#d9ccb2);border-radius:3px 3px 0 0;box-shadow:inset 0 -1px 0 rgba(0,0,0,.15),0 10px 24px -10px rgba(0,0,0,.5);position:relative;z-index:2}
+.dw__slot{position:relative;height:calc(var(--dw-h) + var(--dw-fh));overflow:hidden;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.2) 18%,transparent 40%)}
+.dw__box{position:absolute;left:3%;right:3%;top:0;transform:translateY(calc((var(--dw-open) - 1) * var(--dw-h)));will-change:transform}
+.dw__inside{height:var(--dw-h);background:var(--dw-inside,#3a2e24);padding:clamp(10px,1.6vw,18px);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25);display:grid}
+.dw__tray{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,1.6fr);grid-template-rows:minmax(0,1fr);gap:clamp(6px,1vw,12px);background:var(--dw-tray,#b99a72);padding:clamp(6px,1vw,12px);border-radius:4px;box-shadow:inset 0 2px 6px rgba(0,0,0,.35);min-height:0}
+.dw__cell{background:rgba(255,255,255,.08);border-radius:3px;box-shadow:inset 0 2px 5px rgba(0,0,0,.3),inset 0 -1px 0 rgba(255,255,255,.15);padding:clamp(10px,1.6vw,18px);min-width:0;min-height:0;overflow:hidden;display:grid;align-content:center;justify-items:center;gap:10px;color:var(--dw-ink,#1e1a16)}
+.dw__cell svg{width:auto;height:min(220px,calc(var(--dw-h) * .62));max-width:100%;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+.dw__front{height:var(--dw-fh);background:repeating-linear-gradient(90deg,var(--dw-front,#5a4532) 0 9px,var(--dw-front2,#3e2f22) 9px 10px);border-radius:0 0 3px 3px;box-shadow:0 18px 30px -16px rgba(0,0,0,.6);position:relative}
+.dw__front::after{content:"";position:absolute;left:30%;right:30%;top:0;height:8px;background:rgba(0,0,0,.35);border-radius:0 0 6px 6px}
+.dw__tip{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid currentColor;background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+.dw__msg{margin:0;min-height:1.5em}
+@media (max-width:760px){.dw{--dw-h:clamp(380px,118vw,520px)}.dw__tray{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr)}.dw__cell svg{height:min(150px,calc(var(--dw-h) * .3))}.dw__cell--wide{grid-column:1/-1}.dw__cell--cta{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){.dw__cab{transform:rotateX(14deg)}}
+.dw__cell{container-type:inline-size}.dw__cell--wide>*,.dw__cell--cta>*{max-width:100%}.dw__cell .btn{white-space:nowrap}
+@media (min-width:761px) and (max-width:900px){.dw{--dw-h:clamp(380px,60vw,520px)}.dw__tray{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr)}.dw__cell svg{height:min(150px,calc(var(--dw-h) * .3))}.dw__cell--wide,.dw__cell--cta{grid-column:1/-1}}

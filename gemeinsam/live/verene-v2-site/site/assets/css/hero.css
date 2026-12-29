@@ -1,0 +1,13 @@
+#top .hero__frame img{filter:saturate(.89) contrast(1.075) sepia(.092)}
+#top .hero__wordmark{color:#fff0ce;text-shadow:0 3px 16px #110c1029}
+#top .hero__tag{color:#efd5ad;letter-spacing:.125em}
+#top .hero__title{color:#fff2dc;text-shadow:0 2px 12px #112418a6}
+#top .hero__title em{color:#f7ce9e}
+#top .hero__lead{color:#fff8ee;line-height:1.54}
+#top .hero__facts{color:#f1ddc2}
+@media(min-width:1021px) and (min-height:680px){
+ #top .hero__media::after{background:linear-gradient(90deg,#1f2b25 0%,#1f2b25bd 20%,transparent 54%),linear-gradient(0deg,#1f2b25 0%,transparent 35%),linear-gradient(180deg,#131e178f,transparent 23%)}
+ #top .hero__note{margin-top:12px;max-width:39ch}
+}
+@media(max-width:660px) and (orientation:portrait){#top .hero__title{line-height:1.06}#top .hero__tag{letter-spacing:.07em}}
+@media(min-width:761px) and (max-width:1020px){#top .hero__media::after{background:linear-gradient(90deg,#122119ed 0%,#1f2b25b8 36%,transparent 86%)}#top .hero__lead{text-shadow:0 1px 5px #14271a}}

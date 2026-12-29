@@ -1,0 +1,6 @@
+/* Studio · autohaus-v2-site */
+
+html:not(.menu-open) .nav.is-scrolled{background:rgba(9,20,33,.93);color:#f4f8fa}
+html.on-light:not(.menu-open) .nav.is-scrolled{background:rgba(238,243,247,.95);color:var(--ink)}
+.lt .foot__brand{align-self:start}
+.lt .foot__word{letter-spacing:.018em;text-shadow:0 .2em .8em #65c5fb29}

@@ -1,0 +1,7 @@
+:where(main,footer) :is(p,li,blockquote,figcaption){text-wrap:pretty} :is(a,button,input,summary,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:3px}dt{hyphens:auto;overflow-wrap:anywhere} @media(max-width:420px){dt{font-size:12px;letter-spacing:.02em}}
+
+/* Exhibition typography */
+@media(min-width:901px){
+  .foot__grid .foot__brand{container-type:inline-size}
+  .foot__grid .foot__word{font-size:min(76px,18cqi)}
+}

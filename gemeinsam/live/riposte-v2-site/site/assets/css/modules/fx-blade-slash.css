@@ -1,0 +1,8 @@
+/* fx-blade-slash v1 — Variablen: --bs-line (Schnittfarbe), --bs-glow */
+.bs{position:relative;display:inline-block}
+.bs__base{display:inline-block}
+.bs__half{position:absolute;left:0;top:0;width:100%;height:100%;visibility:hidden;will-change:transform}
+.bs.is-cut .bs__base{visibility:hidden}
+.bs.is-cut .bs__half{visibility:visible}
+.bs__line{position:absolute;left:-4%;top:0;width:108%;height:100%;overflow:visible;pointer-events:none;opacity:0}
+.bs__line line{stroke:var(--bs-line,#fff);stroke-width:3px;stroke-dasharray:100;stroke-linecap:round;filter:drop-shadow(0 0 6px var(--bs-glow,rgba(255,255,255,.9)))}

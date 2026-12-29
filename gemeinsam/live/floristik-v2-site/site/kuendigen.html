@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Verträge hier kündigen — HALM Blumenatelier Bamberg</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F4EFE6">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/modules/btn-arrow.css">
+<link rel="stylesheet" href="assets/css/modules/motion-toggle.css">
+<link rel="stylesheet" href="assets/css/halm.css">
+<script>document.documentElement.classList.add('js');</script>
+<script src="assets/js/exhibition.js"></script></head>
+<body class="is-loading page-legal" data-v2>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="nav" data-nav>
+  <a href="index.html" class="nav__logo" aria-label="HALM Blumenatelier – Startseite"><span class="nav__mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 44V21M24 32c-4.5-1-7.5-4-8.6-8.4M24 28.5c4-1 6.4-3.6 7.4-7.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><g fill="currentColor"><path d="M24 4c3.6 2.6 5 6.4 4.2 10.6-.6 3-2.2 5-4.2 6-2-1-3.6-3-4.2-6C19 10.4 20.4 6.6 24 4z"/><path d="M13.4 9.4c4.4.2 7.6 2.6 9 6.6.9 2.6.6 4.4-.2 5.4-2.2.2-4.4-.6-6.4-2.8-2.4-2.8-3.2-5.8-2.4-9.2z" opacity=".72"/><path d="M34.6 9.4c-4.4.2-7.6 2.6-9 6.6-.9 2.6-.6 4.4.2 5.4 2.2.2 4.4-.6 6.4-2.8 2.4-2.8 3.2-5.8 2.4-9.2z" opacity=".72"/></g></svg></span><span class="nav__word">HALM</span><span class="nav__sub">Blumenatelier<br>Bamberg</span></a>
+  <nav class="nav__links" aria-label="Hauptnavigation"><a href="index.html">Startseite</a><a href="index.html#straeusse">Sträuße</a><a href="index.html#atelier">Atelier</a></nav>
+  <div class="nav__actions"><a href="index.html#termin" class="btn btn--cta nav__cta">Termin vereinbaren</a>
+  <button class="nav__burger" type="button" data-burger aria-expanded="false" aria-controls="menu"><span></span><span></span><span class="sr">Menü</span></button></div>
+</header>
+<div class="menu" id="menu" aria-hidden="true"><nav aria-label="Mobiles Menü"><a href="index.html#termin" class="menu__cta">Termin vereinbaren</a><a href="index.html"><i>01</i>Startseite</a><a href="index.html#straeusse"><i>02</i>Sträuße &amp; Preise</a><a href="impressum.html"><i>03</i>Impressum</a><a href="datenschutz.html"><i>04</i>Datenschutz</a><a href="agb.html"><i>05</i>AGB</a><a href="kuendigen.html"><i>06</i>Verträge kündigen</a></nav><div class="menu__foot"><p>Gärtnerstraße 0 · 96052 Bamberg<br>Di–Fr 8–18 · Sa 7–14 Uhr · <a href="#" data-demo>0951 0000 000</a></p><button class="menu__close" type="button" data-menu-close>Schließen</button></div></div>
+<main id="main" class="legal">
+  <nav class="legal-nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB &amp; Widerruf</a><a href="kuendigen.html" aria-current="page">Verträge hier kündigen</a></nav>
+  <h1>Verträge hier kündigen</h1>
+  <p class="legal__meta">Kündigung Ihres Blumenabos · § 312k BGB</p>
+  <p class="legal__note"><b>Hinweis:</b> HALM Blumenatelier ist ein <b>fiktives Unternehmen</b>. Alle Angaben (Namen, Anschrift, Register- und Steuernummern, Telefonnummern, Preise) sind erfundene Platzhalter für eine Demo-Website. Die Texte sind realistische Muster, ersetzen aber keine Rechtsberatung.</p>
+
+<p>Hier können Sie Ihr Blumenabo kündigen&nbsp;– ohne Login, ohne Begründung. Nach dem Absenden erhalten Sie sofort eine Bestätigung mit Datum und Uhrzeit per E-Mail (§ 312k BGB).</p>
+<form class="kform" id="kuendigenForm" novalidate>
+  <label class="field"><span>Art der Kündigung</span><select name="art"><option>ordentliche Kündigung</option><option>außerordentliche Kündigung</option></select></label>
+  <label class="field"><span>Grund (nur bei außerordentlicher Kündigung)</span><input type="text" name="grund"></label>
+  <label class="field"><span>Vor- und Nachname</span><input type="text" name="name" autocomplete="name" required></label>
+  <label class="field"><span>E-Mail für die Bestätigung</span><input type="email" name="email" autocomplete="email" required></label>
+  <label class="field"><span>Abo-Nummer oder Lieferadresse</span><input type="text" name="vertrag" required></label>
+  <label class="field"><span>Kündigen zum (leer = frühestmöglich)</span><input type="date" name="zeitpunkt"></label>
+  <button type="submit" class="btn btn--cta btn--lg kbtn">Jetzt kündigen</button>
+  <p class="form__note" id="kOut" role="status" aria-live="polite"></p>
+</form>
+<p class="note">Demo-Website: Das Formular sendet nichts. Sie können ebenso per E-Mail an atelier@halm-blumen.example oder telefonisch unter 0951 0000 000 kündigen.</p>
+
+</main>
+<footer class="footer"><div class="wrap foot">
+    <div class="foot__grid">
+      <div class="foot__brand"><p class="foot__word">HALM</p><p class="foot__tag">Gebunden, was gerade blüht. <em>Seit 2015 in der Gärtnerstadt.</em></p><div id="motionHost"></div></div>
+      <div><h3>Atelier</h3><p>Gärtnerstraße 0<br>96052 Bamberg<br>Di–Fr 8–18 · Sa 7–14<br><a href="#" data-demo>0951 0000 000</a></p></div>
+      <div><h3>HALM</h3><p><a href="index.html">Startseite</a><br><a href="index.html#straeusse">Sträuße</a><br><a href="index.html#termin">Termin</a></p></div>
+      <div><h3>Rechtliches</h3><p><a href="impressum.html">Impressum</a><br><a href="datenschutz.html">Datenschutz</a><br><a href="agb.html">AGB</a><br><a href="kuendigen.html">Verträge hier kündigen</a></p></div>
+    </div>
+    <div class="foot__bottom"><span>© 2026 HALM Blumenatelier – fiktives Unternehmen, Demo-Website. Keine Cookies, kein Tracking.</span></div>
+  </div></footer>
+<script src="assets/js/legal.js" defer></script>
+</body>
+</html>

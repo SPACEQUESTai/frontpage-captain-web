@@ -1,0 +1,21 @@
+:where(main,footer) :is(p,li,blockquote,figcaption){text-wrap:pretty} :is(a,button,input,summary,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:3px}dt,#bo-h{hyphens:auto;overflow-wrap:anywhere} @media(max-width:420px){dt{font-size:12px;letter-spacing:.025em}}@media(min-width:761px) and (max-width:980px){#bo-h{font-size:clamp(32px,4vw,40px)}}
+
+/* Exhibition typography */
+@media(max-width:440px){
+  .putt__hud{grid-template-columns:1fr max-content 1fr;gap:8px}
+  .putt__hud div{padding-right:0}
+  .putt__hud dt{font-size:12px;letter-spacing:.04em}
+  .putt__hud dd{margin-left:0;white-space:nowrap}
+  .putt__hud div:nth-child(2) :is(dt,dd){text-align:center}
+  .putt__hud div:last-child :is(dt,dd){text-align:right}
+}
+
+/* v7 | hoheheide-site */
+html.rm .nav,html.on-light .nav.is-scrolled {background:#f1ece2f7;color:#213629;box-shadow:0 1px 0 #314d3928}
+html.rm .nav .nav__sub {color:#364937}
+#bahnen .hole__map {filter:drop-shadow(0 6px 6px #34432224)}
+#bahnen .hole__map .hs__green {filter:drop-shadow(0 1px 1px #34432254)}
+#bahnen .rbtn:not(:disabled):is(:hover,:focus-visible) {background:#213629;color:#fff4e1}
+#kontakt .foot::before {content:'Hohe Heide';grid-column:1/-1;color:#f0e2c7;font:400 clamp(36px,4.1vw,76px)/1.02 var(--serif,Georgia,serif);letter-spacing:-.03em}
+@media(min-width:950px){#kontakt .foot{padding-block:30px;row-gap:20px}}
+/* end v7 | hoheheide-site */

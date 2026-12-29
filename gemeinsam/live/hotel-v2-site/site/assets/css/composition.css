@@ -1,0 +1,18 @@
+/* Each local background ends at its own section's edge. */
+[data-ground]{isolation:isolate}
+[data-ground="static"]{position:relative}
+[data-ground]>.cf-depth{position:absolute!important;inset:0!important;overflow:hidden!important;overflow:clip!important;width:auto!important;height:auto!important;display:block!important;z-index:-1!important;pointer-events:none!important;contain:strict!important;user-select:none;isolation:isolate;box-sizing:border-box;margin:0!important;padding:0!important;border:none!important;background:transparent!important;filter:none!important;transform:none!important}
+[data-ground]>.cf-depth>.cf-depth-art{display:block!important;position:absolute!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:none!important;border-radius:0!important;pointer-events:none!important;box-shadow:none!important;background:transparent!important;opacity:1!important;transition:none!important;transform-origin:center}
+html.rm [data-ground]>.cf-depth,[data-ground]>.cf-depth[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce),print{[data-ground]>.cf-depth{display:none!important}}
+
+
+
+
+
+
+
+@media (max-width:850px){.spa__shade{background:linear-gradient(to top,#081c24ed,#092832bc 32%,#0a1b2170 49%,transparent 71%)}.spa__intro{right:var(--pad)}.spa__title em{color:#ddf6f5}}
+
+#nav.is-scrolled{background:linear-gradient(to bottom,#0e1c21f5,#0e1c21ba);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+@media(max-width:850px){#nav{background:linear-gradient(to bottom,#111e24c9,#10232c85)}}

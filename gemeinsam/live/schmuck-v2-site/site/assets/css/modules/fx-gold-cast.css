@@ -1,0 +1,9 @@
+/* fx-gold-cast v1 — Variablen: --gc-font (Display-Schrift der Marke), --gc-stamp-font */
+.gc{position:relative;display:block;width:100%;touch-action:pan-y;cursor:crosshair;-webkit-tap-highlight-color:transparent;user-select:none}
+.gc svg{display:block;width:100%;height:auto;overflow:visible}
+.gc .gc__t{font-family:var(--gc-font,serif);font-size:200px;letter-spacing:.02em}
+.gc .gc__stream{transition:opacity .4s}
+.gc .gc__stamp-i{transform-box:fill-box;transform-origin:center;animation:gcStamp .42s cubic-bezier(.2,1.6,.4,1) both}
+.gc .gc__stamp.is-old{opacity:.0;transition:opacity 1.6s}
+@keyframes gcStamp{from{transform:scale(1.8);opacity:0}to{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.gc .gc__stamp-i{animation:none}}

@@ -1,0 +1,12 @@
+/* preloader-groove v1 — Variablen: --pg-bg --pg-fg --pg-accent */
+@property --pg-r{syntax:'<length-percentage>';inherits:false;initial-value:0%}
+.pg{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--pg-bg,#08070a);color:var(--pg-fg,#f2eadf);
+  -webkit-mask:radial-gradient(circle at 50% 50%,transparent var(--pg-r),#000 calc(var(--pg-r) + 1px));mask:radial-gradient(circle at 50% 50%,transparent var(--pg-r),#000 calc(var(--pg-r) + 1px));
+  transition:--pg-r 1s cubic-bezier(.7,0,.2,1),opacity .3s ease 0.85s}
+.pg.is-done{--pg-r:75vmax;opacity:0;pointer-events:none}
+.pg__ring{position:absolute;width:min(62vmin,420px);height:auto;transform:rotate(-90deg)}
+.pg__track{fill:none;stroke:currentColor;stroke-opacity:.12;stroke-width:.4}
+.pg__arc{fill:none;stroke:var(--pg-accent,#f0a55a);stroke-width:.6;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--pg-p,0))}
+.pg__mark{margin:0;font-size:clamp(40px,13vw,104px);line-height:.9;letter-spacing:.02em;clip-path:inset(calc((1 - var(--pg-p,0)) * 100%) 0 0 0)}
+.pg__count{position:absolute;bottom:max(28px,env(safe-area-inset-bottom));margin:0;font-variant-numeric:tabular-nums;font-size:14px;letter-spacing:.12em}
+@media (prefers-reduced-motion:reduce){.pg{transition:opacity .2s}}

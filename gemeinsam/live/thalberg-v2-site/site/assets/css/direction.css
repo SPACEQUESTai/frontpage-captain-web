@@ -1,0 +1,32 @@
+@media (orientation:landscape) and (max-height:500px){
+ html:not(.stage-static) #halle .chapter[data-side]{height:auto!important;bottom:auto!important;max-height:calc(100svh - var(--nav-h) - 25px);padding:17px 18px 19px!important}
+ html:not(.stage-static) #halle .chapter[data-at="0.54"]{left:auto!important;right:18px!important;width:39vw!important}
+ #halle .chapter .swatches{gap:6px;max-width:none;flex-wrap:nowrap}
+ #halle .sw{min-width:0;gap:7px;flex:1;padding:5px 8px;justify-content:center;color:#132434;font-size:14px}
+ #halle .sw[aria-pressed=true]{background:#e2d6c6;border-color:#51422c}
+ #halle .sw i{width:22px;height:22px}
+ #halle .sw .sw__t{position:static;width:auto;height:auto;clip:auto;overflow:visible}
+ #halle .chapter .sw-out{display:block;color:#203043;font-size:14px;line-height:1.3;margin:7px 0}
+ #halle .chapter .btn{margin-top:10px}
+ #halle .chapter[data-at="0.95"]{width:max(365px,44vw)!important}
+}
+
+@media (orientation:landscape) and (max-height:500px){
+ #halle .riegel{width:33vw;top:auto;bottom:13px;left:var(--pad);background:#201c18dc;border-radius:20px;padding:8px 13px;height:34px}
+ #halle .riegel span{height:10px}
+}
+#brief .tl [data-count]{display:inline-block;min-width:3ch;font-variant-numeric:tabular-nums;text-align:right}
+#kontakt .gl__status{line-height:1.55;min-height:1.55em}
+@media(max-width:630px){#kontakt .gl__status{min-height:3.1em}}
+
+/* motion-clock */
+html:not(.stage-static) #halle{height:1040vh;height:1040svh}
+#halle .chapter[data-side]{box-shadow:0 12px 42px #1c100f26}
+#halle .stage__gl{background:#25211d}
+#halle .stage__sticky{isolation:isolate}
+#halle .stage__sticky:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 38% 44%,transparent 34%,rgba(22,16,10,.08) 67%,rgba(16,12,8,.35) 108%);z-index:1}
+#halle .riegel{z-index:4}
+#kontakt [data-gl-panel]{aspect-ratio:auto;height:clamp(195px,36svh,410px);min-height:0;border-radius:4px}
+@media(min-width:1000px){#kontakt{padding-block:clamp(50px,8svh,116px) 2rem}#kontakt .gl__status{margin-top:12px}}
+@media(max-width:700px){#kontakt [data-gl-panel]{height:clamp(210px,65vw,310px)}}
+@media(max-height:500px){html:not(.stage-static) #halle{height:1250svh}}

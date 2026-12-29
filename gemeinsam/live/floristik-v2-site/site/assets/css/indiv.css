@@ -1,0 +1,62 @@
+/* Individualisierung 12.12. — HALM „Herbarium“: Papierbogen auf Pflaume, Foto aufgeklebt (Klebestreifen, leicht gedreht), Wortmarke diagonal oben rechts, Etiketten statt Glaskarten, Blätter setzen sich */
+.hero{background:var(--plum);color:var(--plum)}
+.hero::before{content:"";position:absolute;z-index:0;inset:calc(var(--nav-h) + var(--safe-t) + 4px) max(10px,calc(var(--pad) * .45)) max(14px,var(--safe-b));background:var(--paper) radial-gradient(120% 90% at 30% 20%,rgba(255,255,255,.55),rgba(0,0,0,0) 60%);box-shadow:0 30px 60px -30px rgba(0,0,0,.7);border-radius:2px}
+.hero__media{z-index:1;border:clamp(8px,.9vw,12px) solid var(--paper-3);box-shadow:0 18px 40px -18px rgba(27,18,32,.55);transform:rotate(-1.4deg)}
+.hero__media::before{background:none!important}
+.ix-tape{position:absolute;z-index:4;width:clamp(90px,9vw,130px);height:32px;background:rgba(232,222,196,.82);box-shadow:0 1px 2px rgba(0,0,0,.12);pointer-events:none;mask:linear-gradient(90deg,transparent 0 2px,#000 2px calc(100% - 2px),transparent 0)}
+.hero__brand{pointer-events:none}
+.hero__wordmark{color:var(--plum)}
+.hero__tag{color:var(--mute)}
+.hero__title{color:var(--plum)}
+.hero__lead{color:var(--ink-2)}
+.hero__ki{background:var(--paper-3)!important;color:var(--plum)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important;font:italic 400 15px/1.3 var(--f-i)!important;padding:6px 12px!important;box-shadow:0 4px 10px -4px rgba(0,0,0,.3);transform:rotate(1.5deg)}
+@media (min-width:901px),(orientation:landscape){
+  .hero__media{left:calc(max(var(--pad),var(--safe-l)) + 18px);right:auto;width:50%;top:calc(var(--nav-h) + var(--safe-t) + clamp(40px,6vh,64px));bottom:clamp(54px,8vh,90px)}
+  .ix-tape--a{left:calc(max(var(--pad),var(--safe-l)) - 14px);top:calc(var(--nav-h) + var(--safe-t) + clamp(40px,6vh,64px) - 6px);transform:rotate(-38deg)}
+  .ix-tape--b{left:calc(max(var(--pad),var(--safe-l)) + 18px + 50% - 76px);bottom:calc(clamp(54px,8vh,90px) - 18px);transform:rotate(-34deg)}
+  .hero__brand{position:absolute;top:calc(var(--nav-h) + var(--safe-t) + clamp(40px,7vh,80px));right:calc(max(var(--pad),var(--safe-r)) + 10px);width:38%;margin:0;padding:0;align-items:flex-end;transform:rotate(-7deg);transform-origin:100% 50%}
+  .hero__tag{order:2;margin:14px 6px 0 0}
+  .hero__body{margin-top:auto;margin-left:auto;width:min(38%,560px);padding:0 calc(max(var(--pad),var(--safe-r)) + 18px) clamp(54px,8vh,90px) 0}
+  .hero__title{font-size:clamp(46px,4.4vw,84px);margin-bottom:22px}
+  .hero__ki{right:auto;left:calc(max(var(--pad),var(--safe-l)) + 18px + 50% - 280px);bottom:calc(clamp(54px,8vh,90px) - 30px)}
+  .badge{right:auto;left:calc(max(var(--pad),var(--safe-l)) + 50% - 60px);top:calc(var(--nav-h) + var(--safe-t) + 20px);width:120px;height:120px}
+}
+@media (orientation:landscape) and (max-height:560px){
+  .hero__media{width:44%;top:calc(var(--nav-h) + var(--safe-t) + 22px);bottom:30px}
+  .ix-tape--a{top:calc(var(--nav-h) + var(--safe-t) + 16px)}.ix-tape--b{display:none}
+  .hero__brand{top:calc(var(--nav-h) + var(--safe-t) + 14px);width:40%}
+  .hero__tag{display:none}
+  .hero__body{width:48%;padding-bottom:28px}
+  .hero__title{font-size:clamp(30px,8vh,40px);margin-bottom:12px}
+  .hero__lead{display:none}
+  .badge,.hero__ki{display:none}
+}
+@media (max-width:900px) and (orientation:portrait){
+  .hero::before{inset:calc(var(--nav-h) + var(--safe-t) + 4px) 10px 10px}
+  .hero__brand{order:0;width:auto;margin:clamp(30px,8vw,56px) max(var(--pad),var(--safe-r)) 0 max(var(--pad),var(--safe-l));padding:0 6px 0 0;align-items:flex-end;transform:rotate(-6deg);transform-origin:100% 50%;padding-top:calc(var(--nav-h) + var(--safe-t))}
+  .hero__tag{order:2;margin:10px 4px 0 0}
+  .hero__media{order:1;width:auto;margin:28px max(var(--pad),24px) 0;height:min(56svh,120vw)}
+  .ix-tape--a{left:6px;top:calc(var(--nav-h) + var(--safe-t) + var(--wm,120px) * .8 + 120px);transform:rotate(-38deg);display:none}
+  .ix-tape--b{display:none}
+  .hero__ki{top:auto!important;bottom:12px!important;left:12px!important}
+  .hero__body{padding-top:28px;padding-bottom:calc(52px + var(--safe-b))}
+  .badge{top:auto;bottom:auto;right:max(var(--pad),var(--safe-r));width:110px;height:110px}
+}
+/* 3D: Herbarium-Etikett unten links mit Klebestreifen */
+.stage .chapter{background:var(--paper-3)!important;color:var(--plum);-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;border-radius:2px!important;box-shadow:0 18px 30px -16px rgba(0,0,0,.6)!important}
+.stage .chapter p{color:var(--ink-2)}.stage .chapter__no{color:var(--mute)}.stage .chapter__spec{color:var(--mute)!important}.stage .chapter__spec b{color:var(--plum)!important}
+.stage .chapter::before{content:"";position:absolute;left:50%;top:-14px;width:110px;height:28px;margin-left:-55px;background:rgba(232,222,196,.85);transform:rotate(-3deg)}
+@media (min-width:761px) and (min-height:501px){
+  .stage .chapter,.stage .chapter[data-side="r"]{left:max(var(--pad),var(--safe-l))!important;right:auto!important;top:auto;bottom:clamp(40px,8vh,80px);width:min(400px,34vw);transform:translateY(calc((1 - var(--o)) * 26px)) rotate(-1.5deg)}
+}
+.stage__dots{display:none!important}
+/* Sektions-Etiketten */
+.label:not(.cfg__lbl){display:inline-block;background:var(--paper-3);color:var(--plum);padding:5px 12px;transform:rotate(-2deg);box-shadow:0 3px 8px -4px rgba(0,0,0,.35)}
+@media (max-width:900px) and (orientation:portrait){.badge{position:relative;order:2;align-self:flex-end;top:auto;right:auto;margin:-70px calc(max(var(--pad),24px) - 14px) -40px 0;width:104px;height:104px}}
+@media (max-width:900px) and (orientation:portrait){.hero__ki{top:12px!important;bottom:auto!important}}
+/* Prüfung 12.12.: leicht gedrehte Personenkarten + lange Wörter dürfen die Seite nicht seitlich aufweiten */
+html{overflow-x:clip}
+.legal h1,.legal h2,.legal h3{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
+@media (max-width:380px){.legal h2{font-size:clamp(22px,7vw,30px)}}
+/* Nacht 13.12.: Porträts auf dem Handy flacher – Team-Abschnitt deutlich kürzer, Gesichter bleiben im Bild */
+@media (max-width:600px){.person__img{aspect-ratio:1/1}}

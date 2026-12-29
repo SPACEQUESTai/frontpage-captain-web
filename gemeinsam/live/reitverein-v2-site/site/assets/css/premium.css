@@ -1,0 +1,74 @@
+/* Premium-Pass 13.12. – Haferkamp */
+.pp-hid{display:none!important}
+.pp-more{display:flex;justify-content:flex-start;margin-top:18px}
+.pp-more button{min-height:48px;padding:0 22px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;font:inherit;font-size:17px;cursor:pointer}
+.pp-more button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+@media (max-width:640px){
+  .sec{padding-top:64px!important;padding-bottom:64px!important}
+  .stage{height:440vh}
+  /* Reitschule: Stufen + Angebote als 2×2-Tafel */
+  .steps,.offers{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important}
+  .steps > li,.offers > .offer{padding:16px 14px!important;margin:0!important}
+  .steps > li h3,.offers h3{font-size:20px!important;line-height:1.15!important}
+  /* Anlage: zwei Bildkarten nebeneinander */
+  .site{grid-template-columns:1fr 1fr!important;gap:12px!important}
+  .site .site__big,.site .site__c--txt{grid-column:1 / -1}
+  .site .site__c{padding:10px 10px 16px!important}
+  .site .site__c h3{font-size:19px!important}
+}
+@media (max-width:359px){ .steps,.offers,.site{grid-template-columns:1fr!important} }
+@media (max-width:640px){
+  .stage{height:390vh}
+  .steps > li h3,.offers h3{font-size:18px!important;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+  .steps > li,.offers > .offer{padding:14px 12px!important}
+  .people .pp--big img{max-height:52vh;width:100%;object-fit:cover;object-position:50% 20%}
+  .volti img,.drive img,.ferien__img img,.tour__img img{aspect-ratio:16/9!important;height:auto!important;object-fit:cover}
+}
+
+/* premium-2: Hero-CTA im ersten Bildschirm auf kleinen Handys (320x640) */
+@media (max-width:480px) and (max-height:700px) and (orientation:portrait){
+  .hero .hero__lead{order:5!important}.hero .hero__note{order:6!important}.hero .hero__facts{order:7!important}
+  .hero .hero__media{margin-top:22px!important;margin-bottom:18px!important;width:calc(100% - 64px)!important}
+}
+
+/* premium-2: eigenes Querformat-Hero (bisher nur bis 500px Höhe) auch für 501–600px (717x512, Foldables quer) */
+/* aus assets/css/rv.css */
+@media (max-width:1120px),(orientation:landscape) and (min-height:501px) and (max-height:600px) and (max-width:1000px){.nav__links{display:none}.nav__burger{display:grid}}
+/* aus assets/css/rv.css */
+@media (orientation:landscape) and (min-height:501px) and (max-height:600px) and (max-width:1000px){
+  .hero{min-height:max(390px,100svh);padding-top:calc(var(--nav-h) + 2px);padding-bottom:16px}
+  .hero__media{left:44%}
+  .hero__frame img{object-position:62% 35%}
+  .hero__media::after{background:linear-gradient(90deg,rgba(35,26,21,1) 0%,rgba(35,26,21,0) 28%),linear-gradient(0deg,rgba(35,26,21,1) 0%,rgba(35,26,21,0) 36%),linear-gradient(180deg,rgba(35,26,21,.7) 0%,rgba(35,26,21,.35) 40%,rgba(35,26,21,0) 60%)}
+  .hero__body{max-width:50%;padding:0}
+  .hero__title{font-size:clamp(22px,3.3vw,28px)}
+  .hero__title .line{display:inline;overflow:visible;padding:0;margin:0}
+  .hero__lead,.hero__note{display:none}
+  .hero__ctas{margin-top:12px;gap:8px;flex-wrap:nowrap}.hero__ctas .btn--lg{--bh:46px;padding:0 16px;font-size:15px;white-space:nowrap;flex:0 0 auto}
+  .hero__facts,.hero__ki{display:none}
+}
+/* aus assets/css/rv.css */
+@media (orientation:landscape) and (min-height:501px) and (max-height:600px) and (max-width:1000px){
+  .chapter{top:calc(var(--nav-h) + 6px);bottom:10px;width:min(380px,44vw);padding:12px 16px;transform:translateY(calc((1 - var(--o,0)) * 20px));overflow:auto}
+  .chapter__h{font-size:26px;margin:4px 0 6px}
+  .chapter p:not(.chapter__no){line-height:1.4}
+  .stage__head{top:auto;bottom:10px;left:auto;width:auto}
+  .stage__head .label,.stage__dots,.judge{display:none}
+}
+
+/* premium-2: Querformat-Handy/Foldable – Schild + Satz + Knopf links, gerahmtes Hofbild rechts (statt Knopf unter dem Falz) */
+@media (orientation:landscape) and (max-height:600px) and (max-width:1000px){
+  .hero{display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:30px;align-content:start;min-height:100svh}
+  .hero .hero__brand{grid-column:1;grid-row:1;margin:0!important;max-width:100%;width:100%!important;justify-self:start}
+  .hero .hero__title{grid-column:1;grid-row:2;text-align:left!important;margin-top:14px!important}
+  .hero .hero__ctas{grid-column:1;grid-row:3;justify-content:flex-start!important;margin:14px 0 0!important;width:auto!important;max-width:none!important}
+  .hero .hero__media{grid-column:2;grid-row:1 / span 4;margin:4px 0 0!important;width:100%!important;max-width:none!important;aspect-ratio:auto!important;height:calc(100svh - var(--nav-h,74px) - 36px)!important;align-self:start}
+  .hero .hero__lead,.hero .hero__note{grid-column:1;text-align:left!important;margin-left:0!important}
+  .hero .hero__facts{grid-column:1 / -1}
+}
+@media (orientation:landscape) and (max-height:600px) and (max-width:1000px){
+  .hero .hero__ctas{flex-wrap:wrap!important;gap:10px!important}
+  .hero .hero__media img{object-position:74% 42%!important}
+}
+@media (orientation:landscape) and (max-height:600px) and (max-width:760px){.hero .hero__ctas .btn--line{display:none!important}}

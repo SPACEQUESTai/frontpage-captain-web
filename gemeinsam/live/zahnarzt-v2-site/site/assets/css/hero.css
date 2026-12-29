@@ -1,0 +1,11 @@
+#hero .atem{background:radial-gradient(circle,transparent 38%,#e0efe922 49%,#aecfce42 67%,transparent 71%)}
+#hero .atem i:first-child{border-color:#32454c73}
+#hero .atem i:nth-child(2){border-color:#4b6c6352}
+#hero .atem i:nth-child(3){border-color:#66899845}
+#hero .hero__brand{color:#11223f;text-shadow:0 1px 3px #f6fefc,0 0 16px #edf8f7}
+#hero .hero__claim{letter-spacing:-.027em;color:#142d40}
+#hero .hero__lead{color:#1a3241;line-height:1.55}
+#hero .hero__doc{background:#f8fffcba;box-shadow:0 13px 35px -22px #192c365e}
+#hero .hero__facts{font-variant-numeric:tabular-nums;color:#162c41}
+@media(min-width:1250px) and (min-height:680px){#hero .hero__word{font-size:calc(var(--D)*.184)!important}}
+@media(max-width:359px){#nav .nav__word{font-size:14px!important}}

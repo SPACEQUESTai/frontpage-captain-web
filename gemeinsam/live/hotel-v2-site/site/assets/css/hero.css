@@ -1,0 +1,15 @@
+/* Morning mist opens onto the reflected lake. */
+#hero.hero {isolation:isolate;background:linear-gradient(180deg,#101d291a,transparent 22%,#14212a2b 40%,#0a1a2c91 78%,#081624b5)}
+#hero .hero__word{font-weight:365;text-shadow:0 1px 5px #041e2fb8,0 6px 25px #142632bb;-webkit-box-reflect:below .075em linear-gradient(transparent 20%,#fff4)}
+#hero .hero__claim em { color:#ffdda5 }
+#hero .hero__foot::before{background:linear-gradient(90deg,transparent,#ffc885,transparent)}
+#hero .hero__hosts {border-radius:1px;box-shadow:0 3px 4px #07192873,0 17px 30px -12px #071928cc}
+@supports (animation-timeline:scroll(root block)){
+ @media (prefers-reduced-motion:no-preference){
+  #hero.hero::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(#1420364d,transparent 32%,#0c182f39 46%,#081520b5 76%,#081723ef),url('../img/hero-exterior.webp') center 53% / cover;animation:sw-reflection auto linear both;animation-timeline:scroll(root block);animation-range:0 58vh}
+  @keyframes sw-reflection{from{opacity:.83}to{opacity:0}}
+ }
+}
+@media(max-width:760px){#hero .hero__ctas{gap:8px}#hero .hero__foot{gap:10px!important}#hero .hero__word{font-size:min(10.3vw,3.55rem)!important}}
+
+@media(max-width:1159px){.hero .hero__hosts{display:none!important}}

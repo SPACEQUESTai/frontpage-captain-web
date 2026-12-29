@@ -1,0 +1,182 @@
+/* MERLHEIM v2 (11.12.2026) — „Kalkmergel & Dornfelder“: Kalk-Salbei · Waldgrün · Dornfelder-Magenta.
+   Raus aus „dunkel + Gold“. Schriften: Young Serif (Display, eine Schnittstärke) + Albert Sans (Text). */
+:root{
+  --bg:#e1e5d8;--bg2:#d6dbcb;--bg3:#cbd1bf;--ink:#13291a;--soft:#33453a;--muted:#55645a;--gold:#8e1b47;--wine:#b51f5a;
+  --acc:#b51f5a;--acc2:#951546;--accL:#ff8fb8;--wald:#13291a;--line:rgba(19,41,26,.16);
+  --serif:"Young Serif",Georgia,"Times New Roman",serif;--sans:"Albert Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+html{font-synthesis:none}
+body{font-weight:400}
+em{font-style:normal;color:var(--acc2)}
+.h2,.hero__title,.hero__wordmark,.harvest__quote p,.fv2__claim,.manifest p{font-weight:400!important;font-variation-settings:normal!important}
+.harvest__quote p{font-style:normal}
+::selection{background:var(--acc);color:#fff}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.skip{color:var(--bg)}
+.eyebrow{color:var(--muted);font-weight:600;letter-spacing:.14em}
+.eyebrow::before{background:var(--acc)!important}
+/* Nav */
+.nav{color:var(--ink);transition:transform .6s var(--ease),background .4s,padding .4s,color .4s}
+.nav.is-scrolled{background:rgba(225,229,216,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.nav--dark{color:#e8ede0}
+.nav--dark.is-scrolled{background:rgba(19,41,26,.86)}
+.nav__word{font-family:var(--serif);font-size:1.6rem;letter-spacing:.06em}
+.nav__word small{color:var(--acc2);font-family:var(--sans);font-weight:600}
+.nav--dark .nav__word small{color:var(--accL)}
+.nav__links a{min-height:44px;display:inline-flex;align-items:center}
+.nav__burger{flex:none}
+.menu{background:var(--bg)}
+/* CTAs: nur hier Dornfelder */
+.btn,.btn--gold,.menu a.menu__cta,.nav__cta,.form .btn{background:var(--acc)!important;color:#fff!important;border-color:var(--acc)!important;font-weight:600}
+.btn:hover,.nav__cta:hover,.menu a.menu__cta:hover{background:var(--acc2)!important}
+.nav__cta{min-height:44px;display:inline-flex!important;align-items:center;gap:.5em;white-space:nowrap}
+.ba[hidden]{display:none!important}
+/* Hero über dem hellen Weinberg-Diorama */
+.stage__vignette{background:linear-gradient(90deg,rgba(225,229,216,.78) 0%,rgba(225,229,216,.35) 38%,rgba(225,229,216,0) 60%),linear-gradient(0deg,rgba(225,229,216,.85) 0%,rgba(225,229,216,0) 34%)!important}
+.hero__wordmark{font-family:var(--serif);letter-spacing:.02em;line-height:.86;margin:0 0 .6rem -.04em;color:var(--ink)}
+.hero__eyebrow{color:var(--ink);text-shadow:none}
+.hero__title{color:var(--ink)}
+.hero__lead{color:var(--soft)}
+.hero__sec{color:var(--ink);min-height:44px;display:inline-flex;align-items:center;font-weight:600}
+.season__list li{color:rgba(19,41,26,.42)}
+.season__list li.is-active{color:var(--ink)}
+.chapter::before{background:radial-gradient(closest-side,rgba(225,229,216,.9),rgba(225,229,216,.55) 60%,transparent)}
+.chapter h2{color:var(--ink)}
+.chapter p{color:var(--soft)}
+.chapter__num{color:var(--acc2)}
+/* Familie: Text auf Foto bleibt hell */
+.family__caption{--ink:#f1f3ea;--soft:#dfe4d6;color:#f1f3ea}
+.family__caption em{color:#ffc2d6}
+.family__shade{background:linear-gradient(90deg,rgba(19,41,26,.86) 0%,rgba(19,41,26,.55) 34%,rgba(19,41,26,0) 62%),linear-gradient(0deg,rgba(19,41,26,.7),rgba(19,41,26,0) 30%)}
+.family__credit{color:rgba(241,243,234,.85)}
+.family__credit span{color:#ffc2d6}
+/* Dunkles Band: Glas + Keller */
+.pour,.cellar,.dh__panel{background:var(--wald)!important;color:#e8ede0;--ink:#e8ede0;--soft:#c8d1c0;--muted:#a3b09c;--gold:#ff8fb8;--line:rgba(232,237,224,.16)}
+.pour em,.cellar em{color:var(--accL)}
+@media (max-width:760px){.pour__sticky::after{background:linear-gradient(transparent,rgba(19,41,26,.95) 40%)}}
+.collection{background:var(--bg2)}
+.wine__tag,.site__meta span,.events__date{color:var(--acc2)}
+.team__invite{background:var(--bg2)!important}
+/* Lagen: Tiefen-Neigung */
+.site__img.dt img{height:100%}
+.legal a{color:var(--acc2);border-bottom-color:rgba(142,27,71,.4)}
+.legal .note{border-color:rgba(142,27,71,.35);color:var(--acc2)}
+.legal-nav a,.legal-footer a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
+/* Altershinweis */
+.agenote{background:rgba(19,41,26,.92);--soft:#dfe4d6;--ink:#f1f3ea;--gold:#ff8fb8}
+.agenote p{font-size:1.0625rem}
+.agenote button{width:44px;height:44px;color:#f1f3ea}
+
+/* ===== Footer-Finale „Tageszeit am Hang“ (footer-daytime-hill) ===== */
+.footer.dh{padding:0;border:0;background:var(--wald)}
+.dh__word{font-family:var(--serif);letter-spacing:.01em}
+.dh__panel{padding:clamp(28px,5vh,52px) var(--pad) calc(26px + env(safe-area-inset-bottom))}
+.dh__ctrl{padding-bottom:clamp(28px,5vh,48px);border-bottom:1px solid var(--line);color:#e8ede0;accent-color:var(--accL)}
+.dh__ctrl input[type=range]{accent-color:var(--accL)}
+.dh__lbl{font-size:.8125rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#a3b09c}
+.dh__ctrl output{font-family:var(--serif);font-size:1.25rem}
+.dh__now{min-height:44px;min-width:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(232,237,224,.3);background:none;color:#e8ede0;font:inherit;font-weight:600;cursor:pointer}
+.dh__now:hover{border-color:var(--accL)}
+.fv2__lead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;padding:clamp(36px,6vh,64px) 0}
+.fv2__claim{font-family:var(--serif);font-size:clamp(2rem,4.2vw,3.8rem);line-height:1.05;margin:0;max-width:16ch}
+.fv2__claim em{color:var(--accL)}
+.dh .btn{min-height:56px}
+.fv2__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;padding:30px 0;border-top:1px solid var(--line)}
+.fv2__col{display:grid;align-content:start;gap:2px;font-style:normal;color:#c8d1c0}
+.fv2__col p{margin:0}
+.fv2__h{font-size:.8125rem!important;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#e8ede0!important;margin-bottom:10px!important}
+.fv2__col a{display:flex;align-items:center;min-height:44px;color:#c8d1c0;word-break:break-word}
+.fv2__col a:hover{color:#fff}
+.fv2__live{display:inline-flex;align-items:center;gap:8px;margin-top:8px;color:#e8ede0}
+.fv2__live::before{content:"";width:8px;height:8px;border-radius:50%;background:#9ad17a}
+.fv2__live.is-closed::before{background:#8a948a}
+.fv2__age{border-color:rgba(255,143,184,.35)!important;margin:10px 0 30px!important;color:#c8d1c0}
+.fv2__age p{font-size:1.0625rem}
+.fv2__age a{color:#e8ede0;text-decoration:underline}
+.fv2__legal{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px;padding-top:18px;border-top:1px solid var(--line);color:#c8d1c0}
+.fv2__legal nav{display:flex;gap:26px;flex-wrap:wrap}
+.fv2__legal nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:#e8ede0}
+.fv2__legal p{margin:0;flex-basis:100%}
+.dh .mt{color:#c8d1c0}
+@media (max-width:1100px){.fv2__grid{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){
+  .fv2__grid{grid-template-columns:1fr;gap:22px}
+  .dh__scene{height:min(78svh,560px)}
+  .dh__word{bottom:30%}
+  .dh__far{bottom:14%;height:52%}
+  .dh__near{height:38%}
+  .hero__lead{display:none}
+  .nav__word{font-size:1.35rem}
+}
+.hero__wordmark,.hero__title,.hero__title *{text-shadow:none!important}
+@media (min-width:761px){
+  .dh__word{bottom:31%}
+  .dh__near{height:36%}
+  .dh__far{bottom:12%;height:54%}
+}
+.agenote{bottom:max(14px,env(safe-area-inset-bottom))}
+@media (max-width:760px){.agenote{left:12px;right:12px;max-width:none}}
+/* Mindestgrößen & Tap-Ziele */
+.story figcaption,figcaption,.small-note,.legal .legal__meta,.footer__bottom,.footer__bottom span{font-size:1.0625rem!important}
+.cursor__ring span{font-size:.8125rem!important}
+.link-arrow{min-height:44px;font-size:1.0625rem}
+.nav__logo{min-height:44px}
+.footer__bottom a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
+.check a,.form label a{display:inline-block;padding:13px 0;margin:-13px 0}
+.legal address a,.legal p a,.legal li a{display:inline-block;padding:13px 0;margin:-13px 0}
+.agenote.is-away{opacity:0!important;pointer-events:none;transform:translateY(20px)}
+
+/* Polish: Sicherheitsnetz gegen seitliches Überlaufen (mobil weitet sonst das Layout-Viewport) */
+main,body>footer,.footer{overflow-x:clip}
+
+/* ===== POLISH 11.12. – Raster-Sicherheit ===== */
+.stats{display:flex!important;flex-wrap:wrap;gap:18px clamp(22px,3vw,48px)!important}
+.stats>div{min-width:0}
+.form,.form__row>*,.form label,[class*="__grid"]>*,[class*="__inner"]>*{min-width:0}
+.form input:not([type=checkbox]):not([type=radio]),.form select,.form textarea{min-width:0;max-width:100%;box-sizing:border-box}
+.legal p a,.legal li a,.legal address a{display:inline-block;padding:11px 0;margin:-11px 0}
+/* Polish: kein schwarzer Kino-Balken mehr auf der hellen Bühne; Kapitel immer lesbar; kürzere Story */
+.stage__sticky::before{display:none}
+@media (min-width:761px){.stage__sticky::after{display:none}}
+@media (min-width:761px){
+  .chapter{padding:26px 30px 24px;border-radius:18px;background:rgba(225,229,216,.82);-webkit-backdrop-filter:blur(14px) saturate(1.05);backdrop-filter:blur(14px) saturate(1.05);border:1px solid rgba(19,41,26,.08);box-shadow:0 24px 60px -30px rgba(19,41,26,.4)}
+}
+.stage{height:540vh}
+@media (max-width:760px){.stage__sticky::after{height:64%!important;top:auto;background:linear-gradient(transparent,rgba(225,229,216,.95) 52%)!important;opacity:var(--chap,0);transition:none}}
+/* Polish: Sprunganker #termin war ein Grid-Kind → Formular rutschte unter die Adresse. Anker aus dem Raster nehmen */
+.contact{position:relative}
+.contact>.anchor{position:absolute;top:-90px;left:0;width:1px;height:1px;grid-column:auto}
+/* Polish: VR-Button (nur sichtbar mit WebXR) – ruhig neben dem Sekundärlink; Scroll-Hinweis weicht, damit die Zeile nicht überfüllt */
+.hero .xr-btn{font-size:1.0625rem;align-self:center}
+.hero__foot:has(.xr-btn:not([hidden])) .scrollhint{display:none}
+@media (max-width:760px){.hero .xr-btn{width:44px;height:44px;padding:0;justify-content:center;border-radius:50%}.hero .xr-btn__t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+/* Polish: Jahreszeiten-Leiste auf dem Handy als ruhige Zeile oben statt mitten über dem Diorama */
+@media (max-width:760px){
+  .season{top:calc(78px + env(safe-area-inset-top,0px));left:var(--pad);right:var(--pad);justify-items:start}
+  .season__list{grid-auto-flow:column;justify-content:start;gap:18px}
+  .season__list li{flex-direction:column-reverse;align-items:flex-start;gap:6px}
+  .season__list li::after{width:10px}.season__list li.is-active::after{width:26px}
+}
+/* Polish: Tablet/Foldable quer – Einleitung nicht mehr in eine schmale Spalte gequetscht, Aktionen darunter */
+@media (min-width:761px) and (max-width:1180px){
+  .hero__foot{flex-wrap:wrap;align-items:flex-start;gap:18px 2rem}
+  .hero__lead{flex:1 1 100%;max-width:40rem}
+  .scrollhint{display:none}
+}
+/* Polish: Handy quer (niedrige Höhe) – kompakter Hero ohne Überlappungen */
+@media (orientation:landscape) and (max-height:500px){
+  .hero__brand{top:calc(64px + env(safe-area-inset-top,0px))}
+  .hero__eyebrow{display:none}
+  .hero__title{font-size:clamp(1.35rem,3.4vw,1.75rem);max-width:none}
+  .hero__title .line{display:inline}
+  .hero__title .line+.line::before{content:" "}
+  .hero__lead,.scrollhint{display:none}
+  .hero__foot{flex-direction:row;align-items:center;margin-top:10px;padding-top:12px}
+  .hero__actions{flex-wrap:nowrap}
+  .nav{padding-top:10px;padding-bottom:10px}
+}
+.stage__progress{opacity:0;transition:opacity .5s}
+.stage__sticky.is-chap .stage__progress{opacity:1}
+@media (orientation:landscape) and (max-height:500px){.hero__brand{top:calc(80px + env(safe-area-inset-top,0px))}}
+/* Polish: Jahreszeiten-Leiste am Desktop auf eigener ruhiger Fläche – lesbar auch über dunklen Rebzeilen */
+@media (min-width:761px){.season{padding:14px 16px 14px 20px;border-radius:14px;background:rgba(225,229,216,.72);backdrop-filter:blur(10px)}}

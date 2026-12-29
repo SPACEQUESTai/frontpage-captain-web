@@ -1,0 +1,86 @@
+/* indiv.css – VELDHAUS · „Werkbrett“ (Individualisierung 12.12.)
+   Wortmarke läuft auf einem Kreisbogen um ein rundes Samt-Tablett (Werkbrett-Ausschnitt), darin der Satz; Ring daneben im Licht;
+   3D-Kapitel als runde Samt-Tabletts, Fortschritt als Ringschiene, die sich schließt; Kollektionsbilder im Rund; Reveal mit sanfter Drehung. */
+:root{--d:min(560px,42vw,calc(100svh - 150px));--samt:radial-gradient(circle at 50% 42%,#2a2f39 0%,#171a21 62%,#0e1015 100%)}
+.btn,.nav__cta{border-radius:999px!important}
+/* ---------- Hero: Samt-Tablett mit Rundwort ---------- */
+.hero__word,.hero__sub{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;margin:0!important;padding:0!important}
+.tablett{position:absolute;z-index:2;left:max(var(--pad),24px);top:calc(var(--nav-h,76px) + max(20px,(100svh - var(--nav-h,76px) - var(--d)) / 2 - 30px));width:var(--d);height:var(--d);border-radius:50%;background:var(--samt);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 18px 40px rgba(0,0,0,.55),0 40px 80px -40px rgba(0,0,0,.9);pointer-events:none}
+.tablett svg{position:absolute;inset:-8%;width:116%;height:116%;overflow:visible}
+.tablett .rw-main{font-family:var(--serif,Georgia,serif);font-size:62px;letter-spacing:.16em;fill:#efe6d3}
+.tablett .rw-sub{font-family:var(--sans,system-ui);font-size:15px;letter-spacing:.34em;fill:rgba(239,230,211,.75);text-transform:uppercase}
+.tablett .rw-rail{fill:none;stroke:rgba(214,182,120,.55);stroke-width:1;stroke-dasharray:2 7}
+.tablett .rw-spin{transform-origin:250px 250px;animation:rwSpin 160s linear infinite}
+@keyframes rwSpin{to{transform:rotate(360deg)}}
+.iv-rm .tablett .rw-spin{animation:none}
+.iv .tablett{animation:ivTablett 2.4s .2s cubic-bezier(.3,.1,.2,1) both}
+@keyframes ivTablett{from{opacity:0;rotate:-14deg;scale:.94}to{opacity:1;rotate:0deg;scale:1}}
+.iv-rm .tablett{animation:none}
+@media (min-width:901px) and (min-height:561px){
+  .hero__title{position:absolute!important;z-index:3;left:calc(max(var(--pad),24px) + var(--d) / 2);top:calc(var(--nav-h,76px) + max(20px,(100svh - var(--nav-h,76px) - var(--d)) / 2 - 30px) + var(--d) / 2);translate:-50% -50%;width:calc(var(--d) * .62);text-align:center;margin:0!important;font-size:clamp(2rem,calc(var(--d) * .085),3.2rem)!important}
+  .hero__bottom{margin-left:auto!important;max-width:min(400px,30vw)!important;text-align:left}
+  .metal{position:absolute!important;right:var(--pad);top:calc(var(--nav-h,76px) + 30px);margin:0!important;justify-content:flex-end}
+  .hero__top{min-height:0!important}
+}
+@media (max-width:900px),(max-height:560px){
+  :root{--d:min(84vw,430px)}
+  .tablett{left:50%;translate:-50% 0;top:calc(var(--nav-h,64px) + 26px)}
+  .hero__top{height:calc(var(--d) + 40px)!important;min-height:0!important}
+  .hero__title{position:absolute!important;z-index:3;left:50%;top:calc(var(--nav-h,64px) + 26px + var(--d) / 2);translate:-50% -50%;width:calc(var(--d) * .6);text-align:center;margin:0!important;font-size:clamp(1.6rem,calc(var(--d) * .09),2.4rem)!important}
+  .tablett .rw-main{font-size:58px}
+}
+@media (orientation:landscape) and (max-height:560px){
+  :root{--d:min(300px,calc(100svh - 90px))}
+  .tablett{left:max(var(--pad),20px);translate:none;top:calc(var(--nav-h,64px) + 8px)}
+  .hero__title{left:calc(max(var(--pad),20px) + var(--d) / 2);top:calc(var(--nav-h,64px) + 8px + var(--d) / 2)}
+  .hero__top{height:0!important}
+  .hero__bottom{margin-left:auto!important;max-width:48vw!important}
+}
+/* ---------- 3D: runde Samt-Tabletts + Ringschiene ---------- */
+.stage__dots,.stage__progress{display:none!important}
+@media (min-width:901px) and (min-height:561px){
+  .chapter{width:min(420px,32vw)!important;max-width:none!important;aspect-ratio:1;border-radius:50%!important;background:var(--samt)!important;border:1px solid rgba(214,182,120,.35)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:inset 0 14px 34px rgba(0,0,0,.5),0 40px 80px -40px rgba(0,0,0,.9)!important;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 clamp(44px,4.4vw,70px)!important}
+  .chapter::before{display:none!important}
+  .chapter h2{font-size:clamp(1.7rem,2.3vw,2.4rem)!important}
+  .chapter p{font-size:17px!important}
+  .chapter .spec{justify-content:center}
+  .chapter__num{justify-content:center}
+}
+.ringschiene{position:absolute;z-index:3;right:max(var(--pad),30px);bottom:clamp(30px,6vh,60px);width:70px;height:70px;pointer-events:none;opacity:clamp(0,calc(var(--ivp,0) * 40 - 1),1);transition:opacity .6s}
+.ringschiene svg{width:100%;height:100%;rotate:-90deg}
+.ringschiene circle{fill:none;stroke-width:5;stroke-linecap:round}
+.ringschiene .rs-bg{stroke:rgba(239,230,211,.14)}
+.ringschiene .rs-fg{stroke:url(#rsGold);stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--ivp,0))}
+.ringschiene i{position:absolute;left:50%;top:-4px;width:12px;height:12px;margin-left:-6px;rotate:45deg;background:linear-gradient(135deg,#fff,#cfe3ff);box-shadow:0 0 10px rgba(255,255,255,.8)}
+@media (max-width:900px){.ringschiene{top:calc(var(--nav-h,64px) + 14px);bottom:auto;right:16px;width:44px;height:44px}}
+/* ---------- Kollektion im Rund ---------- */
+.piece__img{border-radius:50%!important;aspect-ratio:1!important;overflow:hidden;box-shadow:0 0 0 10px #1d2028,0 0 0 11px rgba(214,182,120,.35),0 26px 40px -24px rgba(0,0,0,.6);margin:12px 12px 22px}
+.piece__img img{height:100%!important;object-fit:cover}
+.mat-row b{display:inline-grid;place-items:center;width:3.2em;height:3.2em;border-radius:50%;border:1px solid currentColor}
+/* Reveal: sanfte Drehung */
+.iv [data-iv]{opacity:.66;rotate:-3deg;scale:.96}
+.iv [data-iv].iv-in{opacity:1;rotate:0deg;scale:1;transition:opacity 0.82s ease calc(var(--iv-i,0)*.2s),rotate 0.96s cubic-bezier(.22,1,.36,1) calc(var(--iv-i,0)*.2s),scale 0.96s cubic-bezier(.22,1,.36,1) calc(var(--iv-i,0)*.2s)}
+.iv-rm [data-iv]{opacity:1!important;rotate:none!important;scale:none!important;transition:none!important}
+@media (min-width:901px) and (min-height:561px){
+  .hero__bottom{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:18px!important;margin-bottom:clamp(30px,6vh,70px)}
+  .hero__copy{max-width:none!important;width:100%}
+  .hero__lead{max-width:none!important}
+}
+@media (orientation:landscape) and (max-height:560px){.metal{display:none!important}.hero__lead{display:none}}
+@media (max-width:900px){.chapter{background:rgba(21,24,31,.94)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:28px!important;border:1px solid rgba(214,182,120,.3)!important}}
+
+/* audit-b 12.12.: Tippflächen ≥ 44 px (Handy-Menü-Links, Kontaktlinks in Fließtext/Footer) */
+.menu nav a{min-height:44px}
+.menu p a,p a[href^="tel:"],p a[href^="mailto:"]{display:inline-block;padding:11px 0;margin:-11px 0}
+
+/* audit-b 12.12.: 404-Kopfzeile passt auf 320 px */
+@media (max-width:400px){.nav__links[style] .nav__cta{padding:10px 12px!important;font-size:15px!important}.nav:has(.nav__links[style]) .nav__word{font-size:1.15rem}.nav:has(.nav__links[style]) .nav__logo svg,.nav:has(.nav__links[style]) .nav__word small{display:none}}
+
+/* audit-b 12.12. Grün nur auf Buttons; Beschriftungen in Gold/Champagner */
+:root{--acc:var(--gold);--acc2:var(--ink2);--accL:var(--champ)}
+.btn,a[class*="btn"],button[class*="btn"],.nav__cta,.menu a.menu__cta,.menu__cta,button[type=submit],input[type=submit]{--acc:#0c7a56;--acc2:#0a6547;--accL:#4fd1a0}
+
+
+/* audit-b 12.12. KI-Bild-Marke an jedem generierten Foto */
+.kibild{position:absolute;z-index:6;left:0;top:0;visibility:hidden;pointer-events:none;margin:0;padding:6px 9px;border-radius:999px;font-size:13px;font-weight:600;line-height:1;font-family:inherit;font-style:normal;text-transform:none;letter-spacing:.05em;white-space:nowrap;background:rgba(20,21,24,.68);color:rgb(231,230,225);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.kibild.is-on{visibility:visible}

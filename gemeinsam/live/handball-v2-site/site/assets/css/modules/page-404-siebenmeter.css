@@ -1,0 +1,11 @@
+/* page-404-siebenmeter v1 — Farben über --sm-* am [data-sm] */
+.sm{position:relative}
+.sm__field{position:relative;width:100%;aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:var(--sm-bg,#12171d)}
+.sm__field canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sm__zone{position:absolute;min-width:44px;min-height:44px;border:0;background:transparent;cursor:crosshair;border-radius:6px;transition:background .2s}
+.sm__zone:hover:not(:disabled),.sm__zone:focus-visible{background:rgba(211,230,244,.16);outline:2px dashed rgba(211,230,244,.8);outline-offset:-6px}
+.sm__zone:disabled{cursor:default}
+.sm__zone span{position:absolute;right:8px;top:6px;font:600 13px/1 var(--sm-mono,monospace);color:rgba(234,243,250,.7)}
+.sm__bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-top:14px}
+@media (max-width:560px){.sm__field{aspect-ratio:4/3.4}}
+@media (orientation:landscape) and (max-height:500px){.sm__field{aspect-ratio:21/9}}

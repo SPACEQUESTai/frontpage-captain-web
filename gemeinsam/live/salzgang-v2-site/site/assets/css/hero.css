@@ -1,0 +1,10 @@
+#hero{background:radial-gradient(ellipse at 51% 47%,transparent 23%,#040d214f 68%,#040a18aa 100%),linear-gradient(0deg,#060e20b3,transparent 55%)}
+#hero::before{border-color:#eaba797a;box-shadow:inset 0 0 36px #f4a55719,0 0 22px #ffc47619}
+#hero::after{background:linear-gradient(112deg,#bb844b 8%,#ffe8ae 50%,#b86a29 94%);filter:drop-shadow(0 0 12px #fbba6575)}
+#heroWm{color:#fff3dd;text-shadow:0 3px 4px #081122,0 9px 28px #040812,0 0 47px #ffc17268}
+#hero .hero__row{background:transparent}
+#hero .hero__tag{font-size:clamp(20px,1.96vw,35px);letter-spacing:-.018em;line-height:1.26;text-wrap:balance}
+#hero .hero__tag span{color:#d8dced;letter-spacing:.085em}
+#hero .hero__cta .btn--ghost:not(:hover){background:#08152891;border-color:#ffc88b96}
+@media(max-height:700px){#hero .hero__tag{font-size:18px}}
+@media(max-width:370px){.stage__fallback .kibild.is-on{top:32svh!important;bottom:auto!important;right:14px!important;left:auto!important;transform:none!important}}

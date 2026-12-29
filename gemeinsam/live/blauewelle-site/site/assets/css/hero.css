@@ -1,0 +1,10 @@
+/* An enamel lane marker, with light lettering against deep pool tiles. */
+#top.hero .hero__pillar{background-color:#07394a;background-image:linear-gradient(#a0e8de33 1.3px,transparent 1.3px),linear-gradient(90deg,#a0e8de33 1.3px,transparent 1.3px),linear-gradient(169deg,#0d636b,#052d45 70%,#144c62);background-size:calc(var(--pw)/4) calc(var(--pw)/4),calc(var(--pw)/4) calc(var(--pw)/4),100% 100%;box-shadow:inset 5px 0 #75e7d9,inset 8px 0 #092b38, -7px 0 16px -11px #082834}
+#top.hero .hero__wm,#top.hero .hero__wm .wm,#top.hero .hero__wm .ch{color:#e8fffa}
+#top.hero .hero__media img{filter:saturate(1.13) contrast(1.08)}
+#top .hero__h{letter-spacing:-.034em;text-wrap:balance}
+@media (min-width:901px){
+ #top .hero__media::after{background:radial-gradient(ellipse 42% 52% at 79% 28%,#ecfffdde,#e5fbf7a8 50%,transparent 84%),linear-gradient(180deg,#effffa8a,transparent 16%)}
+ #top .hero__link{color:#052935;text-shadow:0 1px 3px #e5fffc}
+}
+@media (max-width:720px){#top .hero__h{color:#f3fffd;text-shadow:0 1px 7px #062430}}

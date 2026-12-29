@@ -1,0 +1,33 @@
+/* footer-siebdruck v1 — Sieb im Alurahmen, Wortmarke als Schablone (Emulsion), Abzüge in Druckfarbe mit Körnung */
+.sd{--sd-r:0;--sd-ink:#f3f1ea;position:relative;padding:clamp(72px,10vw,140px) 0 clamp(40px,6vw,72px);color:#f3f1ea}
+.sd__in{width:min(1360px,100%);margin:0 auto;padding:0 clamp(20px,4vw,64px)}
+.sd__eyebrow{font:500 13px/1.4 var(--f-m,ui-monospace,monospace);letter-spacing:.08em;text-transform:uppercase;color:rgba(243,241,234,.66);margin:0 0 18px}
+.sd__press{position:relative;padding:clamp(10px,1.4vw,18px);border-radius:10px;background:linear-gradient(145deg,#bfc1c3,#7d8083 45%,#b3b5b8);box-shadow:0 30px 60px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.5)}
+.sd__frame{position:relative;height:clamp(150px,24vw,330px);border-radius:4px;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;
+  background:
+   repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 3px),
+   repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 1px,transparent 1px 3px),
+   linear-gradient(180deg,#1d1d1c,#141413)}
+.sd.is-pulling .sd__frame{cursor:grabbing}
+.sd__mark{position:absolute;inset:0;display:grid;place-items:center}
+.sd__ghost,.sd__layer{grid-area:1/1;font:900 var(--sd-fs,120px)/.82 var(--f-d,'Arial Black',sans-serif);font-stretch:150%;letter-spacing:-.02em;white-space:nowrap;padding:.24em .04em 0;margin-top:-.24em}
+.sd__ghost sup,.sd__layer sup{font-size:.2em;vertical-align:top;position:relative;top:.25em;font-stretch:100%}
+.sd__ghost{color:transparent;-webkit-text-stroke:1px rgba(214,196,120,.38);text-shadow:0 0 0 rgba(0,0,0,0)}
+.sd__layers{grid-area:1/1;display:grid;place-items:center}
+.sd__layer{color:var(--ink);clip-path:inset(-40% calc((1 - var(--p)) * 100%) -10% -2%);
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 2.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 2.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode:normal}
+.sd__layers .sd__layer:not(:first-child){mix-blend-mode:screen;opacity:.92}
+.sd__rakel{position:absolute;top:-6%;bottom:-6%;left:calc(var(--sd-r) * 100%);width:clamp(14px,1.6vw,22px);transform:translateX(-50%);pointer-events:none;z-index:2}
+.sd__rakel::before{content:"";position:absolute;inset:0;border-radius:6px;background:linear-gradient(90deg,#3a3a3a,#5b5b5b 40%,#2a2a2a);box-shadow:6px 0 18px rgba(0,0,0,.55)}
+.sd__rakel i{position:absolute;left:50%;top:0;bottom:0;width:3px;transform:translateX(-50%);background:var(--sd-ink);opacity:.9;border-radius:2px}
+.sd__ui{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px;margin-top:22px}
+.sd__inks{display:flex;gap:8px;flex-wrap:wrap}
+.sd__inks button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border-radius:999px;border:1px solid rgba(243,241,234,.22);background:transparent;color:inherit;font:500 15px/1 var(--f-b,system-ui)}
+.sd__inks button::before{content:"";width:24px;height:24px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.sd__inks button[aria-checked="true"]{border-color:#f3f1ea;background:rgba(243,241,234,.08)}
+.sd__hint{margin:0;font:400 17px/1.5 var(--f-b,system-ui);color:rgba(243,241,234,.78)}
+.sd__pull{background:none;border:0;padding:10px 2px;margin:-10px 0;font:inherit;color:#f3f1ea;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.sd__ctas{display:flex;flex-wrap:wrap;gap:12px;width:100%}
+@media (max-width:640px){.sd__frame{height:clamp(120px,40vw,220px)}.sd__ctas .btn{flex:1 1 100%}}

@@ -1,0 +1,24 @@
+:where(main,footer) :is(p,li,blockquote,figcaption){text-wrap:pretty} :is(a,button,input,summary,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:3px}#story-h,#store-h{hyphens:auto;overflow-wrap:anywhere} @media(max-width:420px){.card__vat{line-height:1.44}}
+html:is(.stage-static,.no-webgl) .stage :is(.chapter,.cfg){inset:auto!important;transform:none!important;rotate:0deg;pointer-events:auto;min-width:0;max-height:none;width:100%!important;max-width:none}html:is(.stage-static,.no-webgl) .stage__gl{display:none}
+
+html.stage-static .stage__sticky{grid-template-columns:minmax(0,1fr);gap:32px;max-width:1280px;margin:auto}
+html.stage-static .stage :is(.stage__count,.zettel){display:none}
+@media(min-width:840px){html.stage-static .stage__sticky{grid-template-columns:repeat(2,minmax(0,1fr))}html.stage-static .stage :is(.stage__poster,.stage__head,.cfg){grid-column:1/-1}html.stage-static .stage .cfg{max-width:620px;justify-self:center}}
+
+/* Exhibition typography */
+@media(max-width:480px) and (orientation:portrait){
+  #leine .chapter__spec{display:grid;grid-template-columns:max-content 1fr;align-items:baseline;gap:5px 12px}
+  #leine .chapter__spec b{font-size:18px;margin-right:0}
+  #leine .chapter__spec{margin-top:10px!important;padding-top:10px}
+}
+@media(max-width:520px){
+  .grid .card__body{grid-template-columns:minmax(0,1fr)}
+  .grid .card__meta{flex-wrap:wrap}
+  .grid .card .price.is-sale{display:flex;flex-wrap:wrap;gap:4px}
+  .grid .card .price.is-sale s{margin:0}
+  .grid .card__media .sticker{top:auto;bottom:8px}
+}
+@media(max-width:350px){
+  #shop .grid{grid-template-columns:minmax(0,1fr)}
+  #shop .grid .card--service{grid-column:1/-1}
+}

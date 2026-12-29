@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FERNAU Uhrenmanufaktur — Mechanische Armbanduhren aus Sachsen, seit 1891</title>
+<meta name="description" content="FERNAU Uhrenmanufaktur, Weißenau in Sachsen: mechanische Armbanduhren mit Handaufzug, Dreiviertelplatine aus Neusilber und handgraviertem Unruhkloben. Zweimal montiert. Boutique in Dresden.">
+<meta name="theme-color" content="#e4e2db">
+<meta property="og:title" content="FERNAU Uhrenmanufaktur — seit 1891">
+<meta property="og:description" content="Jede Sekunde von Hand gefertigt. Mechanische Uhren aus dem Osterzgebirge.">
+<meta property="og:image" content="assets/img/hero-watch.webp">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/modules/btn-arrow.css">
+<link rel="stylesheet" href="assets/css/modules/motion-toggle.css">
+<link rel="stylesheet" href="assets/css/modules/xr-view.css">
+<link rel="stylesheet" href="assets/css/modules/footer-blur-dial.css">
+<link rel="stylesheet" href="assets/css/v2.css">
+<script>document.documentElement.classList.add('js');</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"JewelryStore","name":"FERNAU Boutique Dresden (fiktiv)","brand":"FERNAU Uhrenmanufaktur","address":{"@type":"PostalAddress","streetAddress":"Neumarkt 21","postalCode":"01067","addressLocality":"Dresden","addressCountry":"DE"},"telephone":"+49 351 0000 0000","url":"https://example.com"}</script>
+<link rel="stylesheet" href="assets/css/indiv.css">
+<link rel="stylesheet" href="assets/css/nacht.css">
+<link rel="stylesheet" href="assets/css/premium.css">
+<link rel="stylesheet" href="assets/css/opening.css">
+
+<link rel="stylesheet" href="assets/css/touch.css">
+<link rel="stylesheet" href="assets/css/hero.css">
+
+<link rel="stylesheet" href="assets/css/typesetting.css">
+<script src="assets/js/exhibition.js"></script><link rel="stylesheet" href="assets/css/direction.css">
+<link rel="stylesheet" href="assets/css/composition.css">
+<link rel="stylesheet" href="film/motion.css"><script>if(new URLSearchParams(location.search).get("film")!=="live"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.setAttribute("data-cf-screen","")</script><style>html[data-cf-screen] :is(#webgl,.stage__fallback){opacity:0!important;visibility:hidden!important;transition:none!important;pointer-events:none!important}</style><link rel="preload" href="film/cover.jpg" as="image"></head>
+<body class="is-loading">
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader__inner">
+    <svg class="preloader__ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><circle class="p" cx="50" cy="50" r="46"/></svg>
+    <div class="preloader__word">FERNAU</div>
+    <div class="preloader__sub">Uhrenmanufaktur · seit 1891</div>
+    <div class="preloader__count"><span id="loadCount">0</span>%</div>
+  </div>
+</div>
+
+<div class="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__ring"><span>Ansehen</span></div></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a href="index.html" class="nav__logo" aria-label="FERNAU Uhrenmanufaktur – Startseite">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="20" cy="20" r="13" fill="none" stroke="currentColor" stroke-width=".6" opacity=".6"/><path d="M20 20V9M20 20l6.5 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="20" cy="20" r="1.6" fill="currentColor"/></svg>
+    <span class="nav__word">FERNAU<small>Uhrenmanufaktur · 1891</small></span>
+  </a>
+  <nav class="nav__links" aria-label="Hauptnavigation">
+    <a href="#kaliber" data-magnetic>Kaliber</a>
+    <a href="#kollektion" data-magnetic>Kollektion</a>
+    <a href="#menschen" data-magnetic>Menschen</a>
+    <a href="#manufaktur" data-magnetic>Manufaktur</a>
+    <a href="#prozess" data-magnetic>Entstehung</a>
+    <a href="#termin" class="nav__cta" data-magnetic>Besuch anfragen</a>
+  </nav>
+  <button class="nav__burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <nav aria-label="Mobile Navigation">
+    <a href="#termin" class="menu__cta">Besuch anfragen</a><a href="#werk">Die Meridian</a><a href="#kollektion">Kollektion</a><a href="#menschen">Menschen</a><a href="#geschichte">Geschichte</a><a href="#manufaktur">Manufaktur</a><a href="#boutique">Boutique</a>
+  </nav>
+  <p>Boutique Dresden · Neumarkt 21 · Di – Sa 11 – 19 Uhr</p>
+</div>
+
+<main id="main">
+
+<!-- ================= STAGE: Hero + Meridian (WebGL) ================= -->
+<section class="stage" id="stage" data-iv-stage aria-label="Die Meridian in 3D">
+  <div class="stage__sticky">
+    <canvas class="webgl" id="webgl" aria-hidden="true"></canvas>
+    <div class="stage__fallback" aria-hidden="true"><img src="assets/img/hero-watch.webp" alt="" width="1280" height="720" fetchpriority="high"><span class="kibild" aria-hidden="true">KI-Bild</span></div>
+    <div class="stage__vignette" aria-hidden="true"></div>
+
+    <div class="hero" id="hero">
+      <div class="zb" aria-hidden="true"><svg viewBox="0 0 1000 1000"><g class="zb__min"><path d="M813.2 152.2L825.2 138.8M847.8 186.8L861.2 174.8M878.6 224.9L893.2 214.3M927.5 309.6L944.0 302.3M945.1 355.4L962.2 349.8M957.8 402.7L975.4 399.0M965.4 451.1L983.3 449.2M965.4 548.9L983.3 550.8M957.8 597.3L975.4 601.0M945.1 644.6L962.2 650.2M927.5 690.4L944.0 697.7M878.6 775.1L893.2 785.7M847.8 813.2L861.2 825.2M813.2 847.8L825.2 861.2M775.1 878.6L785.7 893.2M224.9 878.6L214.3 893.2M186.8 847.8L174.8 861.2M152.2 813.2L138.8 825.2M121.4 775.1L106.8 785.7M72.5 690.4L56.0 697.7M54.9 644.6L37.8 650.2M42.2 597.3L24.6 601.0M34.6 548.9L16.7 550.8M34.6 451.1L16.7 449.2M42.2 402.7L24.6 399.0M54.9 355.4L37.8 349.8M72.5 309.6L56.0 302.3M121.4 224.9L106.8 214.3M152.2 186.8L138.8 174.8M186.8 152.2L174.8 138.8"/></g><path class="zb__ring" d="M831.9 131.4A496 496 0 0 1 717.4 945.8M282.6 945.8A496 496 0 0 1 168.1 131.4"/><path class="zb__h" d="M715.0 127.6L743.0 79.1M872.4 285.0L920.9 257.0M930.0 500.0L986.0 500.0M872.4 715.0L920.9 743.0M715.0 872.4L743.0 920.9M285.0 872.4L257.0 920.9M127.6 715.0L79.1 743.0M70.0 500.0L14.0 500.0M127.6 285.0L79.1 257.0M285.0 127.6L257.0 79.1"/></svg></div>
+      <div class="hero__brand">
+        <p class="hero__word" aria-label="FERNAU">FERNAU</p>
+        <p class="hero__sub"><span>Uhrenmanufaktur</span><span>Weißenau · Sachsen</span><span>seit 1891</span></p>
+      </div>
+      <h1 class="hero__title">
+        <span class="line">Jede Sekunde <em>von Hand</em> gefertigt.</span>
+      </h1>
+      <p class="hero__lead">Mechanische Armbanduhren mit Handaufzug – konstruiert, veredelt und zweimal montiert in unserer Manufaktur im Osterzgebirge.</p>
+      <a class="hero__hosts" href="#menschen"><span class="hero__faces"><img src="assets/img/clara-fernau.webp" alt="" width="1080" height="1440"><img src="assets/img/friedrich-fernau.webp" alt="" width="1080" height="1440"></span><span>Clara &amp; Friedrich Fernau<br><b>Vierte Generation</b> — Weißenau seit 1891.</span></a>
+      <div class="config" role="group" aria-label="Ihre Meridian konfigurieren">
+        <div class="config__g"><p class="config__l">Zifferblatt <b data-cfg-dial>Argentan</b></p><div class="config__sw">
+          <button type="button" data-dial="argentan" data-name="Argentan" aria-pressed="true" style="--c:radial-gradient(circle at 40% 35%,#f6f5f1,#d3d0c7)"><i></i><span class="sr-only">Zifferblatt Argentan</span></button>
+          <button type="button" data-dial="lachs" data-name="Lachs" aria-pressed="false" style="--c:radial-gradient(circle at 40% 35%,#f8d8c3,#d9a184)"><i></i><span class="sr-only">Zifferblatt Lachs</span></button>
+          <button type="button" data-dial="nacht" data-name="Nachtblau" aria-pressed="false" style="--c:radial-gradient(circle at 40% 35%,#3a50a8,#141f52)"><i></i><span class="sr-only">Zifferblatt Nachtblau</span></button>
+        </div></div>
+        <div class="config__g"><p class="config__l">Armband <b data-cfg-strap>Cognac</b></p><div class="config__sw">
+          <button type="button" data-strap="cognac" data-name="Cognac" aria-pressed="true" style="--c:linear-gradient(135deg,#9a5a2e,#5e3018)"><i></i><span class="sr-only">Armband Cognac</span></button>
+          <button type="button" data-strap="schwarz" data-name="Schwarz" aria-pressed="false" style="--c:linear-gradient(135deg,#3a3a40,#0c0c0e)"><i></i><span class="sr-only">Armband Schwarz</span></button>
+          <button type="button" data-strap="petrol" data-name="Petrol" aria-pressed="false" style="--c:linear-gradient(135deg,#2f6c76,#0e2b31)"><i></i><span class="sr-only">Armband Petrol</span></button>
+        </div></div>
+      </div>
+      <div class="hero__cta">
+        <a href="#termin" class="btn btn--gold" data-magnetic><span>Besuch anfragen</span><span aria-hidden="true">→</span></a>
+        <a href="#werk" class="link-arrow">Die Meridian entdecken <span>↓</span></a>
+        <button class="xr-btn" type="button" data-xr hidden aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h13A2.5 2.5 0 0 1 21 8.5v6a2.5 2.5 0 0 1-2.5 2.5h-3.2l-1.8-2.6a1.8 1.8 0 0 0-3 0L8.7 17H5.5A2.5 2.5 0 0 1 3 14.5z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="11.5" r="1.6" fill="currentColor"/><circle cx="16" cy="11.5" r="1.6" fill="currentColor"/></svg><span class="xr-btn__t">In VR ansehen</span></button>
+      </div>
+      <div class="hero__foot">
+        <p class="hero__live" aria-live="off"><b></b>Die Zeiger zeigen Ihre Zeit: <span data-time>--:--:--</span></p>
+        <div class="scrollhint" aria-hidden="true"><span>Scrollen</span><i></i></div>
+      </div>
+    </div>
+
+    <div class="chapters" id="werk">
+      <article class="chapter" data-chapter="0">
+        <p class="chapter__num">01 — Das Gehäuse</p>
+        <h2>39 Millimeter.<br><em>Massives Roségold.</em></h2>
+        <p>Das Gehäuse der Meridian wird aus einem Block 18-karätigen Roségolds gefräst und in 38 Schritten von Hand poliert und satiniert. Mit 9,4&nbsp;mm Höhe gleitet es unter jede Manschette.</p>
+        <ul class="spec"><li><b>39&nbsp;mm</b>Durchmesser</li><li><b>9,4&nbsp;mm</b>Bauhöhe</li></ul>
+      </article>
+      <article class="chapter" data-chapter="1">
+        <p class="chapter__num">02 — Das Zifferblatt</p>
+        <h2>Guillochiert<br><em>Linie für Linie.</em></h2>
+        <p>Auf einer Guillochiermaschine von 1928 graviert unser Graveur die Rosette in massives Silber. Die Zeiger: Stahl, über offener Flamme angelassen, bis das Kornblumenblau stimmt.</p>
+        <ul class="spec"><li><b>96</b>Guillochen</li><li><b>290&nbsp;°C</b>Anlassfarbe Blau</li></ul>
+      </article>
+      <article class="chapter" data-chapter="2">
+        <p class="chapter__num">03 — Das Kaliber</p>
+        <h2>248 Teile.<br><em>Zweimal montiert.</em></h2>
+        <p>Das Handaufzugskaliber F-48.1 wird vollständig montiert und reguliert, wieder zerlegt, veredelt – und erst dann ein zweites Mal endgültig zusammengesetzt.</p>
+        <ul class="spec"><li><b>248</b>Einzelteile</li><li><b>30</b>Lagersteine</li></ul>
+      </article>
+      <article class="chapter" data-chapter="3">
+        <p class="chapter__num">04 — Die Unruh</p>
+        <h2>Sechs Schläge<br><em>pro Sekunde.</em></h2>
+        <p>Unter dem handgravierten Unruhkloben schwingt die Schraubenunruh mit 21.600 Halbschwingungen pro Stunde – fein eingestellt über die Schwanenhals-Feinregulierung.</p>
+        <ul class="spec"><li><b>3&nbsp;Hz</b>Frequenz</li><li><b>72&nbsp;h</b>Gangreserve</li></ul>
+      </article>
+      <article class="chapter strap-choice" data-chapter="4">
+        <p class="chapter__num">05 — Das Armband</p>
+        <h2>Am Handgelenk.<br><em>In Ihrer Farbe.</em></h2>
+        <p>Vom ersten Stich am Gehäuse bis zur Dornschließe läuft die Naht an beiden Kanten entlang.</p>
+        <div class="strap-options" role="group" aria-label="Lederfarbe"><button type="button" data-strap="cognac" data-name="Cognac" style="--dye:#915127" aria-pressed="true"><i aria-hidden="true"></i>Cognac</button><button type="button" data-strap="schwarz" data-name="Schwarz" style="--dye:#242123" aria-pressed="false"><i aria-hidden="true"></i>Schwarz</button><button type="button" data-strap="petrol" data-name="Petrol" style="--dye:#185158" aria-pressed="false"><i aria-hidden="true"></i>Petrol</button></div>
+      </article>
+    </div>
+
+    <div class="sekunde" aria-hidden="true"><i class="sekunde__z"></i><b>I</b><b>II</b><b>III</b><b>IV</b></div>
+    <div class="stage__progress" aria-hidden="true"><span id="chapNum">00</span><i><b id="stageBar"></b></i><span>05</span></div>
+  </div>
+</section>
+
+<!-- ================= MANIFEST ================= -->
+<section class="manifest" id="haltung">
+  <p class="eyebrow">Unsere Haltung</p>
+  <p class="manifest__text" data-scrub-words>Wir fertigen nicht viele Uhren. Wir fertigen jede einzelne so, als wäre sie die letzte – mit Werkzeugen, die älter sind als wir, und mit der Geduld eines Tals, in dem seit 1891 die Zeit gemacht wird.</p>
+  <div class="manifest__sign"><span class="manifest__faces"><img src="assets/img/clara-fernau.webp" alt="" width="1080" height="1440" loading="lazy"><img src="assets/img/friedrich-fernau.webp" alt="" width="1080" height="1440" loading="lazy"></span><span>Clara &amp; Friedrich Fernau</span><small>Geschäftsführung in vierter Generation</small></div>
+</section>
+
+<!-- ================= KOLLEKTION (horizontal) ================= -->
+<section class="collection" id="kollektion" aria-label="Kollektion">
+  <div class="collection__pin">
+    <div class="collection__track">
+      <header class="collection__head">
+        <p class="eyebrow">Kollektion 2026</p>
+        <h2 class="h2" data-split>Vier Uhren.<br><em>Eine Handschrift.</em></h2>
+        <p class="lead">Jede FERNAU trägt ein Kaliber aus eigener Konstruktion. Gehäuse in Gold, Platin oder Edelstahl, Zifferblätter aus Silber oder Grand-Feu-Email.</p>
+        <div class="collection__bar" aria-hidden="true"><i id="colBar"></i></div>
+      </header>
+      <article class="col">
+        <div class="col__img"><img src="assets/img/col-meridian.webp" alt="FERNAU Meridian in Roségold mit silbernem Zifferblatt und gebläuten Zeigern" loading="lazy" width="864" height="1152"><span class="kibild" aria-hidden="true">KI-Bild</span></div>
+        <div class="col__meta"><span class="col__no">I</span><h3>Meridian</h3><p>Handaufzug mit kleiner Sekunde. Roségold 750, 39&nbsp;mm, Kaliber F-48.1.</p><p class="col__price">ab 24.800&nbsp;€</p></div>
+      </article>
+      <article class="col">
+        <div class="col__img"><img src="assets/img/col-lunaris.webp" alt="FERNAU Lunaris in Weißgold mit nachtblauem Zifferblatt und goldener Mondphase" loading="lazy" width="864" height="1152"><span class="kibild" aria-hidden="true">KI-Bild</span></div>
+        <div class="col__meta"><span class="col__no">II</span><h3>Lunaris</h3><p>Mondphase mit 122-jähriger Genauigkeit. Weißgold 750, 40&nbsp;mm, Kaliber F-52.3.</p><p class="col__price">ab 36.500&nbsp;€</p></div>
+      </article>
+      <article class="col">
+        <div class="col__img"><img src="assets/img/col-regulator.webp" alt="FERNAU Regulator in Edelstahl mit weißem Emailzifferblatt" loading="lazy" width="864" height="1152"><span class="kibild" aria-hidden="true">KI-Bild</span></div>
+        <div class="col__meta"><span class="col__no">III</span><h3>Regulator</h3><p>Getrennte Anzeige von Stunde, Minute und Sekunde. Edelstahl, 40&nbsp;mm, Grand-Feu-Email.</p><p class="col__price">ab 16.900&nbsp;€</p></div>
+      </article>
+      <article class="col">
+        <div class="col__img"><img src="assets/img/col-tourbillon.webp" alt="FERNAU Sternwarte Tourbillon in Platin mit anthrazitfarbenem Zifferblatt" loading="lazy" width="864" height="1152"><span class="kibild" aria-hidden="true">KI-Bild</span></div>
+        <div class="col__meta"><span class="col__no">IV</span><h3>Sternwarte</h3><p>Fliegendes Minutentourbillon. Platin 950, 41&nbsp;mm, limitiert auf 25 Stück.</p><p class="col__price">auf Anfrage</p></div>
+      </article>
+      <div class="col col--end">
+        <p class="col__quote">„Eine Uhr muss nicht laut sein. Sie muss nur stimmen.“</p>
+        <a href="#termin" class="link-arrow" data-magnetic>Besuch anfragen <span>→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= KALIBER ================= -->
+
+<section class="calibre" id="kaliber" data-dark>
+  <div class="calibre__media" data-clip><img src="assets/img/movement-macro.webp" alt="Rückseite des Kalibers F-48.1: Dreiviertelplatine mit Streifenschliff, Goldchatons, gebläuten Schrauben und handgraviertem Unruhkloben" loading="lazy" width="864" height="1152" data-parallax="0.12"><span class="kibild" aria-hidden="true">KI-Bild</span></div>
+  <div class="calibre__body">
+    <p class="eyebrow">Kaliber F-48.1</p>
+    <h2 class="h2" data-split>Schön, auch wo<br><em>niemand hinsieht.</em></h2>
+    <p class="lead reveal">Jede Fläche des Werks wird veredelt – auch jene, die nach der Montage verborgen bleiben. Das ist keine Dekoration. Das ist der Maßstab.</p>
+    <dl class="spec-table">
+      <div><dt>Aufzug</dt><dd>Handaufzug, Gesperr mit Sonnenschliff</dd></div>
+      <div><dt>Gangreserve</dt><dd>72 Stunden</dd></div>
+      <div><dt>Frequenz</dt><dd>21.600 A/h · 3 Hz</dd></div>
+      <div><dt>Lagersteine</dt><dd>30, davon 5 in verschraubten Goldchatons</dd></div>
+      <div><dt>Platine</dt><dd>Dreiviertelplatine aus unbehandeltem Neusilber</dd></div>
+      <div><dt>Veredelung</dt><dd>Streifenschliff, Perlage, Anglage, gebläute Schrauben</dd></div>
+      <div><dt>Regulierung</dt><dd>In fünf Lagen, über 24 Tage geprüft</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ================= MANUFAKTUR ================= -->
+<section class="atelier" id="manufaktur">
+  <header class="section-head">
+    <p class="eyebrow">Die Manufaktur in Weißenau</p>
+    <h2 class="h2" data-split>Ein Tal.<br><em>Vier Generationen.</em></h2>
+  </header>
+  <div class="atelier__wide" data-clip><img src="assets/img/atelier.webp" alt="Uhrmacherwerkstatt mit langen Werkbänken und grünen Lampen vor nebligen Hügeln" loading="lazy" width="1280" height="720" data-parallax="0.1"><span class="kibild" aria-hidden="true">KI-Bild</span></div>
+  <div class="atelier__grid">
+    <div class="atelier__text">
+      <p class="lead reveal">Seit 1891 entstehen in der alten Uhrmacherschule am Hang über Weißenau mechanische Uhren. Heute arbeiten hier 46 Uhrmacher, Graveure und Feinmechaniker – jede Brücke wird von Hand angliert, jeder Unruhkloben von Hand graviert. Kein Motiv gleicht dem anderen.</p>
+      <dl class="stats">
+        <div><dt><span data-count="1891" data-raw>1891</span></dt><dd>gegründet</dd></div>
+        <div><dt><span data-count="46">0</span></dt><dd>Handwerker</dd></div>
+        <div><dt><span data-count="380">0</span></dt><dd>Uhren pro Jahr</dd></div>
+      </dl>
+    </div>
+    <figure class="atelier__craft" data-clip><img src="assets/img/craft-engraving.webp" alt="Graveur graviert mit dem Stichel ein florales Muster in einen Unruhkloben" loading="lazy" width="1152" height="864" data-parallax="0.1"><span class="kibild" aria-hidden="true">KI-Bild</span></figure>
+  </div>
+</section>
+
+<!-- ================= MENSCHEN ================= -->
+<section class="hosts" id="menschen">
+  <header class="section-head">
+    <p class="eyebrow reveal">Die vierte Generation</p>
+    <h2 class="h2" data-split>Zwei Geschwister,<br><em>eine Manufaktur.</em></h2>
+  </header>
+  <div class="hosts__grid" data-iv-group="arc">
+    <article class="host">
+      <div class="host__img" data-clip><img src="assets/img/clara-fernau.webp" alt="Porträt von Geschäftsführerin Clara Fernau in der Manufaktur Weißenau" width="1080" height="1440" loading="lazy" data-parallax="0.1"><span class="kibild" aria-hidden="true">KI-Bild</span></div>
+      <div class="host__body">
+        <p class="host__role">Geschäftsführerin</p>
+        <h3 class="host__name">Clara<br>Fernau</h3>
+        <p>Führt die Manufaktur seit 2016. Zuvor Jahre in der Konstruktion und im Atelier – und der Überzeugung, dass 380 Uhren im Jahr genau genug sind.</p>
+        <blockquote>„Wir könnten schneller sein. Dann wären es aber nicht mehr unsere Uhren.“</blockquote>
+      </div>
+    </article>
+    <article class="host host--offset">
+      <div class="host__img" data-clip><img src="assets/img/friedrich-fernau.webp" alt="Porträt von Geschäftsführer Friedrich Fernau in der Werkstatt unter grünen Werkstattlampen" width="1080" height="1440" loading="lazy" data-parallax="0.1"><span class="kibild" aria-hidden="true">KI-Bild</span></div>
+      <div class="host__body">
+        <p class="host__role">Geschäftsführer &amp; Konstruktion</p>
+        <h3 class="host__name">Friedrich<br>Fernau</h3>
+        <p>Zeichnet jedes neue Kaliber selbst, vom ersten Strich bis zur Toleranz. Das F-48.1 trägt seine Handschrift – und die seines Urgroßvaters.</p>
+        <blockquote>„Schönheit, die man nicht sieht, ist die einzige, die zählt.“</blockquote>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= GESCHICHTE ================= -->
+<section class="story" id="geschichte">
+  <div class="story__grid">
+    <div class="story__media">
+      <figure class="story__photo" data-tilt>
+        <img src="assets/img/archival-august.webp" alt="Archivfoto um 1905: Gründer August Fernau an seinem Werkbrett in Weißenau, eine Taschenuhr in der Hand" width="1728" height="1296" loading="lazy"><span class="kibild" aria-hidden="true">KI-Bild</span>
+        <figcaption>August Fernau in der Werkstatt, Weißenau, um 1905</figcaption>
+      </figure>
+    </div>
+    <div class="story__body">
+      <p class="eyebrow reveal">Seit 1891</p>
+      <h2 class="h2" data-split>Ein Name,<br><em>vier Generationen.</em></h2>
+      <p class="lead reveal">August Fernau eröffnete die Werkstatt in der alten Uhrmacherschule am Hang über Weißenau. Was er begann, tragen heute Clara und Friedrich weiter – in demselben Tal, an denselben Bänken.</p>
+      <ol class="timeline">
+        <li class="reveal"><span>1891</span><p>August Fernau gründet die Manufaktur in Weißenau und bildet die ersten Gesellen in der alten Uhrmacherschule aus.</p></li>
+        <li class="reveal"><span>1912</span><p>Präzisions-Taschenuhren der Linie „Sternwarte“ für Observatorien – der Name bleibt bis heute.</p></li>
+        <li class="reveal"><span>1948</span><p>Enteignung. Die Familie verlässt den Ort, die Produktion ruht für mehr als vierzig Jahre.</p></li>
+        <li class="reveal"><span>1992</span><p>Enkel Konrad Fernau führt die Marke nach der Wende zurück – mit acht Uhrmachern und einem Kaliber.</p></li>
+        <li class="reveal"><span>2016</span><p>Clara und Friedrich, vierte Generation, übernehmen die Geschäftsführung. Eröffnung der Boutique am Dresdner Neumarkt.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TEAM ================= -->
+<section class="team" id="team">
+  <header class="section-head">
+    <p class="eyebrow reveal">Das Atelier</p>
+    <h2 class="h2" data-split>Termin bei<br><em>den Menschen, die sie bauen.</em></h2>
+    <p class="lead reveal">Ob in der Boutique am Neumarkt oder in der Manufaktur in Weißenau: Sie treffen nicht auf eine Marke. Sie treffen auf jemanden, der Ihren Namen kennt.</p>
+  </header>
+  <div class="team__grid" data-iv-group="arc">
+    <article class="member reveal">
+      <div class="member__img" data-clip><img src="assets/img/marta-lindner.webp" alt="Uhrmachermeisterin Marta Lindner mit Lupe an der Stirn hält eine Unruh mit der Pinzette" width="1080" height="1440" loading="lazy" data-parallax="0.08"><span class="kibild" aria-hidden="true">KI-Bild</span></div>
+      <h3>Marta Lindner</h3>
+      <p class="member__role">Uhrmachermeisterin</p>
+      <p>Seit 1998 bei FERNAU. Reguliert jedes Werk in fünf Lagen – und führt Gäste durch die Manufaktur.</p>
+      <a class="link-arrow" href="#termin" data-host="Marta Lindner" data-anliegen="Manufakturführung in Weißenau">Termin bei Marta <span>→</span></a>
+    </article>
+    <article class="member reveal">
+      <div class="member__img" data-clip><img src="assets/img/graveur.webp" alt="Graveurmeister Emil Rabe mit Stichel und einem handgravierten Unruhkloben an der Werkbank" width="1080" height="1440" loading="lazy" data-parallax="0.08"><span class="kibild" aria-hidden="true">KI-Bild</span></div>
+      <h3>Emil Rabe</h3>
+      <p class="member__role">Graveurmeister</p>
+      <p>Graviert jeden Unruhkloben von Hand. Seit 1986 in Weißenau – kein Motiv gleicht dem anderen.</p>
+      <a class="link-arrow" href="#termin" data-host="Emil Rabe" data-anliegen="Sonderanfertigung / Gravur">Termin bei Emil <span>→</span></a>
+    </article>
+    <article class="member reveal">
+      <div class="member__img" data-clip><img src="assets/img/azubi.webp" alt="Uhrmacher-Auszubildende Lina Voigt in weißem Kittel an der Werkbank" width="1080" height="1440" loading="lazy" data-parallax="0.08"><span class="kibild" aria-hidden="true">KI-Bild</span></div>
+      <h3>Lina Voigt</h3>
+      <p class="member__role">Uhrmacherin im 3. Lehrjahr</p>
+      <p>Lernt bei Marta das Regulieren. Ihre Gesellenarbeit: ein eigener Unruhkloben für die Meridian.</p>
+      <a class="link-arrow" href="#termin" data-host="Lina Voigt" data-anliegen="Manufakturführung in Weißenau">Termin bei Lina <span>→</span></a>
+    </article>
+    <article class="member reveal">
+      <div class="member__img" data-clip><img src="assets/img/boutique-host.webp" alt="Johanna Reim, Gastgeberin der FERNAU Boutique Dresden, vor den Vitrinen und der Frauenkirche" width="1080" height="1440" loading="lazy" data-parallax="0.08"><span class="kibild" aria-hidden="true">KI-Bild</span></div>
+      <h3>Johanna Reim</h3>
+      <p class="member__role">Boutique Dresden</p>
+      <p>Empfängt Sie am Neumarkt. Kennt jede Uhr der Kollektion – und nimmt sich für Sie den ganzen Nachmittag.</p>
+      <a class="link-arrow" href="#termin" data-host="Johanna Reim" data-anliegen="Beratungstermin in der Boutique">Termin bei Johanna <span>→</span></a>
+    </article>
+  </div>
+</section>
+
+<!-- ================= KUNDENGESCHICHTE ================= -->
+<section class="stories" id="geschichten">
+  <div class="stories__grid" data-iv-group="arc">
+    <div class="stories__media" data-clip><img src="assets/img/customer-handover.webp" alt="Johanna Reim legt einem Kunden in der Dresdner Boutique eine Golduhr an; im Fenster die Frauenkirche am Abend" width="1728" height="1296" loading="lazy" data-parallax="0.1"><span class="kibild" aria-hidden="true">KI-Bild</span></div>
+    <div class="stories__body">
+      <p class="eyebrow reveal">Eine Übergabe</p>
+      <h2 class="h2" data-split>Die Uhr,<br><em>die ankommt.</em></h2>
+      <blockquote class="reveal">„Ich habe drei Jahre auf meine Meridian gewartet. Als Johanna sie mir anlegte, lag Dresden im Fenster – und die Sekunde begann, uns beiden zu gehören.“</blockquote>
+      <p class="stories__who reveal"><b>Dr. Henrik S.</b> Meridian in Roségold, Boutique Dresden</p>
+      <a class="link-arrow reveal" href="#termin" data-host="Johanna Reim" data-anliegen="Beratungstermin in der Boutique">Termin in der Boutique <span>→</span></a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= PROZESS ================= -->
+<section class="process" id="prozess">
+  <div class="process__sticky">
+    <p class="eyebrow">Die Entstehung einer FERNAU</p>
+    <h2 class="h2" data-split>Vom Rohwerk<br><em>zur Uhr.</em></h2>
+    <div class="process__counter" aria-hidden="true"><span id="procNum">01</span>/05</div>
+  </div>
+  <ol class="process__list">
+    <li class="step"><span>01</span><h3>Konstruktion</h3><p>Jedes Kaliber entsteht in unserem Konstruktionsbüro – vom ersten Bleistiftstrich bis zur Toleranz von zwei Tausendstel Millimetern.</p><small>18–36 Monate je Kaliber</small></li>
+    <li class="step"><span>02</span><h3>Teilefertigung</h3><p>Platinen, Brücken und Räder werden im eigenen Haus gefräst, gestanzt und gedreht. Zukauf gibt es nur für Spiralfeder und Lagersteine.</p><small>248 Teile · 1.100 Arbeitsschritte</small></li>
+    <li class="step"><span>03</span><h3>Veredelung</h3><p>Streifenschliff, Perlage, Anglage, Sonnenschliff: Jede Kante wird von Hand poliert, jede Schraube einzeln gebläut.</p><small>ca. 60 Stunden pro Werk</small></li>
+    <li class="step"><span>04</span><h3>Erste Montage</h3><p>Das Werk wird vollständig montiert, reguliert und geprüft – und danach wieder zerlegt, gereinigt und für die Endmontage vorbereitet.</p><small>Tradition seit 1891</small></li>
+    <li class="step"><span>05</span><h3>Zweite Montage &amp; Prüfung</h3><p>Endmontage, Einschalen und 24 Tage Gangprüfung in fünf Lagen und drei Temperaturen. Erst dann trägt die Uhr unseren Namen.</p><small>24 Tage · 5 Lagen · 5 Jahre Garantie</small></li>
+  </ol>
+</section>
+
+<!-- ================= BOUTIQUE / KONTAKT ================= -->
+<section class="boutique" id="boutique">
+  <div class="boutique__media"><img src="assets/img/boutique.webp" alt="FERNAU Boutique Dresden am Abend mit Vitrinen und Blick auf die barocke Altstadt" loading="lazy" width="1280" height="720"><span class="kibild" aria-hidden="true">KI-Bild</span></div>
+  <div class="boutique__inner">
+    <p class="eyebrow">Boutique Dresden</p>
+    <h2 class="h2" data-split>Nehmen Sie sich<br><em>Zeit.</em></h2>
+    <div class="boutique__grid">
+      <div class="boutique__info reveal">
+        <p><b>FERNAU Boutique</b><br>Neumarkt 21<br>01067 Dresden</p>
+        <p>Di – Sa 11 – 19 Uhr<br>und nach Vereinbarung</p>
+        <p><a href="#" data-demo>+49 351 0000 0000</a><br><a href="#" data-demo>boutique@fernau.example</a></p>
+        <p class="boutique__hint">Manufakturführungen in Weißenau jeden ersten Samstag im Monat – nur mit Anmeldung.</p>
+      </div>
+      <form class="form reveal" id="contactForm" novalidate>
+        <p class="form__title" id="termin">Beratungstermin vereinbaren</p>
+        <div class="form__row">
+          <label><span>Name</span><input name="name" autocomplete="name" required></label>
+          <label><span>E-Mail</span><input name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <div class="form__row">
+          <label><span>Ihr Anliegen</span>
+            <select name="anliegen" id="anliegen"><option>Beratungstermin in der Boutique</option><option>Manufakturführung in Weißenau</option><option>Service &amp; Revision</option><option>Sonderanfertigung / Gravur</option></select>
+          </label>
+          <label><span>Termin bei</span>
+            <select name="host" id="host"><option>Johanna Reim — Boutique</option><option>Marta Lindner — Manufaktur</option><option>Emil Rabe — Gravur</option><option>Lina Voigt — Manufaktur</option><option>Clara oder Friedrich Fernau</option></select>
+          </label>
+        </div>
+        <label><span>Nachricht</span><textarea name="msg" rows="3" placeholder="Modell, Wunschtermin, Fragen …"></textarea></label>
+        <label class="form__check"><input type="checkbox" name="dsgvo" required><span>Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung meiner Angaben zur Bearbeitung der Anfrage einverstanden.</span></label>
+        <button class="btn btn--gold" type="submit" data-magnetic><span>Termin anfragen</span><span aria-hidden="true">→</span></button>
+        <p class="form__note" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="bd" data-bd id="footer" data-dark>
+  <div class="bd__stage">
+    <svg class="bd__dial" data-bd-dial data-bd-host tabindex="0" role="img" aria-label="Großes Zifferblatt mit Ihrer aktuellen Uhrzeit – im Kreis ziehen oder Pfeiltasten, um die Zeiger zu stellen"></svg>
+    <p class="bd__word" aria-hidden="true">FERNAU</p>
+    <p class="bd__hint" data-label aria-hidden="true">ZEIGER STELLEN · AM ZIFFERBLATT DREHEN</p>
+  </div>
+  
+<footer class="footer bd__panel">
+    <div class="engraving">
+      <p class="mark">FERNAU</p>
+      <div class="fv2__lead">
+      <p class="fv2__claim">Gemacht, um <em>weitergegeben</em> zu werden.</p>
+      <p class="fv2__sub">Nehmen Sie sich eine Stunde in der Boutique am Neumarkt – oder einen Tag in der Manufaktur in Weißenau. Wir zeigen Ihnen jedes Teil.</p>
+      <a href="#termin" class="btn btn--cta" data-magnetic><span>Besuch anfragen</span><span aria-hidden="true">→</span></a>
+    </div>
+    </div>
+    <div class="fv2__grid">
+      <address class="fv2__col"><p class="fv2__h">Boutique Dresden</p><p><b>FERNAU Boutique</b><br>Neumarkt 21<br>01067 Dresden</p></address>
+      <div class="fv2__col"><p class="fv2__h">Geöffnet</p><p>Di – Sa 11 – 19 Uhr<br>und nach Vereinbarung<br><span class="fv2__live" data-live>&nbsp;</span></p></div>
+      <div class="fv2__col"><p class="fv2__h">Kontakt</p><a href="#" data-demo>+49 351 0000 0000</a><a href="#" data-demo>boutique@fernau.example</a></div>
+      <nav class="fv2__col" aria-label="Footer"><p class="fv2__h">Manufaktur</p><a href="#kollektion">Kollektion</a><a href="#kaliber">Kaliber</a><a href="#menschen">Menschen</a><a href="#geschichte">Geschichte</a></nav>
+    </div>
+    <div class="fv2__legal">
+      <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a></nav>
+      <span data-mt></span>
+      <p>© <span data-year>2026</span> FERNAU Uhrenmanufaktur GmbH · fiktives Unternehmen, Demo-Website · Gefertigt in Weißenau, Sachsen</p>
+    </div>
+  </footer>
+</div>
+
+<noscript><style>.preloader{display:none}.stage{height:auto}.stage__fallback{opacity:1}.chapters{position:static}</style></noscript>
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/indiv.js"></script>
+<script src="assets/js/kibild.js" defer></script>
+<script defer src="assets/js/opening.js"></script>
+
+<script defer src="assets/js/touch.js"></script>
+<script defer src="assets/js/continuity.js"></script>
+<script defer src="assets/js/pace.js"></script>
+<script defer src="assets/js/flight.js"></script>
+<script defer src="assets/js/bridge.js"></script>
+<script src="film/motion.js"></script><link rel="stylesheet" href="film/adapt.css"><script src="film/adapt.js"></script><link rel="stylesheet" href="film/reader.css"><script src="film/reader.js"></script></body>
+</html>

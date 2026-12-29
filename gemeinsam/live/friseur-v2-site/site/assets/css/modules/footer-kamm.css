@@ -1,0 +1,25 @@
+/* footer-kamm (v1) — Variablen: --tone (Haarfarbe), --kamm-bg, --kamm-fg, --kamm-ghost (Schatten der Buchstaben) */
+.kamm{--tone:#2a1c15;position:relative;padding:clamp(72px,12vw,150px) max(var(--kamm-pad,20px),env(safe-area-inset-right,0px)) clamp(48px,7vw,90px) max(var(--kamm-pad,20px),env(safe-area-inset-left,0px));background:var(--kamm-bg,#E6DCCD);color:var(--kamm-fg,#1E1915);overflow:hidden}
+.kamm__in{max-width:1500px;margin:0 auto}
+.kamm__lead{margin:0 0 clamp(18px,3vw,36px);font-size:17px;letter-spacing:.02em;opacity:.8}
+.kamm__stage{position:relative;touch-action:pan-y;cursor:ew-resize;padding:2% 0 3%}
+.kamm__svg{display:block;width:100%;height:auto;overflow:visible}
+.kamm__ghost{fill:var(--kamm-ghost,rgba(30,25,21,.06))}
+.kamm__strands path,.kamm__fly path{fill:none;stroke:var(--tone);stroke-width:2.5;stroke-linecap:round;transition:stroke .6s}
+.kamm__fly path{stroke-width:1.6}
+.kamm.is-combed .kamm__strands{animation:kamm-shine 1.1s cubic-bezier(.2,.8,.2,1)}
+@keyframes kamm-shine{40%{filter:brightness(1.35)}}
+.kamm__comb{--p:0;position:absolute;top:0;bottom:0;left:calc(var(--p) * 100%);width:44px;margin-left:-22px;border:0;background:transparent;padding:0;cursor:grab;touch-action:none;color:var(--kamm-fg,#1E1915)}
+.kamm__comb svg{position:absolute;left:50%;top:50%;width:34px;height:auto;transform:translate(-50%,-50%);fill:currentColor;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+.kamm.is-drag .kamm__comb{cursor:grabbing}
+.kamm__comb:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:6px}
+.kamm__ui{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:clamp(10px,2vw,24px)}
+.kamm__tones{display:flex;gap:8px;flex-wrap:wrap}
+.kamm__tones button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border-radius:999px;border:1px solid rgba(30,25,21,.22);background:transparent;color:inherit;font:inherit;font-size:15px;cursor:pointer}
+.kamm__tones button::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.kamm__tones button[aria-checked="true"]{border-color:currentColor}
+.kamm__hint{margin:0;font-size:17px;opacity:.85}
+.kamm__again{min-height:44px;padding:0 4px;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.kamm__ui .btn{margin-left:auto}
+@media (max-width:700px){.kamm__ui .btn{margin-left:0;width:100%;justify-content:center}.kamm__comb svg{width:26px}}
+@media (prefers-reduced-motion:reduce){.kamm.is-combed .kamm__strands{animation:none}}

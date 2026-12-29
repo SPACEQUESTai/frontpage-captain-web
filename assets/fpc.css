@@ -142,3 +142,4 @@ html[dir="rtl"] .prose,html[dir="rtl"] .legal{text-align:right}
   .reveal,.js .reveal{opacity:1;transform:none}
 }
 .ck.gold{background:rgba(255,200,97,.16);color:var(--gold)}
+@media(max-width:480px){.band .prose h2{font-size:clamp(1.25rem,6.45vw,1.8rem);overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto}}

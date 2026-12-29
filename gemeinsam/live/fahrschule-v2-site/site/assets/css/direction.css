@@ -1,0 +1,11 @@
+
+@media(min-width:1000px){html:not(.stage-static) #route .chapter[data-side]{width:min(465px,38vw)!important;left:var(--pad)!important;right:auto!important;transform:none!important}}
+
+/* Landscape stage */
+@media (orientation:landscape) and (max-height:500px) and (min-width:560px){
+html:not(.stage-static) #route .chapter[data-side]{inset:auto auto 6svh max(18px,var(--safe-l))!important;width:min(41vw,370px)!important;transform:none!important;padding:16px 18px;border-left-width:6px;max-height:calc(100svh - var(--nav-h) - 38px);overflow:auto}
+#route .chapter .chapter__h{margin-block:6px;font-size:26px}
+#route .chapter p:not(.chapter__no){font-size:16px;line-height:1.32}
+#route .chapter .btn{min-height:44px;margin-top:8px;padding:8px 12px}
+#route .stage__gl{inset:8% 0 auto;height:92%}
+}

@@ -1,0 +1,15 @@
+/* Nachtschicht 13.12. – Feinschliff Scrolllänge & Ablauf */
+.stage{height:460vh}
+@media (max-width:560px){
+  /* Shop: zwei Spalten statt zehn Karten untereinander (vorher ~6 Bildschirme) */
+  .prods{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .prod__body{padding:12px 12px 12px;gap:4px}
+  .prod__buy{flex-wrap:wrap;gap:8px}
+  .prod__acts{width:100%;justify-content:space-between}
+  .prod__test{padding:0 12px}
+}
+@media (max-width:560px){.prod__badge{top:auto;bottom:10px;left:10px}}
+@media (max-width:560px){.prod__add{flex:0 0 44px;min-width:44px}.prod__test{flex:0 1 auto;min-height:44px}}
+@media (max-width:359px){.prods{grid-template-columns:minmax(0,1fr)}}
+/* Regel: Termin-CTA im ersten Handy-Bildschirm – Hero-Foto am Handy etwas flacher */
+@media (max-width:560px) and (orientation:portrait){.hero__media{height:clamp(220px,31svh,290px)!important;min-height:0!important}}

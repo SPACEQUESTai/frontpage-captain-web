@@ -1,0 +1,17 @@
+:where(main,footer) :is(p,li,blockquote,figcaption){text-wrap:pretty} :is(a,button,input,summary,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:3px}.hero__title{hyphens:auto;overflow-wrap:anywhere} @media(max-width:420px){.hero__title{text-wrap:balance}}
+
+/* v7 | kita-v2-site */
+html.rm .nav.is-scrolled {background:#f4efe4}
+html.rm.on-dark .nav.is-scrolled {background:#1e3b33}
+@media (prefers-reduced-motion:no-preference) {
+ #tag .stage__rail[role=group] i {transform:none;transition:background .3s ease, box-shadow .32s ease}
+ #tag .stage__rail[role=group] i.is-on {background:#ed9f58;box-shadow:0 0 0 2px #fff8df,0 0 0 4px #214736d6}
+ #tag .stage__rail[role=group] button {pointer-events:auto;position:absolute;top:-12px;left:50%;width:clamp(26px,9vw,54px);height:54px;transform:translateX(-50%);border:none;cursor:pointer;background:transparent;padding:0;touch-action:manipulation;border-radius:6px}
+ #tag .stage__rail[role=group] button:focus-visible {outline:3px solid #fcf4cd;outline-offset:-1px;box-shadow:0 0 0 4px #214736}
+ #tag .stage__rail[role=group] i:is(.is-on,:focus-within,:hover) u {opacity:1;background:#1f463a;color:#fff4d8}
+ @media(min-width:761px){#tag .stage__rail[role=group] i u {opacity:.94}}
+ @media(max-width:760px){#tag .stage__rail[role=group] button {top:-17px;height:44px}}
+ #tag .stage__gl {transition:opacity .34s cubic-bezier(.36,.1,.2,1)}
+ .has-3d #tag .stage__poster {transition:opacity .54s ease-in-out .1s}
+}
+/* end v7 | kita-v2-site */

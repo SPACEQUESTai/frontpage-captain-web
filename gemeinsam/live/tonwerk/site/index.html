@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e5ded2">
+<title>Tonwerk — Modell Sieben · Lautsprecher aus Leipzig</title>
+<meta name="description" content="Im Leipziger Tonwerk entsteht die Sieben, ein Zweiwege-Monitor mit Papiermembran und Seidenkalotte. Drei Stücke anhören und ein Paar zusammenstellen.">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/studio.css">
+<link rel="stylesheet" href="assets/scope.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="mark" viewBox="0 0 42 39"><path d="M2 19.5h38M4 13h34M4 26h34M8 6.5h26M8 32.5h26" stroke-width="4.3" stroke-linecap="round"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="loupe" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M7 10h6M10 7v6M15 15l6 6"/></symbol>
+ <symbol id="rotate" viewBox="0 0 24 24"><path d="M5 8a9 6 0 1 1-2 5m-1-5 5-1-1 5"/></symbol>
+</svg>
+<a class="skip" href="#modell">Zum Modell</a>
+<div id="set" aria-hidden="true">
+ <div id="fallback"></div><canvas id="studio"></canvas>
+ <div class="vignette"></div>
+</div>
+<header id="mast">
+ <a href="#modell" class="brand" aria-label="Tonwerk, Startseite"><svg><use href="#mark"/></svg>tonwerk</a>
+ <nav aria-label="Hauptnavigation">
+   <a href="#aufbau">Aufbau</a>
+   <a href="#hoeren">Hörraum</a>
+   <a href="#holz">Oberflächen</a>
+   <a href="#daten">Maße</a><a href="#rille">Vinyl</a>
+ </nav>
+ <div class="actions">
+   <button class="playing" hidden aria-label="Hörprobe pausieren"><i></i><i></i><i></i><i></i></button>
+   <button class="reserve" data-visit>Hörtermin <svg><use href="#arrow"/></svg></button>
+   <button id="menuOpen" aria-label="Menü öffnen" aria-haspopup="dialog"><span></span><span></span></button>
+ </div>
+</header>
+<main>
+ <section class="shot hero" id="modell" data-shot="0" data-name="Modell Sieben">
+  <div class="frame"><div class="copy">
+   <div class="hero-title"><p class="label"><i></i>Lautsprecherbau · Leipzig</p>
+   <h1>Modell <em>Sieben<span>.</span></em></h1></div>
+   <div class="hero-end">
+    <p class="intro">Ein kompakter Zweiwege-Monitor. In Leipzig von Hand gebaut und paarweise abgestimmt.</p>
+    <a class="listen" href="#hoeren"><span><svg><use href="#play"/></svg></span>Hörprobe</a>
+   </div>
+  </div>
+  <a class="scroll" href="#aufbau"><svg><use href="#arrow"/></svg>Entdecken</a>
+  <span class="origin">TW — 07&nbsp; / &nbsp;STEREO</span>
+  </div>
+ </section>
+ <section class="shot right" id="aufbau" data-shot="1" data-name="Die Kalotte">
+  <div class="frame"><div class="copy">
+   <p class="label index">01 &nbsp; / &nbsp; Hochton</p>
+   <h2>Ein Hauch<br> von <em>Seide.</em></h2>
+   <p>Der erste Atemzug vor der Stimme. Das leise Streichen einer Bürste über das Becken. Für diese feinen Geräusche sitzt eine Seidenkalotte in einer Schallführung aus gedrehtem Aluminium.</p>
+   <p class="measure"><strong>25</strong> mm &nbsp; · &nbsp; Kalotte</p>
+  </div></div>
+ </section>
+ <section class="shot right" id="membran" data-shot="2" data-name="Die Membran">
+  <div class="frame"><div class="copy">
+   <p class="label index">02 &nbsp; / &nbsp; Tiefmittelton</p>
+   <h2>Die Faser<br> im <em>Bass.</em></h2>
+   <p>Die Rillen laufen bis an den Rand des Papierkonus. Sie versteifen die leichte Membran, während der elastische Außenring ihr Platz zum Schwingen lässt.</p>
+   <p class="measure"><strong>165</strong> mm &nbsp; · &nbsp; Chassis</p>
+  </div></div>
+ </section>
+ <section class="shot room" id="hoeren" data-shot="3" data-name="Hörraum">
+  <div class="frame"><div class="copy">
+   <p class="label"><i></i>Im Hörraum</p>
+   <h2>Einmal <em>auflegen.</em></h2>
+   <div class="player">
+    <ol class="tracks" aria-label="Stück auswählen">
+     <li><button data-track="0" aria-pressed="true"><span>01</span>Frühlicht</button></li>
+     <li><button data-track="1" aria-pressed="false"><span>02</span>Umlauf</button></li>
+     <li><button data-track="2" aria-pressed="false"><span>03</span>Linien</button></li>
+    </ol>
+    <p id="instrument">E-Piano, Bass und leises Schlagzeug</p>
+    <div class="desk">
+     <button id="playBtn" aria-label="Frühlicht abspielen"><svg><use href="#play"/></svg></button>
+     <div class="meter">
+      <div class="seek"><canvas id="wave" aria-hidden="true"></canvas><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Abspielposition"></div>
+      <div class="timing"><span id="current">0:00</span><span id="duration">0:25</span></div>
+     </div>
+    </div>
+    <p class="small" id="notice" role="status">Die Stücke laufen über dein Gerät. Wie die Sieben klingt, hörst du bei uns im Studio.</p>
+    <audio preload="metadata" playsinline id="audio" src="assets/first-light.mp3"></audio>
+   </div>
+  </div></div>
+ </section>
+ <section class="shot finish" id="holz" data-shot="4" data-name="Oberflächen">
+  <div class="frame">
+   <div class="copy">
+    <p class="label index">03 &nbsp; / &nbsp; Werkbank</p>
+    <h2>Finde<br> dein <em>Holz.</em></h2>
+    <p>Aus zwei aufeinanderfolgenden Blättern Furnier entsteht ein Paar. Die Maserung wandert von der linken Box zur rechten.</p>
+    <div class="woods" role="group" aria-label="Furnier auswählen">
+     <button data-wood="0" aria-pressed="true"><span class="grain walnut"></span>Nussbaum</button>
+     <button data-wood="1" aria-pressed="false"><span class="grain ash"></span>Esche</button>
+     <button data-wood="2" aria-pressed="false"><span class="grain ebony"></span>Mooreiche</button>
+    </div>
+    <div class="detailLink">
+     <p class="price"><strong id="cost">3.480 €</strong> pro Paar</p>
+     <button data-photo="wood" aria-haspopup="dialog"><img src="assets/wood.jpg" alt="" width="90" height="48" decoding="async" fetchpriority="low">Holzlupe<svg><use href="#loupe"/></svg></button>
+    </div>
+   </div>
+   <div class="angle">
+    <button id="flip"><svg><use href="#rotate"/></svg><span>Rückseite</span></button>
+    <input id="rotation" type="range" min="-180" max="180" value="-35" aria-label="Lautsprecher drehen">
+   </div>
+  </div>
+ </section>
+ <section class="shot data right" id="daten" data-shot="5" data-name="Maße">
+  <div class="frame"><div class="copy">
+    <p class="label index">04 &nbsp; / &nbsp; Aufstellung</p>
+    <h2>Ein Platz<br> für <em>zwei.</em></h2>
+    <dl><div><dt>Höhe × Breite × Tiefe</dt><dd>33 × 20 × 19 cm</dd></div><div><dt>Gewicht je Box</dt><dd>6,8 kg</dd></div>
+    <div><dt>Prinzip</dt><dd>Passiv · Bassreflex</dd></div>
+    <div><dt>Nennimpedanz</dt><dd>8 Ω</dd></div></dl>
+    <button class="inline" id="planner">Stereodreieck planen<svg><use href="#arrow"/></svg></button>
+  </div></div>
+ </section>
+ <section class="shot vinyl" id="rille" data-shot="6" data-name="Vinyl">
+  <div class="frame"><div class="copy">
+   <p class="label index">05 &nbsp; / &nbsp; Die Platte</p>
+   <h2>Eine Seite<br> für <em>dich.</em></h2>
+   <p>Wir haben drei Stücke für die Sieben eingespielt. Lege eines auf und folge der Nadel von der ersten bis zur letzten Rille.</p>
+   <div class="selector"><button class="deck-play"></button><button class="deck-next" aria-label="Nächstes Stück">Weiter <svg><use href="#arrow"/></svg></button></div>
+  </div></div>
+ </section>
+ <section class="shot vinyl right" id="abtaster" data-shot="7" data-name="Nadel">
+  <div class="frame"><div class="copy">
+   <p class="label index">06 &nbsp; / &nbsp; Der Abtaster</p>
+   <h2>Der erste<br> <em>Kontakt.</em></h2>
+   <p>Die Spitze sitzt am Ende eines winzigen Hebels. Wandert sie ein Stück nach innen, schwenkt der ganze Arm um sein Lager.</p>
+   <div class="detailLink">
+    <button class="deck-play"></button>
+    <button data-photo="needle" aria-haspopup="dialog"><img src="assets/needle.jpg" alt="" width="76" height="48" decoding="async" fetchpriority="low">Nadellupe<svg><use href="#loupe"/></svg></button>
+   </div>
+   <label for="cue">Position im Stück <output id="clock"></output></label>
+   <input id="cue" type="range" min="0" max="1000" value="0">
+  </div></div>
+ </section>
+ <section class="shot vinyl lounge" id="regie" data-shot="8" data-name="Plattenregal">
+  <div class="frame"><div class="copy">
+   <p class="label index">07 &nbsp; / &nbsp; Die Abhöre</p>
+   <h2>Zurück<br> in den <em>Raum.</em></h2>
+   <p>Die Boxen stehen auf eigenen Füßen. Die Platte hat ihren Platz dazwischen. Die Zeiger am Verstärker folgen dem Bass der Aufnahme.</p>
+   <div class="selector"><button class="deck-play"></button><button class="deck-next" aria-label="Nächstes Stück">Weiter <svg><use href="#arrow"/></svg></button></div>
+   <div class="tour" role="group" aria-label="Kameraposition im Studio">
+    <button aria-pressed="true" data-look="0">Raum</button>
+    <button aria-pressed="false" data-look="1">Verstärker</button>
+    <button aria-pressed="false" data-look="2">Pegel</button>
+    <button aria-pressed="false" data-look="3">Regal</button>
+   </div>
+  </div></div>
+ </section>
+ <section class="shot finale" id="besuch" data-shot="9" data-name="Studiobesuch">
+  <div class="frame"><div class="copy">
+   <p class="label"><i></i>Leipzig · Plagwitz</p>
+   <h2>Bring deine<br> <em>Platten mit.</em></h2>
+   <p>Samstags nehmen wir uns eine Stunde für dich und deine Lieblingsmusik. Im Hörraum wartet die Sieben auf dem Ständer neben dem Flügel.</p>
+   <button data-visit class="visit">Hörtermin planen <svg><use href="#arrow"/></svg></button>
+  </div></div>
+ </section>
+</main>
+<footer id="ende">
+ <div class="foothead">
+  <div><span class="label">Tonwerk Lautsprecherbau</span><p>Werkhof am Kanal 7<br> 04229 Leipzig</p></div>
+  <div><span class="label">Offene Werkstatt</span><p>Do &amp; Fr &nbsp; 14–18 Uhr<br> Sa &nbsp; nach Vereinbarung</p></div>
+  <a href="#modell" class="top">Nach oben <svg><use href="#arrow"/></svg></a>
+ </div>
+ <div class="word" aria-hidden="true"><svg><use href="#mark"/></svg>tonwerk</div>
+ <div class="footbase"><span>CaptainForge · KI-gestaltete Demo</span><button id="legal">Impressum &amp; Datenschutz</button></div>
+</footer>
+<dialog id="glass" aria-labelledby="glassName">
+ <div class="glassHead"><h2 id="glassName"></h2><button class="dismiss" aria-label="Lupe schließen"><svg><use href="#close"/></svg></button></div>
+ <div id="object" tabindex="0" role="group" aria-label="Ausschnitt per Ziehen oder Pfeiltasten bewegen"><img alt="" src="assets/wood.jpg" data-lens="wood" hidden draggable="false" fetchpriority="low"><img alt="" src="assets/needle.jpg" data-lens="needle" hidden draggable="false" fetchpriority="low"></div>
+ <div class="glassBar">
+  <p id="credit"></p>
+  <div><label for="magnify">Lupe</label><input id="magnify" type="range" min="100" max="350" value="145" step="5"><output for="magnify" id="factor"></output></div>
+ </div>
+</dialog>
+<dialog id="menu" aria-label="Navigation">
+ <button class="dismiss" aria-label="Menü schließen"><svg><use href="#close"/></svg></button>
+ <nav>
+  <a href="#modell">Modell Sieben</a><a href="#aufbau">Aufbau</a><a href="#hoeren">Hörraum</a><a href="#holz">Oberflächen</a><a href="#daten">Maße</a><a href="#rille">Vinyl</a><a href="#besuch">Studiobesuch</a>
+ </nav>
+</dialog>
+<dialog id="booking" aria-labelledby="bookH">
+ <button class="dismiss" aria-label="Schließen"><svg><use href="#close"/></svg></button>
+ <p class="label">Tonwerk · Hörraum</p><h2 id="bookH">Dein <em>Samstag.</em></h2>
+ <form id="visitForm">
+  <p>Wähle eine Stunde im Leipziger Studio. Bring gern deine eigene Musik mit.</p>
+  <div id="selection" class="selection"></div>
+  <label for="date">Samstag</label><select id="date" name="date"></select>
+  <fieldset><legend>Beginn</legend><div class="slots">
+   <label><input type="radio" name="slot" value="10:00" checked><span>10:00</span></label>
+   <label><input type="radio" name="slot" value="12:00"><span>12:00</span></label>
+   <label><input type="radio" name="slot" value="15:00"><span>15:00</span></label>
+  </div></fieldset>
+  <button class="visit">Termin ansehen <svg><use href="#arrow"/></svg></button>
+  <p class="small">Messe-Demo · Es wird keine Buchung übermittelt.</p>
+ </form>
+ <div id="receipt" hidden>
+   <p class="selection" id="appointment" role="status"></p><p>Diese Vorschau ist unverbindlich. Es wurde kein Termin reserviert.</p>
+   <button class="inline" id="change">Uhrzeit oder Datum ändern <svg><use href="#arrow"/></svg></button>
+ </div>
+</dialog>
+<dialog id="triangle" aria-labelledby="planH">
+ <button class="dismiss" aria-label="Schließen"><svg><use href="#close"/></svg></button>
+ <p class="label">Aufstellung · Draufsicht</p><h2 id="planH">Dein <em>Hörplatz.</em></h2>
+ <svg id="map" viewBox="0 0 360 190" role="img" aria-label="Dreieck aus zwei Lautsprechern und einem Hörplatz">
+  <path d="M180 14v160" stroke-dasharray="3 4" opacity=".3"/>
+  <g id="drawing"><path id="tri"/><g id="l"><rect x="-14" y="-10" width="28" height="20"/><path d="M-14 8h28"/></g><g id="r"><rect x="-14" y="-10" width="28" height="20"/><path d="M-14 8h28"/></g></g><circle cx="180" cy="170" r="10" fill="currentColor"/>
+ </svg>
+ <label for="spread">Abstand der Boxen <output id="space"></output></label>
+ <input id="spread" type="range" min="100" max="350" value="200" step="5">
+ <p>Starte mittig, etwa <strong id="distance"></strong> vor der Verbindungslinie der Boxen. Dann bilden dein Hörplatz und die beiden Boxen ein gleichseitiges Dreieck.</p>
+ <button class="visit" data-visit>Im Studio ausprobieren <svg><use href="#arrow"/></svg></button>
+</dialog>
+<dialog id="imprint" aria-labelledby="imprintH">
+ <button class="dismiss" aria-label="Schließen"><svg><use href="#close"/></svg></button>
+ <p class="label">CaptainForge · Messe-Demo</p><h2 id="imprintH">Hinweise</h2>
+ <p>Tonwerk, das Modell Sieben und alle Adressen, Preise und Termine sind frei erfunden. Diese KI-gestaltete Demonstration bietet keine Waren oder Leistungen zum Kauf an.</p>
+ <p>Die Auswahl im Hörraum und der Terminplaner funktionieren lokal. Es werden keine Formulardaten verschickt. Beim Neuladen beginnt die Vorschau von vorn.</p>
+ <p class="small">Makrofotos von @halacious (Holz) und @esver (Nadel) auf Unsplash.</p>
+ <p class="small">Grafik mit Three.js · Schriften von Instrument, Colophon und IBM unter der SIL Open Font License.</p>
+</dialog>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

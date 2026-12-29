@@ -1,0 +1,30 @@
+/* Premium-Pass 13.12. – STILLWASSER */
+@media (max-width:640px){
+  .stage{height:430vh}
+  /* Gastgeber: Theresa und Maximilian nebeneinander wie am Empfang, das Paarbild als breites Panorama */
+  .hosts{grid-template-columns:1fr 1fr!important;gap:26px 14px!important;margin-top:44px!important}
+  .host__img{margin-bottom:.9rem}
+  .host blockquote{font-size:1.06rem;line-height:1.3;margin-bottom:.7rem}
+  .host h3{font-size:1.3rem}
+  .host p{font-size:15px}
+  .host--pair{grid-column:1/-1}
+  .host--pair .host__img{aspect-ratio:16/9;flex:none}
+  /* Team als Dienstplan: kleines rundes Porträt, Name, Rolle, Satz */
+  .staff__grid{gap:22px!important}
+  .staff__card{display:grid;grid-template-columns:76px minmax(0,1fr);column-gap:16px;align-items:start;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,.12)}
+  .staff__card figure{grid-row:1/4;aspect-ratio:1/1;border-radius:50%;margin:0}
+  .staff__card h3{font-size:1.35rem}
+  .staff__role{margin-bottom:.4rem}
+  /* Stimmen als Postkarten: Bild quer */
+  .voice:nth-child(2){margin-top:0!important}
+  .voice__img{aspect-ratio:16/9}
+  .voice blockquote{padding:18px 18px 20px}
+  .voices__grid{gap:16px!important}
+  /* Badehaus-Karten quer */
+  .spa__card,.spa__card--tall{aspect-ratio:16/10!important}
+}
+
+/* premium-2: keine Glas-Karten mehr – Kapiteltexte stehen auf allen Breiten frei im Abendlicht (nur ein weicher Schatten-Hof), Kennzahlen als feine Linien-Notiz, Anfrage-Formular deckend */
+#stage .chapter{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;box-shadow:none!important;background:radial-gradient(ellipse at 50% 55%,rgba(6,8,10,.62),rgba(6,8,10,0) 72%)!important}
+#stage .spec li{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:none!important;border:0!important;border-top:1px solid rgba(237,232,223,.4)!important;border-radius:0!important;box-shadow:none!important}
+.form{background:#10161a!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}

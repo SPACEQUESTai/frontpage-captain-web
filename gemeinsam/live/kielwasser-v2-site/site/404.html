@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seite nicht gefunden (404) · KIELWASSER Ruderclub Heidelberg 1879 e. V.</title><meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/css/fonts.css"><link rel="stylesheet" href="assets/css/legal.css">
+<link rel="stylesheet" href="assets/css/v2.css"><style>
+.k404{max-width:1100px;margin:0 auto;padding:clamp(36px,6vw,80px) clamp(20px,5vw,56px) 64px}
+.k404__h{font-family:var(--f-d);font-weight:800;font-size:clamp(40px,6.4vw,84px);line-height:.98;letter-spacing:-.02em;margin:12px 0 16px;color:var(--ink)}
+.k404__h span{color:var(--blade)}
+.k404__p{font-size:18px;line-height:1.6;max-width:44ch;color:var(--muted)}
+.k404__river{position:relative;width:100%;margin-top:28px;border-radius:18px;overflow:hidden;aspect-ratio:16/9;min-height:300px;background:#2F5D80}
+.k404__river canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.k404__hud{position:absolute;left:16px;top:14px;font:600 15px/1.2 var(--f-m);color:#F4F8FB;background:rgba(20,34,46,.45);padding:8px 12px;border-radius:8px}
+.k404__stroke{position:absolute;right:16px;bottom:52px;min-width:120px;min-height:52px;padding:0 22px;border-radius:999px;border:1.5px solid #F4F8FB;background:rgba(20,34,46,.5);color:#F4F8FB;font:700 17px/1 var(--f-s);cursor:pointer;touch-action:manipulation}
+.k404__stroke:focus-visible{outline:2px solid #F4F8FB;outline-offset:3px}
+.k404__out{position:absolute;left:16px;right:150px;bottom:14px;font-size:15px;line-height:1.35;color:#F4F8FB;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+@media (max-width:520px){.k404__out{right:16px;bottom:12px}.k404__stroke{bottom:76px}.k404__river{aspect-ratio:3/4}}
+.k404__ctas{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:26px}
+.k404__ln{display:inline-flex;align-items:center;min-height:48px;font-size:17px;color:var(--ink);text-underline-offset:5px}
+</style>
+<script src="assets/js/exhibition.js"></script><style id="type-fit">@media(max-width:480px){body .lnav{padding-inline:14px;gap:7px}.lnav .brand svg{width:24px}.lnav .brand b{font-size:15px}.lnav .btn{font-size:12px;padding-inline:12px;min-width:0}}</style></head>
+<body data-curtain-in>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<div id="curtain" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0 L100 0 L100 100 L0 100 Z"/></svg></div>
+<div class="cursor" aria-hidden="true"><span class="cursor__ring"></span><span class="cursor__label"></span></div>
+<header class="lnav"><a class="brand" href="index.html" data-transition aria-label="Zur Startseite"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M21.6 6.5h4.8v8.6c4.1 1.3 6.3 4.6 6.3 9.6 0 4.3-2.1 7.2-4.4 8.4h-8.6c-2.3-1.2-4.4-4.1-4.4-8.4 0-5 2.2-8.3 6.3-9.6z" fill="var(--blade)"/><path d="M15.7 25.5h16.6" stroke="var(--cream)" stroke-width="2.2"/><path d="M9 37.5c2.5 0 2.5-1.8 5-1.8s2.5 1.8 5 1.8 2.5-1.8 5-1.8 2.5 1.8 5 1.8 2.5-1.8 5-1.8 2.5 1.8 5 1.8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><b>KIELWASSER</b><small>Ruderclub Heidelberg<br>gegr. 1879</small></a><a class="btn" href="index.html#termin" data-transition>Termin vereinbaren</a></header>
+<main id="main" class="k404">
+  <p class="kick">Fehler 404 · Neckar</p>
+  <h1 class="k404__h">Hier ist kein Wasser <span>unterm Kiel.</span></h1>
+  <p class="k404__p">Diese Seite gibt es nicht. Zurück kommen Sie wie im Achter: im Takt. Tippen Sie, wenn der Ring ganz offen ist, und rudern Sie die 404 Meter bis zum Steg.</p>
+  <div class="k404__river">
+    <canvas id="river" aria-hidden="true"></canvas>
+    <div class="k404__hud" aria-hidden="true"><span id="kwM">0</span> von 404 m</div>
+    <button class="k404__stroke" id="stroke" type="button" aria-describedby="kwOut">Schlag</button>
+    <p class="k404__out" id="kwOut" aria-live="polite">Ruder hoch. Auf den ersten Schlag warten.</p>
+  </div>
+  <div class="k404__ctas"><a class="btn" href="index.html" data-transition>Zurück zum Bootshaus</a><a class="k404__ln" href="index.html#termin" data-transition>Termin vereinbaren</a></div>
+</main>
+<footer><span>© 2026 Ruderclub Kielwasser Heidelberg 1879 e. V.</span> <span>Fiktiver Verein</span><span><a href="impressum.html" data-transition>Impressum</a> · <a href="datenschutz.html" data-transition>Datenschutz</a> · <a href="agb.html" data-transition>AGB &amp; Beitragsordnung</a> · <a href="index.html" data-transition>Startseite</a></span></footer>
+<script src="assets/js/legal.js"></script><script>
+(() => {
+  const cv = document.getElementById('river'), btn = document.getElementById('stroke'), out = document.getElementById('kwOut'), mEl = document.getElementById('kwM'); if (!cv) return;
+  const ctx = cv.getContext('2d'), rm = matchMedia('(prefers-reduced-motion: reduce)').matches, P = 1800;
+  let W = 0, H = 0, m = 0, v = 0, wake = [], start = performance.now(), done = false, last = 0;
+  const size = () => { const d = Math.min(2, devicePixelRatio || 1), r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
+  const phase = t => ((t - start) % P) / P; const open = t => .5 - .5 * Math.cos(phase(t) * Math.PI * 2);
+  function boatXY() { const portrait = H > W; const p = Math.min(1, m / 404); return portrait ? { x: W * .5, y: H * (.84 - .6 * p), a: -Math.PI / 2 } : { x: W * (.1 + .74 * p), y: H * .58, a: 0 }; }
+  function draw(t) {
+    ctx.fillStyle = '#2F5D80'; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(244,248,251,.10)'; ctx.lineWidth = 1; for (let i = 0; i < 14; i++) { const y = (i / 14) * H + ((t / 90) % (H / 14)); ctx.beginPath(); ctx.moveTo(0, y); ctx.bezierCurveTo(W * .3, y - 6, W * .6, y + 6, W, y); ctx.stroke(); }
+    const portrait = H > W; ctx.fillStyle = '#7a9a6a'; if (portrait) { ctx.fillRect(0, 0, W * .08, H); ctx.fillRect(W * .92, 0, W * .08, H); } else { ctx.fillRect(0, 0, W, H * .12); ctx.fillRect(0, H * .9, W, H * .1); }
+    ctx.fillStyle = '#F4F8FB'; if (portrait) ctx.fillRect(W * .3, H * .17, W * .4, 6); else ctx.fillRect(W * .9, H * .16, 6, H * .44);
+    wake.forEach(w => { ctx.strokeStyle = 'rgba(244,248,251,' + (w.a * .7).toFixed(3) + ')'; ctx.lineWidth = 1.5; ctx.beginPath(); const s = w.s; if (portrait) { ctx.moveTo(w.x - s, w.y + s * 1.6); ctx.lineTo(w.x, w.y); ctx.lineTo(w.x + s, w.y + s * 1.6); } else { ctx.moveTo(w.x - s * 1.6, w.y - s); ctx.lineTo(w.x, w.y); ctx.lineTo(w.x - s * 1.6, w.y + s); } ctx.stroke(); });
+    const b = boatXY(); ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.a); ctx.fillStyle = '#14222E'; ctx.beginPath(); ctx.ellipse(0, 0, 46, 5, 0, 0, Math.PI * 2); ctx.fill();
+    const o = done ? .5 : open(t), sweep = (o - .5) * 1.1; ctx.strokeStyle = '#EAF1F6'; ctx.lineWidth = 2; for (let i = -3; i <= 4; i++) { const x = i * 10 - 5, side = i % 2 ? 1 : -1; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + Math.sin(sweep) * 16, side * 24); ctx.stroke(); } ctx.restore();
+    if (!done) { const r = 20 + o * 14; ctx.strokeStyle = o > .82 ? '#F4F8FB' : 'rgba(244,248,251,.45)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(W - 76, H - 178, r, 0, Math.PI * 2); ctx.stroke(); }
+  }
+  function loop(t) {
+    m = Math.min(404, m + v); v *= .985; mEl.textContent = Math.round(m);
+    const b = boatXY(); if (v > .3 && t - last > 140) { wake.push({ x: b.x, y: b.y, s: 6, a: 1 }); last = t; }
+    wake.forEach(w => { w.s += .35; w.a -= .01; }); wake = wake.filter(w => w.a > 0);
+    if (m >= 404 && !done) { done = true; out.textContent = 'Am Steg. Willkommen zurück im Bootshaus.'; btn.textContent = 'Nochmal'; const a = document.querySelector('.k404__ctas .btn'); a && a.focus({ preventScroll: true }); }
+    draw(t); if (!rm || v > .05) requestAnimationFrame(loop); else rmIdle = true;
+  }
+  let rmIdle = false;
+  btn.addEventListener('click', () => {
+    const t = performance.now();
+    if (done) { done = false; m = 0; v = 0; wake = []; btn.textContent = 'Schlag'; out.textContent = 'Ruder hoch. Auf den ersten Schlag warten.'; if (rmIdle) { rmIdle = false; requestAnimationFrame(loop); } return; }
+    const o = rm ? 1 : open(t);
+    if (o > .82) { v += rm ? 0 : 3.4; if (rm) m = Math.min(404, m + 68); out.textContent = 'Sauber im Takt. Weiter so.'; }
+    else if (o > .55) { v += 1.6; out.textContent = 'Etwas früh. Warten, bis der Ring ganz offen ist.'; }
+    else { v += .4; out.textContent = 'Zu früh, das Boot schaukelt. Ruhig bleiben.'; }
+    if (rmIdle) { rmIdle = false; requestAnimationFrame(loop); }
+  });
+  addEventListener('resize', size); size(); requestAnimationFrame(loop);
+})();
+</script>
+</body></html>

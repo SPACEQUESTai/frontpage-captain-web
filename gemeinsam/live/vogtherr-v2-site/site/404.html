@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seite nicht gefunden – Pianofortemanufaktur VOGTHERR (fiktiv)</title>
+<meta name="description" content="Diese Seite gibt es nicht. Ein kleines Stimm-Spiel zurück zur Startseite.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#15171c">
+<meta property="og:title" content="VOGTHERR – Pianofortemanufaktur in Regensburg seit 1879">
+<meta property="og:image" content="assets/img/og.webp">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/modules/btn-arrow.css">
+<link rel="stylesheet" href="assets/css/modules/motion-toggle.css">
+<link rel="stylesheet" href="assets/css/modules/page-404-stimmgeraet.css">
+<link rel="stylesheet" href="assets/css/vg.css">
+<script>document.documentElement.classList.add('js');if(/[?&]motion=reduced/.test(location.search))document.documentElement.classList.add('rm');</script>
+<script src="assets/js/exhibition.js"></script></head>
+<body class="p404">
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="nav" data-nav>
+  <a href="index.html#top" class="nav__logo" aria-label="VOGTHERR – Startseite"><span class="nav__mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 5 V20 Q13 29 24 29 Q35 29 35 20 V5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path d="M24 29 V43" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path d="M5 9 q2 3 0 6 M43 9 q-2 3 0 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="nav__word">VOGTHERR</span><span class="nav__sub">Pianoforte<br>Regensburg</span></a>
+  <nav class="nav__links" aria-label="Hauptnavigation"><a href="index.html#brief">Brief</a><a href="index.html#klang">Anschlagen</a><a href="index.html#werkstatt">Werkstatt</a><a href="index.html#instrumente">Instrumente</a><a href="index.html#chronik">Seit 1879</a><a href="index.html#menschen">Menschen</a><a href="index.html#besuch">Besuch</a></nav>
+  <div class="nav__actions">
+    <a href="index.html#termin" class="btn btn--cta nav__cta">Termin vereinbaren</a>
+    <button class="nav__burger" type="button" data-burger aria-expanded="false" aria-controls="menu"><span></span><span></span><span class="sr">Menü</span></button>
+  </div>
+</header>
+<div class="menu" id="menu" aria-hidden="true">
+  <nav aria-label="Mobiles Menü">
+    <a href="index.html#termin" class="menu__cta">Termin vereinbaren<small>Probespiel im Spielsaal, ein Kaffee, kein Kaufzwang</small></a>
+    <a href="index.html#brief"><i>II</i>Brief der Inhaberin</a><a href="index.html#klang"><i>III</i>Selbst anschlagen</a><a href="index.html#werkstatt"><i>IV</i>Vom Holz zum Klang</a><a href="index.html#instrumente"><i>V</i>Drei Größen</a><a href="index.html#chronik"><i>VI</i>Seit 1879</a><a href="index.html#menschen"><i>VII</i>Besetzung</a><a href="index.html#besuch"><i>VIII</i>Besuch & Fragen</a>
+  </nav>
+  <div class="menu__foot"><p>Spielsaal Di–Sa 10–18 Uhr, Do bis 20 Uhr · <a href="#" data-demo>0941 000 000</a><br>Am Wiedfang 9, Regensburg</p><button class="menu__close" type="button" data-menu-close>Schließen</button></div>
+</div>
+<main id="main" class="e404">
+  <div class="e404__in kp sg" data-sg>
+    <div class="e404__txt">
+      <p class="e404__code" aria-hidden="true">404</p>
+      <h1 class="e404__h">Diese Seite ist verstimmt.</h1>
+      <p class="e404__lead">Jeder Ton im Diskant hat drei Saiten. Klingen sie nicht genau gleich, schwebt der Ton – man hört ein Wabern. Drehen Sie am Stimmwirbel, bis die Schwebung verschwindet. Zwei Saiten, dann finden wir Ihre Seite wieder.</p>
+    </div>
+    <div class="sg__board kp__board" data-sg-board tabindex="0" role="img" aria-label="Drei Saiten eines Chors. Die mittlere und die rechte sind verstimmt; die Wellen zeigen die Schwebung. Mit dem Stimmwirbel oder den Pfeiltasten wird die gewählte Saite höher oder tiefer gestimmt."><canvas aria-hidden="true"></canvas></div>
+    <div class="sg__side kp__side">
+      <div class="sg__hud" aria-hidden="true"><span>Saite <b data-sg-str>2 von 3</b></span><span>Abweichung <b data-sg-cent>+0 Cent</b></span></div>
+      <label class="sg__pin"><span>Stimmwirbel drehen</span><input type="range" min="-60" max="60" step="0.5" value="0" data-sg-range aria-describedby="sg-hint"></label>
+      <p class="sg__hint" id="sg-hint">Ziehen, oder Pfeiltasten: links tiefer, rechts höher.</p>
+      <p class="sg__status" data-sg-status aria-live="polite"></p>
+      <div class="sg__more"><button type="button" class="btn btn--line" data-sg-listen aria-pressed="false">Anhören</button><button type="button" class="btn btn--line" data-sg-help>Jonas stimmt</button><button type="button" class="btn btn--line" data-sg-reset>Von vorn</button></div>
+      <div class="sg__end" data-sg-win hidden><p class="sg__wt">„a′ = 443. Jetzt klingt’s.“ – J. B.</p><p class="e404__lead">Der Chor ist rein. Und Ihre Seite finden wir jetzt auch.</p><div class="sg__links"><a class="btn btn--cta" href="index.html#termin">Termin vereinbaren</a><a class="btn btn--line" href="index.html">Zur Startseite</a></div></div>
+      <p class="e404__alt">Lieber direkt? <a href="index.html">Startseite</a> · <a href="index.html#instrumente">Die Instrumente</a> · <a href="index.html#termin">Termin</a></p>
+    </div>
+  </div>
+</main>
+<footer class="foot404"><p>Pianofortemanufaktur VOGTHERR (fiktiv) · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="agb.html">AGB</a></p></footer>
+<script src="assets/js/page-404-stimmgeraet.js"></script>
+<script src="assets/js/legal.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+/* salzgang-v2 | opening */
+#heroWm{color:#fff2dc;text-shadow:0 1px 9px #0b1124,0 0 32px #d391484d}
+#hero .hero__tag{color:#fff7e8;text-shadow:0 2px 5px #0c162b}
+#hero .hero__row{background:linear-gradient(180deg,transparent,#0813266e)}
+#hero .hero__cta{position:relative;z-index:2}
+@media(max-width:680px){#hero svg.opening-ink{width:82%;left:9%;bottom:30%;opacity:.24}}
+
+svg.opening-ink{position:absolute;pointer-events:none;display:block;aspect-ratio:3;max-width:100%;height:auto;overflow:visible;color:#ffdb95;left:23%;bottom:22%;width:54%;opacity:.35}
+@media (prefers-reduced-motion:no-preference) {
+ .opening-live .opening-ink path {stroke-dasharray:1;animation:ink-on 1.7s cubic-bezier(.27,.53,.2,1) var(--ink-delay) backwards}
+ @keyframes ink-on {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+}
+@supports (animation-timeline: scroll(root block)) {
+ @media (prefers-reduced-motion:no-preference) {
+  @keyframes opening-0 { from{translate:0 0}to{translate:0 -1.6svh} }
+  .opening-live #heroWm {animation:opening-0 auto linear both;animation-timeline:scroll(root block);animation-range:0px 54svh}
+  @keyframes opening-1 { to{opacity:0;scale:1.26 .42;translate:0 2svh} }
+  .opening-live #hero svg.opening-ink {animation:opening-1 auto linear both;animation-timeline:scroll(root block);animation-range:0px 62svh}
+ }
+}

@@ -1,0 +1,6 @@
+/* footer-stretch-letters v1 — Variablen: --sl-fg (Buchstaben), --sl-hl (Farbe beim Ziehen) */
+.sl{position:relative;display:grid;justify-items:center;gap:14px;padding:clamp(30px,6vh,70px) 0 clamp(16px,3vh,30px);overflow:hidden}
+.sl__word{display:flex;justify-content:center;margin:0;line-height:.9;white-space:nowrap;color:var(--sl-fg,currentColor);user-select:none;-webkit-user-select:none}
+.sl__l{display:inline-block;cursor:grab;touch-action:pan-y;will-change:transform;transition:color .3s}
+.sl__l:active{cursor:grabbing;color:var(--sl-hl,currentColor)}
+.sl.is-pulling .sl__l{transition:none}

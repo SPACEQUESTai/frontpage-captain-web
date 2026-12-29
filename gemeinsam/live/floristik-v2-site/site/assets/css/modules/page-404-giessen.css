@@ -1,0 +1,27 @@
+/* page-404-giessen (v1) — Variablen: --g-ink (Topf/Kanne/Linien), --g-paper, --g-bloom, --g-wilt, --g-heart, --g-leaf, --g-leaf-wilt, --g-font */
+.giessen{--g-ink:#1b1220;--g-paper:#f4efe6;--g-bloom:#ea9cb2;--g-wilt:#9c8b7a;--g-heart:#f6d48a;--g-leaf:#5d7a3a;--g-leaf-wilt:#8a8250;--g-font:system-ui,sans-serif;--bloom:0;position:relative;display:grid;gap:10px;justify-items:center}
+.giessen__art{position:relative;width:100%;-webkit-user-select:none;user-select:none}
+.giessen__svg{display:block;width:100%;height:auto;overflow:visible;touch-action:none}
+.giessen__stem{fill:none;stroke-width:5;stroke-linecap:round}
+.giessen__pot{fill:var(--g-ink)}
+.giessen__rim{fill:var(--g-ink);opacity:.86}
+.giessen__soil{fill:#3a2b22}
+.giessen__sign rect{fill:var(--g-paper);stroke:var(--g-ink);stroke-width:2}
+.giessen__sign text{font:800 24px/1 var(--g-font);fill:var(--g-ink);letter-spacing:.02em}
+.giessen__can{cursor:grab;color:var(--g-ink);fill:var(--g-ink)}
+.giessen.is-drag .giessen__can{cursor:grabbing}
+.giessen__handle{fill:none;stroke:var(--g-ink);stroke-width:7;stroke-linecap:round}
+.giessen__band{fill:var(--g-paper);opacity:.22}
+.giessen__rose{fill:var(--g-ink)}
+.giessen__drops circle{fill:#7fb6d9}
+.giessen.is-done .giessen__head{animation:giessen-pop .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes giessen-pop{40%{filter:brightness(1.12)}}
+.giessen__meter{margin-top:6px;width:min(320px,80%);height:4px;border-radius:2px;background:rgba(27,18,32,.14);overflow:hidden}
+.giessen__meter i{display:block;height:100%;width:calc(var(--bloom) * 100%);background:var(--g-ink)}
+.giessen__btn{min-height:52px;padding:0 24px;border-radius:999px;border:1.5px solid var(--g-ink);background:transparent;color:var(--g-ink);font:inherit;font-size:17px;font-weight:500;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none}
+.giessen.is-pouring .giessen__btn{background:var(--g-ink);color:var(--g-paper)}
+.giessen.is-done .giessen__btn{opacity:.4;pointer-events:none}
+.giessen__status{min-height:1.6em;margin:0;text-align:center;color:var(--g-ink)}
+.giessen__again{min-height:44px;padding:0 4px;border:0;background:none;font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer;color:inherit}
+.giessen__again[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.giessen.is-done .giessen__head{animation:none}}

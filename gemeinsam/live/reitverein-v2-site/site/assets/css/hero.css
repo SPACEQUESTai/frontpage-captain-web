@@ -1,0 +1,16 @@
+#top.hero {background:linear-gradient(100deg,#eee4cd,#fbf5e7 36%,#f1e7d4)!important}
+#top .hero__brand{background:linear-gradient(158deg,#b08443,#f5dea3 28%,#dfb975 54%,#f3d9a1 79%,#b99051);box-shadow:0 4px 0 #866635,0 8px 14px #4f321836}
+#top .hero__media{box-shadow:0 0 0 5px #fcfaf4,0 0 0 6px #98866475,0 20px 34px -19px #3a261ab3}
+#top .hero__title{color:#293928!important;letter-spacing:-.02em}
+#top .hero__facts{color:#3f352b;font-weight:520}
+#top .hero__ctas .btn--cta{color:#fffdf1;background-color:#893922}
+#top .hero__ctas .btn--cta:hover{background-color:#5a2314}
+#top .hero__frame img{filter:saturate(1.07) contrast(1.065)}
+@media(min-width:950px) and (min-height:690px){
+ #top .hero__brand{width:min(525px,38vw);margin-bottom:-24px!important}
+ #top .hero__lead{line-height:1.46}
+}
+@media(max-width:640px){
+ #top .hero__tag{letter-spacing:.078em!important}
+ #top .bahn i{font-size:13px}
+}

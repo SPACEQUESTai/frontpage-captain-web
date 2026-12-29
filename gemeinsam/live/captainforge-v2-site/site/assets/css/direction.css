@@ -1,0 +1,63 @@
+
+@media(max-width:440px){.world .world__name,.world .world__domain{overflow-wrap:anywhere;letter-spacing:-.02em}}
+
+/* Landscape stage */
+@media (orientation:landscape) and (max-height:500px) and (min-width:560px){
+#top.hero--cine .hero__cta>*{opacity:1!important;transform:none!important}
+#top.hero--cine .hero__title{opacity:1!important;transform:none!important}
+#top.hero--cine .cine__wm .ch{filter:none!important;opacity:1!important}
+}
+
+/* The native canvas extends through every chapter on the hub. The content
+   is the only scroll surface and the navigation already marks the chapter. */
+body.hub .rail { display:none }
+body.hub .gl-wrap { overflow:hidden }
+body.hub .gl-fallback {
+  background:radial-gradient(ellipse at 87% 45%, #63371c, #191516 24%, #0b0c0f 60%);
+}
+body.hub .gl-vignette {
+  background:radial-gradient(ellipse 75% 109% at 70% 48%, transparent 28%,rgba(4,5,7,.35) 100%);
+}
+body.hub main [data-cam]:not(#top) .sec__head::before { content:none }
+body.hub main .sec {
+  background:transparent;
+  padding-block:clamp(94px,10.5vw,150px);
+}
+body.hub main .sec :is(h2,.lead) {
+  hyphens:manual;
+  -webkit-hyphens:manual;
+}
+body.hub .sec :is(.promises li,.person,.pillar,.model,.org__node,.log) {
+  background:linear-gradient(145deg,rgba(26,28,34,.91),rgba(12,13,17,.94));
+}
+body.hub .sec :is(.world,.sol,.pf) { background-color:#101116 }
+body.hub .world:is(:focus-visible,:hover) { border-color:var(--wc) }
+@media (min-width:780px) and (max-width:1260px) {
+  body.hub .sec .sec__head { max-width:min(71%,820px) }
+}
+@media(max-width:900px){
+  body.hub .sec .sec__head h2 { font-size:clamp(25px,7.3vw,48px) }
+  body.hub .sec :is(.mission__text,.captain__text,.labs__text,.termin__text) h2 { font-size:clamp(25px,7.55vw,49px) }
+  body.hub .gl-vignette { background:linear-gradient(90deg,rgba(11,12,15,.9),rgba(11,12,15,.46) 62%,transparent 93%) }
+}
+@media(max-width:620px){
+  body.hub main .sec { padding-block:clamp(112px,33vw,148px) 68px }
+  body.hub .world__dom { font:500 13px/1.26 var(--sans); letter-spacing:-.006em; text-wrap:balance }
+  body.hub .world:not([data-portal]) .world__dom { font-size:clamp(12px,3.2vw,13px); letter-spacing:-.025em }
+  body.hub .world__name { hyphens:manual; -webkit-hyphens:manual }
+  body.hub .world .world__body { padding-inline:12px }
+  body.hub .world__tags .chip { font-size:12px }
+}
+@media (max-width:374px){
+  body.hub .worlds__grid { grid-template-columns:1fr }
+  body.hub .world .world__body { padding-inline:16px }
+  body.hub .world__name { font-size:21px }
+  body.hub .world { min-height:225px }
+}
+body.hub .person__ph--monogram {
+  background:radial-gradient(ellipse at 42% 25%, #2f2721, #171718 68%);
+}
+body.hub .person__ph--monogram svg {
+  width:clamp(124px,54%,200px);
+  filter:drop-shadow(0 1px 0 #090a0d) drop-shadow(0 5px 8px #100f10);
+}

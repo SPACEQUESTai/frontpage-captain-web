@@ -1,0 +1,18 @@
+/* A cool satin detail sheet and a warmer harbor reflection. */
+#top.hero .hero__media img{filter:saturate(1.07) contrast(1.04) brightness(1.074)}
+#top.hero .hero__title{font-weight:550;letter-spacing:-.047em}
+#top.hero .hero__spec dd{letter-spacing:-.038em}
+#top.hero .hero__spec dt{letter-spacing:.13em}
+#top.hero .btn--cta{box-shadow:inset 0 1px #ffafa977,inset 0 -2px #60000042}
+@media(min-height:501px) and (orientation:landscape){
+ #top.hero::before{background:linear-gradient(115deg,#c7cfd3 0%,#eef1f0 34%,#f7f6f2 51%,#e0e5e6 87%);box-shadow:inset 1px 0 #ffffffd1,-23px 0 55px -23px #060e18}
+ #top .hero__spec div{border-top:2px solid #14283b}
+ #top .hero__spec div:first-child{border-top-color:#bd2d21}
+ #top .hero__spec dt{color:#414c58}
+ #top .next img{border-radius:0 0 50%;filter:grayscale(.52)}
+}
+@media (orientation:portrait){
+ #top .hero__brand{background:linear-gradient(128deg,#edf0f3,#fff 47%,#bdc9cd);box-shadow:0 12px 39px -18px #050814b3}
+ #top .hero__body{border-left:3px solid #cd392f}
+ #top .hero__tag{color:#273340}
+}

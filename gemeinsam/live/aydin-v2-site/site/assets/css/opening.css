@@ -1,0 +1,20 @@
+/* aydin-v2 | opening */
+#top .hero__media{border-radius:clamp(22px,6vw,82px) 7px clamp(22px,6vw,82px) 7px}
+#top .hero__media img{filter:contrast(1.055) saturate(.9)}
+#top .hero__wordmark{color:#102f30;text-shadow:1px 2px #f7eee1,2px 3px #db744e}
+#top .opening-ink{max-width:65%}
+@media(max-width:900px),(max-height:740px){#top svg.opening-ink{display:none}}
+
+svg.opening-ink{position:absolute;pointer-events:none;display:block;aspect-ratio:3;max-width:100%;height:auto;overflow:visible;color:#a64729;left:0;bottom:-6.6vw;width:21vw}
+@media (prefers-reduced-motion:no-preference) {
+ .opening-live .opening-ink path {stroke-dasharray:1;animation:ink-on 1.7s cubic-bezier(.27,.53,.2,1) var(--ink-delay) backwards}
+ @keyframes ink-on {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+}
+@supports (animation-timeline: scroll(root block)) {
+ @media (prefers-reduced-motion:no-preference) {
+  @keyframes opening-0 { from{scale:1;translate:0 0}to{scale:1.14;translate:-2% -4%} }
+  .opening-live #top .hero__frame img {animation:opening-0 auto linear both;animation-timeline:scroll(root block);animation-range:0px 90svh}
+  @keyframes opening-1 { from{translate:0 0}to{translate:-2.8vw 0} }
+  .opening-live #top .hero__wordmark {animation:opening-1 auto linear both;animation-timeline:scroll(root block);animation-range:0px 85svh}
+ }
+}

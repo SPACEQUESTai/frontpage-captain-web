@@ -1,0 +1,54 @@
+/* 404 „Plasma halten“ – SONNWERK. Nur diese Seite lädt diese Datei; die Startseite bleibt unverändert. */
+.p404{margin:0;background:#05060b;color:#eef0f7;font-family:var(--f-b,'Geist',system-ui,sans-serif);font-size:18px;line-height:1.6;min-height:100vh;display:flex;flex-direction:column;overflow-x:clip}
+.p404 *{box-sizing:border-box}
+.p404 a{color:inherit}
+.skip{position:absolute;left:12px;top:-80px;z-index:50;background:#eef0f7;color:#05060b;padding:10px 16px}
+.skip:focus{top:12px}
+.n404{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px clamp(16px,4vw,56px);border-bottom:1px solid rgba(255,255,255,.13);background:rgba(5,6,11,.82)}
+.n404__brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;min-height:44px;font-family:var(--f-d,'Anybody',sans-serif);font-weight:700;font-size:22px;letter-spacing:.04em}
+.n404__brand svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:3}
+.n404__r{display:flex;align-items:center;gap:10px}
+.n404__back{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;font-size:16px;text-decoration:none;opacity:.85}
+.b404{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px/1 var(--f-b,'Geist',sans-serif);text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap}
+.p404 a.b404--cta,.p404 button.b404--cta{background:#ff5c7a;color:#16060b}
+.b404--line{background:transparent;color:#eef0f7;border-color:rgba(255,255,255,.3)}
+.e404{flex:1;padding:clamp(24px,5vw,64px) clamp(16px,4vw,56px) 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:32px;max-width:1180px;width:100%;margin:0 auto}
+@media (min-width:960px){.e404{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:64px}}
+.e404__code{margin:0 0 8px;font:500 13px/1 var(--f-m,monospace);letter-spacing:.2em;color:#8d93a8}
+.e404 h1{margin:0 0 16px;font-family:var(--f-d,'Anybody',sans-serif);font-weight:700;font-size:clamp(2.1rem,5.4vw,3.8rem);line-height:1.02;letter-spacing:-.02em}
+.e404 h1 em{font-family:var(--f-s,cursive);font-weight:400;font-style:normal;font-size:1.15em}
+.e404__lead{margin:0;font-size:18px;max-width:34rem;color:#b9bed0}
+.ph{min-width:0}
+.ph__vessel{position:relative;width:100%;aspect-ratio:1/1;max-width:460px;margin:0 auto;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:radial-gradient(circle at 50% 50%,rgba(159,220,255,.07),rgba(5,6,11,0) 62%);touch-action:none;outline-offset:4px}
+.ph__coil{position:absolute;inset:9%;border-radius:50%;border:1px dashed rgba(255,255,255,.14);pointer-events:none}
+.ph__target{position:absolute;left:50%;top:50%;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1.5px solid rgba(159,220,255,.55);box-shadow:0 0 30px rgba(159,220,255,.12) inset;pointer-events:none;transition:border-color .6s}
+.ph.is-in .ph__target{border-color:rgba(159,220,255,.95)}
+.ph__plasma{position:absolute;left:50%;top:50%;width:13%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 40% 38%,#fff,#ffd6e0 30%,#ff8aa0 60%,rgba(255,92,122,.1) 100%);box-shadow:0 0 34px rgba(255,138,160,.75);pointer-events:none;will-change:left,top}
+.ph__meter{display:flex;align-items:center;gap:12px;margin:16px auto 0;max-width:460px}
+.ph__track{flex:1;height:8px;border-radius:8px;background:rgba(255,255,255,.1);overflow:hidden}
+.ph__fill{display:block;height:100%;width:0;border-radius:8px;background:#9fdcff;transition:width .2s linear}
+.ph__time{font:500 14px/1 var(--f-m,monospace);letter-spacing:.06em;color:#b9bed0;min-width:7.5em;text-align:right}
+.ph__pad{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(2,52px);gap:8px;justify-content:center;margin-top:14px}
+.ph__pad button{border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.04);color:#eef0f7;font-size:20px;cursor:pointer;touch-action:none}
+.ph__pad .u{grid-column:2;grid-row:1}.ph__pad .l{grid-column:1;grid-row:2}.ph__pad .d{grid-column:2;grid-row:2}.ph__pad .r{grid-column:3;grid-row:2}
+.ph__status{margin:12px auto 0;max-width:460px;font-size:17px;min-height:1.6em;text-align:center;color:#b9bed0}
+.ph__end{margin:16px auto 0;max-width:460px;padding:18px 20px;border:1px solid rgba(255,255,255,.22);border-radius:18px;animation:phIn 1.2s cubic-bezier(.2,.7,.2,1) both}
+.ph__end[hidden]{display:none}
+.ph__wt{margin:0 0 12px;font-size:20px}
+.ph__links{display:flex;flex-wrap:wrap;gap:10px}
+@keyframes phIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.e404__alt{margin:22px 0 0;font-size:17px;color:#b9bed0}
+.e404__alt a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+.f404{padding:18px clamp(16px,4vw,56px);border-top:1px solid rgba(255,255,255,.13);font-size:15px;color:#8d93a8}
+.f404 a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+@media (max-width:520px){.n404__back{display:none}}
+@media (max-width:360px){.n404__brand{font-size:19px}.b404{padding:0 14px;font-size:15px}}
+@media (prefers-reduced-motion:reduce){.ph__end{animation:none}.ph__fill{transition:none}}
+/* schmale Geräte: CTA bleibt im Bild; unter 340 px kurz „Termin“ (Accessible Name bleibt vollständig) */
+.n404__brand,.n404__r{min-width:0}
+.n404 .b404{flex:none}
+@media (max-width:420px){.n404{gap:8px;padding-left:14px;padding-right:14px}.n404 .b404{padding:0 14px;font-size:15px}}
+@media (max-width:339px){.n404{padding-left:10px;padding-right:10px}.n404 .b404--cta span{font-size:0;display:inline-flex;align-items:center}.n404 .b404--cta span::before{content:"Termin";font-size:15px;font-weight:600;line-height:1}}
+
+/* audit-b 12.12.: AGB-Link ≥44 px breit */
+.f404 a{min-width:44px;justify-content:center}

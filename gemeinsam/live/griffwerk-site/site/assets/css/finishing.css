@@ -1,0 +1,13 @@
+/* Studio · griffwerk-site */
+
+.footer .atelier-signature{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px clamp(8px,1.15vw,20px);align-items:center;width:fit-content;max-width:100%;padding-block:3px 14px;text-decoration:none;}
+.footer .atelier-signature b{font:900 clamp(34px,6vw,85px)/1 var(--fd);letter-spacing:-.04em}
+.footer .atelier-signature svg{width:clamp(30px,4.7vw,68px);height:auto;color:#d6fc43;transition:transform .35s ease}
+.footer .atelier-signature small{font-size:12px;line-height:1.42;letter-spacing:.11em;text-transform:uppercase;font-weight:600;opacity:.82}
+@media(max-width:760px){.footer .atelier-signature small{flex-basis:100%}}
+
+html:not(.menu-open,.on-light) .nav.is-scrolled{background:#12171bec}
+html.has-3d .route__poster{transition:opacity .32s ease-out}
+@media(min-height:580px){#route .move{padding-top:max(calc(var(--nav-h) + 32px),18svh)}}
+.kw .atelier-signature{color:#faf8ec}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.kw .atelier-signature:hover svg{transform:rotate(-22deg)}}

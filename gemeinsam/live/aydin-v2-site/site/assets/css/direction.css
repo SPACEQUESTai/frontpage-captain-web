@@ -1,0 +1,20 @@
+
+
+/* Landscape stage */
+@media (orientation:landscape) and (max-height:500px) and (min-width:560px){
+html:not(.stage-static) #schichten .chapter[data-side]{inset:calc(var(--nav-h) + 9px) max(14px,var(--safe-r)) auto auto!important;transform:none!important;rotate:0deg;max-height:calc(100svh - var(--nav-h) - 54px);width:min(37vw,370px);padding:24px 17px 14px;overflow:auto}
+#schichten .chapter::before{top:7px;width:9px;height:9px}
+#schichten .chapter__h{margin:5px 0;line-height:1.03;font-size:23px}
+#schichten .chapter p:not(.chapter__no){font-size:15px;line-height:1.32}
+#schichten .chapter .btn{min-height:42px;padding-block:7px;margin-top:8px}
+#schichten .swatches{gap:4px}
+#schichten .sw{min-width:40px;min-height:40px;padding:2px}
+#schichten .sw i{width:31px;height:31px}
+#schichten .stage__gl{inset:8% 0 auto;height:92%}
+#top.hero .hero__media{inset:calc(var(--nav-h) + 1px) 9px 10px 49%!important;height:auto!important}
+#top.hero .hero__tag{max-width:43vw;font-size:12px;line-height:1.14;letter-spacing:.04em}
+#top.hero .hero__ctas{gap:7px;margin-top:12px}
+#top.hero .hero__ctas .btn{padding-inline:13px;font-size:15px}
+#top.hero .hero__body{padding-bottom:8px}
+}
+@media(min-width:641px){.people .pp--big img{aspect-ratio:3/4;height:auto;align-self:stretch;object-fit:cover}}

@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>STILLWASSER — Seehotel &amp; Spa am Ahornsee · Oberbayern</title>
+<meta name="description" content="STILLWASSER Seehotel &amp; Spa am Ahornsee: 38 Zimmer und Suiten am Wasser, Badehaus mit Seebad und Stegsauna, Restaurant Saibling. Ein fiktives Luxushotel in Oberbayern.">
+<meta name="theme-color" content="#0B2B36">
+<meta property="og:title" content="STILLWASSER — Seehotel &amp; Spa am Ahornsee">
+<meta property="og:description" content="Wo der See den Tag leiser macht.">
+<meta property="og:image" content="assets/img/hero-exterior.webp">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="assets/img/hero-exterior.webp">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/ds.css">
+<link rel="stylesheet" href="assets/css/v2.css">
+<link rel="stylesheet" href="assets/css/indiv.css">
+<link rel="stylesheet" href="assets/css/premium.css">
+<script>document.documentElement.classList.add('js');</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Hotel","name":"STILLWASSER Seehotel & Spa (fiktiv)","address":{"@type":"PostalAddress","streetAddress":"Seeuferweg 1","postalCode":"83799","addressLocality":"Ahornsee","addressRegion":"Bayern","addressCountry":"DE"},"telephone":"+49 8000 000000","starRating":{"@type":"Rating","ratingValue":"5"},"url":"https://example.com"}</script>
+<link rel="stylesheet" href="assets/css/opening.css">
+
+<link rel="stylesheet" href="assets/css/touch.css">
+<link rel="stylesheet" href="assets/css/hero.css">
+
+<link rel="stylesheet" href="assets/css/typesetting.css">
+<script src="assets/js/exhibition.js"></script><link rel="stylesheet" href="assets/css/composition.css">
+<link rel="stylesheet" href="assets/css/direction.css">
+<link rel="stylesheet" href="film/motion.css"><script>if(new URLSearchParams(location.search).get("film")!=="live"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.setAttribute("data-cf-screen","")</script><style>html[data-cf-screen] :is(#webgl,.stage__fallback){opacity:0!important;visibility:hidden!important;transition:none!important;pointer-events:none!important}</style><link rel="preload" href="film/cover.jpg" as="image"></head>
+<body class="is-loading">
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader__inner">
+    <svg class="preloader__mark" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="1"/><path class="pl-wave" d="M10 37c6-4 11-4 16 0s11 4 16 0 9-4 12-1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path class="pl-roof" d="M19 29 32 16l13 13" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+    <div class="preloader__word"><span>STILLWASSER</span></div>
+    <div class="preloader__sub">Seehotel &amp; Spa · Ahornsee</div>
+    <div class="preloader__bar"><i></i></div>
+    <div class="preloader__count"><span id="loadCount">0</span>%</div>
+  </div>
+</div>
+
+<div class="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__ring"><span>Ansehen</span></div></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a href="index.html" class="nav__logo" aria-label="STILLWASSER Startseite">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 37c6-4 11-4 16 0s11 4 16 0 9-4 12-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M19 29 32 16l13 13" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+    <span class="nav__word">STILLWASSER<small>Seehotel &amp; Spa</small></span>
+  </a>
+  <nav class="nav__links" aria-label="Hauptnavigation">
+    <a href="#gastgeber" data-magnetic>Gastgeber</a>
+    <a href="#zimmer" data-magnetic>Zimmer &amp; Suiten</a>
+    <a href="#badehaus" data-magnetic>Badehaus</a>
+    <a href="#saibling" data-magnetic>Restaurant</a>
+    <a href="#stimmen" data-magnetic>Stimmen</a>
+    <a href="#anfrage" class="nav__cta" data-magnetic>Aufenthalt anfragen</a>
+  </nav>
+  <button class="nav__burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <nav aria-label="Mobile Navigation">
+    <a href="#anfrage" class="menu__cta">Aufenthalt anfragen</a><a href="#gastgeber">Gastgeber</a><a href="#zimmer">Zimmer &amp; Suiten</a><a href="#badehaus">Badehaus</a><a href="#saibling">Restaurant</a><a href="#team">Haus &amp; Team</a><a href="#stimmen">Stimmen</a>
+  </nav>
+  <p>Seeuferweg 1 · 83799 Ahornsee · Oberbayern</p>
+</div>
+
+<main id="main">
+
+<!-- ============ STAGE: WebGL-See mit Tag-Nacht-Zyklus ============ -->
+<section class="stage" id="stage" aria-label="Das Hotel am See in 3D, vom Morgen bis in die Nacht">
+  <div class="stage__sticky">
+    <canvas class="webgl" id="webgl" aria-hidden="true"></canvas>
+    <div class="stage__fallback" aria-hidden="true"><img src="assets/img/hero-exterior.webp" alt="" width="1280" height="720" fetchpriority="high"></div>
+    <div class="stage__scrim" aria-hidden="true"></div>
+
+    <div class="hero" id="hero">
+      <h1 class="hero__brand"><span class="sr-only">STILLWASSER Seehotel &amp; Spa — </span><span class="hero__word" aria-hidden="true">STILLWASSER</span></h1>
+      <p class="hero__claim">Wo der See den Tag <em>leiser</em> macht.</p>
+      <div class="hero__foot">
+        <p class="hero__lead">38 Zimmer und Suiten zwischen Bergwald und Wasser. Ein Badehaus am Steg, eine Küche aus dem See — und Nächte, in denen man die Sterne im Wasser zählt.</p>
+        <div class="hero__ctas">
+          <a href="#anfrage" class="btn btn--primary" data-magnetic data-topic="Termin"><span>Reise anfragen</span></a>
+          <a href="#anfrage" class="btn btn--ghost" data-magnetic data-topic="Aufenthalt"><span>Aufenthalt anfragen</span></a>
+          <button type="button" class="btn btn--glass xr-btn" data-xr hidden><span>Im VR-Headset ansehen</span></button>
+        </div>
+      <a class="hero__hosts" href="#gastgeber">
+        <span class="hero__faces" aria-hidden="true"><img src="assets/img/theresa.webp" alt=""><img src="assets/img/max.webp" alt=""></span>
+        <span><b>„Der See bestimmt das Tempo. Wir den Rest.“</b>Theresa &amp; Maximilian Auer · Gastgeber</span>
+      </a>
+      </div>
+      <div class="scrollhint" aria-hidden="true"><span>Vom Morgen in die Nacht</span><i></i></div>
+    </div>
+
+    <div class="chapters" aria-live="off">
+      <article class="chapter" data-side="left">
+        <p class="chapter__num">01 — Ankommen</p>
+        <h2>Das Tor schließt sich.<br><em>Der See öffnet sich.</em></h2>
+        <p>Ihr Wagen bleibt am Waldrand, unser Holzboot bringt Sie die letzten 400 Meter über das Wasser. Spätestens am Steg ist der Alltag zu weit weg, um noch zu stören.</p>
+        <ul class="spec"><li><b>75&nbsp;min</b>ab München</li><li><b>400&nbsp;m</b>Bootsweg zur Rezeption</li></ul>
+      </article>
+      <article class="chapter" data-side="left">
+        <p class="chapter__num">02 — Das Haus</p>
+        <h2>Vier Terrassen,<br><em>in den Hang gelegt.</em></h2>
+        <p>Kalkstein aus dem Tal, Lärche aus dem eigenen Wald. Jedes Zimmer liegt einen Schritt über dem nächsten — so blickt keiner auf das Dach des anderen, sondern alle auf das Wasser.</p>
+        <ul class="spec"><li><b>38</b>Zimmer &amp; Suiten</li><li><b>100&nbsp;%</b>mit Seeblick</li></ul>
+      </article>
+      <article class="chapter" data-side="left">
+        <p class="chapter__num">03 — Der Steg</p>
+        <h2>Die goldene Stunde<br><em>gehört der Sauna.</em></h2>
+        <p>Am Ende des Stegs steht unsere Seesauna. 90&nbsp;Grad, ein Fenster, ein Horizont — und danach fünf Stufen hinunter in den See, der im Sommer 22&nbsp;Grad warm wird.</p>
+        <ul class="spec"><li><b>90&nbsp;°C</b>Seesauna</li><li><b>22&nbsp;°C</b>See im August</li></ul>
+      </article>
+      <article class="chapter" data-side="left">
+        <p class="chapter__num">04 — Die Nacht</p>
+        <h2>Wenn das Haus leuchtet,<br><em>wird der See still.</em></h2>
+        <p>Kein Ort, keine Straße, kein Licht am anderen Ufer. Nur das beheizte Seebad, die Fenster der Kaminbar und ein Himmel, der hier noch dunkel genug für die Milchstraße ist.</p>
+        <ul class="spec"><li><b>32&nbsp;°C</b>Seebad, ganzjährig</li><li><b>21.4</b>mag/arcsec² Himmelsdunkel</li></ul>
+      </article>
+    </div>
+
+    <div class="clock" aria-hidden="true"><span class="clock__time" id="clockTime">05:48</span><span class="clock__label" id="clockLabel">Morgendämmerung</span></div>
+    <div class="stage__progress" aria-hidden="true"><i id="stageBar"></i></div>
+  </div>
+</section>
+
+<!-- ============ GASTGEBER ============ -->
+<section class="manifest" id="gastgeber">
+  <p class="manifest__text" data-scrub-words>Unser Urgroßvater hat hier 1911 Saiblinge geräuchert. Heute empfangen wir Gäste — aber das Wichtigste ist geblieben: Der See bestimmt das Tempo, und wir sorgen dafür, dass nichts lauter ist als er.</p>
+  <div class="hosts">
+    <article class="host">
+      <figure class="host__img" data-clip><img src="assets/img/theresa.webp" alt="Theresa Auer, Gastgeberin, in einem Leinenhemd vor dem Fenster zum See" loading="lazy" width="1135" height="1500" data-parallax="0.08"><span class="ki-tag">KI-Bild</span></figure>
+      <blockquote>„Wir haben keine Fernseher in den Zimmern. Es hat sich noch niemand beschwert.“</blockquote>
+      <h3>Theresa Auer</h3>
+      <p>Gastgeberin, in vierter Generation. Empfängt Sie am Steg, kennt jedes Zimmer und legt abends noch selbst die Decken auf die Liegen.</p>
+    </article>
+    <article class="host">
+      <figure class="host__img" data-clip><img src="assets/img/max.webp" alt="Maximilian Auer, Gastgeber, auf dem Steg vor dem Ahornsee" loading="lazy" width="1135" height="1500" data-parallax="0.08"><span class="ki-tag">KI-Bild</span></figure>
+      <blockquote>„Wenn der See still ist, reden wir auch leiser. Das Haus hat uns das beigebracht.“</blockquote>
+      <h3>Maximilian Auer</h3>
+      <p>Gastgeber. Fährt das Holzboot zur Ankunft, kennt jede Bucht — und sagt ehrlich, wenn das Wetter für eine Tour zu schlecht ist.</p>
+    </article>
+    <figure class="host host--pair">
+      <div class="host__img" data-clip><img src="assets/img/hosts.webp" alt="Theresa und Maximilian Auer lachen auf der Seeterrasse im Abendlicht" loading="lazy" width="1208" height="1500" data-parallax="0.08"><span class="ki-tag">KI-Bild</span></div>
+      <figcaption>Theresa &amp; Maximilian, auf der Terrasse. Seit 2012 führen sie das Haus gemeinsam.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ HAUSGESCHICHTE ============ -->
+<section class="story" id="haus">
+  <div class="story__grid">
+    <figure class="story__img" data-clip>
+      <img src="assets/img/archiv.webp" alt="Archivaufnahme von 1911: das hölzerne Bootshaus am Ahornsee, an dem Johann Auer Saiblinge räuchert" loading="lazy" width="2200" height="1665">
+      <figcaption>Das Bootshaus, 1911. Johann Auer räuchert den ersten Fang des Tages.</figcaption>
+    </figure>
+    <div class="story__text">
+      <h2 class="h2" data-split>Vier Generationen, <em>ein Ufer.</em></h2>
+      <ol class="story__steps">
+        <li><span>1911</span><p>Urgroßvater Johann Auer baut das Bootshaus und räuchert Saiblinge für die Almen ringsum. Gäste gibt es noch keine — nur Fischer und den See.</p></li>
+        <li><span>1948</span><p>Tochter Anna öffnet zwei Zimmer über der Räucherkammer. Der erste Gast bleibt zehn Tage und kommt jedes Jahr wieder, bis 1976.</p></li>
+        <li><span>1979</span><p>Theresas Eltern legen die erste Terrasse in den Hang und bauen das Bootshaus zum Haus. Der Name STILLWASSER steht ab da über der Tür.</p></li>
+        <li><span>2012</span><p>Theresa und Maximilian übernehmen. Sie bauen das Badehaus in den Fels, das Restaurant Saibling an den See — und lassen den Steg, wo möglich, wie er war.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ZIMMER & SUITEN (horizontal) ============ -->
+<section class="rooms" id="zimmer" aria-label="Zimmer und Suiten">
+  <div class="rooms__pin">
+    <div class="rooms__head">
+      <div>
+        <h2 class="h2" data-split>Fünf Arten,<br><em>am Wasser zu wohnen.</em></h2>
+      </div>
+      <div class="rooms__meta"><span class="rooms__count"><b id="roomNum">01</b> / 05</span><div class="rooms__bar"><i id="roomBar"></i></div></div>
+    </div>
+    <div class="rooms__track">
+      <article class="room">
+        <div class="room__img"><img src="assets/img/room-see.webp" alt="Seezimmer mit Leinenbett, Eichenboden und raumhohem Fenster zum türkisfarbenen See" loading="lazy" width="1152" height="864"></div>
+        <div class="room__body"><span class="room__no">I</span><h3>Seezimmer</h3><p>Raumhohe Verglasung, Balkon über dem Wasser und ein Lesesessel, der morgens in der Sonne steht.</p>
+          <dl><div><dt>Größe</dt><dd>32 m²</dd></div><div><dt>Blick</dt><dd>See &amp; Ahornspitze</dd></div><div><dt>ab</dt><dd>390 € / Nacht</dd></div></dl></div>
+      </article>
+      <article class="room">
+        <div class="room__img"><img src="assets/img/room-wald.webp" alt="Waldsuite mit dunkler Lärchenvertäfelung und freistehender Steinwanne vor dem Bergwald" loading="lazy" width="1152" height="864"></div>
+        <div class="room__body"><span class="room__no">II</span><h3>Waldsuite</h3><p>Geräucherte Lärche, eine Wanne aus einem Stück Granit und ein Fenster, hinter dem der Nebel durch die Fichten zieht.</p>
+          <dl><div><dt>Größe</dt><dd>48 m²</dd></div><div><dt>Blick</dt><dd>Bergwald &amp; See</dd></div><div><dt>ab</dt><dd>520 € / Nacht</dd></div></dl></div>
+      </article>
+      <article class="room">
+        <div class="room__img"><img src="assets/img/room-turm.webp" alt="Turmsuite mit Panorama-Eckfenster auf See und schneebedeckte Gipfel bei Sonnenuntergang" loading="lazy" width="1152" height="864"></div>
+        <div class="room__body"><span class="room__no">III</span><h3>Turmsuite</h3><p>Die Ecke des Hauses, rahmenlos verglast: 180 Grad Ahornsee, vom Sonnenaufgang bis zum letzten Licht auf den Gipfeln.</p>
+          <dl><div><dt>Größe</dt><dd>64 m²</dd></div><div><dt>Blick</dt><dd>180° Panorama</dd></div><div><dt>ab</dt><dd>690 € / Nacht</dd></div></dl></div>
+      </article>
+      <article class="room">
+        <div class="room__img"><img src="assets/img/room-bootshaus.webp" alt="Bootshaus-Loft mit offenem Dachstuhl und Glasgiebel direkt auf einen privaten Steg" loading="lazy" width="1152" height="864"></div>
+        <div class="room__body"><span class="room__no">IV</span><h3>Bootshaus-Loft</h3><p>Das alte Bootshaus von 1911, behutsam umgebaut. Der Glasgiebel öffnet sich auf den eigenen Steg — die Badeleiter führt direkt in den See.</p>
+          <dl><div><dt>Größe</dt><dd>58 m²</dd></div><div><dt>Extra</dt><dd>Privatsteg</dd></div><div><dt>ab</dt><dd>840 € / Nacht</dd></div></dl></div>
+      </article>
+      <article class="room">
+        <div class="room__img"><img src="assets/img/room-penthouse.webp" alt="Stillwasser-Suite mit hängendem Kamin, Wohnbereich und Dachterrasse über dem See zur blauen Stunde" loading="lazy" width="1152" height="864"></div>
+        <div class="room__body"><span class="room__no">V</span><h3>Stillwasser-Suite</h3><p>Das oberste Geschoss für sich: hängender Kamin, Weinwand, 70 m² Dachterrasse und ein Butler, der nur kommt, wenn Sie ihn rufen.</p>
+          <dl><div><dt>Größe</dt><dd>120 m²</dd></div><div><dt>Extra</dt><dd>Dachterrasse</dd></div><div><dt>ab</dt><dd>1.450 € / Nacht</dd></div></dl></div>
+      </article>
+      <div class="room room--end">
+        <p class="room__quote">„Wir haben keine Fernseher in den Zimmern. Es hat sich noch niemand beschwert.“</p>
+        <p class="room__note">Alle Preise pro Nacht für zwei Personen, inklusive Frühstück am See, Badehaus und Bootstransfer.</p>
+        <a href="#anfrage" class="link-arrow" data-magnetic>Verfügbarkeit anfragen <span>→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BADEHAUS (immersive expand) ============ -->
+
+<section class="spa" id="badehaus" aria-label="Das Badehaus">
+  <div class="spa__pin">
+    <div class="spa__frame"><img src="assets/img/spa-pool.webp" alt="Dampfendes Infinity-Seebad aus hellem Kalkstein, das in den nebligen Ahornsee übergeht" loading="lazy" width="2200" height="1228"></div>
+    <div class="spa__shade" aria-hidden="true"></div>
+    <div class="spa__intro">
+      <h2 class="h2 spa__title">1.800 m² Wärme.<br><em>Eine Wasserlinie.</em></h2>
+      <p class="spa__lead">Das Seebad liegt auf derselben Höhe wie der Ahornsee. Wer darin schwimmt, sieht keine Kante — nur Wasser, das irgendwo kühler wird.</p>
+    </div>
+  </div>
+  <div class="spa__grid">
+    <figure class="spa__card spa__card--tall" data-clip><img src="assets/img/spa-therme.webp" alt="Steinbad aus Quarzit mit Gewölbe und einem Lichtstrahl, der auf das Wasser fällt" loading="lazy" width="864" height="1152" data-parallax="0.12"><figcaption><span>Steinbad</span>36 °C · Quarzit aus dem Tal</figcaption></figure>
+    <div class="spa__text">
+      <h3 class="h3" data-split>Stein, Holz, <em>Wasser.</em><br>Mehr braucht es nicht.</h3>
+      <p class="reveal">Unser Badehaus ist in den Fels gebaut. Im Steinbad fällt Tageslicht durch einen einzigen Schlitz, in der Seesauna durch ein einziges Fenster. Anwendungen gibt es mit Heu, Arnika und Bergkiefer aus dem Ammergebirge.</p>
+      <dl class="stats">
+        <div><dt><span data-count="1800">0</span> m²</dt><dd>Badehaus</dd></div>
+        <div><dt><span data-count="4">0</span></dt><dd>Saunen</dd></div>
+        <div><dt><span data-count="32">0</span> °C</dt><dd>Seebad, ganzjährig</dd></div>
+      </dl>
+    </div>
+    <figure class="spa__card" data-clip><img src="assets/img/spa-sauna.webp" alt="Seesauna aus Holz am Ende des Stegs mit Fenster auf den See im Abendlicht" loading="lazy" width="1135" height="1500" data-parallax="0.12"><figcaption><span>Seesauna</span>90 °C · am Ende des Stegs</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ RESTAURANT ============ -->
+<section class="dine" id="saibling" aria-label="Restaurant Saibling">
+  <header class="section-head">
+    <h2 class="h2" data-split>Eine Küche,<br><em>die aus dem See kommt.</em></h2>
+  </header>
+  <figure class="dine__wide" data-clip><img src="assets/img/restaurant.webp" alt="Restaurant Saibling am Abend mit Eichentischen, Kerzenlicht und Blick auf den See zur blauen Stunde" loading="lazy" width="2200" height="1228" data-parallax="0.1"></figure>
+  <div class="dine__row">
+    <figure class="dine__dish" data-clip><img src="assets/img/dish.webp" alt="Confierter Saibling mit Beurre blanc, Fichtenöl und Wildkräutern auf dunklem Steinzeug" loading="lazy" width="864" height="1152" data-parallax="0.12"></figure>
+    <div class="dine__text">
+      <p class="lead reveal">Küchenchef Jonas Brenner kocht mit dem, was der Fischer morgens bringt und was im Umkreis von 30 Kilometern wächst. Sieben Gänge, ein Tisch am Fenster, kein Dresscode.</p>
+      <ol class="menu-list reveal">
+        <li><span>Saibling aus dem Ahornsee</span><small>Beurre blanc · Fichtenöl · Sauerklee</small></li>
+        <li><span>Reh vom Hausberg</span><small>Knollensellerie · Wacholder · Preiselbeere</small></li>
+        <li><span>Heu-Eis</span><small>Waldhonig · Bergkräuter · Buttermilch</small></li>
+      </ol>
+      <p class="dine__hours reveal">Mittwoch bis Sonntag ab 18.30 Uhr · 7 Gänge 168 € · Weinbegleitung 98 €</p>
+    </div>
+    <figure class="dine__lounge" data-clip><img src="assets/img/lounge.webp" alt="Kaminbar Glut mit offenem Feuer, Ledersesseln und Blick auf den nächtlichen See" loading="lazy" width="1152" height="864" data-parallax="0.1"><figcaption><span>Kaminbar Glut</span>Feuer, Whisky aus dem Werdenfelser Land, bis 1 Uhr</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ TEAM ============ -->
+<section class="staff" id="team" aria-label="Das Haus und das Team">
+  <header class="section-head">
+    <h2 class="h2" data-split>Gesichter, die Sie <em>wiedersehen werden.</em></h2>
+  </header>
+  <div class="staff__grid">
+    <article class="staff__card">
+      <figure data-clip><img src="assets/img/chef.webp" alt="Küchenchef Jonas Brenner mit einem Teller Saibling in der Hotelküche" loading="lazy" width="1135" height="1500" data-parallax="0.08"></figure>
+      <div>
+        <h3>Jonas Brenner</h3>
+        <p class="staff__role">Küchenchef · Restaurant Saibling</p>
+        <p>Kocht mit dem, was der Fischer morgens bringt und was im Umkreis von 30 Kilometern wächst. Sieben Gänge, ein Fenster, kein Dresscode.</p>
+      </div>
+    </article>
+    <article class="staff__card">
+      <figure data-clip><img src="assets/img/spa-lead.webp" alt="Elena Hartl, Leitung Badehaus, in einem leinenfarbenen Kittel" loading="lazy" width="1135" height="1500" data-parallax="0.08"></figure>
+      <div>
+        <h3>Elena Hartl</h3>
+        <p class="staff__role">Leitung Badehaus</p>
+        <p>Kennt jede Temperatur, jedes Heu-Bündel und den Moment, in dem jemand länger in der Sauna sitzen möchte, als gut ist.</p>
+      </div>
+    </article>
+    <article class="staff__card">
+      <figure data-clip><img src="assets/img/concierge.webp" alt="Anton Huber, Concierge und Bootsführer, am Holzboot auf dem Steg" loading="lazy" width="1135" height="1500" data-parallax="0.08"></figure>
+      <div>
+        <h3>Anton Huber</h3>
+        <p class="staff__role">Concierge &amp; Bootsführer</p>
+        <p>Holt Sie mit dem Holzboot ab. Kennt die Buchten, in denen man den ganzen Nachmittag niemanden trifft — und jede Wolkenwand, die darüber aufzieht.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ EIN TAG AM SEE (pinned crossfade) ============ -->
+<section class="day" id="tag" aria-label="Ein Tag am See">
+  <div class="day__pin">
+    <div class="day__slides">
+      <figure class="day__slide"><img src="assets/img/day-morgen.webp" alt="Frühstück auf der Holzterrasse über dem nebligen See bei Sonnenaufgang" loading="lazy" width="1280" height="720"></figure>
+      <figure class="day__slide"><img src="assets/img/day-mittag.webp" alt="Klassisches Holzboot auf dem türkisfarbenen Bergsee zur Mittagszeit" loading="lazy" width="1280" height="720"></figure>
+      <figure class="day__slide"><img src="assets/img/day-abend.webp" alt="Zwei Liegestühle mit Wolldecken und Wein am Ende des Stegs bei Sonnenuntergang" loading="lazy" width="1280" height="720"></figure>
+      <figure class="day__slide"><img src="assets/img/day-nacht.webp" alt="Beleuchtetes, dampfendes Seebad unter der Milchstraße" loading="lazy" width="1280" height="720"></figure>
+    </div>
+    <div class="day__shade" aria-hidden="true"></div>
+    <div class="day__head"><p class="eyebrow">Ein Tag am See</p></div>
+    <div class="day__texts">
+      <article class="day__text"><time>07:00</time><h3>Nebel über dem Wasser</h3><p>Frühstück auf der Terrasse: Sauerteig aus dem Holzofen, Butter von der Alm, Wabenhonig vom Hang hinter dem Haus.</p></article>
+      <article class="day__text"><time>12:30</time><h3>Mit dem Holzboot hinaus</h3><p>Unser Bootsführer kennt die Buchten, in denen man den ganzen Nachmittag niemanden trifft. Picknick inklusive.</p></article>
+      <article class="day__text"><time>19:45</time><h3>Am Ende des Stegs</h3><p>Ein Glas Silvaner, zwei Decken, die Sonne hinter der Ahornspitze. Das Abendessen kann warten.</p></article>
+      <article class="day__text"><time>23:00</time><h3>Unter Sternen baden</h3><p>Das Seebad bleibt bis Mitternacht beleuchtet. Über Ihnen: kein Flugzeug, keine Straße, nur die Milchstraße.</p></article>
+    </div>
+    <ol class="day__dots" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+  </div>
+</section>
+
+<!-- ============ STIMMEN ============ -->
+<section class="voices" id="stimmen" aria-label="Stimmen unserer Gäste">
+  <header class="section-head">
+    <h2 class="h2" data-split>Was Gäste uns <em>mit nach Hause nehmen.</em></h2>
+  </header>
+  <div class="voices__grid">
+    <figure class="voice">
+      <div class="voice__img" data-clip><img src="assets/img/guest-lake.webp" alt="Eine Frau im Leinenbademantel sitzt am Ende des Stegs über dem stillen Ahornsee" loading="lazy" width="1208" height="1500" data-parallax="0.08"></div>
+      <blockquote>
+        <p>„Ich bin drei Tage nicht vom Steg weggekommen. Nicht, weil es nichts zu tun gab — sondern weil nichts fehlte.“</p>
+        <footer>Clara, 54 · Gast seit 2019</footer>
+      </blockquote>
+    </figure>
+    <figure class="voice">
+      <div class="voice__img" data-clip><img src="assets/img/guest-dinner.webp" alt="Ein Gast am Abend am Fenstertisch im Restaurant Saibling" loading="lazy" width="1208" height="1500" data-parallax="0.08"></div>
+      <blockquote>
+        <p>„Sieben Gänge, und trotzdem hatte ich das Gefühl, jemand kocht nur für uns. Der Saibling schmeckte nach dem See vor dem Fenster.“</p>
+        <footer>Matthias, 51 · zum dritten Mal am See</footer>
+      </blockquote>
+    </figure>
+    <figure class="voice">
+      <div class="voice__img" data-clip><img src="assets/img/guest-sauna.webp" alt="Ein Gast im Leinentuch vor der Seesauna am Abend, der See im Hintergrund" loading="lazy" width="1208" height="1500" data-parallax="0.08"></div>
+      <blockquote>
+        <p>„Nach der Sauna fünf Stufen in den See. Danach lag ich auf der Bank und habe zum ersten Mal seit Monaten nichts geplant.“</p>
+        <footer>Jonas, 38 · erstes Mal in STILLWASSER</footer>
+      </blockquote>
+    </figure>
+  </div>
+  <p class="voices__note">Fiktive Stimmen und Gesichter für diese Demo-Website. Namen geändert. Gästestimmen geben persönliche Eindrücke wieder, kein Leistungsversprechen.</p>
+</section>
+
+<!-- ============ ANFRAGE ============ -->
+<section class="booking" id="anfrage">
+  <div class="booking__media"><img src="assets/img/hero-exterior.webp" alt="STILLWASSER Seehotel zur blauen Stunde, beleuchtete Terrassen spiegeln sich im See" loading="lazy" width="1280" height="720"></div>
+  <div class="booking__inner">
+    <div class="booking__intro">
+      <h2 class="h2" data-split>Wir halten<br><em>Ihnen einen Platz frei.</em></h2>
+      <p class="lead reveal">Schreiben Sie uns, wann Sie kommen möchten. Unsere Reservierung meldet sich innerhalb von 24 Stunden persönlich — mit Verfügbarkeit, Preis und einer Empfehlung für Ihr Zimmer.</p>
+      <div class="booking__info reveal">
+        <p><b>STILLWASSER Seehotel &amp; Spa</b><br>Seeuferweg 1<br>83799 Ahornsee · Oberbayern</p>
+        <p><a href="#" data-demo>+49 8000 000000</a><br><a href="#" data-demo>reservierung@stillwasser.example</a></p>
+        <p>Anreise ab 15 Uhr · Abreise bis 12 Uhr<br>Bahnhof-Shuttle &amp; Ladestationen kostenfrei</p>
+      </div>
+    </div>
+    <form class="form reveal" id="bookingForm" novalidate>
+      <fieldset class="form__topic"><legend>Ihr Anliegen</legend>
+        <label><input type="radio" name="anliegen" value="Aufenthalt" checked><span>Aufenthalt</span></label>
+        <label><input type="radio" name="anliegen" value="Termin"><span>Besichtigungstermin</span></label>
+        <label><input type="radio" name="anliegen" value="Tisch"><span>Tisch im Saibling</span></label>
+        <label><input type="radio" name="anliegen" value="Spa"><span>Badehaus-Tag</span></label>
+      </fieldset>
+      <div class="form__row">
+        <label><span class="lbl-a">Anreise</span><input type="date" name="anreise" required></label>
+        <label class="f-ab"><span>Abreise</span><input type="date" name="abreise" required></label>
+      </div>
+      <div class="form__row form__row--3">
+        <label><span>Erwachsene</span><select name="erwachsene"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+        <label><span>Kinder</span><select name="kinder"><option selected>0</option><option>1</option><option>2</option><option>3</option></select></label>
+        <label><span>Kategorie</span><select name="kategorie"><option>Seezimmer</option><option>Waldsuite</option><option>Turmsuite</option><option>Bootshaus-Loft</option><option>Stillwasser-Suite</option><option>Beratung gewünscht</option></select></label>
+      </div>
+      <div class="form__row">
+        <label><span>Name</span><input name="name" autocomplete="name" required></label>
+        <label><span>E-Mail</span><input name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <label><span>Wünsche</span><textarea name="msg" rows="3" placeholder="Anlass, Allergien, Ankunft mit dem Zug …"></textarea></label>
+      <label class="form__check"><input type="checkbox" name="dsgvo" required><span>Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden.</span></label>
+      <div class="form__foot">
+        <button class="btn" type="submit" data-magnetic><span>Unverbindlich anfragen</span></button>
+        <p class="form__nights" id="nights" aria-live="polite"></p>
+      </div>
+      <p class="form__note" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER-FINALE v2: „Background Reveal“ (Toms Video v16) – der dunkle Abend geht in den Sonnenaufgang am Steg über ============ -->
+<div class="sunfin" aria-hidden="true">
+  <img class="sunfin__img" src="assets/img/footer-sunrise.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
+  <canvas class="sunfin__water"></canvas>
+  <div class="sunfin__shade"></div>
+</div>
+
+<footer class="footer fin" data-ff-mode="iris">
+  <div class="fin__lead" data-ff-rise>
+    <p class="fin__claim">Der See ist morgen auch noch da.<br><span>Sie hoffentlich auch.</span></p>
+    <div class="fin__ctas">
+      <a href="#anfrage" class="btn btn--primary fin__cta" data-topic="Termin">Reise anfragen</a>
+      <a href="#" data-demo class="btn btn--glass">+49 8000 000000</a>
+    </div>
+    <p class="fin__hint"><span class="fin__drop" aria-hidden="true"></span><span class="fin__hint-t">Tippen Sie aufs Wasser</span><span class="fin__hint-d">Fahren Sie mit der Maus über den See</span></p>
+    <p class="fin__credit">Theresa &amp; Maximilian am Bootssteg, 6:12 Uhr · KI-Bild</p>
+  </div>
+  <p class="ff__word fin__word" data-ff-fit="0.97" aria-hidden="true"><span>STILLWASSER</span></p>
+  <div class="fin__card">
+    <div class="fin__brand">
+      <a href="index.html" class="fin__logo" aria-label="STILLWASSER Startseite"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 37c6-4 11-4 16 0s11 4 16 0 9-4 12-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>STILLWASSER<small>Seehotel &amp; Spa am Ahornsee</small></span></a>
+      <address>Seeuferweg 1 · 83799 Ahornsee · Oberbayern<br>Anreise ab 15 Uhr · Bahnhof-Shuttle kostenfrei</address>
+    </div>
+    <nav class="fin__nav" aria-label="Footer">
+      <div><h4>Hotel</h4><a href="#gastgeber">Gastgeber</a><a href="#zimmer">Zimmer &amp; Suiten</a><a href="#badehaus">Badehaus</a><a href="#saibling">Restaurant Saibling</a><a href="#stimmen">Stimmen</a></div>
+      <div><h4>Kontakt</h4><a href="#" data-demo>+49 8000 000000</a><a href="#" data-demo>reservierung@stillwasser.example</a><a href="#anfrage">Aufenthalt anfragen</a></div>
+    </nav>
+    <div class="fin__legal">
+      <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a></nav>
+      <span class="fin__small"><span>© <span data-year>2026</span> STILLWASSER Seehotel GmbH &amp; Co. KG</span><span>Fiktives Hotel · Demo-Website · Fotos KI-generiert</span><span>Ohne Cookies, ohne Tracking</span></span>
+    </div>
+  </div>
+</footer>
+
+<noscript><style>.preloader{display:none}.stage{height:auto}.stage__fallback{opacity:1}.chapters{position:static}</style></noscript>
+<script src="assets/js/footer-tex.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+<script defer src="assets/js/opening.js"></script>
+
+<script defer src="assets/js/touch.js"></script>
+<script defer src="assets/js/continuity.js"></script>
+<script defer src="assets/js/pace.js"></script>
+<script defer src="assets/js/flight.js"></script>
+<script defer src="assets/js/bridge.js"></script>
+<script src="film/motion.js"></script><link rel="stylesheet" href="film/adapt.css"><script src="film/adapt.js"></script><link rel="stylesheet" href="film/reader.css"><script src="film/reader.js"></script></body>
+</html>

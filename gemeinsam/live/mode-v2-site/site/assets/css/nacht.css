@@ -1,0 +1,8 @@
+/* Nachtschicht 13.12. – Feinschliff Scrolllänge & Ablauf */
+.stage{height:460vh}
+@media (max-width:520px){
+  /* Team: vier Porträts nicht mehr als 4 volle Bildschirme untereinander – quadratischer Ausschnitt */
+  .person__img{aspect-ratio:1/1}
+  .person__img img{object-position:50% 22%}
+}
+

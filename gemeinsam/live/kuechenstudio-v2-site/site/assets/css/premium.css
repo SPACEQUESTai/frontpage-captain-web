@@ -1,0 +1,10 @@
+/* premium pass 13.12. – Haldenberg */
+@media (max-width:760px) and (orientation:portrait){
+  .stage{height:430vh!important}
+}
+@media (max-width:640px){
+  .projects__row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:14px!important;align-items:start}
+  .projects__row .project--offset{margin-top:32px!important}
+  .projects__row .project h3{font-size:22px!important}
+  .projects__row .project p{font-size:17px}
+}

@@ -1,0 +1,72 @@
+/* Individualisierung 12.12. — HASEWIESE „Bilderbuch“: aufgeschlagene Doppelseite – Wortmarke groß oben mittig, links Textseite, rechts Foto im weichen Blob-Rahmen mit Buntstiftrand, Buchfalz und Seitenzahlen; Hausführung als Aufkleber; Pop-up-Übergänge */
+.hero__media::after{background:none!important}
+.hero__brand{text-align:center;align-items:center}
+.hero__tag{order:2;margin-top:6px}
+.next{background:#fffaf0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;border-radius:6px!important;box-shadow:0 0 0 3px #fffaf0,0 0 0 5px rgba(30,59,51,.3),0 14px 26px -14px rgba(30,59,51,.5)!important;transform:rotate(-4deg)}
+.next:hover{transform:rotate(-4deg) translateY(-3px)!important}
+@media (min-width:761px) and (min-aspect-ratio:9/10) and (min-height:501px){
+  .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:clamp(48px,7vw,120px);padding-bottom:clamp(34px,6vh,64px)}
+  .hero::before{content:"";position:absolute;z-index:0;top:calc(var(--nav-h) + var(--safe-t) + var(--wm,140px) + 40px);bottom:0;left:50%;width:70px;margin-left:-35px;background:linear-gradient(90deg,rgba(30,59,51,0),rgba(30,59,51,.07) 45%,rgba(30,59,51,.13) 50%,rgba(30,59,51,.07) 55%,rgba(30,59,51,0));pointer-events:none}
+  .hero::after,.hero__brand::after{content:"1";position:absolute;left:max(var(--pad),var(--safe-l));bottom:14px;font:600 15px/1 var(--f-d);color:var(--ink-2);letter-spacing:.06em}
+  .hero__brand::after{content:"2";left:auto;right:max(var(--pad),var(--safe-r))}
+  .hero__brand{grid-column:1/-1;grid-row:1;padding:0;position:static!important}
+  .hero__body{grid-column:1;grid-row:2;align-self:center;justify-self:end;max-width:540px;padding:20px 0}
+  .hero__media{position:relative!important;inset:auto!important;z-index:1;grid-column:2;grid-row:2;align-self:center;justify-self:start;width:min(100%,560px);aspect-ratio:1/0.92;border-radius:52% 48% 44% 56%/56% 44% 56% 44%;overflow:hidden;box-shadow:0 0 0 6px var(--paper),0 0 0 9px rgba(30,59,51,.3),0 0 0 10px rgba(30,59,51,.25)}
+  .hero__frame img{object-position:58% 40%}
+  .hero__ki{top:auto;bottom:14%;right:auto;left:50%;transform:translateX(-50%)}
+  .next{right:auto;left:calc(50% + min(43vw,560px) - 150px);bottom:clamp(40px,8vh,90px)}
+}
+@media (max-width:760px){
+  .hero__brand{order:0!important;padding-top:6px!important}
+  .hero__tag{text-align:center}
+  .hero__media{order:1!important;margin:22px 8px 0;border-radius:52% 48% 44% 56%/50% 46% 54% 50%!important;box-shadow:0 0 0 5px var(--paper),0 0 0 8px rgba(30,59,51,.3)}
+  .hero__body{order:2!important;padding-top:22px!important}
+  .hero__ki{bottom:16%!important;right:50%!important;transform:translateX(50%)}
+  .hero::after{content:"Seite 1";display:block;order:3;text-align:right;font:600 15px/1 var(--f-d);color:var(--ink-2);padding:18px 0 22px}
+}
+@media (min-width:761px) and (max-aspect-ratio:9/10){
+  .hero__brand{order:0}.hero__body{order:1}
+  .hero__media{border-radius:52% 48% 44% 56%/50% 46% 54% 50%!important;box-shadow:0 0 0 6px var(--paper),0 0 0 9px rgba(30,59,51,.3)}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .hero{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-rows:auto minmax(0,1fr);column-gap:30px;padding-bottom:12px}
+  .hero__brand{grid-column:1/-1;grid-row:1}
+  .hero__tag{display:none}
+  .hero__body{grid-column:1;grid-row:2;max-width:none}
+  .hero__media{position:relative!important;inset:auto!important;z-index:1;grid-column:2;grid-row:2;border-radius:52% 48% 44% 56%/56% 44% 56% 44%;overflow:hidden;margin:6px 0 0;box-shadow:0 0 0 4px var(--paper),0 0 0 6px rgba(30,59,51,.3)}
+}
+/* 3D „Ein Tag an der Hase“: Papierausschnitte mit Buntstiftrand, im Wechsel links/rechts – sie gleiten langsam von ihrer Seite herein */
+@media (min-width:761px) and (min-height:501px){
+  html:not(.stage-static) .stage .chapter{top:auto;bottom:clamp(44px,10vh,96px);width:min(400px,36vw);background:#fffaf0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;border-radius:8px 14px 10px 16px!important;box-shadow:0 0 0 4px #fffaf0,0 0 0 6px rgba(30,59,51,.3),0 18px 30px -16px rgba(30,59,51,.45)!important;transform:none!important}
+  html:not(.stage-static) .stage .chapter[data-side="l"]{left:max(var(--pad),var(--safe-l))!important;right:auto!important;rotate:-1.3deg;translate:0 calc((1 - var(--o,0)) * 26px)}
+  html:not(.stage-static) .stage .chapter[data-side="r"]{right:max(var(--pad),var(--safe-r))!important;left:auto!important;rotate:1.3deg;translate:0 calc((1 - var(--o,0)) * 26px)}
+}
+.stage__dots{display:none!important}
+.stage__head .label,.stage__head .clock{background:#fffaf0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* Blickführung: Titelkarte, Tagesleiste mit Sonne, sanfte Vignette */
+.stage__title{position:absolute;z-index:2;left:0;right:0;top:calc(var(--nav-h) + var(--safe-t) + 112px);text-align:center;font:700 clamp(40px,8.4vw,112px)/.98 var(--f-d);color:var(--ink);letter-spacing:-.01em;opacity:var(--tt,1);transform:translateY(calc((1 - var(--tt,1)) * -26px));pointer-events:none;text-shadow:0 2px 0 var(--paper),0 -2px 0 var(--paper),2px 0 0 var(--paper),-2px 0 0 var(--paper)}
+.stage__rail{position:absolute;z-index:3;left:max(var(--pad),var(--safe-l));right:max(var(--pad),var(--safe-r));top:calc(var(--nav-h) + var(--safe-t) + 70px);height:20px;pointer-events:none}
+.stage__rail::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;border-radius:1px;background:repeating-linear-gradient(90deg,rgba(30,59,51,.38) 0 7px,transparent 7px 13px)}
+.stage__rail i{position:absolute;top:5px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 2px rgba(30,59,51,.45);transition:background-color 1.2s,box-shadow 1.2s,transform 1.2s}
+.stage__rail i.is-past{background:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.stage__rail i.is-on{background:var(--ink);box-shadow:0 0 0 2px var(--ink),0 0 0 6px rgba(30,59,51,.16);transform:scale(1.25)}
+.stage__rail u{position:absolute;top:18px;left:50%;transform:translateX(-50%);font:600 13px/1 var(--f-body);text-decoration:none;color:var(--ink-2);opacity:0;transition:opacity 1.2s}
+.stage__rail i.is-on u{opacity:1}
+.rail__sun{position:absolute;top:1px;left:var(--p,0%);width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#f4a66a;box-shadow:0 0 0 3px var(--paper),0 0 0 4px rgba(30,59,51,.4)}
+.stage__vig{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 95% at 50% 46%,transparent 58%,rgba(30,59,51,.1) 100%)}
+html.stage-static .stage__title,html.stage-static .stage__rail,html.stage-static .stage__vig{display:none}
+@media (max-width:760px){.stage__rail u{display:none}}
+@media (orientation:landscape) and (max-height:500px){.stage__rail,.stage__title{display:none}}
+/* Buchseiten: Seitenzahlen in den Abschnitten */
+main{counter-reset:ixpage 1}
+main > section.sec > .wrap::after{counter-increment:ixpage;content:counter(ixpage);display:block;text-align:center;margin-top:clamp(30px,5vh,60px);font:600 15px/1 var(--f-d);opacity:.6}
+
+@media (max-width:760px),(max-height:500px){.stage .chapter{background:#fffaf0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;border-radius:10px 16px 12px 18px!important;box-shadow:0 0 0 4px #fffaf0,0 0 0 6px rgba(30,59,51,.3),0 16px 26px -16px rgba(30,59,51,.45)!important;rotate:-.8deg}}
+main > section.sec{overflow-x:clip}
+/* Prüfung 12.12.: Sonnengelb nur auf Buttons – Marker-Unterstreichung und Tageslauf-Sonnen in Waldgrün/Papier */
+.hero__title em::after{background:var(--ink);opacity:.2}
+.clock__sun{fill:var(--paper-2)}
+html.stage-static .stage .chapter{rotate:none;translate:none;width:min(560px,100%);box-shadow:0 0 0 3px #fffaf0,0 0 0 5px rgba(30,59,51,.28);border-radius:12px}
+html.stage-static .stage .chapter[data-side="r"]{margin-left:auto}
+html.stage-static .stage__poster{grid-row:auto}
+html.stage-static .clock{display:none}

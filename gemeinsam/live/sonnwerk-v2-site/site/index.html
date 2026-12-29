@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="de" class="js-pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SONNWERK · Stellarator-Fusion aus Greifswald (fiktiv)</title>
+<meta name="description" content="SONNWERK baut in Greifswald SW-1, ein Stellarator-Fusionsexperiment. Besuchen Sie die Halle am Ryck: Führungen, Schulbesuche, Partnergespräche. Fiktives Unternehmen, Demo-Website.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#05060b">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/modules/footer-finale.css">
+<link rel="stylesheet" href="assets/css/modules/btn-arrow.css">
+<link rel="stylesheet" href="assets/css/modules/drag-rail.css">
+<link rel="stylesheet" href="assets/css/modules/motion-toggle.css">
+<link rel="stylesheet" href="assets/css/v2.css">
+<link rel="stylesheet" href="assets/css/indiv.css">
+<link rel="stylesheet" href="assets/css/nacht.css">
+<script>document.documentElement.classList.remove('js-pending');document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="assets/css/opening.css">
+
+<link rel="stylesheet" href="assets/css/touch.css">
+<link rel="stylesheet" href="assets/css/hero.css">
+
+<link rel="stylesheet" href="assets/css/typesetting.css">
+<script src="assets/js/exhibition.js"></script><link rel="stylesheet" href="assets/css/composition.css">
+<link rel="stylesheet" href="assets/css/direction.css">
+<link rel="stylesheet" href="film/motion.css"><script>if(new URLSearchParams(location.search).get("film")!=="live"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.setAttribute("data-cf-screen","")</script><style>html[data-cf-screen] :is(#world,.fallback-bg){opacity:0!important;visibility:hidden!important;transition:none!important;pointer-events:none!important}</style><link rel="preload" href="film/cover.jpg" as="image"></head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<canvas id="world" aria-hidden="true"></canvas>
+<div class="fallback-bg" aria-hidden="true"></div>
+<div class="scrim" aria-hidden="true"></div>
+
+<div id="preloader" role="status" aria-live="polite">
+  <div class="pre__ring" aria-hidden="true"><svg viewBox="0 0 120 120"><ellipse cx="60" cy="60" rx="50" ry="22" class="pre__track"/><ellipse cx="60" cy="60" rx="50" ry="22" class="pre__arc" pathLength="100"/></svg></div>
+  <p class="pre__wm" aria-hidden="true">SONNWERK</p>
+  <p class="pre__label"><span class="pre__pct">0</span>&thinsp;% · Plasma wird gezündet</p>
+</div>
+
+<header class="nav" id="nav">
+  <a class="nav__logo" href="#start" aria-label="SONNWERK, zum Anfang">
+    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="32" rx="27" ry="11" transform="rotate(-24 32 32)"/><ellipse cx="32" cy="32" rx="27" ry="11" transform="rotate(36 32 32)"/><circle cx="32" cy="32" r="6"/></svg>
+    <span class="nav__wm">SONNWERK</span>
+  </a>
+  <nav class="nav__links" aria-label="Hauptnavigation">
+    <a href="#kaefig">Technik</a><a href="#halle">Anlage</a><a href="#team">Team</a><a href="#besuch">Besuch</a><a href="#fragen">Fragen</a>
+  </nav>
+  <div class="nav__r">
+    <button class="btn btn--xr" id="xrBtn" type="button" data-xr hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h13A2.5 2.5 0 0 1 21 8.5v6a2.5 2.5 0 0 1-2.5 2.5h-3.2l-1.8-2.6a1.8 1.8 0 0 0-3 0L8.7 17H5.5A2.5 2.5 0 0 1 3 14.5z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="11.5" r="1.6" fill="currentColor"/><circle cx="16" cy="11.5" r="1.6" fill="currentColor"/></svg> In VR ansehen</button>
+    <a class="btn btn--cta nav__cta" href="#besuch" data-book>Besuch planen</a>
+    <button class="nav__menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Menü</span><i></i><i></i></button>
+  </div>
+</header>
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Mobiles Menü">
+    <a class="menu__cta" href="#besuch" data-book>Besuch planen <span aria-hidden="true">→</span></a>
+    <a href="#brennstoff"><small>01</small>Brennstoff</a>
+    <a href="#kaefig"><small>02</small>Der Magnetkäfig</a>
+    <a href="#plasma"><small>03</small>Im Plasma</a>
+    <a href="#halle"><small>04</small>Die Anlage SW-1</a>
+    <a href="#netz"><small>05</small>Ins Netz</a>
+    <a href="#brief"><small>06</small>Brief der Gründerin</a>
+    <a href="#team"><small>07</small>Team</a>
+    <a href="#besuch"><small>08</small>Besuch &amp; Termine</a>
+    <a href="#fragen"><small>09</small>Fragen</a>
+  </nav>
+  <p class="menu__foot">Am Ryck 12 · 17489 Greifswald<br>Mi–Sa 10–18 Uhr</p>
+</div>
+
+<nav class="rail" aria-label="Kapitel" id="rail">
+  <ol>
+    <li><a href="#start" data-ch="start"><b>00</b><span>Start</span></a></li>
+    <li><a href="#brennstoff" data-ch="brennstoff"><b>01</b><span>Brennstoff</span></a></li>
+    <li><a href="#kaefig" data-ch="kaefig"><b>02</b><span>Magnetkäfig</span></a></li>
+    <li><a href="#plasma" data-ch="plasma"><b>03</b><span>Plasma</span></a></li>
+    <li><a href="#halle" data-ch="halle"><b>04</b><span>SW-1</span></a></li>
+    <li><a href="#netz" data-ch="netz"><b>05</b><span>Netz</span></a></li>
+    <li><a href="#brief" data-ch="brief"><b>06</b><span>Brief</span></a></li>
+    <li><a href="#team" data-ch="team"><b>07</b><span>Team</span></a></li>
+    <li><a href="#besuch" data-ch="besuch"><b>08</b><span>Besuch</span></a></li>
+    <li><a href="#fragen" data-ch="fragen"><b>09</b><span>Fragen</span></a></li>
+  </ol>
+</nav>
+
+<aside class="tele" aria-label="Live-Telemetrie der Szene" id="tele">
+  <div class="tele__row"><span>T Plasma</span><b id="tT">—</b></div>
+  <div class="tele__row"><span>Feld B</span><b id="tB">—</b></div>
+  <div class="tele__row"><span>Winkel φ</span><b id="tP">—</b></div>
+  <div class="tele__bar"><i id="tBar"></i></div>
+</aside>
+
+<div class="pins" aria-hidden="true" id="pins">
+  <div class="pin" data-anchor="spule"><i></i><svg viewBox="0 0 60 40"><path d="M2 38 L30 10 L60 10"/></svg><div class="pin__box"><b>50 Spulen</b><span>nicht-planar · supraleitend</span></div></div>
+  <div class="pin" data-anchor="kryostat"><i></i><svg viewBox="0 0 60 40"><path d="M2 38 L30 10 L60 10"/></svg><div class="pin__box"><b>Kryostat</b><span>−269 °C · Hochvakuum</span></div></div>
+  <div class="pin" data-anchor="feld"><i></i><svg viewBox="0 0 60 40"><path d="M2 38 L30 10 L60 10"/></svg><div class="pin__box"><b>Feldlinien</b><span>Rotationstransformation ι ≈ 0,87</span></div></div>
+</div>
+
+<main id="inhalt">
+
+<!-- 00 HERO -->
+<section class="chap hero" id="start" data-side="center">
+  <div class="hero__inner">
+    <h1 class="wordmark" aria-label="SONNWERK"><span class="wm" aria-hidden="true">SONNWERK</span></h1>
+    <p class="tagline">Stellarator-Fusion aus Greifswald</p>
+    <p class="hero__lead" data-reveal>Wir bauen eine Sonne,<br>die man besuchen kann.</p>
+    <div class="hero__ctas" data-reveal>
+      <a class="btn btn--cta btn--lg" href="#besuch" data-book>Besuch anfragen</a>
+      <a class="btn btn--ghost btn--lg" href="#brennstoff">Reise starten <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+  <div class="hero__foot" data-reveal>
+    <p class="hud-line"><span class="dot dot--live"></span><span>Greifswald</span><span class="hud-sep">·</span><span id="clock">--:--</span><span class="hud-sep">·</span><span>Halle Mi–Sa 10–18 Uhr</span></p>
+    <p class="scrollcue" aria-hidden="true"><span></span>Scrollen</p>
+  </div>
+</section>
+
+<!-- 01 BRENNSTOFF -->
+<section class="chap" id="brennstoff" data-side="left" style="--h:170vh">
+  <article class="win" data-win>
+    <header class="win__bar"><span class="win__id">01 · Brennstoff</span><span class="win__st"><i class="dot"></i>Ostsee, 7 °C</span></header>
+    <div class="win__body">
+      <h2 class="h2" data-kin>Ein Glas Ostseewasser.</h2>
+      <p>Fusion braucht schweren Wasserstoff. Deuterium steckt in jedem Tropfen Wasser, auch im Ryck, der hinter unserer Halle in die Ostsee fließt. Was Sie gerade aufleuchten sehen, sind seine Atome. Gleich fliegen sie in die Maschine.</p>
+      <dl class="stats">
+        <div><dt>Deuterium pro Liter Wasser</dt><dd><span data-count="33" data-dec="0">33</span>&nbsp;mg</dd></div>
+        <div><dt>Energie daraus, rechnerisch</dt><dd>≈&nbsp;<span data-count="300">300</span>&nbsp;l&nbsp;Benzin</dd></div>
+        <div><dt>CO₂ im Betrieb</dt><dd><span data-count="0">0</span>&nbsp;g</dd></div>
+      </dl>
+    </div>
+  </article>
+</section>
+
+<!-- 02 KÄFIG -->
+<section class="chap" id="kaefig" data-side="right" style="--h:230vh">
+  <article class="win" data-win>
+    <header class="win__bar"><span class="win__id">02 · Der Magnetkäfig</span><span class="win__st"><i class="dot"></i>3,0 Tesla</span></header>
+    <div class="win__body">
+      <h2 class="h2" data-kin>Ein Feld, das sich selbst verdreht.</h2>
+      <p>Plasma ist zu heiß für jede Wand. Also halten wir es mit Magnetfeldern in der Schwebe. Ein Stellarator verdreht sein Feld allein durch die Form seiner 50 Spulen, ganz ohne Strom im Plasma. Deshalb läuft er ruhig und kann im Dauerbetrieb arbeiten.</p>
+      <div class="twist">
+        <label for="twist">Probieren Sie es: Verdrillung</label>
+        <div class="twist__row"><input id="twist" type="range" min="0" max="100" value="100" step="1" aria-describedby="twistOut"><output id="twistOut">ι&nbsp;=&nbsp;0,87</output></div>
+        <p class="twist__hint" id="twistHint">Ohne Verdrillung driften die Teilchen nach außen. Bei voller Verdrillung schließt sich der Käfig.</p>
+      </div>
+    </div>
+  </article>
+  <aside class="note note--hand" data-win-mini><span>Die Idee ist von 1951.<br>Rechnen konnten wir sie erst mit Supercomputern.</span><b>– Henrike</b></aside>
+</section>
+
+<!-- 03 PLASMA -->
+<section class="chap chap--center" id="plasma" data-side="center" style="--h:280vh">
+  <div class="plasma__sticky">
+    <p class="kicker" data-reveal>03 · Im Plasma</p>
+    <p class="mega" aria-label="150 Millionen Grad Celsius"><span class="mega__num" id="megaNum">150.000.000</span><span class="mega__unit">°C</span></p>
+    <article class="win win--narrow" data-win>
+      <div class="win__body">
+        <p class="lead">Zehnmal heißer als der Kern der Sonne.</p>
+        <p>Uns fehlen die Schwerkraft und die Dichte der Sonne, also brauchen wir mehr Hitze. Das Plasma berührt nichts. Ein paar Meter weiter halten wir die Spulen bei −269&nbsp;°C, fast so kalt wie der Weltraum.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 04 ANLAGE -->
+
+<section class="chap" id="halle" data-side="left" style="--h:200vh">
+  <article class="win win--wide" data-win>
+    <header class="win__bar"><span class="win__id">04 · Die Anlage SW-1 „Ostsee“</span><span class="win__st"><i class="dot dot--live"></i>Montage 96 %</span></header>
+    <div class="win__body">
+      <h2 class="h2" data-kin>Eine Halle am Ryck. 50 Spulen. Ein Ziel.</h2>
+      <figure class="photo"><img src="assets/img/halle.webp" alt="Das Team von SONNWERK steht auf einer Stahlgalerie vor der silbernen, ringförmigen Anlage SW-1 in der Halle am Ryck" width="1344" height="752" loading="eager" decoding="async"><span class="kibild" aria-hidden="true">KI-Bild</span><figcaption>Halle 1, Donnerstagmorgen. Kalibrierung von Spule 37.</figcaption></figure>
+      <dl class="specs">
+        <div><dt>Großer Radius</dt><dd>6,0 m</dd></div>
+        <div><dt>Spulen</dt><dd>50, supraleitend</dd></div>
+        <div><dt>Magnetfeld</dt><dd>3,0 T</dd></div>
+        <div><dt>Plasmavolumen</dt><dd>30 m³</dd></div>
+      </dl>
+      <ol class="timeline" aria-label="Meilensteine">
+        <li><b>2019</b>Gründung in Greifswald</li>
+        <li><b>2021</b>Halle am Ryck bezogen</li>
+        <li><b>2024</b>Erste Spule gewickelt</li>
+        <li class="is-now"><b>2026</b>Spule 50 von 50</li>
+        <li class="is-goal"><b>2028</b>Erstes Plasma (Ziel)</li>
+        <li class="is-goal"><b>2034</b>Pilotkraftwerk (Ziel)</li>
+      </ol>
+    </div>
+  </article>
+</section>
+
+<!-- 05 NETZ -->
+<section class="chap" id="netz" data-side="right" style="--h:190vh">
+  <article class="win" data-win>
+    <header class="win__bar"><span class="win__id">05 · Ins Netz</span><span class="win__st"><i class="dot"></i>Grundlast</span></header>
+    <div class="win__body">
+      <h2 class="h2" data-kin>Strom, der nicht auf Wind wartet.</h2>
+      <p>Ein Pilotkraftwerk auf Basis von SW-1 könnte rechnerisch eine Region wie Vorpommern versorgen, Tag und Nacht, bei Flaute und im Januar. Sehen Sie die Lichter? Das ist Greifswald, und so stellen wir uns 2034 vor.</p>
+      <dl class="stats">
+        <div><dt>Pilotleistung (Ziel)</dt><dd><span data-count="400">400</span>&nbsp;MW</dd></div>
+        <div><dt>Volllaststunden/Jahr</dt><dd><span data-count="8000" data-sep>8.000</span></dd></div>
+        <div><dt>Brennstoff/Tag</dt><dd>&lt;&nbsp;<span data-count="1">1</span>&nbsp;kg</dd></div>
+      </dl>
+    </div>
+  </article>
+</section>
+
+<!-- 06 BRIEF -->
+<section class="chap" id="brief" data-side="left" style="--h:auto">
+  <article class="letter" data-win>
+    <figure class="letter__photo"><img src="assets/img/archiv1993.webp" alt="Altes Familienfoto: ein Mädchen in gelber Regenjacke mit ihrem Vater auf einem Steg im Hafen von Wieck bei Sonnenaufgang" width="1100" height="829" loading="lazy" decoding="async"><span class="kibild" aria-hidden="true">KI-Bild</span><figcaption class="hand">Wieck, Juni 1993.<br>Papa erklärt mir die Sonne.</figcaption></figure>
+    <div class="letter__text">
+      <p class="letter__kicker">06 · Ein Brief</p>
+      <p class="letter__hi">Liebe Besucherinnen und Besucher,</p>
+      <p>mein Vater war Fischer in Wieck. Er hat mich als Kind um vier Uhr früh geweckt, damit ich die Sonne über dem Bodden aufgehen sehe. „Die macht das ganz ohne Kohle“, hat er gesagt. Den Satz bin ich nie wieder losgeworden.</p>
+      <p>Heute bauen wir zu zweiundvierzigst, ein paar Kilometer von diesem Steg entfernt, eine kleine Sonne. Wir sind keine Zauberer. Wir sind Physikerinnen, Schweißer, Kältetechniker, eine Buchhalterin und ein Hausmeister, der jede Schraube kennt. Und wir glauben, dass man so etwas nicht hinter Zäunen bauen sollte.</p>
+      <p>Darum ist unsere Halle offen. Kommen Sie vorbei, stellen Sie unbequeme Fragen, und schauen Sie durch die Glaswand auf die Spulen. Ich bin fast jeden Mittwoch selbst bei den Führungen.</p>
+      <p class="letter__bye">Herzlich, Ihre</p>
+      <p class="signature" aria-label="Unterschrift Merle Asmussen">Merle Asmussen</p>
+      <p class="letter__role">Dr. Merle Asmussen · Gründerin &amp; Geschäftsführerin</p>
+      <p class="hand hand--ps">PS: Kaffee gibt’s bei Lina im Foyer. Der ist besser als unserer im Labor.</p>
+    </div>
+  </article>
+</section>
+
+<!-- 07 TEAM -->
+<section class="chap" id="team" data-side="center" style="--h:auto">
+  <header class="sec-head" data-reveal>
+    <p class="kicker">07 · Die Menschen hinter SW-1</p>
+    <h2 class="h2 h2--xl" data-kin>42 Menschen, eine Halle.</h2>
+  </header>
+  <div class="team" id="teamRail" aria-label="Team, horizontal scrollbar">
+    <article class="person win" data-win>
+      <img src="assets/img/merle.webp" alt="Porträt Dr. Merle Asmussen in der Halle vor den Spulen" width="900" height="1195" loading="eager" decoding="async"><span class="kibild" aria-hidden="true">KI-Bild</span>
+      <div class="person__body"><h3>Dr. Merle Asmussen</h3><p class="role">Gründerin · Plasmaphysik</p><p class="hand">„Ich will nicht recht haben, ich will, dass es läuft.“</p></div>
+    </article>
+    <article class="person win" data-win>
+      <img src="assets/img/jonas.webp" alt="Porträt Jonas Adeyemi-Thiel mit Tablet vor dem Vakuumgefäß" width="900" height="1195" loading="eager" decoding="async"><span class="kibild" aria-hidden="true">KI-Bild</span>
+      <div class="person__body"><h3>Jonas Adeyemi-Thiel</h3><p class="role">Mitgründer · Leitung Ingenieurwesen</p><p class="hand">„Toleranz 0,3 mm. Auf sechs Meter Radius.“</p></div>
+    </article>
+    <article class="person win" data-win>
+      <img src="assets/img/henrike.webp" alt="Porträt Henrike Wolgast an der Werkbank mit Supraleiter-Kabelproben" width="900" height="1195" loading="eager" decoding="async"><span class="kibild" aria-hidden="true">KI-Bild</span>
+      <div class="person__body"><h3>Henrike Wolgast</h3><p class="role">Magnetbau · seit 2020 dabei</p><p class="hand">„Ich habe jede der 50 Spulen persönlich abgenommen.“</p></div>
+    </article>
+    <article class="person win" data-win>
+      <img src="assets/img/lina.webp" alt="Porträt Lina Haddad lachend in der Besuchergalerie vor der Glaswand" width="900" height="1195" loading="eager" decoding="async"><span class="kibild" aria-hidden="true">KI-Bild</span>
+      <div class="person__body"><h3>Lina Haddad</h3><p class="role">Besucherforum &amp; Führungen</p><p class="hand">„Keine Frage ist zu einfach. Wirklich keine.“</p></div>
+    </article>
+    <article class="person win" data-win>
+      <img src="assets/img/aylin.webp" alt="Porträt Dr. Aylin Kaya im Kontrollraum vor Monitoren mit Plasmabildern" width="900" height="1200" loading="lazy" decoding="async"><span class="kibild" aria-hidden="true">KI-Bild</span>
+      <div class="person__body"><h3>Dr. Aylin Kaya</h3><p class="role">Plasmadiagnostik · seit 2019</p><p class="hand">„Ich sehe das Plasma nie direkt. Nur seine Spuren.“</p></div>
+    </article>
+    <article class="person win" data-win>
+      <img src="assets/img/ole.webp" alt="Porträt Ole Brandt, Azubi Kryotechnik, mit vereister Heliumkupplung" width="900" height="1200" loading="lazy" decoding="async"><span class="kibild" aria-hidden="true">KI-Bild</span>
+      <div class="person__body"><h3>Ole Brandt</h3><p class="role">Azubi Kryotechnik · 2. Lehrjahr</p><p class="hand">„Minus 269 Grad. Handschuhe an, dann reden wir.“</p></div>
+    </article>
+  </div>
+  <div class="team__ctrl"><p class="team__hint">Ziehen oder wischen</p><button class="rail-btn" type="button" id="teamPrev" aria-label="Vorherige Person">←</button><button class="rail-btn" type="button" id="teamNext" aria-label="Nächste Person">→</button></div>
+  <ul class="team__facts" aria-label="SONNWERK in Zahlen">
+    <li><b data-count="42">42</b><span>Menschen aus 11 Ländern</span></li>
+    <li><b data-count="50">50</b><span>supraleitende Spulen</span></li>
+    <li><b data-count="0.3" data-dec="1">0,3</b><span>mm Toleranz auf 6 m</span></li>
+    <li><b data-count="6">6</b><span>Azubis in der Halle</span></li>
+  </ul>
+</section>
+
+<!-- 08 BESUCH -->
+<section class="chap" id="besuch" data-side="center" style="--h:auto">
+  <header class="sec-head" data-reveal>
+    <p class="kicker">08 · Besuch &amp; Termine</p>
+    <h2 class="h2 h2--xl" data-kin>Die Sonne hat Öffnungszeiten.</h2>
+    <p class="sec-sub">Wählen Sie, wie Sie uns kennenlernen möchten. Alle Führungen sind kostenlos.</p>
+  </header>
+  <div class="offers">
+    <article class="offer win" data-win>
+      <p class="offer__meta">90 Min · Mi &amp; Sa · kostenlos</p><h3>Hallenführung</h3><p>Galerie, Glaswand, Kontrollraum. Ab 12 Jahren, bis 20 Personen.</p>
+      <button class="btn btn--cta btn--block" type="button" data-book="fuehrung">Termin vereinbaren</button>
+    </article>
+    <article class="offer win" data-win>
+      <p class="offer__meta">120 Min · Di–Fr · für Gruppen</p><h3>Schulen &amp; Hochschulen</h3><p>Mit Experimentierstation und Fragestunde. Für Klassen ab Stufe 9.</p>
+      <button class="btn btn--cta btn--block" type="button" data-book="schule">Termin vereinbaren</button>
+    </article>
+    <article class="offer win" data-win>
+      <p class="offer__meta">60 Min · vor Ort oder per Video</p><h3>Partner &amp; Industrie</h3><p>Für Zulieferer, Netzbetreiber und Investoren. Direkt mit der Geschäftsführung.</p>
+      <button class="btn btn--cta btn--block" type="button" data-book="partner">Termin vereinbaren</button>
+    </article>
+    <article class="offer win" data-win>
+      <p class="offer__meta">45 Min · mit dem Team</p><h3>Karriere kennenlernen</h3><p>Ohne Bewerbungsmappe. Wir zeigen Ihnen Ihren möglichen Arbeitsplatz.</p>
+      <button class="btn btn--cta btn--block" type="button" data-book="karriere">Termin vereinbaren</button>
+    </article>
+  </div>
+  <article class="win visit" data-win>
+    <div class="visit__col"><p class="kicker">Adresse</p><p>SONNWERK Besucherforum<br>Am Ryck 12<br>17489 Greifswald</p></div>
+    <div class="visit__col"><p class="kicker">Öffnungszeiten</p><p>Mi–Sa 10–18 Uhr<br>Führungen 11 · 14 · 16 Uhr<br>Feiertags geschlossen</p></div>
+    <div class="visit__col"><p class="kicker">Anfahrt</p><p>15 Minuten zu Fuß vom Bahnhof Greifswald. Fahrradbügel und zwei Ladesäulen vor der Tür. Stufenloser Zugang.</p></div>
+  </article>
+</section>
+
+<!-- 09 FRAGEN -->
+<section class="chap" id="fragen" data-side="right" style="--h:auto">
+  <article class="win faq" data-win>
+    <header class="win__bar"><span class="win__id">09 · Ehrliche Fragen</span><span class="win__st"><i class="dot"></i>ehrliche Antworten</span></header>
+    <div class="win__body">
+      <h2 class="h2" data-kin>Was Besucher wirklich wissen wollen.</h2>
+      <details><summary>Ist das gefährlich?</summary><p>Ein Fusionsplasma kann nicht „durchgehen“. Stört etwas das Gleichgewicht, kühlt es in Sekundenbruchteilen ab und erlischt. In SW-1 befinden sich zu jedem Zeitpunkt weniger als ein Gramm Gas.</p></details>
+      <details><summary>Entsteht hier Radioaktivität?</summary><p>SW-1 ist ein Experiment und arbeitet mit Wasserstoff und Deuterium, nicht mit Tritium. Die Strahlung wird von der Landesbehörde überwacht. Die Messwerte hängen im Foyer aus.</p></details>
+      <details><summary>Darf ich fotografieren?</summary><p>Ja, von der Galerie aus gern. Nur im Kontrollraum bitten wir darum, keine Bildschirme zu fotografieren.</p></details>
+      <details><summary>Ist die Halle barrierefrei?</summary><p>Ja. Galerie und Foyer sind stufenlos per Aufzug erreichbar. Für Gruppen mit besonderen Bedürfnissen planen wir die Führung gern individuell.</p></details>
+      <details><summary>Was kostet ein Besuch?</summary><p>Nichts. Führungen, Schulbesuche und das Kennenlernen sind kostenlos. Nur bei Partnerterminen mit Werkstattbesichtigung bitten wir vorab um eine Vertraulichkeitsvereinbarung.</p></details>
+    </div>
+  </article>
+</section>
+
+</main>
+
+
+<footer class="foot" id="fuss" data-ff-mode="iris">
+  <div class="ff__bg foot__sun" aria-hidden="true"></div>
+  <div class="foot__cta" data-ff-rise>
+    <p class="foot__line">Kommen Sie zum Sonnenaufgang.</p>
+    <a class="btn btn--cta btn--lg" href="#besuch" data-book>Besuch anfragen</a>
+  </div>
+  <div class="foot__stage">
+    <p class="foot__wm wm" aria-hidden="true">SONNWERK</p>
+    <canvas class="foot__fx" aria-hidden="true"></canvas>
+  </div>
+  <p class="foot__hint" data-ff-rise aria-hidden="true">Über die Wortmarke streichen: Das Plasma weicht aus.</p>
+  <div class="foot__grid">
+    <p>Sonnwerk Fusion GmbH<br>Am Ryck 12 · 17489 Greifswald</p>
+    <p><a href="#" data-demo>+49 3834 000 000</a><br><a href="#" data-demo>besuch@sonnwerk-fusion.de</a></p>
+    <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB &amp; Besuchsbedingungen</a></nav>
+    <div class="foot__motion" id="motionHost"></div>
+  </div>
+  <ul class="foot__note">
+    <li>© 2026 Sonnwerk Fusion GmbH (fiktiv)</li><li>Demo-Website, alle Angaben erfunden</li><li>Keine Cookies, keine Tracker, keine externen Anfragen</li><li>Fotos KI-generiert</li>
+  </ul>
+</footer>
+
+<!-- Termin-Fenster -->
+<div class="book" id="book" role="dialog" aria-modal="true" aria-labelledby="bookTitle" hidden>
+  <div class="book__backdrop" data-close></div>
+  <div class="book__win" data-lenis-prevent>
+    <header class="book__bar">
+      <p class="win__id" id="bookTitle">Termin vereinbaren</p>
+      <ol class="book__steps" aria-label="Schritte"><li class="is-on">Anlass</li><li>Datum</li><li>Uhrzeit</li><li>Angaben</li></ol>
+      <button class="book__x" type="button" data-close aria-label="Fenster schließen">✕</button>
+    </header>
+    <form class="book__body" id="bookForm" novalidate>
+      <fieldset class="step is-on" data-step="0"><legend class="book__q">Wie möchten Sie uns kennenlernen?</legend>
+        <div class="choices" id="types"></div>
+      </fieldset>
+      <fieldset class="step" data-step="1"><legend class="book__q">Welcher Tag passt Ihnen?</legend>
+        <div class="cal" id="cal"></div>
+      </fieldset>
+      <fieldset class="step" data-step="2"><legend class="book__q">Welche Uhrzeit?</legend>
+        <div class="slots" id="slots"></div>
+      </fieldset>
+      <fieldset class="step" data-step="3"><legend class="book__q">Wer kommt?</legend>
+        <div class="fields">
+          <label>Name<input name="name" autocomplete="name" required></label>
+          <label>E-Mail<input name="email" type="email" autocomplete="email" required></label>
+          <label>Personen<input name="persons" type="number" min="1" max="30" value="2" inputmode="numeric"></label>
+          <label class="full">Ihre Frage an uns (optional)<textarea name="msg" rows="3"></textarea></label>
+          <label class="check full"><input type="checkbox" name="ok" required><span>Ich habe die <a href="datenschutz.html">Datenschutzhinweise</a> gelesen. (Demo: Es wird nichts gesendet.)</span></label>
+        </div>
+      </fieldset>
+      <div class="step step--done" data-step="4" id="bookDone" tabindex="-1">
+        <p class="kicker">Vorgemerkt</p>
+        <p class="done__title">Wir freuen uns auf Sie.</p>
+        <p id="doneText"></p>
+        <p class="hand">Bis bald in der Halle! – Lina</p>
+        <a class="btn btn--ghost" id="icsLink" download="sonnwerk-termin.ics" href="#">Kalendereintrag (.ics) speichern</a>
+      </div>
+      <footer class="book__foot">
+        <p class="book__sum" id="bookSum">Bitte wählen Sie einen Anlass.</p>
+        <div class="book__nav"><button class="btn btn--ghost" type="button" id="bookBack">Zurück</button><button class="btn btn--cta" type="button" id="bookNext" disabled>Weiter</button></div>
+      </footer>
+    </form>
+  </div>
+</div>
+
+<div class="cursor" aria-hidden="true"></div>
+<noscript><style>#preloader{display:none}.win,[data-reveal]{opacity:1!important;clip-path:none!important;transform:none!important}</style></noscript>
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/kibild.js" defer></script>
+<script defer src="assets/js/opening.js"></script>
+
+<script defer src="assets/js/touch.js"></script>
+<script defer src="assets/js/continuity.js"></script>
+<script defer src="assets/js/pace.js"></script>
+<script defer src="assets/js/flight.js"></script>
+<script defer src="assets/js/bridge.js"></script>
+<script src="film/motion.js"></script><link rel="stylesheet" href="film/adapt.css"><script src="film/adapt.js"></script></body>
+</html>

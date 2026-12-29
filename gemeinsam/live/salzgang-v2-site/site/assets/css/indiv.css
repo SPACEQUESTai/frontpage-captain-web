@@ -1,0 +1,81 @@
+/* indiv.css – SALZGANG · „Gewölbe“ (Individualisierung 12.12.)
+   Hero: ein Torbogen mittig über der Kamerafahrt – Wortmarke im Bogen, darunter Satz und Buttons; 3D-Kapitel als Gewölbe-Tafeln mit Rundbogen,
+   Fortschritt als fünf Laternen, die nacheinander angehen; Pegellinien (Trave) zwischen den Abschnitten, Rundbogen-Bilder, Reveal im Laternenschein. */
+:root{--aw:min(780px,84vw)}
+.btn{border-radius:999px 999px 6px 6px!important}
+/* ---------- Hero: Torbogen ---------- */
+.hero{align-items:center!important;justify-content:flex-end!important;text-align:center;padding-bottom:clamp(22px,4vh,44px)!important}
+.hero::before{content:"";position:absolute;left:50%;bottom:0;translate:-50% 0;width:var(--aw);height:min(84svh,calc(var(--aw) * 1.08));border:2px solid rgba(201,163,100,.85);border-bottom:0;border-radius:calc(var(--aw) / 2) calc(var(--aw) / 2) 0 0;box-shadow:inset 0 0 0 7px rgba(10,14,22,.0),inset 0 0 0 8px rgba(201,163,100,.35);background:radial-gradient(70% 60% at 50% 70%,rgba(6,10,18,.62),rgba(6,10,18,.2) 70%,transparent);pointer-events:none;z-index:-1}
+.hero::after{content:"";position:absolute;left:50%;bottom:calc(min(84svh,calc(var(--aw) * 1.08)) - 16px);translate:-50% 0;width:34px;height:30px;background:linear-gradient(#d9b877,#9c7638);clip-path:polygon(0 0,100% 0,78% 100%,22% 100%);pointer-events:none}
+.wm--hero{font-size:calc(var(--aw) * .158)!important;margin:0 auto!important;text-align:center}
+.hero__row{flex-direction:column!important;align-items:center!important;width:min(calc(var(--aw) - 60px),620px);border-top:0!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='14' viewBox='0 0 120 14'%3E%3Cpath d='M0 7 C15 1 30 1 45 7 S75 13 90 7 S110 2 120 7' fill='none' stroke='%23b08a4a' stroke-width='1.4'/%3E%3C/svg%3E") top center/120px 14px repeat-x;padding-top:28px!important}
+.hero__tag{text-align:center;margin:0 auto!important}
+.hero__cta{justify-content:center}
+.hero__scroll{display:none!important}
+.iv .hero::before{animation:ivBogen 2.6s .2s cubic-bezier(.3,.1,.2,1) both}
+@keyframes ivBogen{from{opacity:0;clip-path:inset(0 50% 0 50%)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+.iv-rm .hero::before{animation:none}
+@media (max-width:760px){
+  :root{--aw:calc(100vw - 28px)}
+  .hero::before{height:min(80svh,calc(var(--aw) * 1.7))}
+  .hero::after{bottom:calc(min(80svh,calc(var(--aw) * 1.7)) - 16px)}
+  .wm--hero{font-size:calc(var(--aw) * .16)!important}
+  .hero__row{width:calc(var(--aw) - 30px)}
+}
+@media (orientation:landscape) and (max-height:500px){
+  :root{--aw:min(620px,74vw)}
+  .hero::before{height:calc(100svh - 70px)}.hero::after{bottom:calc(100svh - 86px)}
+  .hero__tag span{display:none}
+  .wm--hero{font-size:calc(var(--aw) * .13)!important}
+}
+/* ---------- 3D: Gewölbe-Tafeln + Laternen ---------- */
+.panel{background:linear-gradient(180deg,rgba(12,16,26,.9),rgba(12,16,26,.78))!important;border:1px solid rgba(201,163,100,.6);border-radius:calc(min(460px,38vw) / 2) calc(min(460px,38vw) / 2) 6px 6px;padding:clamp(60px,8vh,90px) 34px 34px;text-align:center;width:min(460px,38vw)!important;box-shadow:inset 0 0 0 6px rgba(12,16,26,.0),inset 0 0 0 7px rgba(201,163,100,.25),0 30px 60px -30px rgba(0,0,0,.8)}
+.panel::before{display:none!important}
+.panel__k{justify-content:center}
+.panel__h{font-size:clamp(30px,3vw,48px)!important}
+@media (max-width:760px){.panel{width:auto!important;left:14px!important;right:14px!important;border-radius:46vw 46vw 6px 6px / 30vw 30vw 6px 6px;padding:48px 22px 26px;top:auto!important;bottom:70px!important;transform:none!important}}
+.laternen{position:absolute;z-index:4;left:50%;translate:-50% 0;bottom:18px;display:flex;gap:clamp(18px,3vw,40px);pointer-events:none;opacity:clamp(0,calc(var(--ivp,0) * 40 - 1),1);transition:opacity .6s}
+.laternen i{position:relative;display:block;width:14px;height:22px;border:1.5px solid #c9a364;border-radius:3px 3px 5px 5px;background:rgba(255,190,90,calc(.08 + clamp(0,(var(--ivp,0) * 5.4 - var(--n)) * 3,1) * .85));box-shadow:0 0 calc(clamp(0,(var(--ivp,0) * 5.4 - var(--n)) * 3,1) * 22px) rgba(255,180,80,.9);transition:background .6s,box-shadow .6s}
+.laternen i::before{content:"";position:absolute;left:50%;top:-8px;width:8px;height:6px;margin-left:-4px;border:1.5px solid #c9a364;border-bottom:0;border-radius:4px 4px 0 0}
+.laternen i:nth-child(1){--n:0}.laternen i:nth-child(2){--n:1}.laternen i:nth-child(3){--n:2}.laternen i:nth-child(4){--n:3}.laternen i:nth-child(5){--n:4}
+/* ---------- Pegellinien + Bögen ---------- */
+main>section+section{position:relative}
+main>section+section::before{content:"";position:absolute;left:var(--pad);right:var(--pad);top:0;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='14' viewBox='0 0 120 14'%3E%3Cpath d='M0 7 C15 1 30 1 45 7 S75 13 90 7 S110 2 120 7' fill='none' stroke='%23b08a4a' stroke-width='1.4'/%3E%3C/svg%3E") left center/120px 14px repeat-x;opacity:.8;pointer-events:none;z-index:3}
+.person img,.ph--tall img,.ph--tall{border-radius:999px 999px 6px 6px!important;overflow:hidden}
+.ev{border-radius:140px 140px 6px 6px / 90px 90px 6px 6px!important;overflow:hidden}
+/* Reveal: Laternenschein */
+.iv [data-iv]{opacity:.68;filter:brightness(.83)}
+.iv [data-iv].iv-in{animation:ivLaterne 0.96s ease-out calc(var(--iv-i,0) * .062s) both}
+@keyframes ivLaterne{0%{opacity:.68;filter:brightness(.83)}40%{opacity:.8;filter:brightness(.97)}100%{opacity:1;filter:none}}
+.iv-rm [data-iv]{opacity:1!important;filter:none!important;animation:none!important}
+
+/* audit-b 12.12.: schmale Phones – Nav-CTA kurz („Termin“), damit Burger nicht aus dem Bild läuft; Accessible Name bleibt „Termin vereinbaren“ */
+@media (max-width:470px){
+  .nav__cta .btn__roll{font-size:0;display:flex;align-items:center;overflow:visible}
+  .nav__cta .btn__roll::before{content:"Termin";font-size:15px;font-weight:600;line-height:1}
+  .nav__cta .btn__roll::after{display:none}
+  .nav__cta{padding:0 16px}
+  .nav{gap:12px}
+}
+@media (max-width:370px){.nav__wm{font-size:21px;letter-spacing:.02em}.nav__cta{padding:0 12px}.nav__right{gap:8px}}
+
+/* audit-b 12.12. Zutaten-Punkte in Nachtblau statt Signalfarbe */
+.plate-tags span::before{background:var(--night)}
+
+/* audit-b 12.12. Salz-Rot nur auf Buttons: Label/Sitzplätze/Route in Papier bzw. Nachtblau */
+.kin__label,.kin__foot{color:var(--fg2)}
+.guests__seats i.on{background:var(--paper);border-color:var(--paper)}
+.map__route{stroke:var(--night2)}
+
+/* audit-b 12.12. KI-Bild-Marke an jedem generierten Foto */
+.kibild{position:absolute;z-index:6;left:0;top:0;visibility:hidden;pointer-events:none;margin:0;padding:6px 9px;border-radius:999px;font-size:13px;font-weight:600;line-height:1;font-family:inherit;font-style:normal;text-transform:none;letter-spacing:.05em;white-space:nowrap;background:rgba(0,0,0,.68);color:rgb(236,230,218);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.kibild.is-on{visibility:visible}
+/* audit-b 12.12.: Kalender-Tage bei 344 px 42 → 44 px breit */
+@media (max-width:420px){.cal{column-gap:0}}
+
+@media(prefers-reduced-motion:no-preference){
+ html.motion #kin{height:288vh}
+ html.motion #kin .kin__line{font-size:clamp(36px,min(8.6vw,11.3vh),140px);text-wrap:balance}
+ html.motion #kin .kin__foot{padding-right:var(--pad);font-size:clamp(10px,2.7vw,13px)}
+}
+@media(max-height:500px){html.motion #kin .kin__label{top:calc(var(--navh) + 10px)}html.motion #kin .kin__foot{bottom:9px}}

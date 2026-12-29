@@ -1,0 +1,31 @@
+/* Premium-Pass 13.12. – MERTENSEN */
+/* Akzent nur auf Buttons: Fenster-Rechteck im Logo neutral */
+rect.mk-win{fill:currentColor}
+@media (max-width:640px){
+  .stage{height:430vh}
+  /* Angebote: Foto quer, Energieausweis als kompaktes Datenblatt */
+  .listing .card__img{aspect-ratio:16/10}
+  .listing .card__img img{height:100%;object-fit:cover}
+  .energy dl{display:grid!important;grid-template-columns:1fr 1fr;gap:8px 14px!important}
+  .energy dl>div{display:block!important}
+  .energy dt{font-size:13px}
+  .energy dd{text-align:left!important;font-size:15px}
+  /* Team als Viertel-Raster: Gesicht, Name, Viertel, Durchwahl */
+  .agents{display:grid!important;grid-template-columns:1fr 1fr!important;gap:24px 14px!important}
+  .agent .card__img{aspect-ratio:1/1!important}
+  .agent .muted{display:none}
+  .agent h3{font-size:1.25rem}
+  .agent__dist{font-size:13px}
+  .agent__meta>div:not(:nth-child(3)){display:none!important}
+  .agent .ai{font-size:13px;max-width:92%}
+}
+@media (max-width:640px){
+  .agent__meta>div{display:block!important;border:0!important;padding:6px 0 0!important}
+  .agent__meta dt{font-size:13px}
+  .agent__meta dd{white-space:nowrap;text-align:left!important;font-size:15px}
+  .agent .ai{font-size:13px;left:6px;bottom:6px;padding:3px 6px;line-height:1.25}
+}
+
+/* premium-2: 44px-Checkbox lag in einer 22px-Spalte ueber dem Text */
+.form label.check{grid-template-columns:44px 1fr!important;gap:14px!important;align-items:start!important}
+.form label.check>span{padding-top:9px}

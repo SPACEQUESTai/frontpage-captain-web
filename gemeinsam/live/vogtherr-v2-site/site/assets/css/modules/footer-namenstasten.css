@@ -1,0 +1,16 @@
+/* footer-namenstasten — der Name als Klaviatur. Farben über --nt-ink, --nt-key, --nt-paper, --nt-line (Standard: dunkles Gehäuse, helles Papier). */
+.nt__keys{--nt-ink:#15171c;--nt-key:#1f2229;--nt-paper:#f3f0e9;--nt-line:rgba(243,240,233,.18);display:grid;grid-template-columns:repeat(var(--nt-n,8),minmax(0,1fr));gap:clamp(4px,.6vw,10px);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.nt__k{position:relative;min-height:clamp(120px,22vw,300px);border:1px solid var(--nt-line);border-radius:4px 4px clamp(10px,1.4vw,18px) clamp(10px,1.4vw,18px);background:linear-gradient(180deg,var(--nt-key) 0%,var(--nt-ink) 100%);color:var(--nt-paper);display:flex;align-items:flex-end;justify-content:center;padding:0 0 clamp(10px,1.6vw,22px);cursor:pointer;transform-origin:50% 0;transition:transform .5s cubic-bezier(.2,.9,.3,1),background .9s,color .9s;font:inherit;-webkit-tap-highlight-color:transparent;overflow:hidden}
+.nt__k:focus-visible{outline:2px solid var(--nt-paper);outline-offset:3px}
+.nt__c{font-size:clamp(34px,8.4vw,132px);line-height:1;letter-spacing:0;transition:transform .5s cubic-bezier(.2,.9,.3,1)}
+.nt__h{position:absolute;top:12%;left:50%;width:clamp(12px,2.2vw,28px);height:clamp(14px,2.4vw,30px);margin-left:calc(clamp(12px,2.2vw,28px)/-2);border-radius:5px 5px 40% 40%;background:var(--nt-paper);opacity:.28;transform:translateY(-6px);transition:transform .45s cubic-bezier(.2,.9,.3,1),opacity .45s}
+.nt__h::before{content:"";position:absolute;left:50%;bottom:100%;width:2px;height:80px;margin-left:-1px;background:var(--nt-paper);opacity:.5}
+.nt__k.is-hit{transform:perspective(600px) rotateX(-5deg) translateY(3px);transition-duration:.08s}
+.nt__k.is-hit .nt__h{transform:translateY(10px);opacity:.85;transition-duration:.07s}
+.nt__k.is-hit .nt__c{transform:translateY(4px)}
+.nt__k.is-found{background:linear-gradient(180deg,#faf8f3 0%,var(--nt-paper) 100%);color:var(--nt-ink)}
+.nt__k.is-found .nt__h,.nt__k.is-found .nt__h::before{background:var(--nt-ink)}
+.nt__k.is-chord .nt__c{animation:nt-ring 1.5s ease-out}
+@keyframes nt-ring{0%{transform:scale(1)}18%{transform:scale(1.08)}100%{transform:scale(1)}}
+.rm .nt__k,.rm .nt__h,.rm .nt__c{transition:none!important;animation:none!important}
+@media (prefers-reduced-motion:reduce){.nt__k,.nt__h,.nt__c{transition:none!important;animation:none!important}}

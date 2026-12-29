@@ -1,0 +1,15 @@
+#top .hero__media img {filter:contrast(1.09) saturate(1.12)}
+#top .hero__club {font-weight:560;letter-spacing:.17em}
+#top .hero__h {text-wrap:balance;line-height:1.31}
+#top .hero__ctas .btn:not(.btn--cta){background:#15291db0;color:#fffbef;border-color:#fffaf0b3}
+#top .hero__ctas .btn:hover{box-shadow:0 0 0 2px #f9f8d3}
+@media(min-width:901px){
+ #top .hero__media::after{background:linear-gradient(180deg,#0c2118c7,transparent 18%,transparent 77%,#11160a70),linear-gradient(90deg,#092012af,transparent 65%)}
+ #top .hero__h{font-size:clamp(20px,1.67vw,32px);max-width:22ch}
+ #top .hero__club{display:flex;align-items:center;gap:14px}
+ #top .hero__club::before{content:'';height:1px;width:3vw;background:#dced76}
+}
+@media(max-width:900px) and (orientation:portrait){
+ #top .hero__copy{background:linear-gradient(180deg,#0b2018bb,transparent 37%,transparent 52%,#0d1d19ed 100%)}
+ #top .hero__h{font-size:clamp(17px,4.7vw,22px)}
+}

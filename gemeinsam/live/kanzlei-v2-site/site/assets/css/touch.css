@@ -1,0 +1,24 @@
+/* Touch layout for kanzlei */
+button.nav__burger, #menu button[data-menu-close] { min-width:44px; min-height:44px; touch-action:manipulation }
+#menu { overscroll-behavior-y:contain; scroll-padding-block:5rem max(1.5rem, env(safe-area-inset-bottom)) }
+#menu :is(a,button):focus-visible, button.nav__burger:focus-visible, footer.footer :is(a,button):focus-visible {
+  outline:2px solid currentColor; outline-offset:3px
+}
+footer.footer { scroll-margin-block-end:env(safe-area-inset-bottom) }
+@media (pointer:coarse), (max-width:760px) {
+  form :is(input:not([type]),input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea) {
+    font-size:max(16px,1em); scroll-margin-block:6rem
+  }
+  #menu a[href^="#"] { min-block-size:44px; overflow-wrap:anywhere }
+  footer.footer a { text-underline-offset:.18em; scroll-margin-block:5rem }
+}
+@media (horizontal-viewport-segments:2) {
+  #menu { inset-inline-end:auto; width:env(viewport-segment-width 0 0, 100vw) }
+}
+#menu { overflow-y:auto; max-height:100dvh; justify-content:safe center; padding-block-start:max(5.5rem,calc(4.5rem + env(safe-area-inset-top))); padding-block-end:max(1.5rem,env(safe-area-inset-bottom)) }
+#menu > * { flex-shrink:0 }
+@media (max-height:560px) and (min-width:640px) {
+  #menu > nav { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.25rem 1.5rem }
+  #menu > nav a { font-size:clamp(1.1rem,3vw,1.55rem); line-height:1.16 }
+  #menu > nav .menu__cta { grid-column:1 / -1 }
+}

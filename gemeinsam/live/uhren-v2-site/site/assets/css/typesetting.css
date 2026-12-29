@@ -1,0 +1,14 @@
+:where(main,footer) :is(p,li,blockquote,figcaption){text-wrap:pretty} :is(a,button,input,summary,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:3px}.hero__sub{hyphens:auto;overflow-wrap:anywhere} @media(max-width:420px){.hero__sub{letter-spacing:.05em}}
+
+html.rm .chapters .chapter:nth-child(n){inset:auto!important;transform:none!important;width:100%!important;max-width:none!important;margin:0!important;min-width:0;hyphens:auto;overflow-wrap:anywhere}html.rm .chapters{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(28px,4vw,62px)}
+
+/* Exhibition typography */
+@media(max-width:420px){
+  #hero .hero__sub{margin-inline:-10px;letter-spacing:.025em!important}
+  #hero .hero__sub span+span::before{margin-inline:6px}
+}
+main p:has(>a[href^="tel:"]+br+a[href^="mailto:"])>a{
+  display:flex;align-items:center;width:fit-content;max-width:100%;
+  min-height:44px;padding-block:2px;margin-block:0;overflow-wrap:anywhere
+}
+main p:has(>a[href^="tel:"]+br+a[href^="mailto:"])>br{display:none}

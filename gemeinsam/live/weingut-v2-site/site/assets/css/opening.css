@@ -1,0 +1,20 @@
+/* weingut-v2 | opening */
+#hero .etikett{box-shadow:0 4px 0 #e4d7b4,0 11px 26px -16px #38130e77,0 29px 42px -24px #38130e55}
+#hero .hero__title{border-top-color:#71183188}
+#hero .hero__lead{color:#271f14;text-shadow:0 0 8px #f4e6d7}
+#hero .hero__wordmark{color:#213726}
+@media(max-width:940px),(max-height:680px){#hero svg.opening-ink{display:none}}
+
+svg.opening-ink{position:absolute;pointer-events:none;display:block;aspect-ratio:3;max-width:100%;height:auto;overflow:visible;color:#6c5737;top:12%;left:0;width:38%;opacity:.35}
+@media (prefers-reduced-motion:no-preference) {
+ .opening-live .opening-ink path {stroke-dasharray:1;animation:ink-on 1.7s cubic-bezier(.27,.53,.2,1) var(--ink-delay) backwards}
+ @keyframes ink-on {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+}
+@supports (animation-timeline: scroll(root block)) {
+ @media (prefers-reduced-motion:no-preference) {
+  @keyframes opening-0 { from{rotate:0deg}to{rotate:2.2deg;translate:0 -28px} }
+  .opening-live #hero .etikett {animation:opening-0 auto linear both;animation-timeline:scroll(root block);animation-range:0px 64svh}
+  @keyframes opening-1 { from{translate:0 0}to{translate:-2vw 3svh} }
+  .opening-live #hero .opening-ink {animation:opening-1 auto linear both;animation-timeline:scroll(root block);animation-range:0px 52svh}
+ }
+}

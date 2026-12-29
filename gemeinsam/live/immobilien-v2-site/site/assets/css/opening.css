@@ -1,0 +1,21 @@
+/* immobilien-v2 | opening */
+#hero .hero__title{color:#122b40}
+#hero .hero__trust{font-variant-numeric:tabular-nums}
+#hero .hero__cta{opacity:1!important;visibility:visible!important}
+@media(min-width:761px) and (min-height:501px){#hero::before{box-shadow:0 -1px 0 #152c4077,0 -10px 0 #f4efe48c,0 -46px 54px -43px #17283794}}
+@media(min-width:1020px){#nav:not(.is-scrolled){background:linear-gradient(180deg,#f8f6e5ad,transparent)}}
+@media(max-width:980px),(max-height:715px){#hero svg.opening-ink{display:none}}
+
+svg.opening-ink{position:absolute;pointer-events:none;display:block;aspect-ratio:3;max-width:100%;height:auto;overflow:visible;color:#143748;bottom:1%;width:13%;left:5%;opacity:.48}
+@media (prefers-reduced-motion:no-preference) {
+ .opening-live .opening-ink path {stroke-dasharray:1;animation:ink-on 1.7s cubic-bezier(.27,.53,.2,1) var(--ink-delay) backwards}
+ @keyframes ink-on {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+}
+@supports (animation-timeline: scroll(root block)) {
+ @media (prefers-reduced-motion:no-preference) {
+  @keyframes opening-0 { from{translate:0 0}to{translate:-2vw 0} }
+  .opening-live #hero .hero__foot {animation:opening-0 auto linear both;animation-timeline:scroll(root block);animation-range:0px 56svh}
+  @keyframes opening-1 { from{translate:0 0}to{translate:1.75vw 0} }
+  .opening-live #hero .opening-ink {animation:opening-1 auto linear both;animation-timeline:scroll(root block);animation-range:0px 53svh}
+ }
+}

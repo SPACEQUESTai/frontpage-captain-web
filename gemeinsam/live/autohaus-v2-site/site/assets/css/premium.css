@@ -1,0 +1,23 @@
+/* Premium-Pass 13.12.: Schlüsselbrett statt Porträt-Stapel, kürzere Radfahrt */
+@media (max-width:760px){
+  .stage{height:420vh}
+  .people{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+  .person{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:16px;align-items:start;padding:18px 0;border-top:1px solid var(--line)}
+  .person:first-child{border-top:0}
+  .person img{grid-row:1/span 3;aspect-ratio:4/5;border-radius:14px;margin:0}
+  .person__role{margin:0 0 2px}
+  .person h3{font-size:1.45rem;margin:0 0 6px}
+  .person>p:not(.person__role){display:none}
+  .person blockquote{margin:0;padding:0;border-top:0;font-size:1.02rem}
+  .sec-head{margin-bottom:22px}
+}
+@media (max-width:900px) and (orientation:portrait){
+  .hero__media{height:min(37svh,108vw)}
+  .hero__frame--tall img{object-position:50% 18%}
+  .hero__body{padding-top:16px}
+  .hero__lead{margin-top:10px;font-size:1.06rem;line-height:1.45}
+  .hero__ctas{margin-top:16px}
+  .voice img{aspect-ratio:5/4;max-height:40svh;object-fit:cover;object-position:50% 25%}
+}
+@media (max-width:900px) and (max-height:720px) and (orientation:portrait){.hero__lead{display:none}}
+@media (max-width:900px) and (orientation:portrait){.hero__ki{top:auto;bottom:12px;right:auto;left:var(--pad);max-width:80%}}

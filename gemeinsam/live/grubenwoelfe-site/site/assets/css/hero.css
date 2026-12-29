@@ -1,0 +1,10 @@
+/* Rink lighting. Keep the pause target clear and the arena board opaque. */
+#top .hero__vid{filter:contrast(1.05) saturate(.94)}
+#top .hero__wm .wm__a{color:#ebf9ff;text-shadow:0 2px #74b0d1,0 5px 16px #04172480}
+#top .hero__wm .wm__b{-webkit-text-stroke-color:#dbf4ff;text-shadow:0 3px 13px #00122599}
+#top.hero:not(.is-gaze) .wm__b{color:#062d484d}
+#top .hero__kick{color:#e0f6ff;text-shadow:0 2px 5px #031425}
+#top .hero__board{background:linear-gradient(165deg,#eef8ff,#fff 40%,#c2dbe9);box-shadow:0 -4px 0 #165270,0 -7px 0 #83ccdf,0 -17px 35px -10px #08172799}
+#top .hero__board .hero__h{color:#071e32;font-weight:625}
+#top .hero__pause{background:#0b233bc9;border-color:#cfeefe;color:#fff}
+#top .opening-ink{color:#9edfff}

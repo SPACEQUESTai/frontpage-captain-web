@@ -1,0 +1,124 @@
+/* Only active projections replace the source. Keep all navigation, editorial
+   titles, chapter timing, native controls, and fallback scenes intact. */
+[data-cf-adapt].cf-show>.cf-motion{pointer-events:none}
+[data-cf-adapt].cf-show>:is(.stage__fallback,.stage__poster,.bahn__poster,.route__poster,.sz__poster,.flug__poster,.flight__poster,.build__svg,.gl-fallback,.buehne-fallback){visibility:hidden!important}
+[data-cf-adapt="sperrwerk"].cf-show>#labels,
+[data-cf-adapt="sonnwerk"].cf-show>#pins,
+[data-cf-adapt].cf-show>.lbls[data-labels],
+[data-cf-adapt="physio"].cf-show>.tl-labels{visibility:hidden!important;opacity:0!important}
+[data-cf-adapt="tomlewi-b"]>#buehne.is-off+.cf-motion{opacity:0}
+[data-cf-adapt="dj"]>.cf-motion,[data-cf-adapt="klamotten"]>.cf-motion{background:transparent}
+[data-cf-adapt="dj"]>.cf-motion video,[data-cf-adapt="klamotten"]>.cf-motion video{height:100%;object-fit:contain;mask-image:none}
+[data-cf-adapt="dj"]>.cf-motion::after,[data-cf-adapt="klamotten"]>.cf-motion::after{display:none}
+@media (orientation:portrait){
+  [data-cf-adapt]:not(body)>.cf-motion{background:transparent}
+  [data-cf-adapt]:not(body):not([data-cf-adapt="dj"],[data-cf-adapt="klamotten"])>.cf-motion video{
+    top:5%;height:64%;object-position:center;mask-image:linear-gradient(transparent,#000 10%,#000 82%,transparent)
+  }
+  [data-cf-adapt="captainforge"]>.cf-motion video{top:0!important;height:100%!important;mask-image:none!important}
+}
+#top [data-cf-adapt="kielwasser"].cf-show>article.panel{
+ opacity:0!important;visibility:hidden!important;transition:opacity .14s ease,visibility 0s .14s!important
+}
+#top [data-cf-adapt="kielwasser"].cf-show>article.panel.cf-split{
+ opacity:1!important;visibility:visible!important;transition:opacity .2s ease .14s,visibility 0s .14s!important
+}
+#top [data-cf-adapt="kielwasser"].cf-show>article.panel>*{filter:none!important;transform:none!important}
+#top [data-cf-adapt="kielwasser"].cf-show[data-bank="left"]>.stage__scrim{--sl:.62!important;--sr:0!important}
+#top [data-cf-adapt="kielwasser"].cf-show[data-bank="right"]>.stage__scrim{--sr:.62!important;--sl:0!important}
+@media(prefers-reduced-motion:reduce){
+ #top [data-cf-adapt="kielwasser"].cf-show>article.panel:is(.panel,.cf-split){transition:none!important}
+}
+/* The screen-space pins of the live implant mockup do not follow the filmed lens. */
+#stage [data-cf-adapt="zahnarzt"].cf-show .parts{display:none!important}
+#stage [data-cf-adapt="zahnarzt"].cf-show[data-read-side]::before,
+#stage [data-cf-adapt="zahnarzt"].cf-show[data-read-side]::after{opacity:0!important}
+#stage [data-cf-adapt="zahnarzt"].cf-show[data-read-side] .hud,
+#stage [data-cf-adapt="zahnarzt"].cf-show[data-read-side] .hud span{color:white!important}
+#stage [data-cf-adapt="zahnarzt"].cf-show[data-read-side]>.cf-motion{background:#050505}
+#stage [data-cf-adapt="zahnarzt"].cf-show[data-read-side]>.cf-motion video{
+  transform:translateX(10%);transition:transform .62s cubic-bezier(.27,.62,.22,1);
+  mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)
+}
+#stage [data-cf-adapt="zahnarzt"].cf-show[data-read-side="right"]>.cf-motion video{transform:translateX(-10%)}
+@media(orientation:portrait){
+ #stage [data-cf-adapt="zahnarzt"].cf-show[data-read-side]>.cf-motion video{
+  transform:none;top:7%;height:46%;mask-image:linear-gradient(transparent,#000 8%,#000 90%,transparent)
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ #stage [data-cf-adapt="zahnarzt"].cf-show>.cf-motion video{transition:none!important}
+}
+/* A short dissolve finishes in clock time even if a reader stops scrolling. */
+html:not(.rm) [data-cf-adapt].cf-show>.chapters>.cf-caption{
+ opacity:0!important;visibility:hidden!important;transition:opacity .14s ease,visibility 0s .14s!important
+}
+html:not(.rm) [data-cf-adapt].cf-show>.chapters>.cf-caption.cf-reading{
+ opacity:1!important;visibility:visible!important;transition:opacity .19s ease .14s,visibility 0s .14s!important
+}
+html:not(.rm) [data-cf-adapt].cf-show>.chapters>.cf-caption{transform:none!important}
+@media(min-width:761px) and (min-height:561px){
+ html:not(.rm) [data-cf-adapt="immobilien"].cf-show>.chapters>.cf-caption,
+ html:not(.rm) [data-cf-adapt="kuechenstudio"].cf-show>.chapters>.cf-caption{transform:translateY(-50%)!important}
+}
+@media(min-width:761px) and (max-width:999px) and (min-height:721px){
+ html:not(.rm) [data-cf-adapt="architektur"].cf-show>.chapters>.cf-caption{transform:translateY(-50%)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html:not(.rm) [data-cf-adapt].cf-show>.chapters>.cf-caption:is(.cf-reading,.cf-caption){transition:none!important}
+}
+@media(max-width:759px) and (orientation:portrait) and (prefers-reduced-motion:no-preference){
+ html:not(.rm) #hoerprobe .cut:not(.cut--flat):has([data-cf-adapt="dj"].cf-show) .cut__tracks{
+   padding-bottom:calc(12svh + 96px + env(safe-area-inset-bottom))
+ }
+ #hoerprobe .cut .hoer__note button{scroll-margin-bottom:calc(100px + env(safe-area-inset-bottom))}
+}
+.cf-loom-on{position:relative;overflow-anchor:none}
+.cf-loom-on>#stoffprobe{position:sticky;top:var(--cf-pin);overflow-anchor:none}
+[data-cf-adapt="klamotten"].cf-show>.stoff__still{visibility:hidden!important}
+[data-cf-adapt="sperrwerk"].cf-show .sig-hud{font-variant-numeric:tabular-nums}
+@media(min-width:1000px){
+  #schuhkarton .cf-show .chapter[data-side]{transform:translateY(calc((1 - var(--o)) * 14px))!important}
+}
+[data-cf-adapt].cf-show>.cf-caption{--o:1!important;opacity:var(--cf-copy)!important;transition:opacity .15s ease calc(var(--cf-copy) * .115s)!important}
+[data-cf-adapt="captainforge"]>.cf-motion::after{background:linear-gradient(90deg,rgba(8,12,16,.68),rgba(8,12,16,.18) 72%),linear-gradient(180deg,#0b0d117a,transparent 30%,#0b0d117a)}
+[data-cf-adapt="hotel"]>.cf-motion::after{background:radial-gradient(ellipse at 50% 49%,rgba(5,13,16,.58) 4%,rgba(5,13,16,.35) 40%,transparent 80%)}
+[data-cf-adapt="padel"]>.cf-motion::after{background:linear-gradient(90deg,rgba(5,14,28,.69),transparent 54%)}
+[data-cf-adapt="fitness"]>.cf-motion::after{background:linear-gradient(-90deg,#09090abe,transparent 58%)}
+@media (max-width:999px) and (orientation:portrait){
+  .cf-loom-on>#stoffprobe{
+    grid-template-columns:1fr;gap:14px;align-content:center;
+    padding-block:calc(var(--nav-h,62px) + 10px) 20px;min-height:100svh
+  }
+  .cf-loom-on>#stoffprobe .kicker{margin:0 0 5px}
+  .cf-loom-on>#stoffprobe h2{margin:0;font-size:clamp(25px,3.8svh,42px);line-height:1.04}
+  .cf-loom-on>#stoffprobe .stoff__lead{margin-top:11px;min-height:4.7em;font-size:clamp(15px,2svh,19px);line-height:1.44}
+  .cf-loom-on>#stoffprobe .stoff__how{margin-top:10px;font-size:15px;line-height:1.3}
+  .cf-loom-on>#stoffprobe .stoff__pick{margin-top:10px}
+  .cf-loom-on>#stoffprobe .stoff__pick button{min-height:44px}
+  .cf-loom-on>#stoffprobe .stoff__stage{height:min(56.25vw,43svh);min-height:0}
+  [data-cf-adapt="captainforge"]>.cf-motion::after{background:#0d101865}
+  [data-cf-adapt="hotel"]>.cf-motion::after{background:linear-gradient(transparent 27%,#09171d9e 46%,#09171d63 72%,transparent)}
+  [data-cf-adapt="fitness"]>.cf-motion::after,[data-cf-adapt="padel"]>.cf-motion::after{background:linear-gradient(transparent 45%,#09090ad9 67%,#09090a96)}
+}
+[data-cf-adapt="shk"].cf-show>.lens{visibility:hidden!important}
+@media (orientation:portrait){
+  [data-cf-adapt="friseur"].cf-show>.cf-motion video{height:min(53svh,92vw)!important;top:11%!important}
+  [data-cf-adapt="dachdecker"].cf-show>.cf-motion video{height:min(48svh,93vw)!important;top:16%!important}
+  [data-cf-adapt="autohaus"].cf-show>.cf-motion video{height:min(54svh,102vw)!important;top:8%!important}
+  [data-cf-adapt="restaurant"].cf-show>.cf-motion video{height:min(49svh,93vw)!important;top:8%!important}
+  [data-cf-adapt="grubenwoelfe"].cf-show>.cf-motion::after{background:linear-gradient(#0d151db3 8%,transparent 34%,transparent 46%,#0a111c99 69%)}
+}
+@media (orientation:portrait){
+  [data-cf-adapt="stillflug"].cf-show>.cf-motion video{height:min(49svh,97vw)!important;top:14%!important}
+  [data-cf-adapt="sperrwerk"].cf-show .sig-log li.on{transition:opacity .28s ease,transform .33s ease}
+}
+@media (orientation:portrait){
+  body:is([data-cf-adapt="tomlewi"],[data-cf-adapt="tomlewi-b"])>.cf-motion{background:#0d0e11}
+  body:is([data-cf-adapt="tomlewi"],[data-cf-adapt="tomlewi-b"])>.cf-motion video{
+    height:min(64svh,117vw);top:4%;
+    mask-image:linear-gradient(transparent,#000 13%,#000 73%,transparent)
+  }
+  body[data-cf-adapt="sonnwerk"]>.cf-motion video{height:68%;top:9%;mask-image:linear-gradient(transparent,#000 15%,#000 80%,transparent)}
+  [data-cf-adapt="uhren"]>.cf-motion video{height:min(56svh,104vw)!important;top:7%!important}
+}

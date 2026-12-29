@@ -1,0 +1,14 @@
+/* kielwasser-v2 | opening */
+#top .hero{background:linear-gradient(180deg,transparent 53%,#121a2524 64%,#10172263)}
+#top .hero .wm{color:#fcf5e8;text-shadow:0 4px 24px #29182e66}
+#top .hero__lead{color:#fffbef;text-shadow:0 2px 7px #14101b}
+#top .hero__tag{text-shadow:0 1px 3px #100f17}
+@media(max-width:600px){#top .hero__kicker{color:#fff7ed;letter-spacing:.085em}}
+@supports (animation-timeline: scroll(root block)) {
+ @media (prefers-reduced-motion:no-preference) {
+  @keyframes opening-0 { from{background-position:0 69%,17px 77%,0 84.5%}to{background-position:-140px 69%,-203px 77%,-316px 84.5%} }
+  .opening-live #top .stage__scrim::after {animation:opening-0 auto linear both;animation-timeline:scroll(root block);animation-range:0px 95svh}
+  @keyframes opening-1 { from{translate:0 0}to{translate:1vw -3svh} }
+  .opening-live #top .wm__in {animation:opening-1 auto linear both;animation-timeline:scroll(root block);animation-range:0px 68svh}
+ }
+}

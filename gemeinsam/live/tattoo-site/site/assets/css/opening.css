@@ -1,0 +1,14 @@
+/* tattoo | opening */
+#top .wm__line{-webkit-text-stroke-color:#593291}
+#top .hero__photo img{filter:saturate(.76) contrast(1.09)}
+#top .hero__h{color:#201725;letter-spacing:-.018em}
+#top .hero__lead{text-wrap:pretty}
+#top .hero__tag{letter-spacing:.06em}
+@supports (animation-timeline: scroll(root block)) {
+ @media (prefers-reduced-motion:no-preference) {
+  @keyframes opening-0 { from{translate:0 0}to{translate:.08em .018em} }
+  .opening-live #top .wm__line {animation:opening-0 auto linear both;animation-timeline:scroll(root block);animation-range:0px 63svh}
+  @keyframes opening-1 { from{scale:1;translate:0 0}to{scale:1.13;translate:-2% -3%} }
+  .opening-live #top .hero__photo img {animation:opening-1 auto linear both;animation-timeline:scroll(root block);animation-range:0px 90svh}
+ }
+}

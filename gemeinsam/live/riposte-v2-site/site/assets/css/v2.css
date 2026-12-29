@@ -1,0 +1,49 @@
+/* ===== RIPOSTE v2 (9.12.2026) — Schwarz #0B0C0E · Papier #ECEBE6 · Melderrot #EC3B35 (Trefferlampe) ===== */
+/* Footer-Finale: Melderrot wischt schräg herein (wie ein Säbelhieb), Wortmarke lässt sich durchschneiden */
+.foot{--ff-bg:#EC3B35;background:var(--ink);border-top:0;padding:clamp(70px,9vw,120px) var(--pad) 26px}
+.foot[data-ff-active] .foot-head,.foot[data-ff-active] .foot-score,.foot[data-ff-active] .foot-row,.foot[data-ff-active] .foot-fine{color:var(--ink)}
+.foot-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.foot-claim{color:var(--ink)}
+.foot-claim em{color:var(--ink)}
+.foot-when{margin:10px 0 0;font:500 15px/1.4 var(--f-m);letter-spacing:.02em}
+.foot .hl-r:not(.on){background:#7a1214}.foot .hl-g:not(.on){background:#0c2a1b}.foot .hl-r.on{background:#ff6a5f;box-shadow:0 0 0 2px var(--ink),0 0 26px #fff}.foot .hl-g.on{box-shadow:0 0 0 2px var(--ink),0 0 26px var(--green-glow)}
+.foot .hl.flash{transform:scale(1.12)}
+.foot .hl{transition:background .15s,box-shadow .15s,transform .2s}
+.foot-cta.btn-cta{background:var(--ink);color:var(--paper)}
+.foot-cta.btn-cta:hover{color:var(--ink)}
+.foot-logo{color:var(--ink);margin:clamp(26px,4vw,48px) 0 6px;font-size:clamp(64px,15.6vw,300px);cursor:crosshair;-webkit-user-select:none;user-select:none}
+.foot-logo .bs__half{color:var(--ink)}
+.foot-logo .bs__b{color:#1a0b0b}
+.foot{--bs-line:#fff;--bs-glow:rgba(255,255,255,.95)}
+.foot-score{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;margin:0 0 30px}
+.foot-hint{margin:0;font:500 13px/1.3 var(--f-m);letter-spacing:.08em;text-transform:uppercase}
+.foot-touche{margin:0 auto 0 0;font:500 13px/1.3 var(--f-m);letter-spacing:.08em;text-transform:uppercase}
+.foot-touche b{font:800 22px/1 var(--f-d);margin-right:4px}
+.foot-blade{min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--ink);font:600 15px/1 var(--f-d);color:var(--ink)}
+@media (hover:hover){.foot-blade:hover{background:var(--ink);color:#EC3B35}}
+.foot-row{border-top:1.5px solid rgba(11,12,14,.35);color:var(--ink);font-size:15px}
+.foot-row a{border-bottom-color:rgba(11,12,14,.45);display:inline-flex;align-items:center;min-height:44px}
+.foot-row nav{flex-wrap:wrap;gap:6px 22px}
+.foot-fine{list-style:none;display:flex;flex-wrap:wrap;gap:4px 18px;padding:0;margin:14px 0 0;font-size:14px;opacity:.85}
+.foot .mt{color:var(--ink)}
+/* Toms Mindestgrößen und Tap-Ziele */
+.burger{min-width:44px;min-height:44px}
+@media (max-width:760px){.burger{width:44px!important;height:44px!important}}
+.hint{font-size:17px}
+figcaption>span:first-child{font-size:17px}
+.voice footer{font-size:14px}
+a[href^="tel:"],a[href^="mailto:"]{display:inline-block;padding:12px 0;margin:-12px 0}
+.plan-note{font-size:17px}
+.demo-note{font-size:17px!important;line-height:1.5}
+.foot-row p{font-size:17px;line-height:1.5}
+/* ===== POLISH 11.12. ===== */
+/* Horizontale Gruppen: Kopf nie unter der Navigation */
+@media (min-width:901px){
+  .groups-pin{padding:calc(var(--nav-h,84px) + 24px) 0 36px;justify-content:center}
+  .groups .h2{font-size:clamp(40px,4.2vw,72px)}
+  .visit .h2{font-size:clamp(44px,4.6vw,80px);max-width:none}
+  .visit .h2 em{white-space:nowrap}
+}
+main,body>footer,.footer{overflow-x:clip}
+@media (min-width:901px){.gcard figure{aspect-ratio:auto;height:min(330px,calc(100svh - 600px));min-height:200px}}
+@media (min-width:901px){.groups .h2{max-width:22ch}}

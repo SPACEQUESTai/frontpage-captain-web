@@ -1,0 +1,12 @@
+/* premium pass 13.12. – Lindenhof */
+@media (max-width:760px) and (orientation:portrait){
+  .beat{min-height:82svh!important}
+  .beat--call{min-height:110svh!important}
+  .flight__intro{min-height:92svh!important}
+  .horst__img{aspect-ratio:4/3!important;max-height:none}
+  .horst__img img{height:100%;object-fit:cover;object-position:50% 0%}
+  .mate img{aspect-ratio:4/3!important;object-fit:cover;object-position:50% 5%;width:100%;height:auto}
+}
+
+/* premium-2: Vormerk-Knopf erst nach Auswahl (hidden wurde von .btn überstimmt) */
+.pick [hidden]{display:none!important}

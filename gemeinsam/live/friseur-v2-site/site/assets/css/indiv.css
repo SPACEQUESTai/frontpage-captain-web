@@ -1,0 +1,57 @@
+/* Individualisierung 12.12. — VELIN „Spiegel“: streng symmetrisch, Wortmarke zentriert mit Spiegelung, Bogenspiegel mittig, Text auf der Mittelachse, Reveals aus der Achse */
+.hero{align-items:center;text-align:center}
+.hero__brand{order:0;position:relative;margin:0;align-self:stretch;align-items:center!important;flex-direction:column!important;padding:calc(var(--nav-h) + var(--safe-t) + clamp(10px,2.4vh,26px)) max(var(--pad),var(--safe-r)) 0 max(var(--pad),var(--safe-l))!important}
+.hero__wordmark{margin:0 auto!important;-webkit-box-reflect:below -.12em linear-gradient(transparent 62%,rgba(0,0,0,.16))}
+.hero__tag{order:-1;margin:0 0 10px!important;text-align:center}
+.hero__media{order:1;position:relative!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;flex:none;width:min(44vw,600px);height:clamp(300px,50vh,600px);margin:clamp(26px,4vh,44px) auto 0!important;border-radius:999px 999px 0 0/50% 50% 0 0!important;outline:1px solid rgba(30,25,21,.35);outline-offset:12px}
+.hero__media::after{background:linear-gradient(to top,var(--paper) 0,rgba(239,231,220,.8) 12%,rgba(239,231,220,0) 34%)!important}
+.hero__body{order:2;width:min(820px,calc(100% - 2 * var(--pad)))!important;align-items:center!important;margin:calc(-1 * clamp(40px,5vw,80px)) auto 0;padding:0 0 clamp(40px,6vh,70px)!important;text-align:center}
+.hero__title{font-size:clamp(54px,5.6vw,104px)!important;margin-bottom:22px}
+.hero__title .line{display:inline-block}
+.hero__lead{order:4!important;margin:24px auto 0!important}
+.hero__ctas{order:3!important;justify-content:center}
+.hero__tip{order:5;justify-content:center}
+.hero::after{content:"";position:absolute;left:50%;bottom:0;width:1px;height:clamp(24px,4vh,40px);background:var(--ink);opacity:.35}
+@media (max-width:900px) and (orientation:portrait){
+  .hero__brand{padding-top:calc(var(--nav-h) + var(--safe-t) + 14px)!important}
+  .hero__media{width:calc(100% - 2 * max(var(--pad),24px));height:min(50svh,112vw);margin-top:28px!important;outline-offset:8px}
+  .hero__wordmark{margin-top:0!important}
+  .hero__body{margin-top:-34px;padding-bottom:calc(46px + var(--safe-b))!important}
+  .hero__title{font-size:clamp(44px,12vw,80px)!important}
+  .hero__ctas{width:100%}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:28px;align-items:center;padding-bottom:16px}
+  .hero__brand{grid-column:1/-1;grid-row:1;padding-top:calc(var(--nav-h) + var(--safe-t))!important;margin:0!important}
+  .hero__wordmark{-webkit-box-reflect:none}
+  .hero__media{grid-column:2;grid-row:2;width:min(30vw,260px);height:calc(100svh - var(--nav-h) - var(--wm-h,110px) - 30px);min-height:150px;margin:10px 0 0!important;outline-offset:6px}
+  .hero__body{display:contents}
+  .hero__title{grid-column:1;grid-row:2;text-align:right;justify-self:end;font-size:clamp(28px,7vh,38px)!important;margin:0}
+  .hero__ctas{grid-column:3;grid-row:2;justify-self:start;flex-direction:column;align-items:flex-start;flex-wrap:nowrap}
+  .hero::after{display:none}
+}
+/* 3D: zentrierte Bildunterschrift unten, Bogen oben */
+@media (min-width:761px) and (min-height:501px){
+  .stage .chapter,.stage .chapter[data-side="l"],.stage .chapter[data-side="r"]{left:50%!important;right:auto!important;top:auto;bottom:clamp(30px,6vh,64px);width:min(560px,50vw);text-align:center;transform:translate(-50%,calc((1 - var(--o)) * 22px));background:rgba(250,246,240,.94)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;border-radius:280px 280px 6px 6px/90px 90px 6px 6px!important;padding:46px 40px 26px!important}
+  .stage .chapter .chapter__spec{justify-content:center}
+}
+.stage__dots{display:none!important}
+html.rm .ix-axis{clip-path:none!important}
+@media (min-width:901px) and (min-height:501px){.hero__media{width:min(58vw,820px);height:clamp(320px,50vh,620px)}}
+
+/* Restpunkte: Hotspot-Beschriftungen im Hero-Spiegel ohne Überlappung – Henrike links vom Punkt, Adaeze rechts vom Punkt, Sabine rechts (Standard) */
+@media (min-width:761px){
+  .hero__frame--wide .hot[data-look="bob"]{flex-direction:row-reverse;margin-left:0;left:auto;right:calc(100% - var(--x) - 22px)}
+  .hero__frame--wide .hot[data-look="bob"] span{margin:0 -6px 0 0}
+  .hero__frame--wide .hot[data-look="bob"]:hover span,.hero__frame--wide .hot[data-look="bob"]:focus-visible span{transform:translateX(-4px)}
+  .hero__frame--wide .hot[data-look="locken"]{flex-direction:row;margin:-22px 0 0 -22px;left:var(--x);right:auto}
+  .hero__frame--wide .hot[data-look="locken"] span{margin:0 0 0 -6px}
+  .hero__frame--wide .hot[data-look="locken"]:hover span,.hero__frame--wide .hot[data-look="locken"]:focus-visible span{transform:translateX(4px)}
+}
+@media (min-width:761px) and (max-width:1179px){
+  .hero__frame--wide .hot[data-look]{flex-direction:column!important;align-items:center;left:var(--x)!important;right:auto!important;margin:-22px 0 0 -22px!important;width:44px;gap:2px}
+  .hero__frame--wide .hot[data-look] span{margin:0!important;position:absolute;left:50%;transform:translateX(-50%)}
+  .hero__frame--wide .hot[data-look="bob"] span,.hero__frame--wide .hot[data-look="locken"] span{top:calc(100% - 4px)}
+  .hero__frame--wide .hot[data-look="balayage"] span{bottom:calc(100% - 4px)}
+  .hero__frame--wide .hot[data-look]:hover span,.hero__frame--wide .hot[data-look]:focus-visible span{transform:translateX(-50%) translateY(0)!important}
+}

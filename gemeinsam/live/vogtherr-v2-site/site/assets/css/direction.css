@@ -1,0 +1,25 @@
+@media (orientation:landscape) and (max-height:500px){
+ html:not(.stage-static) #werkstatt .chapter[data-side]{left:15px!important;right:auto!important;height:auto!important;bottom:auto!important;width:min(385px,43vw)!important;max-height:calc(100svh - var(--nav-h) - 21px);padding:19px 16px 18px!important}
+ #werkstatt .chapter .chapter__h{margin-top:6px;font-size:23px}
+ #werkstatt .chapter p:not(.chapter__no){font-size:15px;line-height:1.4}
+ #werkstatt .chapter .swatches{gap:6px;flex-wrap:nowrap}
+ #werkstatt .sw{align-items:center;justify-content:center}
+ #werkstatt .sw[aria-pressed=true]{background:#f2e4d3;border-color:#48251d}
+ #werkstatt .chapter .sw-out{display:block;color:#251811;margin:9px 0 0;font-size:14px}
+ #werkstatt .chapter .btn{margin-top:9px}
+}
+
+/* V7 | Final scene */
+#kontakt .nt__tag{color:#ded0c2;text-wrap:balance;font-size:clamp(17px,1.44vw,23px)}
+#kontakt .nt__tag .mark{display:block;color:#fbf5eb;font:400 clamp(29px,4.95vw,86px)/1.13 var(--f-d);letter-spacing:.085em;margin:0 0 .17em}
+#kontakt .nt__brand{align-items:center;gap:26px}
+#kontakt .nt__bar{row-gap:22px}
+#kontakt .nt__keys{padding:10px 6px 12px;border-top:3px solid #812f27;border-radius:4px;background:linear-gradient(180deg,#08080b,#15151a 70%,#292728);box-shadow:0 7px 14px #00000036}
+#kontakt .nt__k:not(.is-found){background:linear-gradient(174deg,#100e0e 0%,#2a2a2e 12%,#1d1d21 79%,#343236 98%);box-shadow:inset 1px 0 1px #fff3,inset -2px -5px 1px #060609b3,0 6px 6px #0006}
+#kontakt .nt__k.is-found{background:linear-gradient(178deg,#b7ae9c,#f7f2e8 17%,#fffdf9 68%,#f0e5d3 100%);box-shadow:inset 0 -7px 1px #b5a796,0 4px 3px #0006}
+#kontakt .nt__k.is-hit{box-shadow:inset 0 3px 14px #0004,0 2px 1px #0008}
+#kontakt .foot__col h3{color:#f4cba2}
+#kontakt .foot__fine{color:#c3bbc0}
+
+/* V7 | Reading room */
+@media(min-width:1051px) and (min-height:680px){#top .cine__wordmark{margin-top:clamp(16px,2.6svh,32px)}}

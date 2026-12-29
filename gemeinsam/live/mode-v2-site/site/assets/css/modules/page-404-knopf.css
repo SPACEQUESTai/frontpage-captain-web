@@ -1,0 +1,21 @@
+/* page-404-knopf (v1) — Variablen: --coat (Stofffarbe), --thread, --btn (Knopffarbe), --chalk */
+.knopf__stage{--coat:#B38A5E;--thread:#F2EFE9;--btn:#3b2a22;position:relative;width:100%;max-width:440px;aspect-ratio:400/520;margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.knopf__stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.knopf__target{position:absolute;width:12.5%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px dashed rgba(255,255,255,.75);transition:transform .3s,border-color .3s;pointer-events:none}
+.knopf__target::before,.knopf__target::after{content:"";position:absolute;left:50%;top:50%;width:62%;height:2px;margin:-1px 0 0 -31%;background:rgba(255,255,255,.7);transform:rotate(45deg)}
+.knopf__target::after{transform:rotate(-45deg)}
+.is-near .knopf__target{transform:translate(-50%,-50%) scale(1.25);border-color:#fff}
+.is-sewn .knopf__target{opacity:0;transition:opacity .3s .3s}
+.knopf__btn{position:absolute;width:12%;min-width:44px;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:0;padding:0;cursor:grab;background:radial-gradient(circle at 38% 32%,rgba(255,255,255,.25),transparent 45%),var(--btn);box-shadow:inset 0 0 0 3px rgba(0,0,0,.22),inset 0 -4px 8px rgba(0,0,0,.35),0 8px 18px -6px rgba(0,0,0,.5);z-index:3;touch-action:none}
+.knopf__btn i{position:absolute;width:13%;aspect-ratio:1;border-radius:50%;background:rgba(0,0,0,.55);box-shadow:inset 0 1px 1px rgba(0,0,0,.6)}
+.knopf__btn i:nth-child(1){left:32%;top:32%}.knopf__btn i:nth-child(2){right:32%;top:32%}.knopf__btn i:nth-child(3){left:32%;bottom:32%}.knopf__btn i:nth-child(4){right:32%;bottom:32%}
+.knopf__btn b{position:absolute;left:50%;top:50%;width:46%;height:2.6px;margin:-1.3px 0 0 -23%;background:var(--thread);border-radius:2px;transform:rotate(45deg) scaleX(0);transform-origin:center;transition:transform .45s cubic-bezier(.2,.8,.2,1) .35s}
+.knopf__btn b+b{transform:rotate(-45deg) scaleX(0);transition-delay:.7s}
+.is-sewn .knopf__btn b{transform:rotate(45deg) scaleX(1)}.is-sewn .knopf__btn b+b{transform:rotate(-45deg) scaleX(1)}
+.is-drag .knopf__btn{cursor:grabbing;box-shadow:inset 0 0 0 3px rgba(0,0,0,.22),inset 0 -4px 8px rgba(0,0,0,.35),0 18px 30px -8px rgba(0,0,0,.5);scale:1.08}
+.is-sewn .knopf__btn{cursor:default;animation:knopf-pop .6s cubic-bezier(.2,.8,.2,1) .2s}
+.is-sewn .knopf__coat{animation:knopf-sway 1.4s cubic-bezier(.2,.8,.2,1) .3s;transform-origin:50% 4%}
+@keyframes knopf-pop{40%{scale:1.15}}
+@keyframes knopf-sway{25%{rotate:1.6deg}55%{rotate:-1deg}80%{rotate:.4deg}}
+.knopf__btn:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.knopf__btn,.knopf__btn b,.knopf__coat{transition:none!important;animation:none!important}}

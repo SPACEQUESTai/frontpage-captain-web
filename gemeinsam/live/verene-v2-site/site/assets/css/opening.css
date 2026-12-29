@@ -1,0 +1,31 @@
+/* verene-v2 | opening */
+#top .hero__lead{color:#fff7eb;text-wrap:pretty}
+#top .hero__title{text-shadow:0 2px 9px #0e211a7a}
+#top .hero__wordmark{color:#fbf2df}
+#top .hero__media{overflow:hidden}
+#top .hero__frame img{filter:saturate(.91) contrast(1.06)}
+@media(min-width:1021px) and (min-height:650px){#top .hero__ki{top:auto;bottom:4%;background:#17291fda}#top .hero__frame--wide .kibild{left:auto!important;right:var(--pad)!important;top:auto!important;bottom:calc(4% + 38px)!important;transform:none!important}}
+@media(max-width:1020px),(max-height:690px){#top .opening-ink{display:none}}
+
+#top .hero__title .line>span {transform:none!important}
+#top .hero__lead,#top .hero__ctas>*,#top .hero__title,#top .hero__ki {opacity:1!important;visibility:visible!important}
+@media (prefers-reduced-motion:no-preference) {
+ .opening-live #top .hero__title .line>span {animation:opening-type 960ms cubic-bezier(.15,.72,.24,1) both}
+ .opening-live #top .hero__title .line:nth-child(2)>span {animation-delay:85ms}
+ .opening-live #top .hero__title .line:nth-child(3)>span {animation-delay:165ms}
+ @keyframes opening-type {from{translate:2px 6px}to{translate:0 0}}
+}
+
+svg.opening-ink{position:absolute;pointer-events:none;display:block;aspect-ratio:3;max-width:100%;height:auto;overflow:visible;color:#f4e3b6;bottom:19%;right:19%;width:29%;opacity:.65;rotate:-54deg}
+@media (prefers-reduced-motion:no-preference) {
+ .opening-live .opening-ink path {stroke-dasharray:1;animation:ink-on 1.7s cubic-bezier(.27,.53,.2,1) var(--ink-delay) backwards}
+ @keyframes ink-on {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+}
+@supports (animation-timeline: scroll(root block)) {
+ @media (prefers-reduced-motion:no-preference) {
+  @keyframes opening-0 { from{scale:1;translate:0 0}to{scale:1.1;translate:-3% 1%} }
+  .opening-live #top .hero__frame img {animation:opening-0 auto linear both;animation-timeline:scroll(root block);animation-range:0px 90svh}
+  @keyframes opening-1 { from{translate:0 0}to{translate:1vw -9svh} }
+  .opening-live #top .opening-ink {animation:opening-1 auto linear both;animation-timeline:scroll(root block);animation-range:0px 66svh}
+ }
+}

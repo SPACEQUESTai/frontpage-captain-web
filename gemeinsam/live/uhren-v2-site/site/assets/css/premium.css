@@ -1,0 +1,15 @@
+/* Premium-Pass 13.12. – FERNAU */
+@media (max-width:640px){
+  .calibre,.hosts,.story,.team,.process{padding-top:76px!important;padding-bottom:76px!important}
+  .atelier{padding-top:72px!important;padding-bottom:80px!important}
+  .stage{height:390vh}
+  .process .process__list li.step{padding-top:26px!important;padding-bottom:26px!important}
+  /* Team: Uhrmacher-Tableau – quadratische Porträts in feinen Rahmen, zwei pro Reihe */
+  .team__grid{grid-template-columns:1fr 1fr!important;gap:24px 14px!important}
+  .team__grid .member{transform:none!important;rotate:none!important}
+  .team__grid .member img{aspect-ratio:1/1!important;height:auto!important;object-fit:cover;object-position:50% 22%}
+  .team__grid .member > :first-child{padding:5px;border:1px solid rgba(0,0,0,.18);background:transparent}
+  .team__grid .member h3{font-size:20px!important;line-height:1.15!important}
+}
+@media (max-width:359px){ .team__grid{grid-template-columns:1fr!important} }
+@media (max-width:640px){ .team__grid .member [class*=role]{font-size:13px!important;letter-spacing:.04em!important;overflow-wrap:anywhere;hyphens:auto;line-height:1.35!important} }

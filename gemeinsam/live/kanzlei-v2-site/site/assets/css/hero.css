@@ -1,0 +1,14 @@
+/* Warm laid paper, deep indigo ink, a larger partner portrait. */
+#top.hero{background:linear-gradient(105deg,#faf7ee 0%,#f3efe7 56%,#e0dbcf)}
+#top .hero__tag{border-top:3px double #263451;color:#35415a}
+#top .hero__wordmark em{color:#284694;font-style:italic}
+#top .hero__title em{color:#253f93}
+#top .hero__media{outline-color:#ab9373;box-shadow:0 0 0 5px #fffcf3,0 14px 35px -12px #17243960}
+#top .hero__ctas .btn--cta{background:#203776;border-color:#203776}
+#top .hero__ctas .btn--cta:hover{background:#101f48}
+@media(min-width:1120px) and (min-height:695px){
+ #top.hero{grid-template-columns:minmax(0,1fr) minmax(320px,31vw)!important;column-gap:4.7vw}
+ #top .hero__media{height:clamp(300px,50vh,610px)}
+ #top .hero__title{font-size:clamp(43px,4.14vw,76px)!important}
+ #top .hero__lead{max-width:43ch}
+}

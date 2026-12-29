@@ -1,0 +1,5 @@
+Die Vespera, die Werft und alle Schiffsgeometrien wurden für die fiktive Demo entworfen. Die Fahrt greift das Heck-voraus-Manöver mit zwei Schleppern aus den folgenden Pressemitteilungen der Meyer Werft auf. Es wurden weder Bilder noch Logos der Werft übernommen.
+https://www.meyerwerft.de/de/presse/presse_detail/meyer_werft_ueberfuehrt_50._kreuzfahrtschiff.jsp
+https://www.meyerwerft.de/de/presse/presse_detail/spirit_of_discovery_startet_am_sonntagabend_zur_emsueberfuehrung.jsp
+
+Schriftlizenzen siehe FONT-LICENSE.txt. Three.js siehe THREE-LICENSE.txt.

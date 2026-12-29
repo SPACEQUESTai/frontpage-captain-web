@@ -1,0 +1,17 @@
+#top .hero .hero-logo .hl-a{color:#faf7ed}
+#top .hero .hero-logo .hl-b{color:#c3d1db}
+#top .hero .hero-logo{filter:drop-shadow(0 3px 17px #060e15a6)}
+#top .hero .hero-claim em {color:#ff9883;font-weight:550}
+#top .hero .hero-lead{line-height:1.43;text-shadow:0 1px 7px #040b10}
+#top .hero .tagline{color:#f7ecdb;letter-spacing:.16em}
+#top .hero .hero-foot{background:linear-gradient(0deg,#050c15b5,transparent);text-shadow:0 1px 6px #070d18}
+@media(min-width:1000px) and (min-height:650px){
+ #top .hero .hero-claim{font-size:clamp(20px,1.76vw,34px);line-height:1.18}
+ #top .hero .hero-claim em{font-size:1.08em}
+}
+@media(max-width:600px){
+ #top .hero .tagline{letter-spacing:.086em}
+ #top .hero .hero-claim{font-size:16px}
+}
+
+@media(max-width:370px){#nav .brand .wm{font-size:14px!important}#nav .btn{font-size:12px!important;padding-inline:9px!important}#nav{gap:7px}}

@@ -1,0 +1,31 @@
+/* vogtherr-v2 | opening */
+#top .cine__screen{overflow:hidden;position:relative}
+#top .cine__frame img{filter:contrast(1.09) saturate(.9)}
+#top .cine__title{color:#f6e5c7}
+#top .cine__wordmark{color:#fff6e6;text-shadow:0 1px 6px #111018}
+#top .cine__sub span{color:#ffe8bc;text-shadow:0 1px 3px #0e0e0e;background:#111014c7;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:3px 9px}
+#top .cine__lead{color:#eee6db}
+@media(max-width:720px){#top svg.opening-ink{display:none}}
+
+#top .cine__title .line>span {transform:none!important}
+#top .cine__lead,#top .cine__ctas>*,#top .cine__title,#top .cine__ki {opacity:1!important;visibility:visible!important}
+@media (prefers-reduced-motion:no-preference) {
+ .opening-live #top .cine__title .line>span {animation:opening-type 710ms cubic-bezier(.15,.72,.24,1) both}
+ .opening-live #top .cine__title .line:nth-child(2)>span {animation-delay:85ms}
+ .opening-live #top .cine__title .line:nth-child(3)>span {animation-delay:165ms}
+ @keyframes opening-type {from{translate:6px 0px}to{translate:0 0}}
+}
+
+svg.opening-ink{position:absolute;pointer-events:none;display:block;aspect-ratio:3;max-width:100%;height:auto;overflow:visible;color:#e8bf7b;width:36%;left:-3%;bottom:-8%;opacity:.58}
+@media (prefers-reduced-motion:no-preference) {
+ .opening-live .opening-ink path {stroke-dasharray:1;animation:ink-on 1.7s cubic-bezier(.27,.53,.2,1) var(--ink-delay) backwards}
+ @keyframes ink-on {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+}
+@supports (animation-timeline: scroll(root block)) {
+ @media (prefers-reduced-motion:no-preference) {
+  @keyframes opening-0 { from{scale:1;translate:0 0}to{scale:1.09;translate:-2% 2%} }
+  .opening-live #top .cine__frame img {animation:opening-0 auto linear both;animation-timeline:scroll(root block);animation-range:0px 90svh}
+  @keyframes opening-1 { from{translate:0 0}to{translate:-6vw 1svh} }
+  .opening-live #top .opening-ink {animation:opening-1 auto linear both;animation-timeline:scroll(root block);animation-range:0px 85svh}
+ }
+}
