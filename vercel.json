@@ -91,6 +91,10 @@
         {
           "key": "Content-Security-Policy",
           "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://frontpage-captain-app-production.up.railway.app; font-src 'self'; media-src 'self' https://frontpage-captain-app-production.up.railway.app; connect-src 'self' blob: https://frontpage-captain-app-production.up.railway.app; frame-src https://frontpage-captain-app-production.up.railway.app https://challenges.cloudflare.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
         }
       ]
     }
@@ -119,13 +123,19 @@
     {
       "source": "/so-online",
       "destination": "/so-online.html"
-    },
-    {
-      "source": "/vor-ort",
-      "destination": "/vor-ort.html"
     }
   ],
   "redirects": [
+    {
+      "source": "/vor-ort",
+      "destination": "/#preise",
+      "permanent": false
+    },
+    {
+      "source": "/vor-ort.html",
+      "destination": "/#preise",
+      "permanent": false
+    },
     {
       "source": "/vorschau",
       "destination": "/#anfrage",
