@@ -1,0 +1,18 @@
+:root{--ink:#0b0f13;--ink2:#0f1418;--surf:#14191e;--surf2:#1a2026;--cyan:#e39a63;--cyan-deep:#c56b3a;--gold:#f0b27e;--gold-deep:#d67f45;--paper:#f4f1ea;--muted:#b9b4ab;--line:rgba(255,255,255,.14);--rad:4px}
+body{background:#0b0f13!important}
+header{background:#0b0f13f2!important}
+.reveal,.js .reveal{opacity:1!important;transform:none!important}
+.brand svg{height:26px;width:auto;display:block}
+.page-hero,.hero{background:#0b0f13!important;text-align:start!important}
+.page-hero h1{margin-inline:0!important;max-width:22ch!important;letter-spacing:-.03em}
+.page-hero p.lede{margin-inline:0!important}
+.eyebrow{display:none!important}
+.cta,.btn.gold,.btn.primary{background:#d6935d!important;color:#14181c!important;border-radius:0!important;box-shadow:none!important}
+.btn.ghost{border-color:#e39a6388!important;border-radius:0!important}
+.prose a{border-bottom-color:#e39a6388!important}
+.ico,.ck{background:#e39a6326!important}
+.card,.fnode,.c,.legal details{border-radius:4px!important;box-shadow:none!important}
+.card:hover{border-color:#e39a6388!important}
+#cf-a11y-knopf,#cf-badge{border-color:#e39a63!important;box-shadow:none!important}
+a.skip:not(:focus){position:absolute!important;inset:auto!important;width:1px!important;height:1px!important;padding:0!important;overflow:hidden!important;clip-path:inset(50%)!important}
+@media(max-width:560px){.brand svg{height:20px}}
