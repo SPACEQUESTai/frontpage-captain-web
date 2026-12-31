@@ -1,0 +1,62 @@
+/* Every block is a full page: it rests (--halt), then hands over to the next one.
+   Phones, small landscape windows and reduced motion keep the normal flow. */
+@media(max-width:899px),(max-height:639px),(prefers-reduced-motion:reduce){
+ #drei>.takt{padding-bottom:0}
+}
+@media screen and (min-width:900px) and (min-height:640px) and (prefers-reduced-motion:no-preference){
+ .takt{position:relative;--halt:55svh}
+ .takt:not(.ab)::after{content:'';display:block;height:var(--halt)}
+ .takt>:first-child{position:sticky;top:var(--zu,0px);backface-visibility:hidden}
+ .takt:not(.ab)>.blatt{box-sizing:border-box;min-height:100svh;padding:88px 0 34px;display:flex;flex-direction:column;justify-content:center}
+ .takt:not(.ab)>.blatt>*{flex:none;width:100%}
+ :is(#drei,#ablauf,#preise,#warum,#mehr .fr){scroll-margin-top:0!important}
+ /* title page of the examples */
+ #drei{padding-top:0!important}
+ #drei>.takt{--halt:35svh}
+ #drei>.takt h2{font-size:clamp(48px,6.4vw,118px);max-width:14ch;margin:0}
+ #drei>.takt p{font-size:clamp(20px,1.7vw,30px);max-width:44ch;margin:30px 0 0}
+ #lauf{margin-top:0;height:calc(100svh + 7.5*100svh)}
+ #film{height:470svh}
+ /* what stays, what changes */
+ #mehr .auf{display:block;min-height:0;padding:0}
+ #mehr .auf>.blatt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto;gap:0 5vw;align-content:center;padding:84px 0 26px}
+ #mehr .auf h2{grid-area:1/1;align-self:end;max-width:12ch;margin:0;font-size:clamp(42px,min(5vw,9svh),86px)}
+ #mehr .auf p{grid-area:2/1;margin:22px 0 0;font-size:clamp(18px,1.4vw,24px);line-height:1.45;max-width:36ch}
+ #mehr #buehne1{height:46svh}
+ #mehr .bleibt{margin:4svh 0 0;padding:22px 34px 24px}
+ /* four steps: the pinned page keeps its own timing */
+ #mehr .ab.takt{height:350svh}
+ /* before and after */
+ #mehr #warum.takt{margin:0;padding:0;min-height:0}
+ #mehr #warum h2{margin-bottom:4.5svh}
+ #mehr #vgl :is(.neu,.alt){max-height:none}
+ /* prices */
+ #mehr #preise.takt{margin:0}
+ #mehr #preise::before{display:none}
+ #mehr :is(#preise,.fr)>.blatt{background:#0b0f13;margin-inline:-6vw;padding-inline:6vw}
+ #mehr #preise>.blatt{padding-top:84px;padding-bottom:18px}
+ #mehr #preise h2{font-size:clamp(32px,min(3.8vw,6.2svh),68px)}
+ #mehr #preise .vor{margin-top:10px;font-size:clamp(17px,min(1.46vw,2.3svh),23px);max-width:none}
+ #mehr #preise .pr{margin-top:2.4svh}
+ #mehr #preise .pr article{padding-block:clamp(16px,2.6svh,46px)}
+ #mehr #preise .pr article:first-child .zahl{font-size:clamp(56px,min(6vw,10svh),120px);margin:6px 0 4px!important}
+ #mehr #preise .pr article:last-child .zahl{font-size:clamp(28px,min(3vw,5svh),52px);margin:10px 0 8px!important}
+ #mehr #preise .pr p{font-size:clamp(16px,min(1.24vw,2svh),21px)}
+ #mehr #preise .pr article li{padding-block:clamp(3px,.55svh,7px);font-size:clamp(16px,min(1.24vw,2svh),22px);line-height:1.36}
+ #mehr #preise .pr article li::before{top:clamp(11px,1.6svh,17px)}
+ #mehr #preise .pr ul{margin:clamp(8px,1.4svh,18px) 0 clamp(12px,2svh,26px)}
+ #mehr #preise .pr article .kn{padding:13px 24px}
+ #mehr #preise .end{margin-top:1.6svh}
+ /* questions */
+ #mehr .fr.takt{display:block;margin:0}
+ #mehr .fr::before{display:none}
+ #mehr .fr>.blatt{display:grid;grid-template-columns:1fr 1.25fr;gap:6vw;align-content:start;align-items:start;padding-top:24svh}
+ #mehr .fr>.blatt>*{width:auto}
+ #mehr.werk{padding-bottom:0}
+ #finale{height:290svh}
+}
+/* Normal flow: enough air that one message has left before the next one starts. */
+@media(max-width:899px),(max-height:639px),(prefers-reduced-motion:reduce){
+ #mehr .bleibt{margin-top:max(72px,20svh)}
+ #mehr .takt+.takt{margin-top:max(96px,30svh)!important;padding-top:0!important}
+}
