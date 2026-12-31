@@ -6,13 +6,13 @@
 @media screen and (min-width:900px) and (min-height:640px) and (prefers-reduced-motion:no-preference){
  .takt{position:relative;--halt:55svh}
  .takt:not(.ab)::after{content:'';display:block;height:var(--halt)}
- .takt>:first-child{position:sticky;top:var(--zu,0px);backface-visibility:hidden}
+ .takt>:is(.blatt,.fest){position:sticky;top:var(--zu,0px);backface-visibility:hidden}
  .takt:not(.ab)>.blatt{box-sizing:border-box;min-height:100svh;padding:88px 0 34px;display:flex;flex-direction:column;justify-content:center}
  .takt:not(.ab)>.blatt>*{flex:none;width:100%}
  :is(#drei,#ablauf,#preise,#warum,#mehr .fr){scroll-margin-top:0!important}
  /* title page of the examples */
  #drei{padding-top:0!important}
- #drei>.takt{--halt:35svh}
+ #drei>.takt{--halt:35svh;margin-inline:-6vw;padding-inline:6vw}
  #drei>.takt h2{font-size:clamp(48px,6.4vw,118px);max-width:14ch;margin:0}
  #drei>.takt p{font-size:clamp(20px,1.7vw,30px);max-width:44ch;margin:30px 0 0}
  #lauf{margin-top:0;height:calc(100svh + 7.5*100svh)}
@@ -33,7 +33,6 @@
  /* prices */
  #mehr #preise.takt{margin:0}
  #mehr #preise::before{display:none}
- #mehr :is(#preise,.fr)>.blatt{background:#0b0f13;margin-inline:-6vw;padding-inline:6vw}
  #mehr #preise>.blatt{padding-top:84px;padding-bottom:18px}
  #mehr #preise h2{font-size:clamp(32px,min(3.8vw,6.2svh),68px)}
  #mehr #preise .vor{margin-top:10px;font-size:clamp(17px,min(1.46vw,2.3svh),23px);max-width:none}
@@ -58,5 +57,16 @@
 /* Normal flow: enough air that one message has left before the next one starts. */
 @media(max-width:899px),(max-height:639px),(prefers-reduced-motion:reduce){
  #mehr .bleibt{margin-top:max(72px,20svh)}
- #mehr .takt+.takt{margin-top:max(96px,30svh)!important;padding-top:0!important}
+ #mehr .takt+.takt,#raeder>.takt:first-of-type{margin-top:max(96px,30svh)!important;padding-top:0!important}
+ #raeder::before{content:"";display:block;position:sticky;top:0;z-index:-1;height:100lvh;margin:0 -6vw -100lvh;background:linear-gradient(#0b0f13dc,#0b0f13dc),url(./raeder-hoch.webp) center/cover}
+ #raeder::after{z-index:-1!important;background:linear-gradient(#080b0e,#080b0e00 60svh)!important}
+ #mehr :is(#preise,.fr)::before{display:none}
 }
+/* The clockwork behind the comparison, the prices and the questions. */
+#raeder{position:relative;isolation:isolate;margin-inline:-6vw;padding-inline:6vw}
+#raeder::after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(#0b0f1300,#0b0f13 70svh)}
+.raederwerk-grund{background:none!important}
+.raederwerk-grund>div{opacity:calc(var(--werk,1)*var(--werk-da,0));transition:opacity .4s linear}
+#mehr #preise .pr article:first-child h3{color:#f0c398}
+/* The logo is the way back to the start. The link is taller than the mark, the bar is not. */
+#anfang{display:flex;align-items:center;min-height:44px;margin-block:-12px;margin-inline-end:-8px;padding-inline-end:8px;color:inherit;pointer-events:auto}
